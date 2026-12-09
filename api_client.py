@@ -14,7 +14,7 @@ class ApiFootballClient:
         self.session = requests.Session()
         self.session.headers.update({"x-apisports-key": key})
 
-    def get(self, endpoint, params=None):
+    def _request_json(self, endpoint, params=None):
         url = f"{API_BASE_URL}/{endpoint.lstrip('/')}"
         last_error = None
         for attempt in range(3):
@@ -26,25 +26,24 @@ class ApiFootballClient:
                     continue
                 response.raise_for_status()
                 payload = response.json()
-                errors = payload.get("errors")
-                if errors:
-                    raise ApiFootballError(f"{endpoint}: {errors}")
-                return payload.get("response", [])
+                if payload.get("errors"):
+                    raise ApiFootballError(f"{endpoint}: {payload['errors']}")
+                return payload
             except requests.RequestException as exc:
                 last_error = str(exc)
                 time.sleep(2 ** attempt)
         raise ApiFootballError(f"API request failed ({endpoint}): {last_error}")
 
+    def get(self, endpoint, params=None):
+        return self._request_json(endpoint, params).get("response", [])
+
     def get_all_pages(self, endpoint, params=None):
         params = dict(params or {})
-        page = 1
-        items = []
-        while True:
-            params["page"] = page
-            payload = self.get(endpoint, params)
-            items.extend(payload)
-            # API-Football paginates large responses; stop when a page is short.
-            if len(payload) < 100:
-                break
-            page += 1
+        first = self._request_json(endpoint, {**params, "page": 1})
+        items = list(first.get("response", []))
+        paging = first.get("paging") or {}
+        total_pages = int(paging.get("total", 1) or 1)
+        for page in range(2, total_pages + 1):
+            payload = self._request_json(endpoint, {**params, "page": page})
+            items.extend(payload.get("response", []))
         return items
