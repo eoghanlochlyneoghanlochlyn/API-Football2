@@ -1,0 +1,66 @@
+name: Competition Reports
+
+on:
+  workflow_dispatch:
+    inputs:
+      report:
+        description: Report type
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - tables
+          - brackets
+      force:
+        description: Send reports again even if already sent
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: competition-reports
+  cancel-in-progress: false
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate and send reports
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IRAN_TIMEZONE: Asia/Tehran
+          SEASON: ${{ vars.SEASON }}
+        run: |
+          REPORT="${{ github.event.inputs.report || 'all' }}"
+          FORCE="${{ github.event.inputs.force || 'false' }}"
+          if [ "$FORCE" = "true" ]; then
+            python main.py "$REPORT" --send-telegram --force
+          else
+            python main.py "$REPORT" --send-telegram
+          fi
+      - name: Persist sent-report state
+        if: always()
+        run: |
+          if [ -f state/sent.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/sent.json
+            git diff --cached --quiet || git commit -m "Update sent reports state"
+            git push
+          fi
