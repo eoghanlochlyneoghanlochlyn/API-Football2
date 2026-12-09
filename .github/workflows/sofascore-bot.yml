@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/playwright-browsers
+      PLAYWRIGHT_BROWSERS_PATH: /home/runner/.cache/ms-playwright
     steps:
       - name: Checkout bot
         uses: actions/checkout@v4
@@ -58,7 +58,7 @@ jobs:
         id: chromium-cache
         uses: actions/cache/restore@v4
         with:
-          path: ${{ runner.temp }}/playwright-browsers
+          path: /home/runner/.cache/ms-playwright
           key: patchright-chromium-${{ runner.os }}-${{ hashFiles('sofascore_scraper_src/requirements.txt', 'sofascore_scraper_src/constraints.txt') }}
       - name: Install Chromium only when cache is empty
         id: install-chromium
@@ -77,7 +77,7 @@ jobs:
         if: always() && steps.chromium-cache.outputs.cache-hit != 'true' && steps.install-chromium.outcome == 'success'
         uses: actions/cache/save@v4
         with:
-          path: ${{ runner.temp }}/playwright-browsers
+          path: /home/runner/.cache/ms-playwright
           key: patchright-chromium-${{ runner.os }}-${{ hashFiles('sofascore_scraper_src/requirements.txt', 'sofascore_scraper_src/constraints.txt') }}
       - name: Save updated match state
         if: always()
