@@ -2,12 +2,12 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 import arabic_reshaper
 from bidi.algorithm import get_display
-from config import OUTPUT_DIR
+from config import OUTPUT_DIR, PERSIAN_NAMES
 
 W, BG, PANEL, WHITE, MUTED = 1200, "#101722", "#1b2735", "#f2f5f8", "#aab7c4"
 
-def fa(text):
-    return get_display(arabic_reshaper.reshape(str(text)))
+def fa(value):
+    return get_display(arabic_reshaper.reshape(str(value)))
 
 def font(size, bold=False):
     candidates = [
@@ -19,6 +19,9 @@ def font(size, bold=False):
             return ImageFont.truetype(path, size)
     return ImageFont.load_default()
 
+def display_name(league):
+    return PERSIAN_NAMES.get(league["name"], league["name"])
+
 def text(draw, xy, value, size=24, fill=WHITE, bold=False, anchor="mm"):
     draw.text(xy, fa(value), font=font(size, bold), fill=fill, anchor=anchor, direction="rtl")
 
@@ -27,7 +30,7 @@ def save_table(league, standings, index):
     height = max(420, 220 + len(rows) * 58)
     image = Image.new("RGB", (W, height), BG)
     draw = ImageDraw.Draw(image)
-    text(draw, (W//2, 65), league["name"], 42, bold=True)
+    text(draw, (W//2, 65), display_name(league), 42, bold=True)
     text(draw, (W//2, 125), f'{league["country"]}  |  فصل {league["season"]}', 20, MUTED)
     draw.rounded_rectangle((45, 175, W-45, height-35), radius=22, fill=PANEL)
     headers = [("رتبه", 1090), ("تیم", 820), ("بازی", 570), ("امتیاز", 365), ("تفاضل", 170)]
@@ -37,14 +40,11 @@ def save_table(league, standings, index):
     for pos, row in enumerate(rows, 1):
         team = row.get("team", {}).get("name", "—")
         all_stats = row.get("all", {})
-        points = row.get("points", "—")
-        played = all_stats.get("played", "—")
-        gd = row.get("goalsDiff", "—")
         text(draw, (1090, y), row.get("rank", pos), 23, WHITE, True)
         text(draw, (820, y), team, 22, WHITE, True)
-        text(draw, (570, y), played, 21)
-        text(draw, (365, y), points, 23, "#f5c96a", True)
-        text(draw, (170, y), gd, 21)
+        text(draw, (570, y), all_stats.get("played", "—"), 21)
+        text(draw, (365, y), row.get("points", "—"), 23, "#f5c96a", True)
+        text(draw, (170, y), row.get("goalsDiff", "—"), 21)
         if pos < len(rows):
             draw.line((75, y+29, W-75, y+29), fill="#344253", width=1)
         y += 58
@@ -62,7 +62,7 @@ def save_bracket(league, fixtures, index):
     width = max(W, 100 + len(rounds) * col_w)
     image = Image.new("RGB", (width, height), BG)
     draw = ImageDraw.Draw(image)
-    text(draw, (width//2, 65), league["name"], 40, bold=True)
+    text(draw, (width//2, 65), display_name(league), 40, bold=True)
     text(draw, (width//2, 125), f'نمودار مراحل | فصل {league["season"]}', 20, MUTED)
     for col, (round_name, matches) in enumerate(rounds):
         x = width - 80 - col * col_w
@@ -75,8 +75,7 @@ def save_bracket(league, fixtures, index):
             goals = match.get("goals", {})
             score = f'{goals.get("home") if goals.get("home") is not None else "–"} : {goals.get("away") if goals.get("away") is not None else "–"}'
             text(draw, (x-col_w//2+100, y-12), f"{home}  {score}  {away}", 15, WHITE, True)
-            date = match.get("fixture", {}).get("date", "")[:10]
-            text(draw, (x-col_w//2+100, y+15), date, 13, MUTED)
+            text(draw, (x-col_w//2+100, y+15), match.get("fixture", {}).get("date", "")[:10], 13, MUTED)
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     path = f"{OUTPUT_DIR}/{index:02d}-bracket-{league['id']}.png"
     image.save(path)
