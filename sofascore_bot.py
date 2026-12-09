@@ -30,11 +30,45 @@ def write_json(path: Path, value: Any) -> None:
 
 def fetch(client: Client, path: str) -> dict[str, Any] | None:
     outcome = client.get_sync(path, retries=1, timeout=25)
-    if outcome.status != "ok" or not isinstance(outcome.data, dict):
-        log(f"[FETCH-FAIL] {path} status={outcome.status} reason={outcome.reason} via={outcome.via} http={outcome.http_status}")
+
+    if outcome.status == "ok" and isinstance(outcome.data, dict):
+        log(f"[FETCH-OK] {path} via={outcome.via} http={outcome.http_status}")
+        return outcome.data
+
+    # SofaScore sometimes returns a plain 403 that the scraper's automatic
+    # challenge detector does not classify as a Turnstile challenge. Try the
+    # repository's real browser bridge explicitly before giving up.
+    if outcome.status == "failed" and outcome.http_status == 403:
+        log(f"[BROWSER-FALLBACK] 403 from curl; retrying through headless browser: {path}")
+        try:
+            from sofascore_scraper.client.bridge import fetch_api_via_browser_sync
+            browser_data = fetch_api_via_browser_sync(client.url(path), timeout=120)
+        except Exception as exc:
+            log(f"[BROWSER-FALLBACK-ERROR] {path}: {type(exc).__name__}: {exc}")
+            browser_data = None
+
+        if isinstance(browser_data, dict) and not browser_data.get("__404__"):
+            log(f"[FETCH-OK] {path} via=bridge")
+            return browser_data
+
+        if isinstance(browser_data, dict) and browser_data.get("__404__"):
+            log(f"[FETCH-EMPTY] {path} via=bridge http=404")
+            return None
+
+        raise RuntimeError(
+            f"SofaScore blocked the request (HTTP 403) and browser fallback returned no data: {path}"
+        )
+
+    if outcome.status == "empty":
+        log(f"[FETCH-EMPTY] {path} reason={outcome.reason} via={outcome.via} http={outcome.http_status}")
         return None
-    log(f"[FETCH-OK] {path} via={outcome.via} http={outcome.http_status}")
-    return outcome.data
+
+    log(f"[FETCH-FAIL] {path} status={outcome.status} reason={outcome.reason} via={outcome.via} http={outcome.http_status}")
+    if outcome.status == "failed":
+        raise RuntimeError(
+            f"SofaScore request failed: {path} status={outcome.reason} http={outcome.http_status}"
+        )
+    return None
 
 def telegram(message: str) -> bool:
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
