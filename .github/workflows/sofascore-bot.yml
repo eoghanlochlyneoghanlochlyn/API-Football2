@@ -1,0 +1,60 @@
+name: SofaScore football alerts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sofascore-football-alerts
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout bot
+        uses: actions/checkout@v4
+      - name: Restore match state
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: sofascore-state-${{ github.run_id }}
+          restore-keys: |
+            sofascore-state-
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checkout SofaScore scraper
+        uses: actions/checkout@v4
+        with:
+          repository: tunjayoff/sofascore_scraper
+          path: sofascore_scraper_src
+      - name: Install scraper and bot dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r sofascore_scraper_src/requirements.txt -c sofascore_scraper_src/constraints.txt
+          python -m pip install -e sofascore_scraper_src
+          python -m pip install requests
+      - name: Install Chromium fallback
+        run: |
+          python -m patchright install-deps chromium
+          python -m patchright install chromium --no-shell
+      - name: Run local tests
+        run: python -m unittest discover -s tests -v
+      - name: Poll SofaScore and send Telegram alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LOOKAHEAD_HOURS: "36"
+          MAX_MATCHES: "80"
+        run: python sofascore_bot.py
+      - name: Save updated match state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: sofascore-state-${{ github.run_id }}
