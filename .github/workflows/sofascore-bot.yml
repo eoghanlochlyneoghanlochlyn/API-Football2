@@ -35,6 +35,11 @@ jobs:
           key: sofascore-state-${{ github.run_id }}
           restore-keys: |
             sofascore-state-
+      - name: Checkout SofaScore scraper
+        uses: actions/checkout@v4
+        with:
+          repository: tunjayoff/sofascore_scraper
+          path: sofascore_scraper_src
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -43,11 +48,6 @@ jobs:
           cache-dependency-path: |
             sofascore_scraper_src/requirements.txt
             sofascore_scraper_src/constraints.txt
-      - name: Checkout SofaScore scraper
-        uses: actions/checkout@v4
-        with:
-          repository: tunjayoff/sofascore_scraper
-          path: sofascore_scraper_src
       - name: Install scraper and bot dependencies
         run: |
           python -m pip install --upgrade pip
