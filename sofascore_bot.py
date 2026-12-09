@@ -207,6 +207,9 @@ def process_match(client: Client, event: dict[str, Any], state: dict[str, Any]) 
 
     # Upcoming matches are only queried in detail near kick-off.
     if start > time.time() and scheduled_status not in LIVE and scheduled_status not in FINISHED:
+        # A fixture seen before kick-off has an empty incident baseline, so a
+        # goal scored before the next polling cycle is still reported.
+        current.setdefault("initialized", True)
         if start - time.time() <= 2 * 3600:
             send_lineups(client, event, current)
         return
