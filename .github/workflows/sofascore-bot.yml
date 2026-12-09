@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      PLAYWRIGHT_BROWSERS_PATH: ~/.cache/ms-playwright
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/playwright-browsers
     steps:
       - name: Checkout bot
         uses: actions/checkout@v4
@@ -56,11 +56,12 @@ jobs:
           python -m pip install requests
       - name: Restore Chromium browser
         id: chromium-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
-          path: ~/.cache/ms-playwright
+          path: ${{ runner.temp }}/playwright-browsers
           key: patchright-chromium-${{ runner.os }}-${{ hashFiles('sofascore_scraper_src/requirements.txt', 'sofascore_scraper_src/constraints.txt') }}
       - name: Install Chromium only when cache is empty
+        id: install-chromium
         if: steps.chromium-cache.outputs.cache-hit != 'true'
         run: python -m patchright install chromium --no-shell
       - name: Run local tests
@@ -72,6 +73,12 @@ jobs:
           LOOKAHEAD_HOURS: "36"
           MAX_MATCHES: "80"
         run: python sofascore_bot.py
+      - name: Save Chromium browser cache
+        if: always() && steps.chromium-cache.outputs.cache-hit != 'true' && steps.install-chromium.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/playwright-browsers
+          key: patchright-chromium-${{ runner.os }}-${{ hashFiles('sofascore_scraper_src/requirements.txt', 'sofascore_scraper_src/constraints.txt') }}
       - name: Save updated match state
         if: always()
         uses: actions/cache/save@v4
