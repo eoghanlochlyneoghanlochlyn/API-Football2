@@ -1,0 +1,28 @@
+name: FotMob API smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tests/fotmob_api_smoke.mjs"
+      - ".github/workflows/fotmob-api-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-fotmob:
+    name: Test FotMob public endpoints
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test matches and match details endpoints
+        run: node tests/fotmob_api_smoke.mjs
