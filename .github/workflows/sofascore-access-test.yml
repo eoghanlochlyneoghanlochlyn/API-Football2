@@ -57,29 +57,22 @@ jobs:
 
           target_date = os.environ["TARGET_DATE_UTC"]
           client = Client()
-          browser_ready = False
           request_no = 0
 
           def probe(label, path):
-              global browser_ready, request_no
+              global request_no
               request_no += 1
               started = time.monotonic()
               try:
-                  if browser_ready:
-                      data = fetch_api_via_browser_sync(client.url(path), timeout=120)
-                      via = "browser-session"
-                      status = 200 if isinstance(data, dict) and not data.get("__404__") else (404 if isinstance(data, dict) else 0)
-                  else:
-                      result = client.get_sync(path, retries=0, timeout=25)
-                      data, status, via = result.data, result.http_status, result.via
-                      if result.status == "failed" and result.http_status == 403:
-                          print(f"[PRIME-BROWSER] {label}: direct request got 403; solving challenge in cached browser", flush=True)
-                          data = fetch_api_via_browser_sync(client.url(path), timeout=150)
-                          browser_ready = isinstance(data, dict) and not data.get("__404__")
-                          status, via = (200 if browser_ready else 0), "browser-session"
+                  result = client.get_sync(path, retries=0, timeout=30)
+                  data, status, via = result.data, result.http_status, result.via
+                  if result.status == "failed" and result.http_status == 403:
+                      print(f"[BROWSER-FALLBACK] #{request_no} {label}: retry through browser bridge", flush=True)
+                      data = fetch_api_via_browser_sync(client.url(path), timeout=150)
+                      status, via = (200 if isinstance(data, dict) and not data.get("__404__") else 0), "browser-bridge"
                   elapsed = time.monotonic() - started
                   if not isinstance(data, dict) or data.get("__404__"):
-                      print(f"[PROBE-FAIL] #{request_no} {label} status={status} via={via} elapsed={elapsed:.1f}s type={type(data).__name__}", flush=True)
+                      print(f"[PROBE-FAIL] #{request_no} {label} status={status} via={via} elapsed={elapsed:.1f}s", flush=True)
                       return None
                   keys = list(data.keys())[:12]
                   counts = {k: len(v) for k, v in data.items() if isinstance(v, list)}
@@ -90,6 +83,9 @@ jobs:
                   return None
 
           try:
+              # Start with live-events: the scraper recognizes the Turnstile response
+              # on this route and switches its client into browser mode for 600 seconds.
+              live = probe("live football events (prime browser session)", endpoints.live_events("football"))
               search = probe("UCL tournament search", endpoints.search_unique_tournaments("UEFA Champions League"))
               tournaments = (search or {}).get("uniqueTournaments") or []
               tournament = next((x for x in tournaments if (x.get("name") or "").casefold() == "uefa champions league"), None)
@@ -103,12 +99,11 @@ jobs:
                   raise SystemExit("No UCL season returned by SofaScore")
               sid = season["id"]
               candidates = {}
-              for kind in ("last", "next"):
-                  page = probe(f"UCL {kind} events page 0", endpoints.season_events_page(tid, sid, kind, 0))
+              for kind, page_no in (("last", 0), ("last", 1), ("next", 0), ("next", 1)):
+                  page = probe(f"UCL {kind} events page {page_no}", endpoints.season_events_page(tid, sid, kind, page_no))
                   for event in (page or {}).get("events") or []:
                       if event.get("id") and datetime.fromtimestamp(int(event.get("startTimestamp", 0)), timezone.utc).date().isoformat() == target_date:
                           candidates[int(event["id"])] = event
-              live = probe("live football events", endpoints.live_events("football"))
               for event in (live or {}).get("events") or []:
                   if event.get("id") and datetime.fromtimestamp(int(event.get("startTimestamp", 0)), timezone.utc).date().isoformat() == target_date:
                       if (event.get("tournament") or {}).get("uniqueTournament", {}).get("id") == tid:
@@ -125,7 +120,7 @@ jobs:
                   probe(f"{home} vs {away} | event details | id={eid}", endpoints.event(eid))
                   for slice_name in ("lineups", "incidents", "statistics"):
                       probe(f"{home} vs {away} | {slice_name} | id={eid}", endpoints.event_slice(slice_name, eid))
-                  time.sleep(1.2)
+                  time.sleep(1.0)
               if not matches:
                   raise SystemExit("No UCL fixtures found for target date; inspect tournament/season page results above")
               print(f"[SUMMARY] UCL matches tested={len(matches)} endpoint_probes={request_no}", flush=True)
