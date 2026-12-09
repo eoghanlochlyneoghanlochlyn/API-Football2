@@ -148,14 +148,23 @@ def incident_message(event: dict[str, Any], incident: dict[str, Any]) -> str | N
     minute, added = str(incident.get("time") or "?"), incident.get("addedTime")
     clock = f"{minute}+{added}'" if added else f"{minute}'"
     player = (incident.get("player") or {}).get("name") or incident.get("text") or ""
-    if kind == "goal" or "goal" in klass: label = "⚽ گل"
-    elif "card" in kind or "card" in klass: label = "🟥 کارت قرمز" if "red" in klass else "🟨 کارت زرد"
+    if kind == "goal" or "goal" in klass:
+        label = "⚽ گل"
+        score = (f"{incident['homeScore']} - {incident['awayScore']}"
+                 if incident.get("homeScore") is not None and incident.get("awayScore") is not None
+                 else score_text(event))
+    elif "card" in kind or "card" in klass:
+        label = "🟥 کارت قرمز" if "red" in klass else "🟨 کارت زرد"
+        score = score_text(event)
     elif kind == "substitution":
         label = "🔁 تعویض"
         player = f"{(incident.get('playerOut') or {}).get('name') or '—'} ← {(incident.get('playerIn') or {}).get('name') or player or '—'}"
-    elif kind == "var": label = "📺 VAR"
-    else: return None
-    return f"{label} <b>{clock}</b>\n{match_title(event)}\n{safe(player)}\nنتیجه: <b>{safe(score_text(event))}</b>"
+        score = score_text(event)
+    elif kind == "var":
+        label, score = "📺 VAR", score_text(event)
+    else:
+        return None
+    return f"{label} <b>{clock}</b>\n{match_title(event)}\n{safe(player)}\nنتیجه: <b>{safe(score)}</b>"
 
 def send_lineups(client: Client, event: dict[str, Any], match_state: dict[str, Any]) -> None:
     if match_state.get("lineups_sent"): return
@@ -189,10 +198,14 @@ def send_final_stats(client: Client, event: dict[str, Any], match_state: dict[st
 
 def process_match(client: Client, event: dict[str, Any], state: dict[str, Any]) -> None:
     event_id = int(event["id"])
-    current = state.setdefault(str(event_id), {"incidents": [], "lineups_sent": False, "final_sent": False})
+    current = state.setdefault(str(event_id), {
+        "incidents": [], "lineups_sent": False, "final_sent": False,
+        "started_sent": False, "initialized": False
+    })
     scheduled_status = event_status(event).lower()
     start = int(event.get("startTimestamp") or 0)
-    # Do not request details/incidents for every fixture days in advance.
+
+    # Upcoming matches are only queried in detail near kick-off.
     if start > time.time() and scheduled_status not in LIVE and scheduled_status not in FINISHED:
         if start - time.time() <= 2 * 3600:
             send_lineups(client, event, current)
@@ -200,21 +213,45 @@ def process_match(client: Client, event: dict[str, Any], state: dict[str, Any]) 
 
     detail = fetch(client, endpoints.event(event_id)) or event
     status = event_status(detail).lower()
+
     if status in LIVE:
+        if not current.get("started_sent"):
+            message = (
+                f"🟢 <b>بازی شروع شد</b>\n{match_title(detail)}"
+                f"\nنتیجه: <b>{safe(score_text(detail))}</b>"
+                f"\n<a href=\"{match_url(event_id)}\">جزئیات مسابقه</a>"
+            )
+            if telegram(message):
+                current["started_sent"] = True
+
         incident_data = fetch(client, endpoints.event_slice("incidents", event_id))
         incidents = (incident_data or {}).get("incidents") or []
-        previous = set(current.get("incidents", []))
-        known = {incident_key(i) for i in incidents}
-        if "initialized" in current:
-            for incident in incidents:
-                if incident_key(incident) not in previous:
-                    message = incident_message(detail, incident)
-                    if message: telegram(message)
-        else:
+        if not current.get("initialized"):
+            # Avoid replaying incidents that happened before monitoring began.
+            current["incidents"] = sorted({incident_key(i) for i in incidents})
             current["initialized"] = True
-        current["incidents"] = sorted(known)
-    elif status in FINISHED and current.get("last_status") in LIVE:
-        send_final_stats(client, detail, current)
+        else:
+            sent = set(current.get("incidents", []))
+            for incident in incidents:
+                key = incident_key(incident)
+                if key in sent:
+                    continue
+                message = incident_message(detail, incident)
+                if message and telegram(message):
+                    sent.add(key)
+            current["incidents"] = sorted(sent)
+
+    elif status in FINISHED and (current.get("started_sent") or current.get("last_status") in LIVE):
+        if not current.get("final_sent"):
+            message = (
+                f"🏁 <b>بازی به پایان رسید</b>\n{match_title(detail)}"
+                f"\nنتیجهٔ نهایی: <b>{safe(score_text(detail))}</b>"
+                f"\n<a href=\"{match_url(event_id)}\">جزئیات مسابقه</a>"
+            )
+            if telegram(message):
+                current["final_sent"] = True
+                send_final_stats(client, detail, current)
+
     current["last_status"], current["last_score"] = status, score_text(detail)
 
 def main() -> None:
