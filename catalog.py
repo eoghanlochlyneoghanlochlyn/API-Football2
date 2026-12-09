@@ -12,35 +12,38 @@ def season_for_year(year):
 def resolve_competitions(client, season):
     available = client.get_all_pages("leagues", {"season": season})
     resolved, missing = [], []
+    seen = set()
     for wanted in COMPETITIONS:
-        name_key, country_key = norm(wanted["name"]), norm(wanted["country"])
-        matches = [
-            item for item in available
-            if norm(item.get("league", {}).get("name")) == name_key
-            and norm(item.get("country", {}).get("name")) == country_key
-        ]
+        names = {norm(name) for name in wanted.get("names", [])}
+        prefixes = [norm(prefix) for prefix in wanted.get("prefixes", [])]
+        countries = {norm(country) for country in wanted.get("countries", [])}
+        matches = []
+        for item in available:
+            league_name = norm(item.get("league", {}).get("name"))
+            country_name = norm(item.get("country", {}).get("name"))
+            name_match = league_name in names or any(league_name.startswith(prefix) for prefix in prefixes)
+            if name_match and country_name in countries:
+                matches.append(item)
         if not matches:
-            # Search fallback handles provider naming variations without guessing IDs.
-            candidates = client.get("leagues", {"search": wanted["name"], "season": season})
-            matches = [
-                item for item in candidates
-                if norm(item.get("country", {}).get("name")) == country_key
-            ]
-        if not matches:
-            missing.append(f'{wanted["name"]} ({wanted["country"]})')
+            label = wanted.get("names", wanted.get("prefixes", ["unknown"]))[0]
+            missing.append(f'{label} ({", ".join(wanted.get("countries", []))})')
             continue
-        item = next((x for x in matches if x.get("seasons") and any(s.get("current") for s in x["seasons"])), matches[0])
-        league = item["league"]
-        seasons = item.get("seasons", [])
-        selected = next((s for s in seasons if s.get("year") == season), None)
-        if selected is None and seasons:
-            selected = max(seasons, key=lambda s: s.get("year", 0))
-        resolved.append({
-            "id": league["id"],
-            "name": league["name"],
-            "country": item.get("country", {}).get("name", wanted["country"]),
-            "type": league.get("type", wanted["kind"]),
-            "season": (selected or {}).get("year", season),
-            "coverage": (selected or {}).get("coverage", {}),
-        })
+        for item in matches:
+            league = item["league"]
+            league_id = league["id"]
+            if league_id in seen:
+                continue
+            seasons = item.get("seasons", [])
+            selected = next((s for s in seasons if s.get("year") == season), None)
+            if selected is None and seasons:
+                selected = max(seasons, key=lambda s: s.get("year", 0))
+            resolved.append({
+                "id": league_id,
+                "name": league["name"],
+                "country": item.get("country", {}).get("name", ""),
+                "type": league.get("type", ""),
+                "season": (selected or {}).get("year", season),
+                "coverage": (selected or {}).get("coverage", {}),
+            })
+            seen.add(league_id)
     return resolved, missing
