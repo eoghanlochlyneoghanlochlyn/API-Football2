@@ -14,7 +14,7 @@ jobs:
   test-sofascore:
     name: Test SofaScore endpoints through the scraper
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - name: Checkout API-Football2
         uses: actions/checkout@v4
@@ -38,8 +38,13 @@ jobs:
           python -m pip install -r sofascore_scraper_src/requirements.txt -c sofascore_scraper_src/constraints.txt
           python -m pip install -e sofascore_scraper_src
 
+      - name: Install Chromium for browser fallback
+        run: |
+          python -m patchright install-deps chromium
+          python -m patchright install chromium --no-shell
+
       - name: Check scraper installation
         run: ssc --version
 
-      - name: Run live API tests
+      - name: Run live API tests (HTTP and browser bridge)
         run: python tests/sofascore_api_smoke.py
