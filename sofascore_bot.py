@@ -12,8 +12,8 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 LOOKAHEAD_HOURS = int(os.getenv("LOOKAHEAD_HOURS", "36"))
 MAX_MATCHES = int(os.getenv("MAX_MATCHES", "80"))
-FINISHED = {"finished", "after extra time", "after penalties"}
-LIVE = {"in progress", "1st half", "2nd half", "half-time", "extra time", "penalty shootout"}
+FINISHED = {"finished", "ended", "after extra time", "after penalties"}
+LIVE = {"in progress", "inprogress", "1st half", "2nd half", "half-time", "halftime", "extra time", "penalty shootout", "penalties"}
 
 def log(message: str) -> None:
     print(f"[{datetime.now(timezone.utc).isoformat()}] {message}", flush=True)
