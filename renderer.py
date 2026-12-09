@@ -23,7 +23,7 @@ def display_name(league):
     return PERSIAN_NAMES.get(league["name"], league["name"])
 
 def text(draw, xy, value, size=24, fill=WHITE, bold=False, anchor="mm"):
-    draw.text(xy, fa(value), font=font(size, bold), fill=fill, anchor=anchor, direction="rtl")
+    draw.text(xy, fa(value), font=font(size, bold), fill=fill, anchor=anchor)
 
 def save_table(league, standings, index):
     rows = [row for group in standings for row in group]
