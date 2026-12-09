@@ -1,6 +1,13 @@
 name: SofaScore football alerts
 
 on:
+  push:
+    branches: [sofascore-bot]
+    paths:
+      - "sofascore_bot.py"
+      - "config/**"
+      - "tests/**"
+      - ".github/workflows/sofascore-bot.yml"
   workflow_dispatch:
   schedule:
     - cron: "*/5 * * * *"
