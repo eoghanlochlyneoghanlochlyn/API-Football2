@@ -7,7 +7,10 @@ def norm(value):
     return re.sub(r"[^a-z0-9]+", "", value.lower())
 
 def season_for_year(year):
-    return int(SEASON_OVERRIDE) if SEASON_OVERRIDE else year
+    # API-Football Free currently exposes seasons from Year-4 through Year-2.
+    # Default to the newest Free-plan season; set repository variable SEASON
+    # to another year when the account plan allows it.
+    return int(SEASON_OVERRIDE) if SEASON_OVERRIDE else year - 2
 
 def resolve_competitions(client, season):
     available = client.get_all_pages("leagues", {"season": season})
