@@ -156,23 +156,31 @@ def send_final_stats(client: Client, event: dict[str, Any], match_state: dict[st
 def process_match(client: Client, event: dict[str, Any], state: dict[str, Any]) -> None:
     event_id = int(event["id"])
     current = state.setdefault(str(event_id), {"incidents": [], "lineups_sent": False, "final_sent": False})
+    scheduled_status = event_status(event).lower()
+    start = int(event.get("startTimestamp") or 0)
+    # Do not request details/incidents for every fixture days in advance.
+    if start > time.time() and scheduled_status not in LIVE and scheduled_status not in FINISHED:
+        if start - time.time() <= 2 * 3600:
+            send_lineups(client, event, current)
+        return
+
     detail = fetch(client, endpoints.event(event_id)) or event
     status = event_status(detail).lower()
-    incident_data = fetch(client, endpoints.event_slice("incidents", event_id))
-    incidents = (incident_data or {}).get("incidents") or []
-    previous = set(current.get("incidents", []))
-    known = {incident_key(i) for i in incidents}
-    if "initialized" in current:
-        for incident in incidents:
-            if incident_key(incident) not in previous:
-                message = incident_message(detail, incident)
-                if message: telegram(message)
-    else:
-        current["initialized"] = True
-    current["incidents"] = sorted(known)
-    if status not in LIVE and status not in FINISHED and int(detail.get("startTimestamp") or 0) > time.time():
-        send_lineups(client, detail, current)
-    if status in FINISHED: send_final_stats(client, detail, current)
+    if status in LIVE:
+        incident_data = fetch(client, endpoints.event_slice("incidents", event_id))
+        incidents = (incident_data or {}).get("incidents") or []
+        previous = set(current.get("incidents", []))
+        known = {incident_key(i) for i in incidents}
+        if "initialized" in current:
+            for incident in incidents:
+                if incident_key(incident) not in previous:
+                    message = incident_message(detail, incident)
+                    if message: telegram(message)
+        else:
+            current["initialized"] = True
+        current["incidents"] = sorted(known)
+    elif status in FINISHED and current.get("last_status") in LIVE:
+        send_final_stats(client, detail, current)
     current["last_status"], current["last_score"] = status, score_text(detail)
 
 def main() -> None:
@@ -182,7 +190,12 @@ def main() -> None:
     client = Client()
     try:
         events = collect_events(client)
-        log(f"[RUN] Tracking {len(events)} matches")
+        seen = {str(e["id"]) for e in events if e.get("id") is not None}
+        # A match disappears from the live feed after the final whistle; re-check previously live IDs.
+        for event_id, item in state.items():
+            if event_id not in seen and item.get("last_status") in LIVE:
+                events.append({"id": int(event_id), "startTimestamp": 0})
+        log(f"[RUN] Checking {len(events)} scheduled/live/recent matches")
         for event in events:
             try: process_match(client, event, state)
             except Exception as exc: log(f"[MATCH-ERROR] id={event.get('id')} {type(exc).__name__}: {exc}")
