@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import json
 import os
 from datetime import datetime, timezone
@@ -20,6 +21,33 @@ def load_state():
 def save_state(state, path):
     with open(path, "w", encoding="utf-8") as file:
         json.dump(state, file, ensure_ascii=False, indent=2)
+
+def signature_for(payload, report_type):
+    if report_type == "table":
+        rows = []
+        for group in payload.get("standings", []):
+            rows.append([{
+                "rank": row.get("rank"),
+                "team": row.get("team", {}).get("id"),
+                "points": row.get("points"),
+                "goalsDiff": row.get("goalsDiff"),
+                "all": row.get("all"),
+                "form": row.get("form"),
+            } for row in group])
+        stable = rows
+    else:
+        stable = [{
+            "id": item.get("fixture", {}).get("id"),
+            "round": item.get("league", {}).get("round"),
+            "date": item.get("fixture", {}).get("date"),
+            "status": item.get("fixture", {}).get("status", {}).get("short"),
+            "home": item.get("teams", {}).get("home", {}).get("id"),
+            "away": item.get("teams", {}).get("away", {}).get("id"),
+            "goals": item.get("goals"),
+            "score": item.get("score"),
+        } for item in payload.get("fixtures", [])]
+    raw = json.dumps(stable, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 def main():
     parser = argparse.ArgumentParser(description="API-Football standings and cup reports")
@@ -51,26 +79,30 @@ def main():
                     print(f"[SKIP] No standings: {league['name']}")
                     continue
                 path = save_table(league, payload["standings"], index)
-                report_key = f"table:{league['id']}:{league['season']}"
+                report_type = "table"
                 caption = f'جدول {league["name"]} | فصل {league["season"]}'
             else:
                 if not payload["fixtures"]:
-                    print(f"[SKIP] No fixtures: {league['name']}")
+                    print(f"[SKIP] No fixtures: {league["name"]}")
                     continue
                 path = save_bracket(league, payload["fixtures"], index)
-                report_key = f'bracket:{league["id"]}:{league["season"]}'
+                report_type = "bracket"
                 caption = f'مسیر مسابقات {league["name"]} | فصل {league["season"]}'
 
-            if args.send_telegram and (args.force or report_key not in state):
+            report_key = f'{report_type}:{league["id"]}:{league["season"]}'
+            signature = signature_for(payload, report_type)
+            previous = state.get(report_key, {}).get("signature")
+            if args.send_telegram and (args.force or signature != previous):
                 send_photo(path, caption)
                 state[report_key] = {
                     "sent_at": datetime.now(timezone.utc).isoformat(),
+                    "signature": signature,
                     "file": os.path.basename(path),
                 }
                 save_state(state, state_path)
                 print(f"[SENT] {caption}")
             else:
-                print(f"[SAVED] {path}")
+                print(f"[UNCHANGED] {league['name']} — report not sent")
         except Exception as exc:
             print(f"[ERROR] {league['name']}: {exc}")
 
