@@ -1,0 +1,86 @@
+name: SofaScore access diagnostic
+
+on:
+  push:
+    branches: [sofascore-bot]
+    paths:
+      - ".github/workflows/sofascore-access-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /home/runner/.cache/ms-playwright
+    steps:
+      - name: Checkout bot
+        uses: actions/checkout@v4
+      - name: Checkout SofaScore scraper
+        uses: actions/checkout@v4
+        with:
+          repository: tunjayoff/sofascore_scraper
+          path: sofascore_scraper_src
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            sofascore_scraper_src/requirements.txt
+            sofascore_scraper_src/constraints.txt
+      - name: Install scraper dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r sofascore_scraper_src/requirements.txt -c sofascore_scraper_src/constraints.txt
+          python -m pip install -e sofascore_scraper_src
+      - name: Restore Chromium cache
+        id: chromium-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /home/runner/.cache/ms-playwright
+          key: patchright-chromium-${{ runner.os }}-${{ hashFiles('sofascore_scraper_src/requirements.txt', 'sofascore_scraper_src/constraints.txt') }}
+      - name: Install Chromium if needed
+        if: steps.chromium-cache.outputs.cache-hit != 'true'
+        run: python -m patchright install chromium --no-shell
+      - name: Probe SofaScore endpoints (no Telegram)
+        run: |
+          python - <<'PY'
+          import time
+          from sofascore_scraper.client import Client, endpoints
+
+          client = Client()
+          probes = [
+              ("live-events", endpoints.live_events("football")),
+              ("premier-league-search", endpoints.search_unique_tournaments("Premier League")),
+              ("champions-league-search", endpoints.search_unique_tournaments("UEFA Champions League")),
+          ]
+          try:
+              for label, path in probes:
+                  try:
+                      result = client.get_sync(path, retries=0, timeout=20)
+                      data = result.data
+                      count = None
+                      if isinstance(data, dict):
+                          for key in ("events", "uniqueTournaments", "seasons"):
+                              if isinstance(data.get(key), list):
+                                  count = len(data[key])
+                                  break
+                      print(f"[PROBE] {label} status={result.status} http={result.http_status} via={result.via} reason={result.reason} items={count}", flush=True)
+                      if result.status == "failed" and result.http_status == 403 and label == "live-events":
+                          print("[BROWSER] Trying cached headless browser for live-events only", flush=True)
+                          try:
+                              from sofascore_scraper.client.bridge import fetch_api_via_browser_sync
+                              browser_data = fetch_api_via_browser_sync(client.url(path), timeout=75)
+                              print(f"[BROWSER-RESULT] type={type(browser_data).__name__} keys={list(browser_data)[:8] if isinstance(browser_data, dict) else None} empty={not bool(browser_data)}", flush=True)
+                          except Exception as exc:
+                              print(f"[BROWSER-ERROR] {type(exc).__name__}: {exc}", flush=True)
+                  except Exception as exc:
+                      print(f"[PROBE-ERROR] {label} {type(exc).__name__}: {exc}", flush=True)
+                  time.sleep(2)
+          finally:
+              client.close()
+          PY
