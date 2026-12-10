@@ -1088,6 +1088,7 @@
       "country": "Iran",
       "country_code": "IR",
       "team_ids": [],
+      "verified_team_ids": [],
       "team_names": [],
       "national_teams_excluded": [
         "Iran",
@@ -1100,14 +1101,16 @@
             "name": "Persepolis FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           },
           {
             "id": 10070,
             "name": "Persepolis Tehran Fc",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ],
         "Esteghlal": [
@@ -1116,14 +1119,16 @@
             "name": "Esteghlal FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           },
           {
             "id": 8194,
             "name": "Esteghlal Khuzestan",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ],
         "Sepahan": [
@@ -1132,7 +1137,8 @@
             "name": "Sepahan S.C.",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ],
         "Tractor": [
@@ -1141,23 +1147,28 @@
             "name": "Arab Contractors FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           },
           {
             "id": 2323,
             "name": "Tractor FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ]
-      }
+      },
+      "domestic_league_evidence": [],
+      "coverage_note": "PARTIAL: only explicitly verified club IDs are safe to use; the API country_code filter did not enumerate all clubs."
     },
     "9469": {
       "status": "NOT_FOUND",
       "country": "Iran",
       "country_code": "IR",
       "team_ids": [],
+      "verified_team_ids": [],
       "team_names": [],
       "national_teams_excluded": [
         "Iran",
@@ -1170,14 +1181,16 @@
             "name": "Persepolis FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           },
           {
             "id": 10070,
             "name": "Persepolis Tehran Fc",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ],
         "Esteghlal": [
@@ -1186,14 +1199,16 @@
             "name": "Esteghlal FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           },
           {
             "id": 8194,
             "name": "Esteghlal Khuzestan",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ],
         "Sepahan": [
@@ -1202,7 +1217,8 @@
             "name": "Sepahan S.C.",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ],
         "Tractor": [
@@ -1211,17 +1227,21 @@
             "name": "Arab Contractors FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           },
           {
             "id": 2323,
             "name": "Tractor FC",
             "country": "",
             "country_code": "",
-            "gender": ""
+            "gender": "",
+            "country_verified": false
           }
         ]
-      }
+      },
+      "domestic_league_evidence": [],
+      "coverage_note": "PARTIAL: only explicitly verified club IDs are safe to use; the API country_code filter did not enumerate all clubs."
     }
   },
   "competition_team_filters": {
