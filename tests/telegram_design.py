@@ -43,15 +43,14 @@ def _font(size: int, bold: bool = False):
 
 def _gradient(size, top="#101A24", bottom="#1C3435"):
     width, height = size
-    image = Image.new("RGB", size)
-    pixels = image.load()
-    a = tuple(int(top[i:i+2], 16) for i in (1, 3, 5))
-    b = tuple(int(bottom[i:i+2], 16) for i in (1, 3, 5))
-    for y in range(height):
-        t = y / max(1, height - 1)
-        color = tuple(int(a[k] * (1 - t) + b[k] * t) for k in range(3))
-        for x in range(width):
-            pixels[x, y] = color
+    top_rgb = tuple(int(top[i:i+2], 16) for i in (1, 3, 5))
+    bottom_rgb = tuple(int(bottom[i:i+2], 16) for i in (1, 3, 5))
+    strip = Image.new("RGB", (1, height))
+    strip.putdata([
+        tuple(int(top_rgb[k] * (1 - y / max(1, height - 1)) + bottom_rgb[k] * (y / max(1, height - 1))) for k in range(3))
+        for y in range(height)
+    ])
+    image = strip.resize(size, Image.Resampling.BILINEAR)
     return image
 
 
