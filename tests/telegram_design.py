@@ -250,8 +250,10 @@ def top_players_card(home: str, away: str, home_players: list[dict], away_player
         for player in rows:
             rank = player["rank"]
             draw.rounded_rectangle((92, y, W - 92, y + 76), radius=16, fill="#203336")
-            _text(draw, (W - 135, y + 38), player["name"], 26, WHITE, True, "rm")
-            _text(draw, (120, y + 38), f"RANK {rank}", 21, GREEN, True, "lm")
+            photo = (player_photos or {}).get(player["name"])
+            _paste_portrait(image, photo, (W - 190, y + 5, W - 116, y + 71), radius=18)
+            _text(draw, (W - 215, y + 38), player["name"], 25, WHITE, True, "rm")
+            _text(draw, (120, y + 38), f"RANK {rank}", 20, GREEN, True, "lm")
             _text(draw, (285, y + 38), f'{player["rating"]:.2f}', 30, GOLD, True, "lm")
             y += 88
         y += 20
