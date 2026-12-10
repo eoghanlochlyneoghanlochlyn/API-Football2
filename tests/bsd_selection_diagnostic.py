@@ -57,6 +57,8 @@ SPECIAL_COMPETITIONS = {
     "10199": {"expected_names": ["World Cup Qualification CONMEBOL"], "expected_region": "South America"},
 }
 
+COUNTRY_CODES = {"Iran": "IR"}
+
 
 def norm(value):
     raw = unicodedata.normalize("NFKD", str(value or "").casefold())
@@ -406,7 +408,10 @@ def main():
     print(f"BSD leagues fetched: {len(leagues)}")
 
     competition_results = {}
-    mapping = {"competitions": {}, "teams": {}, "extra_teams": {}, "competition_team_filters": {}}
+    mapping = {
+        "competitions": {}, "teams": {}, "extra_teams": {},
+        "extra_country_teams": {}, "competition_team_filters": {},
+    }
     for source in catalog.get("competitions", []):
         source_id = str(source.get("id"))
         name = source.get("source_name")
@@ -512,6 +517,30 @@ def main():
         else:
             mapping["teams"][source_id] = {"status": result.get("status")}
 
+    # Resolve country-wide exceptions through BSD's country_code team filter.
+    for source_comp in config.get("competitions", []):
+        source_comp_id = str(source_comp.get("id"))
+        country_name = source_comp.get("extra_country")
+        country_code = COUNTRY_CODES.get(country_name)
+        if not country_code:
+            continue
+        try:
+            country_teams = fetch_all("/teams/", {"country_code": country_code, "gender": "M"})
+            team_ids = sorted({
+                int(x.get("id")) for x in country_teams
+                if x.get("id") is not None and str(x.get("id")).isdigit()
+            })
+            mapping["extra_country_teams"][source_comp_id] = {
+                "status": "MATCHED" if team_ids else "NOT_FOUND",
+                "country": country_name, "country_code": country_code,
+                "team_ids": team_ids,
+                "team_names": [x.get("name") for x in country_teams if x.get("id") is not None],
+            }
+        except Exception as exc:
+            mapping["extra_country_teams"][source_comp_id] = {
+                "status": "FETCH_ERROR", "error": str(exc),
+            }
+
     extra_team_results = {}
     extra_team_cache = {}
     for source_comp in config.get("competitions", []):
@@ -562,6 +591,7 @@ def main():
         "domestic_team_evidence": domestic_team_evidence,
         "extra_team_mappings": extra_team_results,
         "competition_team_filters": mapping.get("competition_team_filters", {}),
+        "extra_country_team_mappings": mapping.get("extra_country_teams", {}),
         "world_cup_qualifier_candidates": qualifier_candidates,
         "runtime_mapping_candidate": mapping,
         "selection_policy": {
