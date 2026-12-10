@@ -103,7 +103,7 @@ def result_card(home,away,competition,score,home_logo=None,away_logo=None,league
 def _parse_stats(message):
     rows=[]
     for line in _clean(message).splitlines():
-        m=re.match(r"\\s*([^:]+):\\s*([\\d.,%]+)\\s*\\|\\s*([\\d.,%]+)",line)
+        m=re.match(r"\s*([^:]+):\s*([\d.,%]+)\s*\|\s*([\d.,%]+)",line)
         if m: rows.append((m.group(1).strip(),m.group(2),m.group(3)))
     return rows
 
