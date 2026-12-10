@@ -41,7 +41,7 @@ def get_collection(payload: Any) -> list[dict[str, Any]]:
     if isinstance(payload, list):
         return [item for item in payload if isinstance(item, dict)]
     if isinstance(payload, dict):
-        for key in ("results", "events", "leagues", "items", "data"):
+        for key in ("results", "events", "leagues", "items", "leaders", "data"):
             value = payload.get(key)
             if isinstance(value, list):
                 return [item for item in value if isinstance(item, dict)]
@@ -53,7 +53,7 @@ def item_count(payload: Any) -> int:
         return len(payload)
     if isinstance(payload, dict):
         for key in ("results", "events", "incidents", "lineups", "commentary",
-                    "standings", "groups", "stats", "players", "items", "data"):
+                    "standings", "groups", "stats", "players", "player_stats", "leaders", "items", "data"):
             value = payload.get(key)
             if isinstance(value, list):
                 return len(value)
@@ -225,6 +225,17 @@ def season_id_from(payload: Any) -> int | None:
 
 def event_id_from(event: dict[str, Any]) -> int | None:
     candidate = event.get("id", event.get("event_id"))
+    try:
+        return int(candidate) if candidate is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def event_league_id(event: dict[str, Any]) -> int | None:
+    league = event.get("league")
+    candidate = event.get("league_id")
+    if candidate is None and isinstance(league, dict):
+        candidate = league.get("id", league.get("league_id"))
     try:
         return int(candidate) if candidate is not None else None
     except (TypeError, ValueError):
@@ -428,6 +439,35 @@ def main() -> int:
         f"{len(finished_events)} finished event(s) in the last seven days",
     )
 
+    details["competition_fixtures_next_7_days"] = {}
+    for target, row in found.items():
+        _, _, league_id = league_identity(row)
+        if league_id is None:
+            continue
+        fixture_params = {
+            "league_id": league_id,
+            "date_from": TODAY.isoformat(),
+            "date_to": (TODAY + timedelta(days=7)).isoformat(),
+            "status": "upcoming",
+            "limit": 50,
+            "offset": 0,
+        }
+        if seasons.get(target) is not None:
+            fixture_params["season_id"] = seasons[target]
+        comp_fixtures, comp_ok = client.get(
+            f"{target} fixtures (next 7 days)", "/events/", fixture_params, required=False
+        )
+        comp_rows = get_collection(comp_fixtures)
+        details["competition_fixtures_next_7_days"][target] = {
+            "count": len(comp_rows), "http_ok": comp_ok,
+        }
+        client.validate(
+            f"{target} fixtures structure",
+            comp_ok and isinstance(comp_fixtures, (dict, list)),
+            f"{len(comp_rows)} upcoming fixture(s) returned for this competition",
+            required=False,
+        )
+
     _, fixture_page_ok = client.get(
         "Fixture pagination", "/events/",
         {
@@ -439,7 +479,7 @@ def main() -> int:
     )
     details["fixture_pagination_probe"] = "passed" if fixture_page_ok else "warning"
 
-    for target in ("Premier League", "La Liga", "Serie A", "Bundesliga", "Ligue 1", "UEFA Champions League"):
+    for target in ("Premier League", "La Liga", "Serie A", "Bundesliga", "Ligue 1", "UEFA Champions League", "UEFA Europa League"):
         row = found.get(target)
         season_id = seasons.get(target)
         if not row or not season_id:
@@ -493,12 +533,24 @@ def main() -> int:
 
     selected: dict[str, Any] | None = None
     selected_source = ""
-    for source_name, events in (
+    target_league_ids = {
+        league_identity(row)[2] for row in found.values()
+        if league_identity(row)[2] is not None
+    }
+    event_batches = (
         ("recent_finished", finished_events), ("live", live_events), ("upcoming", upcoming_events)
-    ):
-        for event in events:
-            if event_id_from(event) is not None:
-                selected, selected_source = event, source_name
+    )
+    # Prefer a fixture from one of the seven requested competitions; fall back to any
+    # available fixture only when the date window contains no target-competition match.
+    for prefer_target in (True, False):
+        for source_name, events in event_batches:
+            for event in events:
+                event_league = event_league_id(event)
+                is_target = event_league in target_league_ids if event_league is not None else False
+                if event_id_from(event) is not None and (is_target or not prefer_target):
+                    selected, selected_source = event, source_name
+                    break
+            if selected:
                 break
         if selected:
             break
