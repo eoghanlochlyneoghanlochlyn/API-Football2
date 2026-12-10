@@ -1,0 +1,320 @@
+{
+  "source": "Ftbllrslts",
+  "source_ref": "main",
+  "source_config_sha": "25147d25bf80dca2cda11ea3eb460a9c84e53ce6",
+  "teams": [
+    {
+      "id": "8650",
+      "name": "Liverpool",
+      "country": "England",
+      "persian": "لیورپول"
+    },
+    {
+      "id": "9825",
+      "name": "Arsenal",
+      "country": "England",
+      "persian": "آرسنال"
+    },
+    {
+      "id": "8456",
+      "name": "Manchester City",
+      "country": "England",
+      "persian": "منچسترسیتی"
+    },
+    {
+      "id": "10260",
+      "name": "Manchester United",
+      "country": "England",
+      "persian": "منچستریونایتد"
+    },
+    {
+      "id": "8455",
+      "name": "Chelsea",
+      "country": "England",
+      "persian": "چلسی"
+    },
+    {
+      "id": "8586",
+      "name": "Tottenham Hotspur",
+      "country": "England",
+      "persian": "تاتنهام"
+    },
+    {
+      "id": "9885",
+      "name": "Juventus",
+      "country": "Italy",
+      "persian": "یوونتوس"
+    },
+    {
+      "id": "8564",
+      "name": "Milan",
+      "country": "Italy",
+      "persian": "میلان"
+    },
+    {
+      "id": "8636",
+      "name": "Inter",
+      "country": "Italy",
+      "persian": "اینتر"
+    },
+    {
+      "id": "9823",
+      "name": "Bayern München",
+      "country": "Germany",
+      "persian": "بایرن مونیخ"
+    },
+    {
+      "id": "9789",
+      "name": "Borussia Dortmund",
+      "country": "Germany",
+      "persian": "بوروسیا دورتموند"
+    },
+    {
+      "id": "9847",
+      "name": "Paris Saint-Germain",
+      "country": "France",
+      "persian": "پاری سن ژرمن"
+    },
+    {
+      "id": "8633",
+      "name": "Real Madrid",
+      "country": "Spain",
+      "persian": "رئال مادرید"
+    },
+    {
+      "id": "8634",
+      "name": "Barcelona",
+      "country": "Spain",
+      "persian": "بارسلونا"
+    },
+    {
+      "id": "9906",
+      "name": "Atlético Madrid",
+      "country": "Spain",
+      "persian": "اتلتیکو مادرید"
+    }
+  ],
+  "competitions": [
+    {
+      "id": 77,
+      "mode": "all",
+      "source_name": "World Cup",
+      "persian": "جام جهانی"
+    },
+    {
+      "id": 50,
+      "mode": "from",
+      "stage": "round_of_16",
+      "source_name": "European Championship",
+      "persian": "جام ملت‌های اروپا"
+    },
+    {
+      "id": 9806,
+      "mode": "all",
+      "source_name": "UEFA Nations League A",
+      "persian": "لیگ ملت‌های اروپا سطح A"
+    },
+    {
+      "id": 44,
+      "mode": "from",
+      "stage": "round_of_16",
+      "extra_teams": [
+        "Brazil",
+        "Argentina"
+      ],
+      "source_name": "Copa América",
+      "persian": "کوپا آمریکا"
+    },
+    {
+      "id": 290,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "AFC Asian Cup",
+      "persian": "جام ملت‌های آسیا"
+    },
+    {
+      "id": 289,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "Africa Cup of Nations",
+      "persian": "جام ملت‌های آفریقا"
+    },
+    {
+      "id": 297,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "CONCACAF Champions Cup",
+      "persian": "جام قهرمانان کونکاکاف"
+    },
+    {
+      "id": 525,
+      "mode": "from",
+      "stage": "quarter_final",
+      "extra_country": "Iran",
+      "source_name": "AFC Champions League Elite",
+      "persian": "لیگ قهرمانان آسیا الیت"
+    },
+    {
+      "id": 9469,
+      "mode": "from",
+      "stage": "semi_final",
+      "extra_country": "Iran",
+      "source_name": "AFC Champions League Two",
+      "persian": "لیگ قهرمانان آسیا ۲"
+    },
+    {
+      "id": 526,
+      "mode": "final_only",
+      "source_name": "CAF Champions League",
+      "persian": "لیگ قهرمانان آفریقا"
+    },
+    {
+      "id": 45,
+      "mode": "from",
+      "stage": "round_of_16",
+      "source_name": "Copa Libertadores",
+      "persian": "کوپا لیبرتادورس"
+    },
+    {
+      "id": 42,
+      "mode": "from",
+      "stage": "round_of_16",
+      "source_name": "Champions League",
+      "persian": "لیگ قهرمانان اروپا"
+    },
+    {
+      "id": 73,
+      "mode": "from",
+      "stage": "quarter_final",
+      "source_name": "Europa League",
+      "persian": "لیگ اروپا"
+    },
+    {
+      "id": 10216,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "Conference League",
+      "persian": "لیگ کنفرانس اروپا"
+    },
+    {
+      "id": 78,
+      "mode": "from",
+      "stage": "round_of_16",
+      "source_name": "FIFA Club World Cup",
+      "persian": "جام جهانی باشگاه‌ها"
+    },
+    {
+      "id": 10703,
+      "mode": "all",
+      "source_name": "FIFA Intercontinental Cup",
+      "persian": "جام بین‌قاره‌ای فیفا"
+    },
+    {
+      "id": 247,
+      "mode": "all",
+      "source_name": "Community Shield",
+      "persian": "سوپرجام انگلیس"
+    },
+    {
+      "id": 139,
+      "mode": "all",
+      "source_name": "Supercopa de España",
+      "persian": "سوپرجام اسپانیا"
+    },
+    {
+      "id": 11015,
+      "mode": "all",
+      "aliases": [
+        "222"
+      ],
+      "source_name": "Supercoppa Italiana",
+      "persian": "سوپرجام ایتالیا"
+    },
+    {
+      "id": 8924,
+      "mode": "all",
+      "source_name": "DFL-Supercup",
+      "persian": "سوپرجام آلمان"
+    },
+    {
+      "id": 207,
+      "mode": "all",
+      "source_name": "Trophée des Champions",
+      "persian": "سوپرجام فرانسه"
+    },
+    {
+      "id": 74,
+      "mode": "all",
+      "source_name": "UEFA Super Cup",
+      "persian": "سوپرجام اروپا"
+    },
+    {
+      "id": 132,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "FA Cup",
+      "persian": "جام حذفی انگلیس"
+    },
+    {
+      "id": 133,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "EFL Cup",
+      "persian": "جام اتحادیه انگلیس"
+    },
+    {
+      "id": 209,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "DFB-Pokal",
+      "persian": "جام حذفی آلمان"
+    },
+    {
+      "id": 141,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "Coppa Italia",
+      "persian": "جام حذفی ایتالیا"
+    },
+    {
+      "id": 134,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "Coupe de France",
+      "persian": "جام حذفی فرانسه"
+    },
+    {
+      "id": 138,
+      "mode": "from",
+      "stage": "semi_final",
+      "source_name": "Copa del Rey",
+      "persian": "جام حذفی اسپانیا"
+    },
+    {
+      "id": 10607,
+      "mode": "team_only",
+      "extra_teams": [
+        "England",
+        "France",
+        "Portugal",
+        "Belgium",
+        "Netherlands",
+        "Germany",
+        "Croatia",
+        "Italy"
+      ],
+      "source_name": null,
+      "persian": null
+    },
+    {
+      "id": 10199,
+      "mode": "team_only",
+      "extra_teams": [
+        "Brazil",
+        "Argentina"
+      ],
+      "source_name": null,
+      "persian": null
+    }
+  ]
+}
