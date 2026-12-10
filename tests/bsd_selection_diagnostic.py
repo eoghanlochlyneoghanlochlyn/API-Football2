@@ -568,7 +568,7 @@ def main():
             club_teams = [
                 x for x in country_teams
                 if norm(x.get("name")) != norm(country_name)
-                and not re.search(r"\\bu(?:17|19|20|21|23)\\b", norm(x.get("name")))
+                and not re.search(r"\bu(?:17|19|20|21|23)\b", norm(x.get("name")))
                 and "women" not in norm(x.get("name"))
             ]
             team_ids = sorted({
