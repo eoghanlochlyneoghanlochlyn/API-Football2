@@ -30,6 +30,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install image rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Validate image templates
+        run: |
+          python -m compileall -q tests
+          python tests/test_telegram_design.py
       - name: Validate required secrets without revealing values
         shell: bash
         run: |
