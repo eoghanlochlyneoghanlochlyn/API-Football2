@@ -34,6 +34,7 @@ def sample_data():
             "525": {"bsd_id": 701, "status": "MATCHED"},
             "77": {"bsd_id": 702, "status": "MATCHED"},
             "10607": {"bsd_id": 703, "status": "MATCHED"},
+            "10199": {"bsd_id": 704, "status": "MATCHED"},
         },
     }
     stages = [
@@ -87,8 +88,12 @@ def test_iran_country_exception_uses_team_country_not_competition_country():
 
 def test_team_only_competition_checks_only_configured_national_teams():
     config, catalog, mapping, stages = sample_data()
-    event = fixture("Brazil", "Other National Team", 703, "qualification-round")
+    event = fixture("England", "Other National Team", 703, "qualification-round")
     assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:10607:extra_team"
+    event = fixture("Brazil", "Other National Team", 703, "qualification-round")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) is None
+    event = fixture("Brazil", "Other National Team", 704, "qualification-round")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:10199:extra_team"
     event = fixture("Other FC", "Another FC", 703, "qualification-round")
     assert fixture_selection_reason(event, config, catalog, mapping, stages) is None
 
@@ -102,7 +107,7 @@ def test_all_mode_selects_every_fixture_in_verified_competition():
 def test_unmapped_competitions_are_reported_until_verified():
     config, catalog, mapping, _ = sample_data()
     diagnostics = mapping_diagnostics(config, catalog, mapping)
-    assert "10199" in diagnostics["unmapped_competitions"]
+    assert "10607" in diagnostics["unmapped_competitions"]
     assert "8650" in diagnostics["unmapped_teams"]
 
 
