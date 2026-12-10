@@ -2,11 +2,6 @@ name: Replay Arsenal vs Real Madrid match to Telegram
 # Replays the archived match timeline and reports sanitized Telegram API errors.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/replay-arsenal-real-madrid.yml"
-      - "tests/replay_arsenal_real_madrid.py"
   workflow_dispatch:
     inputs:
       source_ref:
