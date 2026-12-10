@@ -4,7 +4,7 @@ from io import BytesIO
 from PIL import Image
 
 from telegram_design import (
-    _font, _rating_rows, goal_card, match_card, result_card,
+    _font, _rating_rows, _parse_stats, goal_card, match_card, result_card,
     stats_card, top_players_card,
 )
 
@@ -22,12 +22,15 @@ selected = _rating_rows(players)
 assert len(selected) == 4, f"Expected 4 players because two share third-place rating; got {len(selected)}"
 assert [p["rank"] for p in selected] == [1, 2, 3, 3]
 
+parsed_stats = _parse_stats("Possession: 42% | 58%\nShots: 11 | 17\nCorners: 3 | 6")
+assert len(parsed_stats) == 3, f"Expected 3 parsed stat rows, got {len(parsed_stats)}"
+
 samples = [
     match_card("Arsenal", "Real Madrid", "UEFA Champions League", "2026-12-09 20:00 UTC", "VS",
-               "Lineup status: confirmed\\nArsenal — 4-3-3\\nGoalkeeper, Defender, Midfielder, Forward\\nReal Madrid — 4-3-3"),
+               "Lineup status: confirmed\nArsenal — 4-3-3\nGoalkeeper, Defender, Midfielder, Forward\nReal Madrid — 4-3-3"),
     goal_card("Arsenal", "Real Madrid", "Real Madrid", "Vinicius Jr", "Jude Bellingham", "67′", "1 - 3"),
     result_card("Arsenal", "Real Madrid", "UEFA Champions League", "2 - 4"),
-    stats_card("Arsenal", "Real Madrid", "TEAM STATISTICS\\nPossession: 42% | 58%\\nShots: 11 | 17\\nCorners: 3 | 6"),
+    stats_card("Arsenal", "Real Madrid", "TEAM STATISTICS\nPossession: 42% | 58%\nShots: 11 | 17\nCorners: 3 | 6"),
     top_players_card("Arsenal", "Real Madrid", players[:4], players[1:]),
 ]
 for index, data in enumerate(samples, 1):
