@@ -246,8 +246,10 @@ def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
 def player_stats_text(
     payload: Any, home_name: str, away_name: str,
     home_id: Any = None, away_id: Any = None,
+    player_names: dict[str, str] | None = None,
 ) -> tuple[list[str], dict[str, int]]:
-    rows = collection(payload, ("players", "player_stats", "stats", "results", "data"))
+    rows = collection(payload, ("player_stats", "players", "stats", "results", "data"))
+    player_names = player_names or {}
     grouped: dict[str, list[str]] = {home_name: [], away_name: []}
     diagnostics = {"rows_received": len(rows), "home_players": 0, "away_players": 0, "unassigned_players": 0}
 
@@ -257,9 +259,10 @@ def player_stats_text(
         return value
 
     for row in rows:
-        stats = first(row, "stats", "statistics", "values", default={})
+        # BSD /player-stats/ rows are flat: metrics live beside player_id/team_id.
+        stats = first(row, "stats", "statistics", "values", default=row)
         if not isinstance(stats, dict):
-            stats = {}
+            stats = row
         minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes", default=0))
         try:
             if int(minutes or 0) <= 0:
@@ -290,16 +293,21 @@ def player_stats_text(
             diagnostics["unassigned_players"] += 1
             continue
 
-        player_obj = first(row, "player", "athlete", "participant", "person", default={})
-        name = person_name(player_obj) or person_name(first(row, "player_name", "name", "full_name", default=""))
+        player_id = first(row, "player_id", default=first(row.get("player", {}) if isinstance(row.get("player"), dict) else {}, "id"))
+        name = player_names.get(str(player_id), "")
+        if not name:
+            player_obj = first(row, "player", "athlete", "participant", "person", default={})
+            name = person_name(player_obj) or person_name(first(row, "player_name", "name", "full_name", default=""))
         if not name:
             diagnostics["unassigned_players"] += 1
             continue
 
         parts = [f"{k}: {v}" for k, v in (
             ("دقیقه", minutes), ("گل", first(stats, "goals")),
-            ("پاس گل", first(stats, "assists")), ("شوت", first(stats, "total_shots", "shots")),
-            ("پاس", first(stats, "total_passes", "passes")), ("تکل", first(stats, "tackles")),
+            ("پاس گل", first(stats, "goal_assist", "assists")),
+            ("شوت", first(stats, "total_shots", "shots")),
+            ("پاس", first(stats, "total_pass", "total_passes", "passes")),
+            ("تکل", first(stats, "total_tackle", "tackles")),
             ("امتیاز", first(row, "rating", default=first(stats, "rating"))),
         ) if v is not None]
         grouped[target].append(f"• {name} — " + "، ".join(parts))
@@ -380,9 +388,24 @@ def main() -> int:
     goal_messages, goals = goals_text(incidents, home, away)
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
-    home_team_id = first(detail, "home_team_id", default=first(home_obj, "id", "team_id"))
-    away_team_id = first(detail, "away_team_id", default=first(away_obj, "id", "team_id"))
-    player_messages, player_diagnostics = player_stats_text(player_stats, home, away, home_team_id, away_team_id)
+    lineup_sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
+    home_sheet = lineup_sheets.get("home", {}) if isinstance(lineup_sheets, dict) else {}
+    away_sheet = lineup_sheets.get("away", {}) if isinstance(lineup_sheets, dict) else {}
+    home_team_id = first(home_sheet, "team_id", default=first(detail, "home_team_id", default=first(home_obj, "id", "team_id")))
+    away_team_id = first(away_sheet, "team_id", default=first(detail, "away_team_id", default=first(away_obj, "id", "team_id")))
+    player_names: dict[str, str] = {}
+    for sheet in (home_sheet, away_sheet):
+        if not isinstance(sheet, dict):
+            continue
+        for list_key in ("players", "starting_xi", "substitutes", "bench"):
+            people = sheet.get(list_key)
+            if isinstance(people, list):
+                for person in people:
+                    if isinstance(person, dict) and person.get("id") is not None and person.get("name"):
+                        player_names[str(person["id"])] = str(person["name"])
+    player_messages, player_diagnostics = player_stats_text(
+        player_stats, home, away, home_team_id, away_team_id, player_names
+    )
 
     print(f"Availability: {json.dumps(availability, ensure_ascii=False, sort_keys=True)[:1200]}")
     print(f"Lineup status: {lineups.get('lineup_status') if isinstance(lineups, dict) else 'unknown'}")
