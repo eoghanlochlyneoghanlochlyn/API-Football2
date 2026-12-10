@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Send a chronological, historical match recap to Telegram using BSD data."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+from typing import Any
+
+BASE = "https://sports.bzzoiro.com/api/v2"
+API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
+BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+MATCH_DATE = "2026-12-09"
+REPORT = "reports/arsenal-real-madrid-telegram-test.json"
+
+
+def request_json(url: str, *, token: str | None = None, body: dict[str, Any] | None = None) -> Any:
+    headers = {"Accept": "application/json", "User-Agent": "API-Football2-Telegram-Replay/1.0"}
+    data = None
+    if token:
+        headers["Authorization"] = f"Token {token}"
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = Request(url, headers=headers, data=data, method="POST" if data else "GET")
+    try:
+        with urlopen(req, timeout=30) as response:
+            raw = response.read()
+            if response.status < 200 or response.status >= 300:
+                raise RuntimeError(f"HTTP {response.status}")
+            return json.loads(raw.decode("utf-8")) if raw else {}
+    except HTTPError as exc:
+        # Never include response body: it may contain reflected credentials.
+        raise RuntimeError(f"HTTP {exc.code} from {url.split('?')[0]}") from None
+    except (URLError, TimeoutError, OSError) as exc:
+        raise RuntimeError(f"Network error ({type(exc).__name__})") from None
+
+
+def collection(payload: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if isinstance(payload, dict):
+        for key in keys:
+            value = payload.get(key)
+            if isinstance(value, list):
+                return [x for x in value if isinstance(x, dict)]
+    return []
+
+
+def text(value: Any) -> str:
+    if isinstance(value, dict):
+        return str(value.get("name") or value.get("team_name") or value.get("short_name") or "")
+    return str(value or "")
+
+
+def norm(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", text(value).lower())
+
+
+def side_name(event: dict[str, Any], side: str) -> str:
+    candidates = (
+        event.get(f"{side}_team"), event.get(side), event.get(f"{side}_name"),
+        event.get(f"{side}_team_name"),
+    )
+    for candidate in candidates:
+        value = text(candidate)
+        if value:
+            return value
+    return ""
+
+
+def event_id(event: dict[str, Any]) -> int | None:
+    try:
+        return int(event.get("id", event.get("event_id")))
+    except (TypeError, ValueError):
+        return None
+
+
+def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    for row in rows:
+        home, away = norm(side_name(row, "home")), norm(side_name(row, "away"))
+        if ("arsenal" in home and "realmadrid" in away) or ("realmadrid" in home and "arsenal" in away):
+            return row
+    raise RuntimeError(f"No Arsenal–Real Madrid fixture found for {MATCH_DATE}; received {len(rows)} finished matches")
+
+
+def get_api(path: str, params: dict[str, Any] | None = None) -> Any:
+    query = urlencode(params or {})
+    url = f"{BASE}{path}" + (f"?{query}" if query else "")
+    return request_json(url, token=API_KEY)
+
+
+def first(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
+    for key in keys:
+        if mapping.get(key) is not None:
+            return mapping[key]
+    return default
+
+
+def fmt_minute(row: dict[str, Any]) -> str:
+    minute = first(row, "minute", "min", default="?")
+    added = first(row, "added_time", "addedTime")
+    return f"{minute}+{added}'" if added else f"{minute}'"
+
+
+def person_name(value: Any) -> str:
+    if isinstance(value, dict):
+        return str(first(value, "name", "player_name", default=""))
+    return str(value or "")
+
+
+def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
+    root = payload if isinstance(payload, dict) else {}
+    lines: list[str] = []
+    status = root.get("lineup_status")
+    if status:
+        lines.append(f"وضعیت ترکیب: {status}")
+    for side, label in (("home", home_name), ("away", away_name)):
+        team = root.get(side)
+        if not isinstance(team, dict):
+            team = root.get(f"{side}_lineup")
+        if not isinstance(team, dict):
+            team = {}
+        formation = first(team, "formation", "tactical_formation", default="")
+        players = first(team, "starting_xi", "starting", "players", "lineup", default=[])
+        if isinstance(players, dict):
+            players = players.get("players", players.get("starting_xi", []))
+        if not isinstance(players, list):
+            players = []
+        starters = [person_name(p) for p in players if isinstance(p, (dict, str))]
+        starters = [p for p in starters if p]
+        bench = first(team, "bench", "substitutes", default=[])
+        if isinstance(bench, dict):
+            bench = bench.get("players", [])
+        bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
+        lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
+        lines.append(", ".join(starters) if starters else "ترکیب اصلی در پاسخ API موجود نبود.")
+        if bench_names:
+            lines.append("ذخیره‌ها: " + ", ".join(x for x in bench_names if x))
+    return "\n".join(lines)
+
+
+def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[str, list[dict[str, Any]]]:
+    rows = collection(payload, ("incidents", "events", "results", "data"))
+    goal_types = {"goal", "penalty_goal", "own_goal"}
+    goals = [r for r in rows if str(first(r, "type", "incident_type", default="")).lower() in goal_types]
+    goals.sort(key=lambda r: (float(r.get("period_second") or 0), float(r.get("minute") or r.get("min") or 0)))
+    if not goals:
+        return "رویداد گلزنی در خروجی API ثبت نشده است.", []
+    output = []
+    for goal in goals:
+        side = str(first(goal, "team", "side", default="")).lower()
+        is_home = goal.get("is_home")
+        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
+        player = person_name(first(goal, "player", "scorer", "player_name", default=""))
+        assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
+        line = f"⚽ {fmt_minute(goal)} <b>{player or 'گلزن نامشخص'}</b> — {team}"
+        if assist:
+            line += f"\nپاس گل: {assist}"
+        score = goal.get("score")
+        if isinstance(score, dict) and score.get("home") is not None and score.get("away") is not None:
+            line += f"\nنتیجه: {score['home']} - {score['away']}"
+        output.append(line)
+    return "\n\n".join(output), goals
+
+
+def score_text(detail: dict[str, Any], match: dict[str, Any]) -> str:
+    home = first(detail, "home_score", default=first(match, "home_score", default="?"))
+    away = first(detail, "away_score", default=first(match, "away_score", default="?"))
+    return f"{home} - {away}"
+
+
+def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
+    root = payload if isinstance(payload, dict) else {}
+    stats = root.get("stats") if isinstance(root.get("stats"), dict) else root
+    home = stats.get("home", {}) if isinstance(stats, dict) else {}
+    away = stats.get("away", {}) if isinstance(stats, dict) else {}
+    if not isinstance(home, dict) or not isinstance(away, dict):
+        return "آمار تیمی در قالب قابل‌خواندن دریافت نشد."
+    labels = {
+        "ball_possession": "مالکیت توپ", "total_shots": "کل شوت", "shots_on_target": "شوت در چارچوب",
+        "shots_off_target": "شوت خارج چارچوب", "corner_kicks": "کرنر", "fouls": "خطا",
+        "yellow_cards": "کارت زرد", "red_cards": "کارت قرمز", "offsides": "آفساید",
+        "expected_goals": "امید گل",
+    }
+    lines = [f"<b>{'آمار تیمی'}</b>", f"{'شاخص':<18} | {home_name} | {away_name}"]
+    count = 0
+    for key, label in labels.items():
+        hv, av = home.get(key), away.get(key)
+        if hv is None and av is None:
+            continue
+        if isinstance(hv, dict):
+            hv = hv.get("actual", hv.get("value"))
+        if isinstance(av, dict):
+            av = av.get("actual", av.get("value"))
+        lines.append(f"{label}: {hv if hv is not None else '—'} | {av if av is not None else '—'}")
+        count += 1
+    return "\n".join(lines) if count else "شاخص آماری قابل نمایش در پاسخ API نبود."
+
+
+def player_stats_text(payload: Any, home_name: str, away_name: str) -> list[str]:
+    rows = collection(payload, ("players", "player_stats", "stats", "results", "data"))
+    rows = [r for r in rows if int(r.get("minutes_played") or 0) > 0]
+    if not rows:
+        return ["آمار بازیکنان در پاسخ API موجود نبود."]
+    grouped: dict[str, list[str]] = {home_name: [], away_name: []}
+    for row in rows:
+        team = row.get("team")
+        team_name = text(team) or str(row.get("team_name") or "")
+        if norm(team_name) == norm(home_name):
+            target = home_name
+        elif norm(team_name) == norm(away_name):
+            target = away_name
+        else:
+            target = home_name if row.get("is_home") is True else away_name if row.get("is_home") is False else home_name
+        name = person_name(first(row, "player", "name", "player_name", default="بازیکن"))
+        stats = row.get("stats") if isinstance(row.get("stats"), dict) else row
+        parts = [f"{k}: {v}" for k, v in (
+            ("دقیقه", row.get("minutes_played")), ("گل", first(stats, "goals")),
+            ("پاس گل", first(stats, "assists")), ("شوت", first(stats, "total_shots")),
+            ("پاس", first(stats, "total_passes")), ("تکل", first(stats, "tackles")),
+            ("امتیاز", first(row, "rating")),
+        ) if v is not None]
+        grouped[target].append(f"• {name} — " + "، ".join(parts))
+    messages = []
+    for team in (home_name, away_name):
+        if grouped[team]:
+            messages.append(f"<b>{team}</b>\n" + "\n".join(grouped[team]))
+    return messages or ["آمار بازیکنان در پاسخ API موجود نبود."]
+
+
+def telegram_send(message: str) -> None:
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    payload = {"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML", "disable_web_page_preview": True}
+    response = request_json(url, body=payload)
+    if not isinstance(response, dict) or response.get("ok") is not True:
+        raise RuntimeError("Telegram API rejected a message")
+
+
+def send_chunked(message: str, limit: int = 3800) -> None:
+    if len(message) <= limit:
+        telegram_send(message)
+        time.sleep(0.7)
+        return
+    lines = message.splitlines()
+    chunk = ""
+    for line in lines:
+        if len(chunk) + len(line) + 1 > limit and chunk:
+            telegram_send(chunk)
+            time.sleep(0.7)
+            chunk = ""
+        chunk += ("\n" if chunk else "") + line
+    if chunk:
+        telegram_send(chunk)
+        time.sleep(0.7)
+
+
+def main() -> int:
+    missing = [name for name, value in (
+        ("BZZOIRO_API_KEY", API_KEY), ("TELEGRAM_BOT_TOKEN", BOT_TOKEN), ("TELEGRAM_CHAT_ID", CHAT_ID)
+    ) if not value]
+    if missing:
+        raise RuntimeError("Missing GitHub Actions secret(s): " + ", ".join(missing))
+
+    print(f"Looking up Arsenal vs Real Madrid on {MATCH_DATE} (UTC)")
+    payload = get_api("/events/", {"date_from": MATCH_DATE, "date_to": MATCH_DATE, "status": "finished", "limit": 200, "offset": 0})
+    rows = collection(payload, ("results", "events", "data"))
+    match = pick_match(rows)
+    mid = event_id(match)
+    if mid is None:
+        raise RuntimeError("Matched fixture has no numeric event id")
+    print(f"Found match id={mid}: {side_name(match, 'home')} vs {side_name(match, 'away')}")
+
+    detail = get_api(f"/events/{mid}/")
+    lineups = get_api(f"/events/{mid}/lineups/")
+    incidents = get_api(f"/events/{mid}/incidents/")
+    stats = get_api(f"/events/{mid}/stats/")
+    player_stats = get_api(f"/events/{mid}/player-stats/")
+
+    home = side_name(detail, "home") or side_name(match, "home") or "Arsenal"
+    away = side_name(detail, "away") or side_name(match, "away") or "Real Madrid"
+    competition = text(first(detail, "league", "competition", "tournament", default=first(match, "league", "competition", default="UEFA Champions League")))
+    kickoff = str(first(detail, "event_date", "date", "kickoff", default=first(match, "event_date", "date", default=MATCH_DATE)))
+    kickoff = kickoff.replace("T", " ").replace("Z", " UTC")
+    final_score = score_text(detail, match)
+
+    lineup_message = (
+        f"🏟 <b>{home} vs {away}</b>\n"
+        f"🏆 {competition}\n"
+        f"🗓 {kickoff} (زمان ثبت‌شده در API)\n"
+        f"📊 نتیجه نهایی: {final_score}\n\n"
+        f"{lineup_text(lineups, home, away)}"
+    )
+    goal_message, goals = goals_text(incidents, home, away)
+
+    messages = [
+        ("Match header + lineups", lineup_message),
+        ("Kick-off announcement", f"🟢 <b>سوت آغاز بازی!</b>\n{home} - {away}\nاین پیام بازسازی ترتیب رویدادهای مسابقهٔ ۹ دسامبر ۲۰۲۶ است."),
+        ("Goal timeline", f"⚽ <b>گلزنان مسابقه</b>\n\n{goal_message}"),
+        ("Full-time result", f"🏁 <b>پایان بازی</b>\n{home} <b>{final_score}</b> {away}\nنتیجه نهایی ثبت‌شده در API."),
+        ("Team statistics", team_stats_text(stats, home, away)),
+    ]
+    messages.extend((f"Player statistics ({i+1})", part) for i, part in enumerate(player_stats_text(player_stats, home, away)))
+
+    sent = []
+    for label, message in messages:
+        print(f"Sending: {label}")
+        send_chunked(message)
+        sent.append(label)
+
+    import pathlib
+    pathlib.Path(REPORT).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(REPORT).write_text(json.dumps({
+        "match_id": mid, "date": MATCH_DATE, "home": home, "away": away,
+        "competition": competition, "kickoff": kickoff, "final_score": final_score,
+        "goals": len(goals), "messages_sent": sent, "sent_at": datetime.now(timezone.utc).isoformat(),
+    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Successfully sent {len(sent)} ordered Telegram messages.")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        # Deliberately print only a sanitized error string; never dump request headers or secrets.
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(1)
