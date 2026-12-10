@@ -4,6 +4,7 @@
 # Country exception tests now cover BSD team IDs as well as event country labels.
 # Country-wide lookup excludes national sides; season lifecycle and stage threshold are reported.
 # Selector syntax fix included in this run.
+# Tests cover Copa América's BSD quarterfinal knockout threshold.
 from __future__ import annotations
 
 import json
