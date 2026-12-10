@@ -1,0 +1,52 @@
+name: English graphic-card rendering validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [design/modern-mixed-messages]
+    paths:
+      - "tests/assets/**"
+      - "tests/telegram_design.py"
+      - "tests/test_telegram_design.py"
+      - "tests/render_design_previews.py"
+      - "tests/replay_arsenal_real_madrid.py"
+      - ".github/workflows/persian-rtl-design-preview.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tests/telegram_design.py"
+      - "tests/test_telegram_design.py"
+      - "tests/replay_arsenal_real_madrid.py"
+      - ".github/workflows/persian-rtl-design-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-rendering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install English graphic rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Compile and test English LTR rendering and rating ties
+        run: |
+          python -m compileall -q tests
+          python tests/test_telegram_design.py
+          python tests/render_design_previews.py
+      - name: Upload visual review images
+        uses: actions/upload-artifact@v4
+        with:
+          name: hooshball-design-previews
+          path: reports/design-previews/*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Keep PR validation side-effect free
+        run: echo "Rendering tests passed; no Telegram messages were sent."
