@@ -157,6 +157,36 @@ def main():
                     if obj.get("id") is not None and k == "season": season_ids.add(str(obj["id"]))
                     if obj.get("id") is not None and k in ("league", "competition"): league_ids.add(str(obj["id"]))
         report["sections"]["discovered_competition_ids"] = {"season_ids": sorted(season_ids), "league_ids": sorted(league_ids)}
+        # Competition metadata, season catalogue, standings, scorers and best XI.
+        competition_data = {}
+        def competition_bundle(lid):
+            bundle = {"profile": api(f"/leagues/{lid}/"), "seasons": api(f"/leagues/{lid}/seasons/"),
+                      "current_season": api(f"/leagues/{lid}/season/")}
+            season_rows = rows(bundle["seasons"].get("data"))
+            current = bundle["current_season"].get("data")
+            season_candidates = []
+            if isinstance(current, dict) and current.get("id") is not None:
+                season_candidates.append(str(current["id"]))
+            for season in season_rows:
+                if season.get("id") is not None: season_candidates.append(str(season["id"]))
+            season_candidates = list(dict.fromkeys(season_candidates))[:8]
+            bundle["season_details"] = {}
+            for sid in season_candidates:
+                bundle["season_details"][sid] = {
+                    "standings": api(f"/leagues/{lid}/standings/", {"season_id": sid}),
+                    "top_scorers": api(f"/leagues/{lid}/top/scorers/", {"season_id": sid, "team_id": tid, "limit": 50}),
+                    "top_assists": api(f"/leagues/{lid}/top/assists/", {"season_id": sid, "team_id": tid, "limit": 50}),
+                    "yellow_cards": api(f"/leagues/{lid}/top/yellowcards/", {"season_id": sid, "team_id": tid, "limit": 50}),
+                    "red_cards": api(f"/leagues/{lid}/top/redcards/", {"season_id": sid, "team_id": tid, "limit": 50}),
+                    "best_xi": api(f"/leagues/{lid}/bestxi/{sid}/"),
+                    "venues": api(f"/leagues/{lid}/venues/", {"season_id": sid}),
+                }
+            bundle["projections"] = api(f"/leagues/{lid}/projections/")
+            return str(lid), bundle
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            for result in pool.map(competition_bundle, sorted(league_ids)):
+                competition_data[result[0]] = result[1]
+        report["sections"]["competitions"] = competition_data
         season_totals = {}
         for sid in sorted(season_ids):
             season_totals[sid] = api(f"/teams/{tid}/player-stats/", {"season_id": sid})
