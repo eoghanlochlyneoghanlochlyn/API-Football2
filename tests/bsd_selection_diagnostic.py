@@ -60,6 +60,10 @@ SPECIAL_COMPETITIONS = {
     "10199": {"expected_names": ["World Cup Qualification CONMEBOL"], "expected_region": "South America"},
 }
 
+# FotMob labels round-of-16 as the threshold for Copa América, but BSD's
+# competition format starts its knockout phase at quarterfinals.
+BSD_STAGE_OVERRIDES = {"44": "quarter_final"}
+
 COUNTRY_CODES = {"Iran": "IR"}
 
 
@@ -416,6 +420,7 @@ def main():
     mapping = {
         "competitions": {}, "teams": {}, "extra_teams": {},
         "extra_country_teams": {}, "competition_team_filters": {},
+        "competition_stage_thresholds": {},
     }
     for source in catalog.get("competitions", []):
         source_id = str(source.get("id"))
@@ -481,12 +486,12 @@ def main():
                 event_sample(x) for x in events[:20]
             ]
             competition_results[source_id]["event_count"] = len(events)
-            end_date = chosen_season.get("end_date") or max(
-                [x.get("end_date", "") for x in chosen_season.get("stages", [])] or [""]
-            )
-            start_date = chosen_season.get("start_date") or min(
-                [x.get("start_date", "") for x in chosen_season.get("stages", []) if x.get("start_date")] or [""]
-            )
+            stage_starts = [x.get("start_date", "") for x in chosen_season.get("stages", []) if x.get("start_date")]
+            stage_ends = [x.get("end_date", "") for x in chosen_season.get("stages", []) if x.get("end_date")]
+            # Stage dates describe the actual competition window more accurately
+            # than season-level calendar-year boundaries.
+            start_date = min(stage_starts) if stage_starts else (chosen_season.get("start_date") or "")
+            end_date = max(stage_ends) if stage_ends else (chosen_season.get("end_date") or "")
             if end_date and end_date < date.today().isoformat():
                 lifecycle = "ENDED"
             elif start_date and start_date > date.today().isoformat():
@@ -498,10 +503,17 @@ def main():
                 "start_date": start_date, "end_date": end_date,
             }
             if source.get("mode") == "from":
-                threshold_index = resolve_stage_index(source.get("stage"), chosen_season.get("stages", []))
+                bsd_threshold = BSD_STAGE_OVERRIDES.get(source_id, source.get("stage"))
+                threshold_index = resolve_stage_index(bsd_threshold, chosen_season.get("stages", []))
+                mapping["competition_stage_thresholds"][source_id] = {
+                    "source_intent": source.get("stage"),
+                    "bsd_stage": bsd_threshold,
+                    "status": "RESOLVED" if threshold_index is not None else "WAITING_FOR_STAGE",
+                }
                 competition_results[source_id]["stage_threshold"] = {
                     "source_intent": source.get("stage"),
-                    "status": "RESOLVED" if threshold_index is not None else "NOT_IN_CURRENT_SEASON_STAGES",
+                    "bsd_stage": bsd_threshold,
+                    "status": "RESOLVED" if threshold_index is not None else "WAITING_FOR_STAGE",
                     "bsd_stage_index": threshold_index,
                     "bsd_stage_order": [x.get("stage") for x in chosen_season.get("stages", [])],
                 }
@@ -641,6 +653,7 @@ def main():
         "domestic_team_evidence": domestic_team_evidence,
         "extra_team_mappings": extra_team_results,
         "competition_team_filters": mapping.get("competition_team_filters", {}),
+        "competition_stage_thresholds": mapping.get("competition_stage_thresholds", {}),
         "extra_country_team_mappings": mapping.get("extra_country_teams", {}),
         "world_cup_qualifier_candidates": qualifier_candidates,
         "runtime_mapping_candidate": mapping,
