@@ -120,18 +120,23 @@ def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def get_image(kind: str, entity_id: Any, *, cutout: bool = False) -> bytes | None:
     if entity_id in (None, "", 0, "0"):
         return None
-    query = "?sor=true&bg=transparent" if kind == "player" and cutout else "?bg=transparent" if kind == "team" else ""
-    url = f"https://sports.bzzoiro.com/img/{kind}/{entity_id}/{query}"
-    try:
-        req = Request(url, headers={"User-Agent": "Hooshball-Graphics/1.0"})
-        with urlopen(req, timeout=12) as response:
-            if response.status != 200:
-                return None
-            raw = response.read()
-            if raw[:8] == bytes.fromhex("89504e470d0a1a0a") or raw[:4] == b"RIFF" or raw[:3] == bytes.fromhex("ffd8ff"):
-                return raw
-    except Exception as exc:
-        print(f"Optional {kind} image unavailable for id={entity_id}: {type(exc).__name__}")
+    variants = ["?sor=true&bg=transparent", ""] if kind == "player" and cutout else (["?bg=transparent", ""] if kind == "team" else [""])
+    for query in variants:
+        url = f"https://sports.bzzoiro.com/img/{kind}/{entity_id}/{query}"
+        for attempt in range(3):
+            try:
+                req = Request(url, headers={"User-Agent": "Hooshball-Graphics/2.0"})
+                with urlopen(req, timeout=18) as response:
+                    raw = response.read()
+                    if response.status == 200 and (raw[:8] == bytes.fromhex("89504e470d0a1a0a") or raw[:4] == b"RIFF" or raw[:3] == bytes.fromhex("ffd8ff")):
+                        print(f"Image loaded: {kind} id={entity_id} bytes={len(raw)}")
+                        return raw
+                    break
+            except (URLError, TimeoutError, OSError) as exc:
+                if attempt == 2:
+                    print(f"Optional {kind} image unavailable for id={entity_id}: {type(exc).__name__}")
+                else:
+                    time.sleep(attempt + 1)
     return None
 
 
@@ -453,9 +458,23 @@ def telegram_send(message: str) -> None:
     # Plain text avoids parse failures from special characters in player names.
     plain = re.sub(r"</?b>", "", message)
     payload = {"chat_id": CHAT_ID, "text": plain, "disable_web_page_preview": True}
-    response = request_json(url, body=payload)
-    if not isinstance(response, dict) or response.get("ok") is not True:
-        raise RuntimeError("Telegram API rejected a message")
+    last_error = None
+    for attempt in range(4):
+        try:
+            response = request_json(url, body=payload)
+            if isinstance(response, dict) and response.get("ok") is True:
+                time.sleep(0.7)
+                return
+            raise RuntimeError("Telegram API rejected a message")
+        except RuntimeError as exc:
+            last_error = exc
+            transient = any(code in str(exc) for code in ("Network error", "HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504"))
+            if not transient or attempt == 3:
+                raise
+            delay = min(2 ** attempt, 8)
+            print(f"Transient Telegram message failure; retry {attempt + 1}/3 in {delay}s: {exc}")
+            time.sleep(delay)
+    raise last_error or RuntimeError("Telegram message failed")
 
 def telegram_send_photo(photo: bytes, caption: str = "") -> None:
     boundary = f"----Hooshball{time.time_ns()}"
