@@ -4,7 +4,7 @@ from io import BytesIO
 from PIL import Image
 
 from telegram_design import (
-    _font, _rating_rows, _parse_stats, goal_card, match_card, result_card,
+    _font, _rating_rows, _parse_stats, _portrait, goal_card, match_card, result_card,
     stats_card, top_players_card,
 )
 
@@ -22,6 +22,14 @@ selected = _rating_rows(players)
 assert len(selected) == 4, f"Expected 4 players because two share third-place rating; got {len(selected)}"
 assert [p["rank"] for p in selected] == [1, 2, 3, 3]
 
+# A wide photo must remain fully visible in a portrait-shaped card slot.
+portrait_source = Image.new("RGB", (240, 120), "navy")
+portrait_source.putpixel((0, 60), (255, 0, 0))
+portrait_source.putpixel((239, 60), (0, 255, 0))
+portrait_canvas = Image.new("RGB", (160, 220), "white")
+_portrait(portrait_canvas, __import__("io").BytesIO((lambda b: (portrait_source.save(b, format="PNG"), b.getvalue())[1])(__import__("io").BytesIO())), (20, 20, 140, 200))
+assert portrait_canvas.getpixel((21, 110)) == (255, 0, 0), "Left edge of the source photo was cropped"
+assert portrait_canvas.getpixel((138, 110)) == (0, 255, 0), "Right edge of the source photo was cropped"
 parsed_stats = _parse_stats("Possession: 42% | 58%\nShots: 11 | 17\nCorners: 3 | 6")
 assert len(parsed_stats) == 3, f"Expected 3 parsed stat rows, got {len(parsed_stats)}"
 
