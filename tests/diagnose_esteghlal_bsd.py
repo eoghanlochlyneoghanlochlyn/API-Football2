@@ -96,15 +96,25 @@ def main():
             "transfers": "/transfers/",
             "events_by_team_id": "/events/",
             "fixtures_endpoint": f"/teams/{tid}/fixtures/",
+            "events_by_team_name": "/events/",
+            "fixtures_default": f"/teams/{tid}/fixtures/",
+            "transfer_ledger": "/transfers/ledger/",
+            "transfer_routes": "/transfers/routes/",
+            "team_rating": f"/ratings/{tid}/",
         }
         def call_team(item):
             key, path = item
-            if key == "squad_recent_90d": return key, api(path, {"played_within_days": 90, "limit": 200})
+            if key == "squad_recent_90d": return key, api(path, {"played_within_days": 90})
             if key == "form_last_40": return key, api(path, {"last": 40})
             if key == "social": return key, api(path, {"limit": 100})
             if key == "transfers": return key, api(path, {"team_id": tid, "limit": 200, "offset": 0})
             if key == "events_by_team_id": return key, paginate(path, {"team_id": tid})
-            if key == "fixtures_endpoint": return key, paginate(path, {"date_from": "2000-01-01", "date_to": "2035-12-31"})
+            if key == "fixtures_endpoint": return key, paginate(path, {"date_from": "2024-01-01", "date_to": "2027-12-31"})
+            if key == "events_by_team_name": return key, paginate(path, {"team_name": "Esteghlal"})
+            if key == "fixtures_default": return key, paginate(path)
+            if key == "transfer_ledger": return key, api(path, {"team_id": tid})
+            if key == "transfer_routes": return key, api(path, {"team_id": tid, "min_moves": 1})
+            if key == "team_rating": return key, api(path)
             return key, api(path)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             for k, v in pool.map(call_team, paths.items()): report["sections"][k] = v
@@ -112,7 +122,7 @@ def main():
         fixtures_a = report["sections"]["events_by_team_id"]
         fixtures_b = report["sections"]["fixtures_endpoint"]
         event_rows = []
-        for source in (fixtures_a, fixtures_b):
+        for source in (fixtures_a, fixtures_b, report["sections"]["events_by_team_name"], report["sections"]["fixtures_default"]):
             if isinstance(source, dict):
                 event_rows.extend(rows(source.get("results", [])))
         event_rows = unique(event_rows, "id")
