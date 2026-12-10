@@ -708,7 +708,7 @@ def main() -> int:
     if not goals and not red_cards:
         messages.append(("Match incidents", "text", f"ℹ️ رویداد مهمی در بازی {home_fa} vs {away_fa} ثبت نشده است.", ""))
     messages.extend([
-        ("نتیجهٔ نهایی مسابقه", "photo", result_card(home, away, competition, final_score, home_logo, away_logo, league_logo), f"🏁 نتیجهٔ نهایی بازی\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {competition_fa}" + (f"\n🌍 {country_fa}" if country_fa else "")"),
+        ("نتیجهٔ نهایی مسابقه", "photo", result_card(home, away, competition, final_score, home_logo, away_logo, league_logo), f"🏁 نتیجهٔ نهایی بازی\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {competition_fa}" + (f"\n🌍 {country_fa}" if country_fa else "")),
         ("Team statistics", "photo", stats_card(home, away, stats_message, home_logo, away_logo), f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}"),
     ])
     messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players, home_logo, away_logo, player_photos), f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}"))
