@@ -458,7 +458,7 @@ def main() -> int:
         f"🗓 {kickoff} (زمان ثبت‌شده در API)\n"
         f"{lineup_text(lineups, home, away)}"
     )
-    goal_messages, goals = goals_text(incidents, home, away)
+    _, goals = goals_text(incidents, home, away)
     red_card_messages, red_cards = red_cards_text(incidents, home, away)
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
@@ -541,7 +541,7 @@ def main() -> int:
         "competition": competition, "kickoff": kickoff, "final_score": final_score,
         "goals": len(goals), "red_cards": len(red_cards), "messages_sent": sent, "sent_at": datetime.now(timezone.utc).isoformat(),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Successfully sent {len(sent)} ordered Telegram messages (including 3 image cards).")
+    print(f"Successfully sent {len(sent)} ordered Telegram messages, including image cards.")
     return 0
 
 
