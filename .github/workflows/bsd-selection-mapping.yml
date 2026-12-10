@@ -8,12 +8,13 @@ on:
       - "tests/bsd_selection_diagnostic.py"
       - "src/match_selection.py"
       - "tests/test_match_selection.py"
-      - "config/**"
+      - "config/auto_matches.json"
+      - "config/source_catalog.json"
       - ".github/workflows/bsd-selection-mapping.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: bsd-selection-mapping
@@ -40,5 +41,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bsd-selection-mapping
-          path: reports/selection-mapping.json
+          path: |
+            reports/selection-mapping.json
+            config/bsd_mapping.json
           retention-days: 14
+      - name: Commit refreshed BSD mapping to experimental branch
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/bsd_mapping.json
+          if git diff --cached --quiet; then
+            echo "BSD mapping is unchanged."
+            exit 0
+          fi
+          git commit -m "Refresh verified BSD mapping"
+          git push origin HEAD:design/modern-mixed-messages
