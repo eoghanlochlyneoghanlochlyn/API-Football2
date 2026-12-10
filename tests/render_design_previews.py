@@ -10,7 +10,7 @@ samples = {
     "01-match-lineups.png": match_card(
         "Arsenal", "Real Madrid", "UEFA Champions League",
         "09 DEC 2026  /  20:00 UTC", "2  —  4",
-        "Lineup status: confirmed\nArsenal — 4-3-3\nRaya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli\nSUBSTITUTES: Kepa, Mosquera, Hincapie\nCOACH: Mikel Arteta\nReal Madrid — 4-3-3\nCourtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius\nSUBSTITUTES: Lunin, Asencio, Garcia\nCOACH: Xabi Alonso,
+        "Lineup status: confirmed\nArsenal — 4-3-3\nRaya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli\nSUBSTITUTES: Kepa, Mosquera, Hincapie\nCOACH: Mikel Arteta\nReal Madrid — 4-3-3\nCourtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius\nSUBSTITUTES: Lunin, Asencio, Garcia\nCOACH: Xabi Alonso",
     ),
     "02-goal.png": goal_card(
         "Arsenal", "Real Madrid", "Real Madrid", "Kylian Mbappe",
