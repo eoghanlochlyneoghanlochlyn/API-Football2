@@ -95,7 +95,7 @@ def match_card(home: str, away: str, competition: str, kickoff: str, score: str,
     y = 890
     for line in lines:
         if line.startswith("LINEUP") or line.startswith("SUBSTITUTES") or line.startswith(home) or line.startswith(away):
-            _text(draw, (W - 92, y), line, 25, GREEN if "ترکیب" in line or "ذخیره" in line else WHITE, True)
+            _text(draw, (W - 92, y), line, 25, GREEN if line.startswith("LINEUP") or line.startswith("SUBSTITUTES") else WHITE, True)
         else:
             _text(draw, (W - 92, y), line, 23, MUTED)
         y += 46
