@@ -1,1 +1,1242 @@
-{"competitions":{"77":{"status":"MATCHED","bsd_id":27,"stages":[{"stage":"group-stage","stage_name":"Group stage"},{"stage":"round-of-32","stage_name":"Round of 32"},{"stage":"round-of-16","stage_name":"Round of 16"},{"stage":"quarterfinals","stage_name":"Quarterfinals"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"match-for-3rd-place","stage_name":"Match for 3rd place"},{"stage":"final","stage_name":"Final"}]},"50":{"status":"MATCHED","bsd_id":66,"stages":[{"stage":"group-stage","stage_name":"Group stage"},{"stage":"round-of-16","stage_name":"Round of 16"},{"stage":"quarterfinals","stage_name":"Quarterfinals"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"final","stage_name":"Final"}]},"9806":{"status":"MATCHED","bsd_id":64,"stages":[{"stage":"group-stage","stage_name":"Group stage"},{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"quarterfinals","stage_name":"Quarterfinals"}]},"44":{"status":"MATCHED","bsd_id":67,"stages":[{"stage":"group-stage","stage_name":"Group stage"},{"stage":"quarterfinals","stage_name":"Quarterfinals"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"match-for-3rd-place","stage_name":"Match for 3rd place"},{"stage":"final","stage_name":"Final"}]},"290":{"status":"MATCHED","bsd_id":68,"stages":[{"stage":"group-stage","stage_name":"Group stage"}]},"289":{"status":"MATCHED","bsd_id":30,"stages":[{"stage":"group-stage","stage_name":"Group stage"},{"stage":"round-of-16","stage_name":"Round of 16"},{"stage":"quarterfinals","stage_name":"Quarterfinals"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"match-for-3rd-place","stage_name":"Match for 3rd place"},{"stage":"final","stage_name":"Final"}]},"297":{"status":"NOT_FOUND"},"525":{"status":"NOT_FOUND"},"9469":{"status":"NOT_FOUND"},"526":{"status":"MATCHED","bsd_id":29,"stages":[{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"qualification-round-2","stage_name":"Qualification Round 2"},{"stage":"group-stage","stage_name":"Group stage"}]},"45":{"status":"MATCHED","bsd_id":32,"stages":[{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"qualification-round-2","stage_name":"Qualification Round 2"},{"stage":"qualification-round-3","stage_name":"Qualification Round 3"},{"stage":"group-stage","stage_name":"Group stage"},{"stage":"round-of-16","stage_name":"Round of 16"},{"stage":"quarterfinals","stage_name":"Quarterfinals"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"final","stage_name":"Final"}]},"42":{"status":"MATCHED","bsd_id":7,"stages":[{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"qualification-round-2","stage_name":"Qualification Round 2"},{"stage":"qualification-round-3","stage_name":"Qualification Round 3"},{"stage":"playoff-round","stage_name":"Playoff round"},{"stage":"league-phase","stage_name":"League phase"}]},"73":{"status":"MATCHED","bsd_id":8,"stages":[{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"qualification-round-2","stage_name":"Qualification Round 2"},{"stage":"qualification-round-3","stage_name":"Qualification Round 3"},{"stage":"playoff-round","stage_name":"Playoff round"},{"stage":"league-phase","stage_name":"League phase"}]},"10216":{"status":"MATCHED","bsd_id":83,"stages":[{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"qualification-round-2","stage_name":"Qualification Round 2"},{"stage":"qualification-round-3","stage_name":"Qualification Round 3"},{"stage":"playoff-round","stage_name":"Playoff round"},{"stage":"league-phase","stage_name":"League phase"}]},"78":{"status":"NOT_FOUND"},"10703":{"status":"NOT_FOUND"},"247":{"status":"NOT_FOUND"},"139":{"status":"NOT_FOUND"},"11015":{"status":"NOT_FOUND"},"8924":{"status":"NOT_FOUND"},"207":{"status":"NOT_FOUND"},"74":{"status":"MATCHED","bsd_id":90,"stages":[{"stage":"final","stage_name":"Final"}]},"132":{"status":"MATCHED","bsd_id":39,"stages":[{"stage":"qualification-round-1","stage_name":"Qualification Round 1"},{"stage":"qualification-round-2","stage_name":"Qualification Round 2"},{"stage":"qualification-round-3","stage_name":"Qualification Round 3"},{"stage":"qualification-round-4","stage_name":"Qualification Round 4"},{"stage":"round-1","stage_name":"Round 1"},{"stage":"round-2","stage_name":"Round 2"},{"stage":"round-3","stage_name":"Round 3"}]},"133":{"status":"MATCHED","bsd_id":40,"stages":[{"stage":"preliminary","stage_name":"Preliminary"},{"stage":"round-1","stage_name":"Round 1"},{"stage":"round-2","stage_name":"Round 2"},{"stage":"round-3","stage_name":"Round 3"},{"stage":"round-4","stage_name":"Round 4"},{"stage":"quarterfinals","stage_name":"Quarterfinals"}]},"209":{"status":"MATCHED","bsd_id":43,"stages":[{"stage":"round-1","stage_name":"Round 1"},{"stage":"round-2","stage_name":"Round 2"},{"stage":"round-of-16","stage_name":"Round of 16"}]},"141":{"status":"MATCHED","bsd_id":42,"stages":[{"stage":"preliminary","stage_name":"Preliminary"},{"stage":"round-of-64","stage_name":"Round of 64"},{"stage":"round-of-32","stage_name":"Round of 32"},{"stage":"round-of-16","stage_name":"Round of 16"}]},"134":{"status":"MATCHED","bsd_id":44,"stages":[{"stage":"round-7","stage_name":"Round 7"},{"stage":"round-8","stage_name":"Round 8"},{"stage":"round-of-64","stage_name":"Round of 64"},{"stage":"quarterfinals","stage_name":"Quarterfinals"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"final","stage_name":"Final"}]},"138":{"status":"MATCHED","bsd_id":41,"stages":[{"stage":"preliminary","stage_name":"Preliminary"},{"stage":"round-1","stage_name":"Round 1"},{"stage":"round-2","stage_name":"Round 2"},{"stage":"round-of-32","stage_name":"Round of 32"}]},"10607":{"status":"MATCHED","bsd_id":58,"stages":[{"stage":"group-stage","stage_name":"Group stage"},{"stage":"semifinals","stage_name":"Semifinals"},{"stage":"final","stage_name":"Final"}]},"10199":{"status":"MATCHED","bsd_id":59,"stages":[{"stage":"regular-season","stage_name":"Regular season"}]}},"teams":{"8650":{"status":"MATCHED","bsd_id":1},"9825":{"status":"MATCHED","bsd_id":18},"8456":{"status":"MATCHED","bsd_id":12},"10260":{"status":"MATCHED","bsd_id":17},"8455":{"status":"MATCHED","bsd_id":13},"8586":{"status":"MATCHED","bsd_id":9},"9885":{"status":"MATCHED","bsd_id":73},"8564":{"status":"MATCHED","bsd_id":63},"8636":{"status":"MATCHED","bsd_id":77},"9823":{"status":"MATCHED","bsd_id":79},"9789":{"status":"MATCHED","bsd_id":92},"9847":{"status":"MATCHED","bsd_id":114},"8633":{"status":"MATCHED","bsd_id":57},"8634":{"status":"MATCHED","bsd_id":44},"9906":{"status":"MATCHED","bsd_id":54}},"extra_teams":{"44":{"Brazil":{"status":"MATCHED","bsd_id":463},"Argentina":{"status":"MATCHED","bsd_id":489}},"10607":{"England":{"status":"MATCHED","bsd_id":493},"France":{"status":"MATCHED","bsd_id":485},"Portugal":{"status":"MATCHED","bsd_id":491},"Belgium":{"status":"MATCHED","bsd_id":477},"Netherlands":{"status":"MATCHED","bsd_id":469},"Germany":{"status":"MATCHED","bsd_id":467},"Croatia":{"status":"MATCHED","bsd_id":494},"Italy":{"status":"MATCHED","bsd_id":1326}},"10199":{"Brazil":{"status":"MATCHED","bsd_id":463},"Argentina":{"status":"MATCHED","bsd_id":489}}},"extra_country_teams":{"525":{"status":"NOT_FOUND","team_ids":[]},"9469":{"status":"NOT_FOUND","team_ids":[]}},"competition_team_filters":{"9806":{"status":"MATCHED","team_ids":[467,469,475,477,485,488,491,493,494,675,702,727,930,932,1326,1327]}},"competition_stage_thresholds":{"50":{"status":"RESOLVED","bsd_stage":"round_of_16"},"44":{"status":"RESOLVED","bsd_stage":"quarter_final"},"290":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"},"289":{"status":"RESOLVED","bsd_stage":"semi_final"},"45":{"status":"RESOLVED","bsd_stage":"round_of_16"},"42":{"status":"WAITING_FOR_STAGE","bsd_stage":"round_of_16"},"73":{"status":"WAITING_FOR_STAGE","bsd_stage":"quarter_final"},"10216":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"},"132":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"},"133":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"},"209":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"},"141":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"},"134":{"status":"RESOLVED","bsd_stage":"semi_final"},"138":{"status":"WAITING_FOR_STAGE","bsd_stage":"semi_final"}}}
+{
+  "competitions": {
+    "77": {
+      "status": "MATCHED",
+      "bsd_id": 27,
+      "bsd_name": "World Cup 2026",
+      "season_id": 188,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 72,
+          "rounds": 3,
+          "start_date": "2026-06-11",
+          "end_date": "2026-06-28"
+        },
+        {
+          "stage": "round-of-32",
+          "stage_name": "Round of 32",
+          "matches": 16,
+          "rounds": 1,
+          "start_date": "2026-06-28",
+          "end_date": "2026-07-04"
+        },
+        {
+          "stage": "round-of-16",
+          "stage_name": "Round of 16",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-07-04",
+          "end_date": "2026-07-07"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2026-07-09",
+          "end_date": "2026-07-12"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 2,
+          "rounds": 1,
+          "start_date": "2026-07-14",
+          "end_date": "2026-07-15"
+        },
+        {
+          "stage": "match-for-3rd-place",
+          "stage_name": "Match for 3rd place",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2026-07-18",
+          "end_date": "2026-07-18"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2026-07-19",
+          "end_date": "2026-07-19"
+        }
+      ]
+    },
+    "50": {
+      "status": "MATCHED",
+      "bsd_id": 66,
+      "bsd_name": "UEFA Euro 2024",
+      "season_id": 1413,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 36,
+          "rounds": 3,
+          "start_date": "2024-06-14",
+          "end_date": "2024-06-26"
+        },
+        {
+          "stage": "round-of-16",
+          "stage_name": "Round of 16",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2024-06-29",
+          "end_date": "2024-07-02"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2024-07-05",
+          "end_date": "2024-07-06"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 2,
+          "rounds": 1,
+          "start_date": "2024-07-09",
+          "end_date": "2024-07-10"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2024-07-14",
+          "end_date": "2024-07-14"
+        }
+      ]
+    },
+    "9806": {
+      "status": "MATCHED",
+      "bsd_id": 64,
+      "bsd_name": "UEFA Nations League",
+      "season_id": 1430,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 156,
+          "rounds": 6,
+          "start_date": "2026-09-24",
+          "end_date": "2026-11-17"
+        },
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 17,
+          "rounds": 1,
+          "start_date": "2027-03-25",
+          "end_date": "2027-03-30"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2027-03-25",
+          "end_date": "2027-03-28"
+        }
+      ]
+    },
+    "44": {
+      "status": "MATCHED",
+      "bsd_id": 67,
+      "bsd_name": "Copa America 2024",
+      "season_id": 1130,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 24,
+          "rounds": 3,
+          "start_date": "2024-06-21",
+          "end_date": "2024-07-03"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2024-07-05",
+          "end_date": "2024-07-07"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 2,
+          "rounds": 1,
+          "start_date": "2024-07-10",
+          "end_date": "2024-07-11"
+        },
+        {
+          "stage": "match-for-3rd-place",
+          "stage_name": "Match for 3rd place",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2024-07-14",
+          "end_date": "2024-07-14"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2024-07-15",
+          "end_date": "2024-07-15"
+        }
+      ]
+    },
+    "290": {
+      "status": "MATCHED",
+      "bsd_id": 68,
+      "bsd_name": "AFC Asian Cup 2023",
+      "season_id": 1080,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 72,
+          "rounds": 3,
+          "start_date": "2027-01-07",
+          "end_date": "2028-01-05"
+        }
+      ]
+    },
+    "289": {
+      "status": "MATCHED",
+      "bsd_id": 30,
+      "bsd_name": "Africa Cup of Nations 2023",
+      "season_id": 211,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 36,
+          "rounds": 3,
+          "start_date": "2025-12-21",
+          "end_date": "2025-12-31"
+        },
+        {
+          "stage": "round-of-16",
+          "stage_name": "Round of 16",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-01-03",
+          "end_date": "2026-01-06"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2026-01-09",
+          "end_date": "2026-01-10"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 2,
+          "rounds": 1,
+          "start_date": "2026-01-14",
+          "end_date": "2026-01-14"
+        },
+        {
+          "stage": "match-for-3rd-place",
+          "stage_name": "Match for 3rd place",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2026-01-17",
+          "end_date": "2026-01-17"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2026-01-18",
+          "end_date": "2026-01-18"
+        }
+      ]
+    },
+    "297": {
+      "status": "NOT_FOUND"
+    },
+    "525": {
+      "status": "NOT_FOUND"
+    },
+    "9469": {
+      "status": "NOT_FOUND"
+    },
+    "526": {
+      "status": "MATCHED",
+      "bsd_id": 29,
+      "bsd_name": "CAF Champions League",
+      "season_id": 1900,
+      "stages": [
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 58,
+          "rounds": 1,
+          "start_date": "2026-09-04",
+          "end_date": "2026-10-03"
+        },
+        {
+          "stage": "qualification-round-2",
+          "stage_name": "Qualification Round 2",
+          "matches": 33,
+          "rounds": 1,
+          "start_date": "2026-09-23",
+          "end_date": "2026-10-25"
+        },
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 49,
+          "rounds": 6,
+          "start_date": "2026-11-27",
+          "end_date": "2027-01-22"
+        }
+      ]
+    },
+    "45": {
+      "status": "MATCHED",
+      "bsd_id": 32,
+      "bsd_name": "Copa Libertadores",
+      "season_id": 96,
+      "stages": [
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 6,
+          "rounds": 1,
+          "start_date": "2026-02-04",
+          "end_date": "2026-02-13"
+        },
+        {
+          "stage": "qualification-round-2",
+          "stage_name": "Qualification Round 2",
+          "matches": 16,
+          "rounds": 1,
+          "start_date": "2026-02-17",
+          "end_date": "2026-02-27"
+        },
+        {
+          "stage": "qualification-round-3",
+          "stage_name": "Qualification Round 3",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-03-04",
+          "end_date": "2026-03-13"
+        },
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 96,
+          "rounds": 6,
+          "start_date": "2026-04-07",
+          "end_date": "2026-05-29"
+        },
+        {
+          "stage": "round-of-16",
+          "stage_name": "Round of 16",
+          "matches": 18,
+          "rounds": 1,
+          "start_date": "2026-08-11",
+          "end_date": "2026-08-26"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-18"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2026-10-15",
+          "end_date": "2026-10-23"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2026-11-28",
+          "end_date": "2026-11-28"
+        }
+      ]
+    },
+    "42": {
+      "status": "MATCHED",
+      "bsd_id": 7,
+      "bsd_name": "Champions League",
+      "season_id": 1112,
+      "stages": [
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 28,
+          "rounds": 1,
+          "start_date": "2026-07-07",
+          "end_date": "2026-07-15"
+        },
+        {
+          "stage": "qualification-round-2",
+          "stage_name": "Qualification Round 2",
+          "matches": 30,
+          "rounds": 1,
+          "start_date": "2026-07-21",
+          "end_date": "2026-07-29"
+        },
+        {
+          "stage": "qualification-round-3",
+          "stage_name": "Qualification Round 3",
+          "matches": 21,
+          "rounds": 1,
+          "start_date": "2026-08-04",
+          "end_date": "2026-08-11"
+        },
+        {
+          "stage": "playoff-round",
+          "stage_name": "Playoff round",
+          "matches": 14,
+          "rounds": 1,
+          "start_date": "2026-08-18",
+          "end_date": "2026-08-26"
+        },
+        {
+          "stage": "league-phase",
+          "stage_name": "League phase",
+          "matches": 144,
+          "rounds": 8,
+          "start_date": "2026-09-08",
+          "end_date": "2027-01-27"
+        }
+      ]
+    },
+    "73": {
+      "status": "MATCHED",
+      "bsd_id": 8,
+      "bsd_name": "Europa League",
+      "season_id": 1269,
+      "stages": [
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 12,
+          "rounds": 1,
+          "start_date": "2026-07-09",
+          "end_date": "2026-07-16"
+        },
+        {
+          "stage": "qualification-round-2",
+          "stage_name": "Qualification Round 2",
+          "matches": 20,
+          "rounds": 1,
+          "start_date": "2026-07-23",
+          "end_date": "2026-07-30"
+        },
+        {
+          "stage": "qualification-round-3",
+          "stage_name": "Qualification Round 3",
+          "matches": 26,
+          "rounds": 1,
+          "start_date": "2026-08-04",
+          "end_date": "2026-08-14"
+        },
+        {
+          "stage": "playoff-round",
+          "stage_name": "Playoff round",
+          "matches": 24,
+          "rounds": 1,
+          "start_date": "2026-08-20",
+          "end_date": "2026-08-27"
+        },
+        {
+          "stage": "league-phase",
+          "stage_name": "League phase",
+          "matches": 144,
+          "rounds": 8,
+          "start_date": "2026-09-16",
+          "end_date": "2027-01-28"
+        }
+      ]
+    },
+    "10216": {
+      "status": "MATCHED",
+      "bsd_id": 83,
+      "bsd_name": "Conference League",
+      "season_id": 1606,
+      "stages": [
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 52,
+          "rounds": 1,
+          "start_date": "2026-07-07",
+          "end_date": "2026-07-16"
+        },
+        {
+          "stage": "qualification-round-2",
+          "stage_name": "Qualification Round 2",
+          "matches": 98,
+          "rounds": 1,
+          "start_date": "2026-07-21",
+          "end_date": "2026-07-30"
+        },
+        {
+          "stage": "qualification-round-3",
+          "stage_name": "Qualification Round 3",
+          "matches": 60,
+          "rounds": 1,
+          "start_date": "2026-08-04",
+          "end_date": "2026-08-13"
+        },
+        {
+          "stage": "playoff-round",
+          "stage_name": "Playoff round",
+          "matches": 48,
+          "rounds": 1,
+          "start_date": "2026-08-20",
+          "end_date": "2026-08-27"
+        },
+        {
+          "stage": "league-phase",
+          "stage_name": "League phase",
+          "matches": 108,
+          "rounds": 6,
+          "start_date": "2026-10-15",
+          "end_date": "2026-12-17"
+        }
+      ]
+    },
+    "78": {
+      "status": "NOT_FOUND"
+    },
+    "10703": {
+      "status": "NOT_FOUND"
+    },
+    "247": {
+      "status": "NOT_FOUND"
+    },
+    "139": {
+      "status": "NOT_FOUND"
+    },
+    "11015": {
+      "status": "NOT_FOUND"
+    },
+    "8924": {
+      "status": "NOT_FOUND"
+    },
+    "207": {
+      "status": "NOT_FOUND"
+    },
+    "74": {
+      "status": "MATCHED",
+      "bsd_id": 90,
+      "bsd_name": "UEFA Super Cup",
+      "season_id": 1880,
+      "stages": [
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2026-08-12",
+          "end_date": "2026-08-12"
+        }
+      ]
+    },
+    "132": {
+      "status": "MATCHED",
+      "bsd_id": 39,
+      "bsd_name": "FA Cup",
+      "season_id": 1961,
+      "stages": [
+        {
+          "stage": "qualification-round-1",
+          "stage_name": "Qualification Round 1",
+          "matches": 146,
+          "rounds": 1,
+          "start_date": "2026-09-04",
+          "end_date": "2026-09-15"
+        },
+        {
+          "stage": "qualification-round-2",
+          "stage_name": "Qualification Round 2",
+          "matches": 94,
+          "rounds": 1,
+          "start_date": "2026-09-18",
+          "end_date": "2026-09-23"
+        },
+        {
+          "stage": "qualification-round-3",
+          "stage_name": "Qualification Round 3",
+          "matches": 45,
+          "rounds": 1,
+          "start_date": "2026-10-03",
+          "end_date": "2026-10-06"
+        },
+        {
+          "stage": "qualification-round-4",
+          "stage_name": "Qualification Round 4",
+          "matches": 43,
+          "rounds": 1,
+          "start_date": "2026-10-17",
+          "end_date": "2026-10-20"
+        },
+        {
+          "stage": "round-1",
+          "stage_name": "Round 1",
+          "matches": 40,
+          "rounds": 1,
+          "start_date": "2026-11-06",
+          "end_date": "2026-11-09"
+        },
+        {
+          "stage": "round-2",
+          "stage_name": "Round 2",
+          "matches": 20,
+          "rounds": 1,
+          "start_date": "2026-12-04",
+          "end_date": "2026-12-07"
+        },
+        {
+          "stage": "round-3",
+          "stage_name": "Round 3",
+          "matches": 33,
+          "rounds": 1,
+          "start_date": "2027-01-09",
+          "end_date": "2027-01-09"
+        }
+      ]
+    },
+    "133": {
+      "status": "MATCHED",
+      "bsd_id": 40,
+      "bsd_name": "Carabao Cup",
+      "season_id": 1092,
+      "stages": [
+        {
+          "stage": "preliminary",
+          "stage_name": "Preliminary",
+          "matches": 2,
+          "rounds": 1,
+          "start_date": "2026-08-01",
+          "end_date": "2026-08-03"
+        },
+        {
+          "stage": "round-1",
+          "stage_name": "Round 1",
+          "matches": 35,
+          "rounds": 1,
+          "start_date": "2026-08-06",
+          "end_date": "2026-08-10"
+        },
+        {
+          "stage": "round-2",
+          "stage_name": "Round 2",
+          "matches": 23,
+          "rounds": 1,
+          "start_date": "2026-08-25",
+          "end_date": "2026-08-27"
+        },
+        {
+          "stage": "round-3",
+          "stage_name": "Round 3",
+          "matches": 17,
+          "rounds": 1,
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-17"
+        },
+        {
+          "stage": "round-4",
+          "stage_name": "Round 4",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-10-27",
+          "end_date": "2026-10-29"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-17"
+        }
+      ]
+    },
+    "209": {
+      "status": "MATCHED",
+      "bsd_id": 43,
+      "bsd_name": "DFB Pokal",
+      "season_id": 1210,
+      "stages": [
+        {
+          "stage": "round-1",
+          "stage_name": "Round 1",
+          "matches": 32,
+          "rounds": 1,
+          "start_date": "2026-08-21",
+          "end_date": "2026-09-02"
+        },
+        {
+          "stage": "round-2",
+          "stage_name": "Round 2",
+          "matches": 16,
+          "rounds": 1,
+          "start_date": "2026-10-27",
+          "end_date": "2026-10-28"
+        },
+        {
+          "stage": "round-of-16",
+          "stage_name": "Round of 16",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-02"
+        }
+      ]
+    },
+    "141": {
+      "status": "MATCHED",
+      "bsd_id": 42,
+      "bsd_name": "Coppa Italia",
+      "season_id": 1155,
+      "stages": [
+        {
+          "stage": "preliminary",
+          "stage_name": "Preliminary",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2026-08-08",
+          "end_date": "2026-08-09"
+        },
+        {
+          "stage": "round-of-64",
+          "stage_name": "Round of 64",
+          "matches": 16,
+          "rounds": 1,
+          "start_date": "2026-08-14",
+          "end_date": "2026-08-17"
+        },
+        {
+          "stage": "round-of-32",
+          "stage_name": "Round of 32",
+          "matches": 9,
+          "rounds": 1,
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-15"
+        },
+        {
+          "stage": "round-of-16",
+          "stage_name": "Round of 16",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-12-01",
+          "end_date": "2027-01-26"
+        }
+      ]
+    },
+    "134": {
+      "status": "MATCHED",
+      "bsd_id": 44,
+      "bsd_name": "Coupe de France",
+      "season_id": 2240,
+      "stages": [
+        {
+          "stage": "round-7",
+          "stage_name": "Round 7",
+          "matches": 90,
+          "rounds": 1,
+          "start_date": "2026-10-31",
+          "end_date": "2026-11-15"
+        },
+        {
+          "stage": "round-8",
+          "stage_name": "Round 8",
+          "matches": 47,
+          "rounds": 1,
+          "start_date": "2026-11-27",
+          "end_date": "2026-11-29"
+        },
+        {
+          "stage": "round-of-64",
+          "stage_name": "Round of 64",
+          "matches": 32,
+          "rounds": 1,
+          "start_date": "2026-12-18",
+          "end_date": "2026-12-20"
+        },
+        {
+          "stage": "quarterfinals",
+          "stage_name": "Quarterfinals",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2027-03-03",
+          "end_date": "2027-03-03"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 2,
+          "rounds": 1,
+          "start_date": "2027-04-21",
+          "end_date": "2027-04-21"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 1,
+          "rounds": 1,
+          "start_date": "2027-05-15",
+          "end_date": "2027-05-15"
+        }
+      ]
+    },
+    "138": {
+      "status": "MATCHED",
+      "bsd_id": 41,
+      "bsd_name": "Copa del Rey",
+      "season_id": 2052,
+      "stages": [
+        {
+          "stage": "preliminary",
+          "stage_name": "Preliminary",
+          "matches": 21,
+          "rounds": 1,
+          "start_date": "2026-09-26",
+          "end_date": "2026-10-11"
+        },
+        {
+          "stage": "round-1",
+          "stage_name": "Round 1",
+          "matches": 84,
+          "rounds": 1,
+          "start_date": "2026-10-27",
+          "end_date": "2026-11-18"
+        },
+        {
+          "stage": "round-2",
+          "stage_name": "Round 2",
+          "matches": 28,
+          "rounds": 1,
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-03"
+        },
+        {
+          "stage": "round-of-32",
+          "stage_name": "Round of 32",
+          "matches": 16,
+          "rounds": 1,
+          "start_date": "2026-12-15",
+          "end_date": "2026-12-17"
+        }
+      ]
+    },
+    "10607": {
+      "status": "MATCHED",
+      "bsd_id": 58,
+      "bsd_name": "World Cup Qualification UEFA",
+      "season_id": 1491,
+      "stages": [
+        {
+          "stage": "group-stage",
+          "stage_name": "Group stage",
+          "matches": 192,
+          "rounds": 10,
+          "start_date": "2025-03-21",
+          "end_date": "2025-11-18"
+        },
+        {
+          "stage": "semifinals",
+          "stage_name": "Semifinals",
+          "matches": 8,
+          "rounds": 1,
+          "start_date": "2026-03-26",
+          "end_date": "2026-03-26"
+        },
+        {
+          "stage": "final",
+          "stage_name": "Final",
+          "matches": 4,
+          "rounds": 1,
+          "start_date": "2026-03-31",
+          "end_date": "2026-03-31"
+        }
+      ]
+    },
+    "10199": {
+      "status": "MATCHED",
+      "bsd_id": 59,
+      "bsd_name": "World Cup Qualification CONMEBOL",
+      "season_id": 1480,
+      "stages": [
+        {
+          "stage": "regular-season",
+          "stage_name": "Regular season",
+          "matches": 90,
+          "rounds": 18,
+          "start_date": "2023-09-07",
+          "end_date": "2025-09-09"
+        }
+      ]
+    }
+  },
+  "teams": {
+    "8650": {
+      "status": "MATCHED",
+      "bsd_id": 1,
+      "bsd_name": "Liverpool FC",
+      "country": "England"
+    },
+    "9825": {
+      "status": "MATCHED",
+      "bsd_id": 18,
+      "bsd_name": "Arsenal",
+      "country": "England"
+    },
+    "8456": {
+      "status": "MATCHED",
+      "bsd_id": 12,
+      "bsd_name": "Manchester City",
+      "country": "England"
+    },
+    "10260": {
+      "status": "MATCHED",
+      "bsd_id": 17,
+      "bsd_name": "Manchester United",
+      "country": "England"
+    },
+    "8455": {
+      "status": "MATCHED",
+      "bsd_id": 13,
+      "bsd_name": "Chelsea",
+      "country": "England"
+    },
+    "8586": {
+      "status": "MATCHED",
+      "bsd_id": 9,
+      "bsd_name": "Tottenham Hotspur",
+      "country": "England"
+    },
+    "9885": {
+      "status": "MATCHED",
+      "bsd_id": 73,
+      "bsd_name": "Juventus",
+      "country": "Italy"
+    },
+    "8564": {
+      "status": "MATCHED",
+      "bsd_id": 63,
+      "bsd_name": "AC Milan",
+      "country": "Italy"
+    },
+    "8636": {
+      "status": "MATCHED",
+      "bsd_id": 77,
+      "bsd_name": "Inter",
+      "country": "Italy"
+    },
+    "9823": {
+      "status": "MATCHED",
+      "bsd_id": 79,
+      "bsd_name": "FC Bayern München",
+      "country": "Germany"
+    },
+    "9789": {
+      "status": "MATCHED",
+      "bsd_id": 92,
+      "bsd_name": "Borussia Dortmund",
+      "country": "Germany"
+    },
+    "9847": {
+      "status": "MATCHED",
+      "bsd_id": 114,
+      "bsd_name": "Paris Saint-Germain",
+      "country": "France"
+    },
+    "8633": {
+      "status": "MATCHED",
+      "bsd_id": 57,
+      "bsd_name": "Real Madrid",
+      "country": "Spain"
+    },
+    "8634": {
+      "status": "MATCHED",
+      "bsd_id": 44,
+      "bsd_name": "FC Barcelona",
+      "country": "Spain"
+    },
+    "9906": {
+      "status": "MATCHED",
+      "bsd_id": 54,
+      "bsd_name": "Atlético Madrid",
+      "country": "Spain"
+    }
+  },
+  "extra_teams": {
+    "77": {},
+    "50": {},
+    "9806": {},
+    "44": {
+      "Brazil": {
+        "status": "MATCHED",
+        "bsd_id": 463,
+        "bsd_name": "Brazil"
+      },
+      "Argentina": {
+        "status": "MATCHED",
+        "bsd_id": 489,
+        "bsd_name": "Argentina"
+      }
+    },
+    "290": {},
+    "289": {},
+    "297": {},
+    "525": {},
+    "9469": {},
+    "526": {},
+    "45": {},
+    "42": {},
+    "73": {},
+    "10216": {},
+    "78": {},
+    "10703": {},
+    "247": {},
+    "139": {},
+    "11015": {},
+    "8924": {},
+    "207": {},
+    "74": {},
+    "132": {},
+    "133": {},
+    "209": {},
+    "141": {},
+    "134": {},
+    "138": {},
+    "10607": {
+      "England": {
+        "status": "MATCHED",
+        "bsd_id": 493,
+        "bsd_name": "England"
+      },
+      "France": {
+        "status": "MATCHED",
+        "bsd_id": 485,
+        "bsd_name": "France"
+      },
+      "Portugal": {
+        "status": "MATCHED",
+        "bsd_id": 491,
+        "bsd_name": "Portugal"
+      },
+      "Belgium": {
+        "status": "MATCHED",
+        "bsd_id": 477,
+        "bsd_name": "Belgium"
+      },
+      "Netherlands": {
+        "status": "MATCHED",
+        "bsd_id": 469,
+        "bsd_name": "Netherlands"
+      },
+      "Germany": {
+        "status": "MATCHED",
+        "bsd_id": 467,
+        "bsd_name": "Germany"
+      },
+      "Croatia": {
+        "status": "MATCHED",
+        "bsd_id": 494,
+        "bsd_name": "Croatia"
+      },
+      "Italy": {
+        "status": "MATCHED",
+        "bsd_id": 1326,
+        "bsd_name": "Italy"
+      }
+    },
+    "10199": {
+      "Brazil": {
+        "status": "MATCHED",
+        "bsd_id": 463,
+        "bsd_name": "Brazil"
+      },
+      "Argentina": {
+        "status": "MATCHED",
+        "bsd_id": 489,
+        "bsd_name": "Argentina"
+      }
+    }
+  },
+  "extra_country_teams": {
+    "525": {
+      "status": "NOT_FOUND",
+      "country": "Iran",
+      "country_code": "IR",
+      "team_ids": [],
+      "team_names": [],
+      "national_teams_excluded": [
+        "Iran",
+        "Iran U23"
+      ]
+    },
+    "9469": {
+      "status": "NOT_FOUND",
+      "country": "Iran",
+      "country_code": "IR",
+      "team_ids": [],
+      "team_names": [],
+      "national_teams_excluded": [
+        "Iran",
+        "Iran U23"
+      ]
+    }
+  },
+  "competition_team_filters": {
+    "9806": {
+      "status": "MATCHED",
+      "team_ids": [
+        467,
+        469,
+        475,
+        477,
+        485,
+        488,
+        491,
+        493,
+        494,
+        675,
+        702,
+        727,
+        930,
+        932,
+        1326,
+        1327
+      ],
+      "groups": [
+        {
+          "group": "League A, Group 1",
+          "team_ids": [
+            485,
+            477,
+            1326,
+            932
+          ]
+        },
+        {
+          "group": "League A, Group 2",
+          "team_ids": [
+            467,
+            469,
+            702,
+            675
+          ]
+        },
+        {
+          "group": "League A, Group 3",
+          "team_ids": [
+            493,
+            475,
+            494,
+            930
+          ]
+        },
+        {
+          "group": "League A, Group 4",
+          "team_ids": [
+            491,
+            488,
+            1327,
+            727
+          ]
+        }
+      ]
+    }
+  },
+  "competition_stage_thresholds": {
+    "50": {
+      "source_intent": "round_of_16",
+      "bsd_stage": "round_of_16",
+      "status": "RESOLVED"
+    },
+    "44": {
+      "source_intent": "round_of_16",
+      "bsd_stage": "quarter_final",
+      "status": "RESOLVED"
+    },
+    "290": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "289": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "RESOLVED"
+    },
+    "45": {
+      "source_intent": "round_of_16",
+      "bsd_stage": "round_of_16",
+      "status": "RESOLVED"
+    },
+    "42": {
+      "source_intent": "round_of_16",
+      "bsd_stage": "round_of_16",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "73": {
+      "source_intent": "quarter_final",
+      "bsd_stage": "quarter_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "10216": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "132": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "133": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "209": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "141": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    },
+    "134": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "RESOLVED"
+    },
+    "138": {
+      "source_intent": "semi_final",
+      "bsd_stage": "semi_final",
+      "status": "WAITING_FOR_STAGE"
+    }
+  }
+}
