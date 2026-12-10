@@ -116,6 +116,25 @@ def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
     raise RuntimeError(f"No Arsenal–Real Madrid fixture found for {MATCH_DATE}; received {len(rows)} finished matches")
 
 
+
+def get_image(kind: str, entity_id: Any, *, cutout: bool = False) -> bytes | None:
+    if entity_id in (None, "", 0, "0"):
+        return None
+    query = "?sor=true&bg=transparent" if kind == "player" and cutout else "?bg=transparent" if kind == "team" else ""
+    url = f"https://sports.bzzoiro.com/img/{kind}/{entity_id}/{query}"
+    try:
+        req = Request(url, headers={"User-Agent": "Hooshball-Graphics/1.0"})
+        with urlopen(req, timeout=12) as response:
+            if response.status != 200:
+                return None
+            raw = response.read()
+            if raw[:8] == bytes.fromhex("89504e470d0a1a0a") or raw[:4] == b"RIFF" or raw[:3] == bytes.fromhex("ffd8ff"):
+                return raw
+    except Exception as exc:
+        print(f"Optional {kind} image unavailable for id={entity_id}: {type(exc).__name__}")
+    return None
+
+
 def get_api(path: str, params: dict[str, Any] | None = None) -> Any:
     query = urlencode(params or {})
     url = f"{BASE}{path}" + (f"?{query}" if query else "")
@@ -542,6 +561,7 @@ def main() -> int:
     home_team_id = first(home_sheet, "team_id", default=first(detail, "home_team_id", default=first(home_obj, "id", "team_id")))
     away_team_id = first(away_sheet, "team_id", default=first(detail, "away_team_id", default=first(away_obj, "id", "team_id")))
     player_names: dict[str, str] = {}
+    player_ids: dict[str, Any] = {}
     for sheet in (home_sheet, away_sheet):
         if not isinstance(sheet, dict):
             continue
@@ -551,6 +571,7 @@ def main() -> int:
                 for person in people:
                     if isinstance(person, dict) and person.get("id") is not None and person.get("name"):
                         player_names[str(person["id"])] = str(person["name"])
+                        player_ids[str(person["name"])] = person["id"]
     player_messages, player_diagnostics = player_stats_text(
         player_stats, home, away, home_team_id, away_team_id, player_names
     )
@@ -574,8 +595,16 @@ def main() -> int:
     print(f"Player rating diagnostics: {json.dumps(rating_diagnostics, ensure_ascii=False, sort_keys=True)}")
 
     stats_message = team_stats_text(stats, home, away)
+    home_logo_id = first(detail, "home_team_id", default=first(home_obj, "id", "team_id"))
+    away_logo_id = first(detail, "away_team_id", default=first(away_obj, "id", "team_id"))
+    league_obj = first(detail, "league", "competition", "tournament", default={})
+    league_id = first(league_obj, "id") if isinstance(league_obj, dict) else None
+    home_logo = get_image("team", home_logo_id)
+    away_logo = get_image("team", away_logo_id)
+    league_logo = get_image("league", league_id)
+    player_photos = {name: get_image("player", pid, cutout=True) for name, pid in player_ids.items()}
     messages: list[tuple[str, str, Any, str]] = [
-        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message), "Official lineups and match details"),
+        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message, home_logo, away_logo, league_logo), "Official lineups and match details"),
         ("Kick-off announcement", "text", f"🟢 KICK-OFF!\n{home} - {away}", ""),
     ]
     timeline = []
@@ -587,7 +616,9 @@ def main() -> int:
         assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
         score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
         score = f"{score_data.get('home', '?')} - {score_data.get('away', '?')}"
-        card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score)
+        goal_player_id = first(row, "player_id", default=first(row.get("player", {}), "id") if isinstance(row.get("player"), dict) else None)
+        portrait = get_image("player", goal_player_id, cutout=True) or player_photos.get(player)
+        card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score, home_logo, away_logo, portrait)
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, f"Goal: {player or 'Match'}"))
     for row, message in zip(red_cards, red_card_messages):
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, ""))
@@ -598,10 +629,10 @@ def main() -> int:
     if not goals and not red_cards:
         messages.append(("Match incidents", "text", "No key incidents were recorded in the available data.", ""))
     messages.extend([
-        ("Full-time result", "photo", result_card(home, away, competition, final_score), "Full-time result"),
-        ("Team statistics", "photo", stats_card(home, away, stats_message), "Match statistics"),
+        ("Full-time result", "photo", result_card(home, away, competition, final_score, home_logo, away_logo, league_logo), "Full-time result"),
+        ("Team statistics", "photo", stats_card(home, away, stats_message, home_logo, away_logo), "Match statistics"),
     ])
-    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players), "Top-rated players from each team"))
+    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players, home_logo, away_logo, player_photos), "Top-rated players from each team"))
 
     sent = []
     for label, kind, content, caption in messages:
