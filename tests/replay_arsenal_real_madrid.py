@@ -226,6 +226,40 @@ def find_match_in_team_fixtures(team_id: int) -> dict[str, Any] | None:
         return None
 
 
+def search_team_fixture_candidates(names: list[str]) -> tuple[dict[str, Any] | None, list[dict[str, Any]]]:
+    diagnostics: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for name in names:
+        payload = get_api("/teams/", {"name": name, "gender": "M", "limit": 50, "offset": 0})
+        teams = collection(payload, ("teams", "results", "data"))
+        print(f"BSD team search '{name}': {len(teams)} candidates")
+        for team in teams:
+            team_id = first(team, "id", "team_id")
+            team_name = text(team)
+            if team_id is None or str(team_id) in seen_ids:
+                continue
+            seen_ids.add(str(team_id))
+            params = {
+                "date_from": MATCH_DATE_FROM,
+                "date_to": MATCH_DATE_TO,
+                "limit": 200,
+                "offset": 0,
+            }
+            fixture_payload = get_api(f"/teams/{team_id}/fixtures/", params)
+            fixtures = collection(fixture_payload, ("fixtures", "matches", "events", "results", "data"))
+            diagnostics.append({
+                "team_id": team_id,
+                "team_name": team_name,
+                "fixture_count": len(fixtures),
+            })
+            print(f"BSD candidate fixtures: {team_name} (id={team_id}) -> {len(fixtures)}")
+            try:
+                return pick_match(fixtures), diagnostics
+            except RuntimeError:
+                continue
+    return None, diagnostics
+
+
 def first(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
     for key in keys:
         if mapping.get(key) is not None:
@@ -666,16 +700,46 @@ def main() -> int:
     try:
         match = pick_match(rows)
     except RuntimeError:
-        # The events listing can be large and some team fixtures may be easier to resolve directly.
-        # 2321 is the previously discovered BSD ID for Esteghlal FC; the fixture still must match
-        # both team names before any match data is used.
+        # First use the previously identified Esteghlal ID, then independently search
+        # BSD's team catalogue for both sides instead of assuming a team ID or alias.
         match = find_match_in_team_fixtures(2321)
+        candidate_diagnostics: list[dict[str, Any]] = []
         if match is None:
-            raise RuntimeError(
-                f"No {HOME_QUERY} vs {AWAY_QUERY} fixture found in paginated events "
-                f"({len(rows)} rows) or Esteghlal team fixtures for {MATCH_DATE_FROM}–{MATCH_DATE_TO}. "
-                "No Telegram posts were sent."
+            match, candidate_diagnostics = search_team_fixture_candidates(
+                HOME_ALIASES + AWAY_ALIASES
             )
+        if match is None:
+            # Retry the event catalogue without a status filter in case BSD labels
+            # this completed match with a different status value.
+            all_status_rows = fetch_all_pages(
+                "/events/",
+                {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO},
+                ("results", "events", "data"),
+            )
+            print(f"BSD events without status filter: {len(all_status_rows)}")
+            try:
+                match = pick_match(all_status_rows)
+            except RuntimeError:
+                report_data = {
+                    "status": "match_not_found",
+                    "home_query": HOME_QUERY,
+                    "away_query": AWAY_QUERY,
+                    "date_from": MATCH_DATE_FROM,
+                    "date_to": MATCH_DATE_TO,
+                    "finished_events_checked": len(rows),
+                    "all_status_events_checked": len(all_status_rows),
+                    "team_fixture_candidates": candidate_diagnostics,
+                    "note": "No Telegram posts were sent because BSD did not return a verified matching fixture.",
+                }
+                os.makedirs(os.path.dirname(REPORT) or ".", exist_ok=True)
+                with open(REPORT, "w", encoding="utf-8") as report_file:
+                    json.dump(report_data, report_file, ensure_ascii=False, indent=2)
+                raise RuntimeError(
+                    f"No {HOME_QUERY} vs {AWAY_QUERY} fixture found in BSD events "
+                    f"({len(rows)} finished / {len(all_status_rows)} all-status rows), "
+                    f"or in searched team fixtures. Diagnostic report saved to {REPORT}. "
+                    "No Telegram posts were sent."
+                )
     mid = event_id(match)
     if mid is None:
         raise RuntimeError("Matched fixture has no numeric event id")
