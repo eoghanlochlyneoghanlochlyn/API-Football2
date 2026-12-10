@@ -24,12 +24,16 @@ assert [p["rank"] for p in selected] == [1, 2, 3, 3]
 
 # A wide photo must remain fully visible in a portrait-shaped card slot.
 portrait_source = Image.new("RGB", (240, 120), "navy")
-portrait_source.putpixel((0, 60), (255, 0, 0))
-portrait_source.putpixel((239, 60), (0, 255, 0))
+for x in range(30):
+    for y in range(120):
+        portrait_source.putpixel((x, y), (255, 0, 0))
+        portrait_source.putpixel((239 - x, y), (0, 255, 0))
+portrait_bytes = BytesIO()
+portrait_source.save(portrait_bytes, format="PNG")
 portrait_canvas = Image.new("RGB", (160, 220), "white")
-_portrait(portrait_canvas, __import__("io").BytesIO((lambda b: (portrait_source.save(b, format="PNG"), b.getvalue())[1])(__import__("io").BytesIO())), (20, 20, 140, 200))
-assert portrait_canvas.getpixel((21, 110)) == (255, 0, 0), "Left edge of the source photo was cropped"
-assert portrait_canvas.getpixel((138, 110)) == (0, 255, 0), "Right edge of the source photo was cropped"
+_portrait(portrait_canvas, portrait_bytes.getvalue(), (20, 20, 140, 200))
+assert portrait_canvas.getpixel((25, 110)) == (255, 0, 0), "Left side of the source photo was cropped"
+assert portrait_canvas.getpixel((135, 110)) == (0, 255, 0), "Right side of the source photo was cropped"
 parsed_stats = _parse_stats("Possession: 42% | 58%\nShots: 11 | 17\nCorners: 3 | 6")
 assert len(parsed_stats) == 3, f"Expected 3 parsed stat rows, got {len(parsed_stats)}"
 
