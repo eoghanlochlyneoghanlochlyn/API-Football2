@@ -1,0 +1,34 @@
+name: Inspect BSD Arsenal Real Madrid API payloads
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspect-match-api.yml"
+      - "tests/inspect_match_api.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate API key presence
+        run: test -n "$BZZOIRO_API_KEY"
+      - name: Inspect match API response structures (read-only)
+        run: python tests/inspect_match_api.py
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: arsenal-real-madrid-api-inspection
+          path: reports/match-api-inspection.json
+          retention-days: 7
