@@ -12,6 +12,8 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+
+from goal_adjudication import disallowed_goal_decisions
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -599,6 +601,31 @@ def main() -> int:
                 f"Sample match {label.lower()}", f"/events/{selected_id}/{endpoint}/", required=False
             )
             count = item_count(data)
+            if endpoint == "incidents":
+                incident_rows = data if isinstance(data, list) else (
+                    data.get("incidents", []) if isinstance(data, dict) else []
+                )
+                var_rows = [
+                    row for row in incident_rows if isinstance(row, dict)
+                    and str(row.get("type", "")).replace("_", "").lower() == "vardecision"
+                ]
+                overturned = disallowed_goal_decisions(data)
+                valid_var_shape = all(
+                    row.get("decision") is not None and isinstance(row.get("confirmed"), bool)
+                    for row in var_rows
+                )
+                details["sample_event"]["var_decision_probe"] = {
+                    "var_decisions": len(var_rows),
+                    "confirmed_goal_overturns": len(overturned),
+                    "sample": var_rows[:3],
+                }
+                client.validate(
+                    "VAR decision fields",
+                    ok and (not var_rows or valid_var_shape),
+                    f"{len(var_rows)} VAR decision(s); {len(overturned)} confirmed goal overturn(s); "
+                    + ("decision/confirmed fields valid" if var_rows and valid_var_shape else "no VAR decisions in this sample match"),
+                    required=False,
+                )
             details.setdefault("sample_event_subresources", {})[endpoint] = {
                 "http_ok": ok, "data_count": count,
                 "summary": response_summary(data),
