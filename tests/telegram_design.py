@@ -2,12 +2,15 @@
 """Broadcast-style Hooshball graphics. All image typography is English LTR."""
 from __future__ import annotations
 import io, re, textwrap
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W=1080
 NAVY="#071522"; PANEL="#102538"; PANEL2="#18364A"
 WHITE="#F4F7FA"; MUTED="#9CB0BF"; LIME="#B8F35A"; GOLD="#F4C66A"; LINE="#29465B"
+BRAND_LOGO_PATH=Path(__file__).resolve().parent / "assets" / "hooshball_logo.jpg"
 
 def _font(size,bold=False):
     name="DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
@@ -21,7 +24,13 @@ def _base(height,tag):
     d.polygon([(700,0),(W,0),(W,height),(930,height)],fill="#0B2030")
     for x in range(70,W,72): d.line((x,0,x,height),fill="#0D2637",width=1)
     d.rectangle((0,0,14,height),fill=LIME)
-    d.text((72,54),"HOOSHBALL  /  FOOTBALL",font=_font(23,True),fill=MUTED)
+    try:
+        brand_logo=BRAND_LOGO_PATH.read_bytes()
+        _logo(im,brand_logo,(72,22,132,88))
+    except (OSError, ValueError):
+        pass
+    d=ImageDraw.Draw(im)
+    d.text((154,54),"HOOSHBALL  /  FOOTBALL",font=_font(23,True),fill=MUTED)
     d.text((W-72,54),tag.upper(),font=_font(21,True),fill=LIME,anchor="ra")
     d.line((72,100,W-72,100),fill=LINE,width=2)
     return im,d
@@ -68,27 +77,81 @@ def _save(im):
 
 def _clean(s): return re.sub(r"<[^>]+>","",str(s)).replace("&amp;","&").strip()
 
-def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_logo=None,league_logo=None):
-    lines=[]
-    for ln in _clean(lineup).splitlines(): lines.extend(textwrap.wrap(ln,48) or [""])
-    height=max(1450,1000+len(lines)*40)
-    im,d=_base(height,"MATCHDAY  /  OFFICIAL LINEUPS")
-    _logo(im,home_logo,(100,165,300,365)); _logo(im,away_logo,(780,165,980,365))
-    _logo(im,league_logo,(485,145,595,255)); d=ImageDraw.Draw(im)
-    _txt(d,(205,395),home,34,WHITE,True,"mm"); _txt(d,(875,395),away,34,WHITE,True,"mm")
-    _txt(d,(540,245),"VS",27,MUTED,True,"mm")
-    d.rounded_rectangle((350,445,730,555),radius=22,fill=PANEL2,outline=LIME,width=2)
-    _txt(d,(540,500),score,56,LIME,True,"mm")
-    _txt(d,(72,620),competition,27,MUTED,True)
-    _txt(d,(72,665),kickoff,22,WHITE)
-    _txt(d,(72,735),"TEAM SHEETS",27,LIME,True)
-    y=795
-    for line in lines:
-        if y>height-160: break
-        head=line.startswith("LINEUP") or line.startswith("SUBSTITUTES") or line.startswith(home) or line.startswith(away)
-        _txt(d,(82,y),line,23,LIME if head else MUTED,head); y+=39
-    _footer(d,height-90); return _save(im)
+def _iran_kickoff(kickoff):
+    raw=str(kickoff or "").strip().replace("Z","+00:00")
+    try:
+        dt=datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            dt=dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(ZoneInfo("Asia/Tehran"))
+    except (ValueError, TypeError):
+        return None
 
+
+def _team_sheet_data(lineup, home, away):
+    result={home:{"formation":"","starters":[],"subs":[]},away:{"formation":"","starters":[],"subs":[]}}
+    current=None
+    for raw in _clean(lineup).splitlines():
+        line=raw.strip()
+        if not line:
+            continue
+        matched=next((name for name in (home,away) if line.startswith(name)),None)
+        if matched:
+            current=matched
+            result[current]["formation"]=line[len(matched):].strip(" —-")
+            continue
+        if current is None or line.lower().startswith("lineup status:"):
+            continue
+        if line.upper().startswith("SUBSTITUTES:"):
+            result[current]["subs"]=[x.strip() for x in line.split(":",1)[1].split(",") if x.strip()]
+        elif not result[current]["starters"]:
+            result[current]["starters"]=[x.strip() for x in line.split(",") if x.strip()]
+    return result
+
+
+def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_logo=None,league_logo=None):
+    sheets=_team_sheet_data(lineup,home,away)
+    max_sub_lines=max((max(1,(len(s["subs"])+2)//3) for s in sheets.values()),default=1)
+    height=max(1570,1390+max_sub_lines*30)
+    im,d=_base(height,"MATCHDAY  /  OFFICIAL LINEUPS")
+    _logo(im,home_logo,(105,170,285,350)); _logo(im,away_logo,(795,170,975,350))
+    _logo(im,league_logo,(485,135,595,245)); d=ImageDraw.Draw(im)
+    _txt(d,(195,390),home,31,WHITE,True,"mm")
+    _txt(d,(885,390),away,31,WHITE,True,"mm")
+    d.rounded_rectangle((375,225,705,345),radius=22,fill=PANEL2,outline=LIME,width=2)
+    iran_dt=_iran_kickoff(kickoff)
+    if iran_dt:
+        _txt(d,(540,276),iran_dt.strftime("%H:%M"),47,LIME,True,"mm")
+        _txt(d,(540,318),iran_dt.strftime("%d %b %Y")+"  /  IRAN TIME",15,WHITE,True,"mm")
+    else:
+        _txt(d,(540,278),"TIME UNAVAILABLE",21,MUTED,True,"mm")
+        _txt(d,(540,318),"IRAN TIME",15,WHITE,True,"mm")
+    _txt(d,(72,485),competition,25,MUTED,True)
+    _txt(d,(72,555),"STARTING LINEUPS",27,LIME,True)
+    columns=[(home,72,510),(away,570,1008)]
+    top=625
+    for team,x0,x1 in columns:
+        sheet=sheets[team]
+        _txt(d,(x0,top),team.upper(),23,LIME,True)
+        if sheet["formation"]:
+            _txt(d,(x1,top),sheet["formation"],19,MUTED,True,"ra")
+        _txt(d,(x0,top+42),"STARTING XI",17,MUTED,True)
+        players=sheet["starters"][:11]
+        if not players:
+            _txt(d,(x0,top+88),"Starting lineup unavailable",21,MUTED)
+        for index,name in enumerate(players):
+            yy=top+88+index*39
+            _txt(d,(x0,yy),f"{index+1:>2}.",19,LIME,True)
+            _txt(d,(x0+48,yy),name,25,WHITE,True)
+        sub_y=top+88+11*39+12
+        if sheet["subs"]:
+            _txt(d,(x0,sub_y),"SUBSTITUTES",17,GOLD,True)
+            sub_y+=34
+            for offset in range(0,len(sheet["subs"]),3):
+                _txt(d,(x0,sub_y),"  •  ".join(sheet["subs"][offset:offset+3]),19,MUTED)
+                sub_y+=29
+    _footer(d,height-75)
+    return _save(im)
 def goal_card(home,away,team,player,assist,minute,score,home_logo=None,away_logo=None,player_photo=None):
     im,d=_base(1020,"THE MOMENT  /  GOAL")
     _txt(d,(72,150),minute,34,GOLD,True)
