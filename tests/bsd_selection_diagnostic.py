@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from match_selection import load_selection
+from match_selection import load_selection, resolve_stage_index
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 TOKEN = os.getenv("BZZOIRO_API_KEY", "").strip()
@@ -155,6 +155,8 @@ def fetch_current_season(league_id):
                 "id": season.get("id"),
                 "name": season.get("name"),
                 "year": season.get("year"),
+                "start_date": season.get("start_date"),
+                "end_date": season.get("end_date"),
                 "is_current": season.get("is_current"),
                 "stages": season.get("stages") or [],
             }
@@ -471,11 +473,44 @@ def main():
             "status": status, "candidates": records,
         }
         if status == "MATCHED" and records and records[0].get("season", {}).get("id"):
-            events = fetch_season_events(records[0]["bsd_id"], records[0]["season"]["id"])
+            chosen_season = records[0]["season"]
+            events = fetch_season_events(records[0]["bsd_id"], chosen_season["id"])
             competition_results[source_id]["event_sample"] = [
                 event_sample(x) for x in events[:20]
             ]
             competition_results[source_id]["event_count"] = len(events)
+            end_date = chosen_season.get("end_date") or max(
+                [x.get("end_date", "") for x in chosen_season.get("stages", [])] or [""]
+            )
+            start_date = chosen_season.get("start_date") or min(
+                [x.get("start_date", "") for x in chosen_season.get("stages", []) if x.get("start_date")] or [""]
+            )
+            if end_date and end_date < date.today().isoformat():
+                lifecycle = "ENDED"
+            elif start_date and start_date > date.today().isoformat():
+                lifecycle = "UPCOMING"
+            else:
+                lifecycle = "ACTIVE_OR_CURRENT"
+            competition_results[source_id]["season_lifecycle"] = lifecycle
+            competition_results[source_id]["season_dates"] = {
+                "start_date": start_date, "end_date": end_date,
+            }
+            if source.get("mode") == "from":
+                threshold_index = resolve_stage_index(source.get("stage"), chosen_season.get("stages", []))
+                competition_results[source_id]["stage_threshold"] = {
+                    "source_intent": source.get("stage"),
+                    "status": "RESOLVED" if threshold_index is not None else "NOT_IN_CURRENT_SEASON_STAGES",
+                    "bsd_stage_index": threshold_index,
+                    "bsd_stage_order": [x.get("stage") for x in chosen_season.get("stages", [])],
+                }
+            elif source.get("mode") == "final_only":
+                threshold_index = resolve_stage_index("final", chosen_season.get("stages", []))
+                competition_results[source_id]["stage_threshold"] = {
+                    "source_intent": "final",
+                    "status": "RESOLVED" if threshold_index is not None else "NOT_IN_CURRENT_SEASON_STAGES",
+                    "bsd_stage_index": threshold_index,
+                    "bsd_stage_order": [x.get("stage") for x in chosen_season.get("stages", [])],
+                }
         if status == "MATCHED":
             chosen = records[0]
             mapping["competitions"][source_id] = {
