@@ -1,0 +1,53 @@
+name: BSD Esteghlal data audit
+
+on:
+  push:
+    branches:
+      - design/modern-mixed-messages
+    paths:
+      - tests/diagnose_esteghlal_bsd.py
+      - .github/workflows/diagnose-esteghlal-bsd.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bsd-esteghlal-data-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BZZOIRO_API_KEY: \${{ secrets.BZZOIRO_API_KEY }}
+      REPORT_PATH: reports/esteghlal-bsd-audit.json
+      MAX_MATCH_DETAILS: "25"
+      MAX_PLAYER_DETAILS: "80"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: design/modern-mixed-messages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate diagnostic script
+        run: python -m py_compile tests/diagnose_esteghlal_bsd.py
+      - name: Check API secret exists
+        shell: bash
+        run: |
+          if [[ -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::BZZOIRO_API_KEY secret is missing"
+            exit 1
+          fi
+      - name: Query BSD team, matches, players and statistics
+        run: python tests/diagnose_esteghlal_bsd.py
+      - name: Upload complete raw data report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esteghlal-bsd-data-audit
+          path: reports/esteghlal-bsd-audit.json
+          if-no-files-found: warn
+          retention-days: 30
