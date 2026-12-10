@@ -337,12 +337,12 @@ def player_stats_text(
             continue
 
         parts = [f"{k}: {v}" for k, v in (
-            ("دقیقه", minutes), ("گل", first(stats, "goals")),
-            ("پاس گل", first(stats, "goal_assist", "assists")),
-            ("شوت", first(stats, "total_shots", "shots")),
-            ("پاس", first(stats, "total_pass", "total_passes", "passes")),
-            ("تکل", first(stats, "total_tackle", "tackles")),
-            ("امتیاز", first(row, "rating", default=first(stats, "rating"))),
+            ("Minutes", minutes), ("Goals", first(stats, "goals")),
+            ("Assists", first(stats, "goal_assist", "assists")),
+            ("Shots", first(stats, "total_shots", "shots")),
+            ("Passes", first(stats, "total_pass", "total_passes", "passes")),
+            ("Tackles", first(stats, "total_tackle", "tackles")),
+            ("Rating", first(row, "rating", default=first(stats, "rating"))),
         ) if v is not None]
         grouped[target].append(f"• {name} — " + "، ".join(parts))
 
