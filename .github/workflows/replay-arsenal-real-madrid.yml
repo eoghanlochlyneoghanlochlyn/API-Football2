@@ -1,4 +1,5 @@
 name: Replay Arsenal vs Real Madrid match to Telegram
+# Runs once per code change to the replay test.
 
 on:
   push:
