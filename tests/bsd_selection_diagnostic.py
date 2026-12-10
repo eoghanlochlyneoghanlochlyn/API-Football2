@@ -81,7 +81,7 @@ def rows(payload):
     if isinstance(payload, list):
         return payload
     if isinstance(payload, dict):
-        for key in ("results", "leagues", "teams", "items", "data"):
+        for key in ("results", "leagues", "teams", "fixtures", "matches", "items", "data"):
             if isinstance(payload.get(key), list):
                 return payload[key]
     return []
