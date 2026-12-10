@@ -119,8 +119,19 @@ def fmt_minute(row: dict[str, Any]) -> str:
 
 def person_name(value: Any) -> str:
     if isinstance(value, dict):
-        return str(first(value, "name", "player_name", default=""))
-    return str(value or "")
+        for key in ("name", "player_name", "full_name", "display_name", "common_name", "short_name"):
+            candidate = value.get(key)
+            if candidate not in (None, ""):
+                return str(candidate)
+        for key in ("player", "athlete", "person", "participant"):
+            nested = value.get(key)
+            if isinstance(nested, dict):
+                found = person_name(nested)
+                if found:
+                    return found
+    if isinstance(value, str):
+        return value
+    return ""
 
 
 def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
@@ -129,39 +140,43 @@ def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
     status = root.get("lineup_status")
     if status:
         lines.append(f"وضعیت ترکیب: {status}")
+
+    # BSD v2 stores both team sheets under the top-level "lineups" object.
+    sheets = root.get("lineups")
+    if not isinstance(sheets, dict):
+        sheets = root
+
     for side, label in (("home", home_name), ("away", away_name)):
-        team = root.get(side)
+        team = sheets.get(side)
         if not isinstance(team, dict):
             team = root.get(f"{side}_lineup")
         if not isinstance(team, dict):
             team = {}
         formation = first(team, "formation", "tactical_formation", default="")
-        players = first(team, "starting_xi", "starting", "players", "lineup", default=[])
+        players = first(team, "starting_xi", "starting", "lineup", "xi", "players", default=[])
         if isinstance(players, dict):
-            players = players.get("players", players.get("starting_xi", []))
+            players = first(players, "starting_xi", "starting", "players", "lineup", default=[])
         if not isinstance(players, list):
             players = []
         starters = [person_name(p) for p in players if isinstance(p, (dict, str))]
         starters = [p for p in starters if p]
-        bench = first(team, "bench", "substitutes", default=[])
+        bench = first(team, "bench", "substitutes", "substitute_players", default=[])
         if isinstance(bench, dict):
-            bench = bench.get("players", [])
+            bench = first(bench, "players", "substitutes", default=[])
         bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
-        lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
+        lines.append(f"\\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
         lines.append(", ".join(starters) if starters else "ترکیب اصلی در پاسخ API موجود نبود.")
         if bench_names:
-            lines.append("ذخیره‌ها: " + ", ".join(x for x in bench_names if x))
-    return "\n".join(lines)
+            lines.append("ذخیره‌ها: " + ", ".join(bench_names))
+    return "\\n".join(lines)
 
 
-def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[str, list[dict[str, Any]]]:
+def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
     rows = collection(payload, ("incidents", "events", "results", "data"))
     goal_types = {"goal", "penalty_goal", "own_goal"}
     goals = [r for r in rows if str(first(r, "type", "incident_type", default="")).lower() in goal_types]
     goals.sort(key=lambda r: (float(r.get("period_second") or 0), float(r.get("minute") or r.get("min") or 0)))
-    if not goals:
-        return "رویداد گلزنی در خروجی API ثبت نشده است.", []
-    output = []
+    output: list[str] = []
     for goal in goals:
         side = str(first(goal, "team", "side", default="")).lower()
         is_home = goal.get("is_home")
@@ -170,12 +185,82 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[str, list[
         assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
         line = f"⚽ {fmt_minute(goal)} <b>{player or 'گلزن نامشخص'}</b> — {team}"
         if assist:
-            line += f"\nپاس گل: {assist}"
+            line += f"\\nپاس گل: {assist}"
         score = goal.get("score")
         if isinstance(score, dict) and score.get("home") is not None and score.get("away") is not None:
-            line += f"\nنتیجه: {score['home']} - {score['away']}"
+            line += f"\\nنتیجه: {score['home']} - {score['away']}"
         output.append(line)
-    return "\n\n".join(output), goals
+    return output, goals
+
+
+def player_stats_text(
+    payload: Any, home_name: str, away_name: str,
+    home_id: Any = None, away_id: Any = None,
+) -> tuple[list[str], dict[str, int]]:
+    rows = collection(payload, ("players", "player_stats", "stats", "results", "data"))
+    grouped: dict[str, list[str]] = {home_name: [], away_name: []}
+    diagnostics = {"rows_received": len(rows), "home_players": 0, "away_players": 0, "unassigned_players": 0}
+
+    def nested_id(value: Any) -> Any:
+        if isinstance(value, dict):
+            return first(value, "id", "team_id")
+        return value
+
+    for row in rows:
+        stats = first(row, "stats", "statistics", "values", default={})
+        if not isinstance(stats, dict):
+            stats = {}
+        minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes", default=0))
+        try:
+            if int(minutes or 0) <= 0:
+                continue
+        except (TypeError, ValueError):
+            pass
+
+        team_obj = first(row, "team", "club", "team_data", default={})
+        team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
+        team_id = first(row, "team_id", "club_id", default=nested_id(team_obj))
+        side = str(first(row, "side", "team_side", default="")).lower()
+        if isinstance(team_obj, str) and team_obj.lower() in {"home", "away"}:
+            side = team_obj.lower()
+
+        if home_id is not None and str(team_id) == str(home_id):
+            target = home_name
+        elif away_id is not None and str(team_id) == str(away_id):
+            target = away_name
+        elif norm(team_name) == norm(home_name):
+            target = home_name
+        elif norm(team_name) == norm(away_name):
+            target = away_name
+        elif side == "home" or row.get("is_home") is True:
+            target = home_name
+        elif side == "away" or row.get("is_home") is False:
+            target = away_name
+        else:
+            diagnostics["unassigned_players"] += 1
+            continue
+
+        player_obj = first(row, "player", "athlete", "participant", "person", default={})
+        name = person_name(player_obj) or person_name(first(row, "player_name", "name", "full_name", default=""))
+        if not name:
+            diagnostics["unassigned_players"] += 1
+            continue
+
+        parts = [f"{k}: {v}" for k, v in (
+            ("دقیقه", minutes), ("گل", first(stats, "goals")),
+            ("پاس گل", first(stats, "assists")), ("شوت", first(stats, "total_shots", "shots")),
+            ("پاس", first(stats, "total_passes", "passes")), ("تکل", first(stats, "tackles")),
+            ("امتیاز", first(row, "rating", default=first(stats, "rating"))),
+        ) if v is not None]
+        grouped[target].append(f"• {name} — " + "، ".join(parts))
+
+    diagnostics["home_players"] = len(grouped[home_name])
+    diagnostics["away_players"] = len(grouped[away_name])
+    messages = []
+    for team in (home_name, away_name):
+        body = "\\n".join(grouped[team]) if grouped[team] else "آمار بازیکنان این تیم در پاسخ API موجود نبود."
+        messages.append(f"<b>{team}</b>\\n{body}")
+    return messages, diagnostics
 
 
 def score_text(detail: dict[str, Any], match: dict[str, Any]) -> str:
@@ -287,6 +372,7 @@ def main() -> int:
     print(f"Found match id={mid}: {side_name(match, 'home')} vs {side_name(match, 'away')}")
 
     detail = get_api(f"/events/{mid}/")
+    availability = get_api(f"/events/{mid}/availability/")
     lineups = get_api(f"/events/{mid}/lineups/")
     incidents = get_api(f"/events/{mid}/incidents/")
     stats = get_api(f"/events/{mid}/stats/")
@@ -300,22 +386,39 @@ def main() -> int:
     final_score = score_text(detail, match)
 
     lineup_message = (
-        f"🏟 <b>{home} vs {away}</b>\n"
-        f"🏆 {competition}\n"
-        f"🗓 {kickoff} (زمان ثبت‌شده در API)\n"
-        f"📊 نتیجه نهایی: {final_score}\n\n"
+        f"🏟 <b>{home} vs {away}</b>\\n"
+        f"🏆 {competition}\\n"
+        f"🗓 {kickoff} (زمان ثبت‌شده در API)\\n"
+        f"📊 نتیجه نهایی: {final_score}\\n\\n"
         f"{lineup_text(lineups, home, away)}"
     )
-    goal_message, goals = goals_text(incidents, home, away)
+    goal_messages, goals = goals_text(incidents, home, away)
+    home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
+    away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
+    home_team_id = first(detail, "home_team_id", default=first(home_obj, "id", "team_id"))
+    away_team_id = first(detail, "away_team_id", default=first(away_obj, "id", "team_id"))
+    player_messages, player_diagnostics = player_stats_text(player_stats, home, away, home_team_id, away_team_id)
+
+    print(f"Availability: {json.dumps(availability, ensure_ascii=False, sort_keys=True)[:1200]}")
+    print(f"Lineup status: {lineups.get('lineup_status') if isinstance(lineups, dict) else 'unknown'}")
+    print(f"Goal events extracted: {len(goals)}")
+    print(f"Player stats diagnostics: {json.dumps(player_diagnostics, ensure_ascii=False, sort_keys=True)}")
 
     messages = [
         ("Match header + lineups", lineup_message),
-        ("Kick-off announcement", f"🟢 <b>سوت آغاز بازی!</b>\n{home} - {away}\nاین پیام بازسازی ترتیب رویدادهای مسابقهٔ ۹ دسامبر ۲۰۲۶ است."),
-        ("Goal timeline", f"⚽ <b>گلزنان مسابقه</b>\n\n{goal_message}"),
-        ("Full-time result", f"🏁 <b>پایان بازی</b>\n{home} <b>{final_score}</b> {away}\nنتیجه نهایی ثبت‌شده در API."),
-        ("Team statistics", team_stats_text(stats, home, away)),
+        ("Kick-off announcement", f"🟢 <b>سوت آغاز بازی!</b>\\n{home} - {away}\\nاین پیام بازسازی ترتیب رویدادهای مسابقهٔ ۹ دسامبر ۲۰۲۶ است."),
     ]
-    messages.extend((f"Player statistics ({i+1})", part) for i, part in enumerate(player_stats_text(player_stats, home, away)))
+    if goal_messages:
+        messages.extend((f"Goal event {i+1}", f"⚽ <b>رویداد گل</b>\\n{goal}") for i, goal in enumerate(goal_messages))
+    else:
+        messages.append(("Goal events", "رویداد گلزنی در خروجی API ثبت نشده است."))
+    messages.extend([
+        ("Full-time result", f"🏁 <b>پایان بازی</b>\\n{home} <b>{final_score}</b> {away}\\nنتیجه نهایی ثبت‌شده در API."),
+        ("Team statistics", team_stats_text(stats, home, away)),
+    ])
+    messages.extend((f"Player statistics ({i+1})", part) for i, part in enumerate(player_messages))
+
+
 
     sent = []
     for label, message in messages:
