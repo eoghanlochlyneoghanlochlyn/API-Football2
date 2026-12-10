@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Minimal Hooshball Telegram image cards (Pillow + RAQM when available)."""
+"""Modern Persian RTL image cards for Hooshball Telegram."""
 from __future__ import annotations
 
 import io
 import re
 import textwrap
 from pathlib import Path
+
+import arabic_reshaper
+from bidi.algorithm import get_display
 from PIL import Image, ImageDraw, ImageFont
 
 W = 1080
@@ -14,20 +17,38 @@ PANEL = "#19282A"
 GREEN = "#25A879"
 WHITE = "#F4F7F5"
 MUTED = "#A9B9B3"
+GOLD = "#E8BD62"
 RED = "#E14D55"
 
 
+def shape_rtl(value: str) -> str:
+    """Shape Arabic/Persian glyphs and reorder them for Pillow's LTR renderer."""
+    return get_display(arabic_reshaper.reshape(str(value)), base_dir="R")
+
+
 def _font(size: int, bold: bool = False):
-    candidates = [
-        "/usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf" if bold else "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]
-    for path in candidates:
-        if Path(path).exists():
-            return ImageFont.truetype(path, size)
-    for path in Path("/usr/share/fonts").rglob("*Arabic*Bold*.ttf" if bold else "*Arabic*Regular*.ttf"):
-        return ImageFont.truetype(str(path), size)
-    return ImageFont.load_default()
+    names = (
+        ("NotoNaskhArabic-Bold.ttf", "NotoSansArabic-Bold.ttf", "DejaVuSans-Bold.ttf")
+        if bold else
+        ("NotoNaskhArabic-Regular.ttf", "NotoSansArabic-Regular.ttf", "DejaVuSans.ttf")
+    )
+    roots = (
+        Path("/usr/share/fonts/truetype/noto"),
+        Path("/usr/share/fonts/truetype/dejavu"),
+        Path("/usr/local/share/fonts"),
+    )
+    for root in roots:
+        for name in names:
+            path = root / name
+            if path.exists():
+                return ImageFont.truetype(str(path), size)
+    for root in roots:
+        if root.exists():
+            for name in names:
+                matches = list(root.rglob(name))
+                if matches:
+                    return ImageFont.truetype(str(matches[0]), size)
+    raise RuntimeError("No Arabic-capable font found; install fonts-noto-core")
 
 
 def _canvas(height: int):
@@ -39,11 +60,8 @@ def _canvas(height: int):
 
 
 def _text(draw, xy, value, size=34, fill=WHITE, bold=False, anchor="ra"):
-    kwargs = {"font": _font(size, bold), "fill": fill, "anchor": anchor}
-    try:
-        draw.text(xy, str(value), direction="rtl", language="fa", **kwargs)
-    except (TypeError, ValueError):
-        draw.text(xy, str(value), **kwargs)
+    # Do not pass direction='rtl': text is already shaped and visually reordered.
+    draw.text(xy, shape_rtl(str(value)), font=_font(size, bold), fill=fill, anchor=anchor)
 
 
 def _footer(draw, y):
@@ -134,4 +152,47 @@ def stats_card(home: str, away: str, stats_message: str) -> bytes:
         _text(draw, (W - 92, y), line, 27, WHITE if ":" in line else MUTED, ":" in line)
         y += 52
     _footer(draw, height - 120)
+    return _save(image)
+
+
+def _rating_rows(players: list[dict], cutoff: float | None = None):
+    ordered = sorted(players, key=lambda p: (-p["rating"], p["name"]))
+    if cutoff is None and len(ordered) > 3:
+        cutoff = ordered[2]["rating"]
+    if cutoff is not None:
+        ordered = [p for p in ordered if p["rating"] >= cutoff - 1e-6]
+    result = []
+    for player in ordered:
+        rank = 1 + sum(1 for other in ordered if other["rating"] > player["rating"] + 1e-6)
+        result.append({**player, "rank": rank})
+    return result
+
+
+def top_players_card(home: str, away: str, home_players: list[dict], away_players: list[dict]) -> bytes:
+    home_rows = _rating_rows(home_players)
+    away_rows = _rating_rows(away_players)
+    total_rows = len(home_rows) + len(away_rows)
+    height = max(1020, 520 + total_rows * 92 + 190)
+    image, draw = _canvas(height)
+    _text(draw, (W - 88, 120), "برترین بازیکنان مسابقه", 38, GREEN, True)
+    _text(draw, (W - 90, 190), "بر اساس امتیاز ثبت‌شده در آمار مسابقه", 24, MUTED)
+    y = 270
+    for team_name, rows in ((home, home_rows), (away, away_rows)):
+        draw.rounded_rectangle((78, y, W - 78, y + 72), radius=18, fill="#10201D", outline="#35504A", width=1)
+        _text(draw, (W - 105, y + 36), team_name, 30, GREEN, True, "rm")
+        y += 98
+        if not rows:
+            _text(draw, (W - 110, y + 20), "امتیاز بازیکنان در داده‌های دریافتی موجود نبود.", 23, MUTED)
+            y += 76
+            continue
+        for player in rows:
+            rank = player["rank"]
+            medal = "🥇" if rank == 1 else "🥈" if rank == 2 else "🥉" if rank == 3 else f"{rank}."
+            draw.rounded_rectangle((92, y, W - 92, y + 76), radius=16, fill="#203336")
+            _text(draw, (W - 122, y + 38), player["name"], 26, WHITE, True, "rm")
+            _text(draw, (145, y + 38), f'{player["rating"]:.2f}', 30, GOLD, True, "lm")
+            _text(draw, (W - 105, y + 38), medal, 22, GREEN, True, "rm")
+            y += 88
+        y += 20
+    _footer(draw, height - 112)
     return _save(image)
