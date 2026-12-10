@@ -4,9 +4,25 @@ from io import BytesIO
 from PIL import Image
 
 from telegram_design import (
-    _font, _rating_rows, _parse_stats, _portrait, goal_card, match_card, result_card,
+    _font, _rating_rows, _parse_stats, _portrait, _iran_kickoff, _team_sheet_data, BRAND_LOGO_PATH, goal_card, match_card, result_card,
     stats_card, top_players_card,
 )
+
+assert BRAND_LOGO_PATH.is_file(), f"Missing Hooshball logo asset: {BRAND_LOGO_PATH}"
+assert _iran_kickoff("2026-12-09T20:00:00Z").strftime("%H:%M") == "23:30"
+
+sample_lineup = (
+    "Lineup status: confirmed\\n"
+    "Arsenal — 4-3-3\\n"
+    "Raya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli\\n"
+    "SUBSTITUTES: Kepa, Mosquera, Hincapie\\n"
+    "Real Madrid — 4-3-3\\n"
+    "Courtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius"
+)
+parsed_sheets = _team_sheet_data(sample_lineup, "Arsenal", "Real Madrid")
+assert len(parsed_sheets["Arsenal"]["starters"]) == 11
+assert parsed_sheets["Arsenal"]["subs"] == ["Kepa", "Mosquera", "Hincapie"]
+assert len(parsed_sheets["Real Madrid"]["starters"]) == 11
 
 font = _font(32)
 assert "DejaVuSans" in font.path, f"Expected DejaVu Sans font, got {font.path}"
