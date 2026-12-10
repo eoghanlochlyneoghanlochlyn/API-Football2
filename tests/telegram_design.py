@@ -7,9 +7,7 @@ import re
 import textwrap
 from pathlib import Path
 
-import arabic_reshaper
-from bidi.algorithm import get_display
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, features
 
 W = 1080
 BG = "#101A1C"
@@ -21,34 +19,41 @@ GOLD = "#E8BD62"
 RED = "#E14D55"
 
 
-def shape_rtl(value: str) -> str:
-    """Shape Arabic/Persian glyphs and reorder them for Pillow's LTR renderer."""
-    return get_display(arabic_reshaper.reshape(str(value)), base_dir="R")
-
-
 def _font(size: int, bold: bool = False):
+    """Load a Persian-capable font with Pillow's native OpenType shaping engine."""
+    if not features.check_feature("raqm"):
+        raise RuntimeError(
+            "Pillow was built without libraqm; Persian text cannot be shaped safely. "
+            "Install a Pillow build with RAQM support."
+        )
+
     names = (
-        ("NotoNaskhArabic-Bold.ttf", "NotoSansArabic-Bold.ttf", "DejaVuSans-Bold.ttf")
+        ("NotoNaskhArabic-Bold.ttf", "NotoSansArabic-Bold.ttf")
         if bold else
-        ("NotoNaskhArabic-Regular.ttf", "NotoSansArabic-Regular.ttf", "DejaVuSans.ttf")
+        ("NotoNaskhArabic-Regular.ttf", "NotoSansArabic-Regular.ttf")
     )
     roots = (
         Path("/usr/share/fonts/truetype/noto"),
-        Path("/usr/share/fonts/truetype/dejavu"),
         Path("/usr/local/share/fonts"),
     )
     for root in roots:
         for name in names:
             path = root / name
-            if path.exists():
-                return ImageFont.truetype(str(path), size)
+            if path.is_file():
+                return ImageFont.truetype(
+                    str(path), size, layout_engine=ImageFont.Layout.RAQM
+                )
     for root in roots:
         if root.exists():
             for name in names:
                 matches = list(root.rglob(name))
                 if matches:
-                    return ImageFont.truetype(str(matches[0]), size)
-    raise RuntimeError("No Arabic-capable font found; install fonts-noto-core")
+                    return ImageFont.truetype(
+                        str(matches[0]), size, layout_engine=ImageFont.Layout.RAQM
+                    )
+    raise RuntimeError(
+        "No Noto Arabic font found. Install fonts-noto-core before rendering."
+    )
 
 
 def _canvas(height: int):
@@ -60,8 +65,18 @@ def _canvas(height: int):
 
 
 def _text(draw, xy, value, size=34, fill=WHITE, bold=False, anchor="ra"):
-    # Do not pass direction='rtl': text is already shaped and visually reordered.
-    draw.text(xy, shape_rtl(str(value)), font=_font(size, bold), fill=fill, anchor=anchor)
+    # Pass logical Unicode text to libraqm. It performs shaping, ligatures and
+    # bidirectional ordering using the font's OpenType tables; pre-shaping with
+    # Arabic Presentation Forms can produce missing-glyph squares in Noto fonts.
+    draw.text(
+        xy,
+        str(value),
+        font=_font(size, bold),
+        fill=fill,
+        anchor=anchor,
+        direction="rtl",
+        language="fa",
+    )
 
 
 def _footer(draw, y):
