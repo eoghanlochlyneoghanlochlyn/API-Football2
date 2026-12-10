@@ -117,7 +117,16 @@ def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def get_api(path: str, params: dict[str, Any] | None = None) -> Any:
     query = urlencode(params or {})
     url = f"{BASE}{path}" + (f"?{query}" if query else "")
-    return request_json(url, token=API_KEY)
+    for attempt in range(3):
+        try:
+            return request_json(url, token=API_KEY)
+        except RuntimeError as exc:
+            transient = any(code in str(exc) for code in ("HTTP 502", "HTTP 503", "HTTP 504"))
+            if not transient or attempt == 2:
+                raise
+            delay = 1.5 * (attempt + 1)
+            print(f"Transient BSD API error on {path}: {exc}; retrying in {delay:.1f}s")
+            time.sleep(delay)
 
 
 def first(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
@@ -406,6 +415,14 @@ def main() -> int:
     player_messages, player_diagnostics = player_stats_text(
         player_stats, home, away, home_team_id, away_team_id, player_names
     )
+
+    available = availability.get("available", {}) if isinstance(availability, dict) else {}
+    if isinstance(available, dict) and available.get("lineups") and lineups.get("lineup_status") == "confirmed":
+        if not (home_sheet.get("players") or home_sheet.get("starting_xi")) or not (away_sheet.get("players") or away_sheet.get("starting_xi")):
+            raise RuntimeError("API confirms lineups are available, but one team's starting XI could not be parsed")
+    if isinstance(available, dict) and available.get("player_stats"):
+        if not player_diagnostics["home_players"] or not player_diagnostics["away_players"]:
+            raise RuntimeError("API confirms player statistics are available, but both teams could not be mapped to named players")
 
     print(f"Availability: {json.dumps(availability, ensure_ascii=False, sort_keys=True)[:1200]}")
     print(f"Lineup status: {lineups.get('lineup_status') if isinstance(lineups, dict) else 'unknown'}")
