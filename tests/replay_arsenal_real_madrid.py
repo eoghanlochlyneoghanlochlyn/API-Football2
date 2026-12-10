@@ -276,16 +276,14 @@ def _timeline_second(row: dict[str, Any]) -> float:
         return 0.0
 
 
-def _is_home_side(decision: dict[str, Any], goal: dict[str, Any]) -> bool:
+def _event_side(decision: dict[str, Any], goal: dict[str, Any]) -> str | None:
     for row in (decision, goal):
         if isinstance(row.get("is_home"), bool):
-            return row["is_home"]
+            return "home" if row["is_home"] else "away"
         side = str(first(row, "team", "side", default="")).lower()
-        if side == "home":
-            return True
-        if side == "away":
-            return False
-    return True
+        if side in {"home", "away"}:
+            return side
+    return None
 
 
 def red_cards_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
@@ -733,8 +731,8 @@ def main() -> int:
     for row, message in zip(red_cards, red_card_messages):
         timeline.append((_timeline_second(row), "red-card", message, f"🟥 کارت قرمز در بازی {home_fa} vs {away_fa}"))
     for goal_row, decision in disallowed_goals:
-        side = "home" if _is_home_side(decision, goal_row) else "away"
-        cancelled_team = home_fa if side == "home" else away_fa
+        side = _event_side(decision, goal_row)
+        cancelled_team = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
         player = person_name(first(decision, "player", "player_name", default=first(goal_row, "player", "scorer", "player_name", default="")))
         minute_row = decision if first(decision, "minute", "min") is not None else goal_row
         correction = (
