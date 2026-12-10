@@ -44,13 +44,24 @@ def _logo(im,raw,box):
     except Exception: pass
 
 def _portrait(im,raw,box):
+    """Place the complete standard portrait without cropping or stretching it."""
     if not raw:return
     try:
+        x0,y0,x1,y1=box
+        width,height=x1-x0,y1-y0
+        # A quiet panel fills unused space; the original photo (including its
+        # photographic background) is contained intact inside the frame.
+        ImageDraw.Draw(im).rounded_rectangle(box,radius=20,fill=PANEL)
         p=Image.open(io.BytesIO(raw)).convert("RGBA")
-        p=ImageOps.fit(p,(box[2]-box[0],box[3]-box[1]),method=Image.Resampling.LANCZOS)
-        mask=Image.new("L",p.size,0); ImageDraw.Draw(mask).rounded_rectangle((0,0,*p.size),radius=20,fill=255)
-        im.paste(p,(box[0],box[1]),mask)
-    except Exception: pass
+        p=ImageOps.contain(p,(width,height),method=Image.Resampling.LANCZOS)
+        x=x0+(width-p.width)//2
+        y=y0+(height-p.height)//2
+        mask=Image.new("L",p.size,0)
+        ImageDraw.Draw(mask).rounded_rectangle((0,0,p.width,p.height),radius=12,fill=255)
+        im.paste(p,(x,y),mask)
+    except Exception:
+        # A missing or malformed optional portrait must never break the card.
+        pass
 
 def _save(im):
     out=io.BytesIO(); im.save(out,"PNG",optimize=True); return out.getvalue()
