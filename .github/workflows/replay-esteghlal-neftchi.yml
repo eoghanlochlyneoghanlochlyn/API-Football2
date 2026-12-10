@@ -1,0 +1,65 @@
+name: Replay Esteghlal vs Neftchi match to Telegram
+
+on:
+  push:
+    branches:
+      - design/modern-mixed-messages
+    paths:
+      - tests/replay_esteghlal_neftchi.py
+      - .github/workflows/replay-esteghlal-neftchi.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esteghlal-neftchi-telegram-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: design/modern-mixed-messages
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Validate image templates and replay script
+        run: |
+          python -m compileall -q tests
+          python tests/test_telegram_design.py
+      - name: Validate required secrets without revealing values
+        shell: bash
+        run: |
+          missing=0
+          for name in BZZOIRO_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required Actions secret is missing: $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
+      - name: Replay real match events in chronological order
+        run: python tests/replay_esteghlal_neftchi.py
+      - name: Upload replay report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esteghlal-neftchi-telegram-replay
+          path: reports/esteghlal-neftchi-telegram-test.json
+          if-no-files-found: warn
+          retention-days: 14
