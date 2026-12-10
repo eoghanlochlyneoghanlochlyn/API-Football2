@@ -5,6 +5,7 @@
 # Country-wide lookup excludes national sides; season lifecycle and stage threshold are reported.
 # Selector syntax fix included in this run.
 # Tests cover Copa América's BSD quarterfinal knockout threshold.
+# Tests now include BSD's unhyphenated quarterfinals/semifinals stage slugs.
 from __future__ import annotations
 
 import json
