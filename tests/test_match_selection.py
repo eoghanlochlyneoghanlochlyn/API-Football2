@@ -35,6 +35,7 @@ def sample_data():
             "77": {"bsd_id": 702, "status": "MATCHED"},
             "10607": {"bsd_id": 703, "status": "MATCHED"},
             "10199": {"bsd_id": 704, "status": "MATCHED"},
+            "9806": {"bsd_id": 705, "status": "MATCHED"},
         },
     }
     stages = [
@@ -44,6 +45,9 @@ def sample_data():
         {"stage": "semifinals", "stage_name": "Semi-finals"},
         {"stage": "final", "stage_name": "Final"},
     ]
+    mapping["competition_team_filters"] = {
+        "9806": {"status": "MATCHED", "team_ids": [31, 32], "groups": [{"group": "League A Group 1"}]}
+    }
     return config, catalog, mapping, stages
 
 
@@ -103,6 +107,15 @@ def test_all_mode_selects_every_fixture_in_verified_competition():
     event = fixture("Other FC", "Another FC", 702, "group-stage")
     assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:77:all"
 
+
+
+
+def test_nations_league_a_filter_excludes_other_divisions():
+    config, catalog, mapping, stages = sample_data()
+    allowed = fixture("France", "Germany", 705, "group-stage", home_id=31, away_id=32)
+    assert fixture_selection_reason(allowed, config, catalog, mapping, stages) == "competition:9806:all"
+    other_division = fixture("France", "Romania", 705, "group-stage", home_id=31, away_id=33)
+    assert fixture_selection_reason(other_division, config, catalog, mapping, stages) is None
 
 def test_unmapped_competitions_are_reported_until_verified():
     config, catalog, mapping, _ = sample_data()
