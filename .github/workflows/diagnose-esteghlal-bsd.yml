@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      BZZOIRO_API_KEY: \${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       REPORT_PATH: reports/esteghlal-bsd-audit.json
       MAX_MATCH_DETAILS: "25"
       MAX_PLAYER_DETAILS: "80"
