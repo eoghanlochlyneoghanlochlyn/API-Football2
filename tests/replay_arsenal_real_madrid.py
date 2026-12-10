@@ -183,6 +183,49 @@ def get_api(path: str, params: dict[str, Any] | None = None) -> Any:
             time.sleep(delay)
 
 
+def fetch_all_pages(path: str, params: dict[str, Any], keys: tuple[str, ...], page_size: int = 200) -> list[dict[str, Any]]:
+    """Read every page; the API's default first page can omit older/specific fixtures."""
+    output: list[dict[str, Any]] = []
+    offset = 0
+    while True:
+        page_params = {**params, "limit": page_size, "offset": offset}
+        payload = get_api(path, page_params)
+        page = collection(payload, keys)
+        output.extend(page)
+        count = payload.get("count") if isinstance(payload, dict) else None
+        print(f"BSD pagination {path}: offset={offset}, received={len(page)}, total={count if count is not None else 'unknown'}")
+        if len(page) < page_size:
+            break
+        offset += len(page)
+        if count is not None:
+            try:
+                if offset >= int(count):
+                    break
+            except (TypeError, ValueError):
+                pass
+        # A hard safety bound prevents a malformed count from causing an endless loop.
+        if offset >= 10000:
+            print(f"Stopped pagination safety limit for {path}")
+            break
+    return output
+
+
+def find_match_in_team_fixtures(team_id: int) -> dict[str, Any] | None:
+    params = {
+        "date_from": MATCH_DATE_FROM,
+        "date_to": MATCH_DATE_TO,
+        "limit": 200,
+        "offset": 0,
+    }
+    payload = get_api(f"/teams/{team_id}/fixtures/", params)
+    fixtures = collection(payload, ("fixtures", "matches", "events", "results", "data"))
+    print(f"BSD team fixtures for team_id={team_id}: received={len(fixtures)}")
+    try:
+        return pick_match(fixtures)
+    except RuntimeError:
+        return None
+
+
 def first(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
     for key in keys:
         if mapping.get(key) is not None:
@@ -614,9 +657,25 @@ def main() -> int:
         raise RuntimeError("Missing GitHub Actions secret(s): " + ", ".join(missing))
 
     print(f"Looking up {HOME_QUERY} vs {AWAY_QUERY} between {MATCH_DATE_FROM} and {MATCH_DATE_TO} (UTC)")
-    payload = get_api("/events/", {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO, "status": "finished", "limit": 200, "offset": 0})
-    rows = collection(payload, ("results", "events", "data"))
-    match = pick_match(rows)
+    rows = fetch_all_pages(
+        "/events/",
+        {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO, "status": "finished"},
+        ("results", "events", "data"),
+    )
+    print(f"BSD finished events collected across pages: {len(rows)}")
+    try:
+        match = pick_match(rows)
+    except RuntimeError:
+        # The events listing can be large and some team fixtures may be easier to resolve directly.
+        # 2321 is the previously discovered BSD ID for Esteghlal FC; the fixture still must match
+        # both team names before any match data is used.
+        match = find_match_in_team_fixtures(2321)
+        if match is None:
+            raise RuntimeError(
+                f"No {HOME_QUERY} vs {AWAY_QUERY} fixture found in paginated events "
+                f"({len(rows)} rows) or Esteghlal team fixtures for {MATCH_DATE_FROM}–{MATCH_DATE_TO}. "
+                "No Telegram posts were sent."
+            )
     mid = event_id(match)
     if mid is None:
         raise RuntimeError("Matched fixture has no numeric event id")
