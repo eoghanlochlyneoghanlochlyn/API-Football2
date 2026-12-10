@@ -27,20 +27,15 @@ HEADERS = {
 }
 
 BSD_COMPETITION_ALIASES = {
-    "European Championship": ["UEFA European Championship", "UEFA Euro"],
-    "Champions League": ["UEFA Champions League"],
-    "Europa League": ["UEFA Europa League"],
-    "Conference League": ["UEFA Conference League", "UEFA Europa Conference League"],
     "World Cup": ["FIFA World Cup", "World Cup 2026"],
     "European Championship": ["UEFA European Championship", "UEFA Euro", "UEFA Euro 2024"],
     "UEFA Nations League A": ["UEFA Nations League"],
     "Copa América": ["Copa America", "CONMEBOL Copa America", "Copa America 2024"],
     "AFC Asian Cup": ["AFC Asian Cup 2023"],
     "Africa Cup of Nations": ["Africa Cup of Nations 2023"],
-    "EFL Cup": ["Carabao Cup"],
+    "EFL Cup": ["Carabao Cup", "League Cup", "English League Cup"],
     "AFC Champions League Elite": ["AFC Champions League"],
     "AFC Champions League Two": ["AFC Cup"],
-    "EFL Cup": ["League Cup", "English League Cup"],
     "Community Shield": ["FA Community Shield"],
     "Supercopa de España": ["Spanish Super Cup"],
     "Supercoppa Italiana": ["Italian Super Cup"],
@@ -52,6 +47,8 @@ BSD_COMPETITION_ALIASES = {
 BSD_TEAM_ALIASES = {
     "Liverpool": ["Liverpool FC"],
     "Barcelona": ["FC Barcelona", "Barcelona FC"],
+    "Milan": ["AC Milan"],
+    "Bayern München": ["FC Bayern München", "Bayern Munich"],
 }
 
 SPECIAL_COMPETITIONS = {
@@ -175,6 +172,44 @@ def event_team(event, side):
         "id": event.get(f"{side}_team_id"),
         "name": str(raw or event.get(f"{side}_team_name") or ""),
     }
+
+
+def fetch_league_standings(league_id, season_id):
+    try:
+        return get(f"/leagues/{league_id}/standings/", {"season_id": season_id})
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
+def extract_grouped_team_ids(payload):
+    """Return group labels and team IDs without assuming group ordering."""
+    if not isinstance(payload, dict):
+        return []
+    groups = payload.get("groups")
+    if isinstance(groups, dict):
+        groups = [{"name": key, "standings": value} for key, value in groups.items()]
+    if not isinstance(groups, list):
+        return []
+    output = []
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        label = (group.get("group_name") or group.get("name") or group.get("group")
+                 or group.get("title") or "")
+        table = (group.get("standings") or group.get("rows")
+                 or group.get("teams") or group.get("table") or [])
+        if isinstance(table, dict):
+            table = table.get("standings") or table.get("rows") or []
+        team_ids = []
+        for row in table if isinstance(table, list) else []:
+            if isinstance(row, dict):
+                team_id = row.get("team_id") or row.get("id")
+                if team_id is None and isinstance(row.get("team"), dict):
+                    team_id = row["team"].get("id") or row["team"].get("team_id")
+                if team_id is not None:
+                    team_ids.append(int(team_id) if str(team_id).isdigit() else team_id)
+        output.append({"group": str(label), "team_ids": team_ids})
+    return output
 
 
 def fetch_season_events(league_id, season_id, max_pages=2):
@@ -370,7 +405,7 @@ def main():
     print(f"BSD leagues fetched: {len(leagues)}")
 
     competition_results = {}
-    mapping = {"competitions": {}, "teams": {}, "extra_teams": {}}
+    mapping = {"competitions": {}, "teams": {}, "extra_teams": {}, "competition_team_filters": {}}
     for source in catalog.get("competitions", []):
         source_id = str(source.get("id"))
         name = source.get("source_name")
@@ -442,6 +477,23 @@ def main():
                 "season_id": chosen["season"].get("id"),
                 "stages": chosen["season"].get("stages", []),
             }
+            if source_id == "9806" and chosen["season"].get("id"):
+                standings = fetch_league_standings(chosen["bsd_id"], chosen["season"]["id"])
+                groups = extract_grouped_team_ids(standings)
+                league_a = [
+                    group for group in groups
+                    if re.search(r"\\bleague\\s*a\\b", norm(group["group"]))
+                    or re.search(r"\\bgroup\\s*a[1-4]\\b", norm(group["group"]))
+                    or re.fullmatch(r"a[1-4]", norm(group["group"]))
+                ]
+                team_ids = sorted({team_id for group in league_a for team_id in group["team_ids"]})
+                filter_status = "MATCHED" if team_ids else "UNRESOLVED"
+                mapping["competition_team_filters"][source_id] = {
+                    "status": filter_status, "team_ids": team_ids,
+                    "groups": league_a,
+                }
+                competition_results[source_id]["standings_group_summary"] = groups
+                competition_results[source_id]["league_a_filter"] = mapping["competition_team_filters"][source_id]
         else:
             mapping["competitions"][source_id] = {"status": status}
 
@@ -508,6 +560,7 @@ def main():
         "team_mappings": team_results,
         "domestic_team_evidence": domestic_team_evidence,
         "extra_team_mappings": extra_team_results,
+        "competition_team_filters": mapping.get("competition_team_filters", {}),
         "world_cup_qualifier_candidates": qualifier_candidates,
         "runtime_mapping_candidate": mapping,
         "selection_policy": {
