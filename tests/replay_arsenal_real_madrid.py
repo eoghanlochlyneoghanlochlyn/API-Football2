@@ -260,6 +260,22 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str],
     return output, goals
 
 
+def _timeline_second(row: dict[str, Any]) -> float:
+    """Normalize BSD period_second / minute fields to match elapsed seconds."""
+    raw = row.get("period_second")
+    if raw is not None:
+        try:
+            return float(raw)
+        except (TypeError, ValueError):
+            pass
+    minute = first(row, "minute", "min", default=0)
+    added = first(row, "added_time", "addedTime", default=0)
+    try:
+        return (float(minute or 0) + float(added or 0)) * 60
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def _is_home_side(decision: dict[str, Any], goal: dict[str, Any]) -> bool:
     for row in (decision, goal):
         if isinstance(row.get("is_home"), bool):
@@ -713,9 +729,9 @@ def main() -> int:
         portrait = get_image("player", goal_player_id) or player_photos.get(player)
         card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score, home_logo, away_logo, portrait)
         goal_caption = f"⚽️گل برای {scoring_team}\n👤 {player or 'گلزن نامشخص'}\n⏱ دقیقه {fmt_minute_caption(row)}\n📊 {home_fa} {score} {away_fa}"
-        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, goal_caption))
+        timeline.append((_timeline_second(row), "goal", card, goal_caption))
     for row, message in zip(red_cards, red_card_messages):
-        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, f"🟥 کارت قرمز در بازی {home_fa} vs {away_fa}"))
+        timeline.append((_timeline_second(row), "red-card", message, f"🟥 کارت قرمز در بازی {home_fa} vs {away_fa}"))
     for goal_row, decision in disallowed_goals:
         side = "home" if _is_home_side(decision, goal_row) else "away"
         cancelled_team = home_fa if side == "home" else away_fa
@@ -728,7 +744,7 @@ def main() -> int:
             f"📺 تصمیم نهایی VAR: گل پذیرفته نشد."
         )
         timeline.append((
-            float(decision.get("period_second") or decision.get("minute") or decision.get("min") or 0),
+            _timeline_second(decision),
             "goal-disallowed", correction, f"❌ گل {cancelled_team} مردود شد | {home_fa} vs {away_fa}"
         ))
     # At identical timestamps, publish the goal before its VAR correction.
@@ -736,7 +752,7 @@ def main() -> int:
     for index, (_, kind, content, caption) in enumerate(timeline, 1):
         label = "Goal event" if kind == "goal" else "Red card" if kind == "red-card" else "VAR disallowed-goal correction"
         messages.append((f"{label} {index}", "photo" if kind == "goal" else "text", content, caption))
-    if not goals and not red_cards:
+    if not goals and not red_cards and not disallowed_goals:
         messages.append(("Match incidents", "text", f"ℹ️ رویداد مهمی در بازی {home_fa} vs {away_fa} ثبت نشده است.", ""))
     messages.extend([
         ("نتیجهٔ نهایی مسابقه", "photo", result_card(home, away, competition, final_score, home_logo, away_logo, league_logo), f"🏁 نتیجهٔ نهایی بازی\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {competition_fa}" + (f"\n🌍 {country_fa}" if country_fa else "")),
