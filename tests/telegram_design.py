@@ -73,7 +73,7 @@ def _save(image):
 
 def match_card(home: str, away: str, competition: str, kickoff: str, score: str, lineup: str) -> bytes:
     lines = _wrapped_lines(lineup, 43)
-    height = max(1480, 850 + len(lines) * 47)
+    height = max(1480, 1050 + len(lines) * 46)
     image, draw = _canvas(height)
     _text(draw, (W - 88, 112), "گزارش مسابقه", 34, GREEN, True)
     _text(draw, (W - 88, 190), competition, 29, MUTED)
