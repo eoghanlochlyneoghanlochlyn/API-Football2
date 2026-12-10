@@ -184,6 +184,60 @@ def fetch_current_season(league_id):
 
 
 
+def fetch_league_seasons(league_id):
+    """Return all seasons, newest first, preserving each season's own stage order."""
+    try:
+        payload = get(f"/leagues/{league_id}/seasons/")
+        values = rows(payload)
+        seasons = []
+        for raw in values:
+            season = unwrap_season(raw)
+            if season.get("id"):
+                seasons.append({
+                    "id": season.get("id"), "name": season.get("name"),
+                    "year": season.get("year"), "start_date": season.get("start_date"),
+                    "end_date": season.get("end_date"),
+                    "is_current": season.get("is_current"),
+                    "stages": season.get("stages") or [],
+                })
+        return sorted(seasons, key=lambda x: (str(x.get("year") or ""), str(x.get("start_date") or "")), reverse=True)
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
+def previous_season_stage_evidence(league_id, current_season, threshold):
+    """Find the requested stage in the nearest previous season that actually contains it."""
+    seasons = fetch_league_seasons(league_id)
+    if isinstance(seasons, dict):
+        return {"status": "SEASONS_FETCH_ERROR", **seasons}
+    current_id = str(current_season.get("id") or "")
+    current_year = str(current_season.get("year") or "")
+    previous = [
+        season for season in seasons
+        if str(season.get("id")) != current_id
+        and (not current_year or str(season.get("year") or "") <= current_year)
+    ]
+    checked = []
+    for season in previous:
+        index = resolve_stage_index(threshold, season.get("stages", []))
+        checked.append({
+            "season_id": season.get("id"), "year": season.get("year"),
+            "name": season.get("name"), "stage_order": [x.get("stage") for x in season.get("stages", [])],
+            "matched_index": index,
+        })
+        if index is not None:
+            row = season["stages"][index]
+            return {
+                "status": "FOUND_IN_PREVIOUS_SEASON",
+                "season_id": season.get("id"), "year": season.get("year"),
+                "season_name": season.get("name"), "stage": row.get("stage"),
+                "stage_name": row.get("stage_name"), "stage_index": index,
+                "checked_seasons": checked,
+            }
+    return {"status": "NOT_FOUND_IN_PREVIOUS_SEASONS", "checked_seasons": checked}
+
+
+
 def event_team(event, side):
     raw = event.get(f"{side}_team") or event.get(side) or {}
     if isinstance(raw, dict):
@@ -571,17 +625,39 @@ def main():
             if source.get("mode") == "from":
                 bsd_threshold = BSD_STAGE_OVERRIDES.get(source_id, source.get("stage"))
                 threshold_index = resolve_stage_index(bsd_threshold, chosen_season.get("stages", []))
+                historical_stage = None
+                if threshold_index is None:
+                    historical_stage = previous_season_stage_evidence(
+                        records[0]["bsd_id"], chosen_season, bsd_threshold
+                    )
+                resolved = threshold_index is not None
+                historical_found = bool(
+                    isinstance(historical_stage, dict)
+                    and historical_stage.get("status") == "FOUND_IN_PREVIOUS_SEASON"
+                )
                 mapping["competition_stage_thresholds"][source_id] = {
                     "source_intent": source.get("stage"),
-                    "bsd_stage": bsd_threshold,
-                    "status": "RESOLVED" if threshold_index is not None else "WAITING_FOR_STAGE",
+                    "bsd_stage": (historical_stage.get("stage") if historical_found else bsd_threshold),
+                    "status": "RESOLVED" if resolved else (
+                        "RESOLVED_FROM_PREVIOUS_SEASON" if historical_found else "WAITING_FOR_STAGE"
+                    ),
+                    "current_season_id": chosen_season.get("id"),
+                    "historical_evidence": historical_stage,
                 }
                 competition_results[source_id]["stage_threshold"] = {
                     "source_intent": source.get("stage"),
-                    "bsd_stage": bsd_threshold,
-                    "status": "RESOLVED" if threshold_index is not None else "WAITING_FOR_STAGE",
+                    "bsd_stage": (historical_stage.get("stage") if historical_found else bsd_threshold),
+                    "status": "RESOLVED" if resolved else (
+                        "RESOLVED_FROM_PREVIOUS_SEASON" if historical_found else "WAITING_FOR_STAGE"
+                    ),
                     "bsd_stage_index": threshold_index,
                     "bsd_stage_order": [x.get("stage") for x in chosen_season.get("stages", [])],
+                    "historical_evidence": historical_stage,
+                    "runtime_note": (
+                        "Historical season confirms the exact BSD stage slug. Runtime selection will remain fail-closed "
+                        "until this stage appears in the current season's stage list."
+                        if historical_found else None
+                    ),
                 }
             elif source.get("mode") == "final_only":
                 threshold_index = resolve_stage_index("final", chosen_season.get("stages", []))
@@ -685,44 +761,80 @@ def main():
                     "team_names": list(league_team_rows.values()),
                 })
             if country_name == "Iran":
-                for probe_name in ("Persepolis", "Esteghlal", "Sepahan", "Tractor"):
+                # Name searches can find clubs whose country metadata is blank.
+                # Confirm candidates by exact club identity plus actual fixtures in
+                # the two AFC competitions, rather than trusting fuzzy search alone.
+                iranian_club_probes = {
+                    "Persepolis": {"aliases": ["Persepolis FC", "Persepolis Tehran Fc"]},
+                    "Esteghlal": {"aliases": ["Esteghlal FC"]},
+                    "Esteghlal Khuzestan": {"aliases": ["Esteghlal Khuzestan"]},
+                    "Sepahan": {"aliases": ["Sepahan S.C.", "Sepahan"]},
+                    "Tractor": {"aliases": ["Tractor FC"]},
+                }
+                target_league_ids = {
+                    str(v.get("bsd_id")) for source_id, v in mapping["competitions"].items()
+                    if source_id in {"525", "9469"} and v.get("status") == "MATCHED"
+                }
+                for probe_name, probe_spec in iranian_club_probes.items():
                     probe_payload = get("/teams/", {
                         "name": probe_name, "gender": "M", "limit": 50, "offset": 0,
                     })
                     probe_rows = []
+                    accepted = {norm(x) for x in probe_spec["aliases"]}
                     for team in rows(probe_payload):
-                        if not isinstance(team, dict):
+                        if not isinstance(team, dict) or norm(team.get("name")) not in accepted:
                             continue
                         team_id = team.get("id")
                         profile = {}
+                        fixtures = []
                         if team_id is not None:
                             profile_payload = get(f"/teams/{team_id}/")
                             profile = profile_payload.get("team", profile_payload)
                             if not isinstance(profile, dict):
                                 profile = {}
+                            fixtures_payload = get(f"/teams/{team_id}/fixtures/", {
+                                "date_from": "2024-01-01", "date_to": date.today().isoformat(),
+                                "limit": 200, "offset": 0,
+                            })
+                            fixtures = rows(fixtures_payload)
                         profile_country = (
                             profile.get("country_name") or profile.get("country")
                             or profile.get("country_code") or team.get("country")
                             or team.get("country_code") or ""
                         )
-                        profile_country_code = (
-                            profile.get("country_code") or team.get("country_code") or ""
-                        )
-                        verified_iran = (
+                        profile_country_code = profile.get("country_code") or team.get("country_code") or ""
+                        verified_country = (
                             norm(profile_country) == norm(country_name)
                             or str(profile_country_code).upper() == country_code
                         )
-                        if verified_iran and team_id is not None and not _is_national_team_name(
-                            profile.get("name") or team.get("name"), country_name
-                        ):
+                        asian_fixtures = []
+                        for match in fixtures:
+                            league = match.get("league") or match.get("competition") or {}
+                            if not isinstance(league, dict):
+                                league = {}
+                            league_id = league.get("id") or league.get("league_id") or match.get("league_id")
+                            league_name = league.get("name") or league.get("league_name") or ""
+                            if str(league_id) in target_league_ids:
+                                asian_fixtures.append({
+                                    "event_id": match.get("id") or match.get("event_id"),
+                                    "league_id": league_id, "league_name": league_name,
+                                    "date": match.get("event_date") or match.get("date"),
+                                    "status": match.get("status"),
+                                })
+                        exact_club_name = norm(profile.get("name") or team.get("name")) in accepted
+                        verified_as_iranian_club = bool(
+                            exact_club_name and (verified_country or asian_fixtures)
+                            and not _is_national_team_name(profile.get("name") or team.get("name"), country_name)
+                        )
+                        if verified_as_iranian_club and team_id is not None:
                             verified_team_ids.add(int(team_id))
                         probe_rows.append({
-                            "id": team_id,
-                            "name": profile.get("name") or team.get("name"),
-                            "country": profile_country,
-                            "country_code": profile_country_code,
+                            "id": team_id, "name": profile.get("name") or team.get("name"),
+                            "country": profile_country, "country_code": profile_country_code,
                             "gender": profile.get("gender") or team.get("gender"),
-                            "country_verified": bool(verified_iran),
+                            "country_verified": bool(verified_country),
+                            "asian_competition_fixtures": asian_fixtures,
+                            "verified_iranian_club": verified_as_iranian_club,
                         })
                     probes[probe_name] = probe_rows
             country_team_ids = sorted(set(team_ids) | verified_team_ids)
