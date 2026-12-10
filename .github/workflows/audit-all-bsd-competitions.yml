@@ -1,0 +1,54 @@
+name: BSD full football competitions inventory
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - design/modern-mixed-messages
+    paths:
+      - tests/audit_all_bsd_competitions.py
+      - .github/workflows/audit-all-bsd-competitions.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bsd-full-competition-inventory
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      REPORT_JSON: reports/bsd-all-competitions.json
+      REPORT_CSV: reports/bsd-all-competitions.csv
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: design/modern-mixed-messages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate audit script
+        run: python -m py_compile tests/audit_all_bsd_competitions.py
+      - name: Check API secret exists
+        shell: bash
+        run: |
+          if [[ -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::BZZOIRO_API_KEY secret is missing"
+            exit 1
+          fi
+      - name: Fetch all competitions and inspect seasons and match availability
+        run: python tests/audit_all_bsd_competitions.py
+      - name: Upload full JSON and spreadsheet-friendly CSV reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-all-football-competitions
+          path: |
+            reports/bsd-all-competitions.json
+            reports/bsd-all-competitions.csv
+          if-no-files-found: warn
+          retention-days: 30
