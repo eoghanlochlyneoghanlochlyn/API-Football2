@@ -1,5 +1,5 @@
 name: Replay Arsenal vs Real Madrid match to Telegram
-# Replays the archived match timeline using the connected API and Telegram secrets.
+# Replays the archived match timeline and reports sanitized Telegram API errors.
 
 on:
   push:
