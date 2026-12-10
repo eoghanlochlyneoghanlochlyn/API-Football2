@@ -10,6 +10,7 @@ from telegram_design import (
 
 assert BRAND_LOGO_PATH.is_file(), f"Missing Hooshball logo asset: {BRAND_LOGO_PATH}"
 assert _iran_kickoff("2026-12-09T20:00:00Z").strftime("%H:%M") == "23:30"
+assert _iran_kickoff("2026-12-09 20:00:00 UTC").strftime("%H:%M") == "23:30"
 
 sample_lineup = "\n".join([
     "Lineup status: confirmed",
