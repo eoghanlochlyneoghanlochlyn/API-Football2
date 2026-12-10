@@ -137,6 +137,8 @@ def _team_parts(value: Any) -> tuple[str, str, str]:
         return str(value or ""), "", ""
     name = value.get("name") or value.get("team_name") or value.get("short_name") or ""
     country = value.get("country_name") or value.get("country") or value.get("country_code") or ""
+    if isinstance(country, dict):
+        country = country.get("name") or country.get("code") or ""
     return str(name), _id(value.get("id") or value.get("team_id")), _country(country)
 
 
@@ -231,7 +233,13 @@ def fixture_selection_reason(
     } - {""}
     extra_hit = bool(names & set(extra_names)) or bool(ids & mapped_extra_ids)
     extra_country = _country(entry.get("extra_country"))
-    country_hit = bool(extra_country and extra_country in {home_country, away_country})
+    country_mapping = bsd_mapping.get("extra_country_teams", {}).get(source_comp_id, {})
+    mapped_country_ids = {
+        _id(x) for x in country_mapping.get("team_ids", [])
+    } if isinstance(country_mapping, dict) and country_mapping.get("status") == "MATCHED" else set()
+    country_hit = bool(extra_country and (
+        extra_country in {home_country, away_country} or bool(ids & mapped_country_ids)
+    ))
 
     if mode == "all":
         return f"competition:{source_comp_id}:all"
