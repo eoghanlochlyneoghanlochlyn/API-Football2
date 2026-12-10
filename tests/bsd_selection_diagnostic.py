@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only BSD catalogue diagnostic: verified teams, leagues and season stages."""
 # Test suite now validates Nations League A division-only selection.
+# Country exception tests now cover BSD team IDs as well as event country labels.
 from __future__ import annotations
 
 import json
