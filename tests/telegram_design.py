@@ -33,7 +33,7 @@ def _base(height,tag):
     except (OSError, ValueError):
         pass
     d=ImageDraw.Draw(im)
-    d.text((154,54),"HOOSHBALL  /  FOOTBALL",font=_font(23,True),fill=MUTED)
+    d.text((154,54),"T.me/hooshball",font=_font(25,True),fill=WHITE)
     d.text((W-72,54),tag.upper(),font=_font(21,True),fill=LIME,anchor="ra")
     d.line((72,100,W-72,100),fill=LINE,width=2)
     return im,d
@@ -92,7 +92,7 @@ def _iran_kickoff(kickoff):
 
 
 def _team_sheet_data(lineup, home, away):
-    result={home:{"formation":"","starters":[],"subs":[]},away:{"formation":"","starters":[],"subs":[]}}
+    result={home:{"formation":"","starters":[],"subs":[],"coach":""},away:{"formation":"","starters":[],"subs":[],"coach":""}}
     current=None
     for raw in _clean(lineup).splitlines():
         line=raw.strip()
@@ -107,6 +107,8 @@ def _team_sheet_data(lineup, home, away):
             continue
         if line.upper().startswith("SUBSTITUTES:"):
             result[current]["subs"]=[x.strip() for x in line.split(":",1)[1].split(",") if x.strip()]
+        elif line.upper().startswith("COACH:"):
+            result[current]["coach"]=line.split(":",1)[1].strip()
         elif not result[current]["starters"]:
             result[current]["starters"]=[x.strip() for x in line.split(",") if x.strip()]
     return result
@@ -129,10 +131,10 @@ def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_lo
     else:
         _txt(d,(540,278),"TIME UNAVAILABLE",21,MUTED,True,"mm")
         _txt(d,(540,318),"IRAN TIME",15,WHITE,True,"mm")
-    _txt(d,(72,485),competition,25,MUTED,True)
-    _txt(d,(72,555),"STARTING LINEUPS",27,LIME,True)
+    _txt(d,(540,445),competition,25,MUTED,True,"mm")
+    _txt(d,(540,495),"STARTING LINEUPS",27,LIME,True,"mm")
     columns=[(home,72,510),(away,570,1008)]
-    top=625
+    top=565
     for team,x0,x1 in columns:
         sheet=sheets[team]
         _txt(d,(x0,top),team.upper(),23,LIME,True)
@@ -143,21 +145,23 @@ def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_lo
         if not players:
             _txt(d,(x0,top+88),"Starting lineup unavailable",21,MUTED)
         for index,name in enumerate(players):
-            yy=top+88+index*39
-            _txt(d,(x0,yy),f"{index+1:>2}.",19,LIME,True)
-            _txt(d,(x0+48,yy),name,25,WHITE,True)
-        sub_y=top+88+11*39+12
+            yy=top+88+index*41
+            _txt(d,(x0,yy),f"{index+1:>2}.",20,LIME,True)
+            _txt(d,(x0+48,yy),name,28,WHITE,True)
+        sub_y=top+88+11*41+12
         if sheet["subs"]:
             _txt(d,(x0,sub_y),"SUBSTITUTES",17,GOLD,True)
             sub_y+=34
             for offset in range(0,len(sheet["subs"]),2):
                 _txt(d,(x0,sub_y),"  •  ".join(sheet["subs"][offset:offset+2]),23,MUTED)
                 sub_y+=29
+        if sheet["coach"]:
+            _txt(d,(x0,sub_y+8),"COACH  /  "+sheet["coach"],18,LIME,True)
     _footer(d,height-75)
     return _save(im)
 def goal_card(home,away,team,player,assist,minute,score,home_logo=None,away_logo=None,player_photo=None):
     im,d=_base(1020,"THE MOMENT  /  GOAL")
-    _txt(d,(72,150),minute,34,GOLD,True)
+    _txt(d,(540,155),minute,52,GOLD,True,"mm")
     _portrait(im,player_photo,(365,205,715,625)); d=ImageDraw.Draw(im)
     _txt(d,(540,665),player or "Unknown scorer",38,WHITE,True,"mm")
     if assist:_txt(d,(540,710),"ASSIST  /  "+assist,21,MUTED,False,"mm")
@@ -194,11 +198,12 @@ def stats_card(home,away,stats_message,home_logo=None,away_logo=None):
         try: av=float(a.rstrip("%")); bv=float(b.rstrip("%"))
         except ValueError: continue
         mid=72+936*(av/max(av+bv,0.001))
-        _txt(d,(72,y),label.upper(),19,MUTED,True)
-        _txt(d,(72,y+37),a,27,WHITE,True); _txt(d,(1008,y+37),b,27,WHITE,True,"ra")
-        d.rounded_rectangle((72,y+58,1008,y+76),radius=9,fill="#294252")
-        d.rounded_rectangle((72,y+58,mid,y+76),radius=9,fill=LIME)
-        d.rounded_rectangle((mid,y+58,1008,y+76),radius=9,fill="#4D86B5")
+        _txt(d,(540,y),label.upper(),20,MUTED,True,"mm")
+        _txt(d,(300,y+39),a,27,WHITE,True,"mm")
+        _txt(d,(780,y+39),b,27,WHITE,True,"mm")
+        d.rounded_rectangle((72,y+65,1008,y+83),radius=9,fill="#294252")
+        d.rounded_rectangle((72,y+65,mid,y+83),radius=9,fill=LIME)
+        d.rounded_rectangle((mid,y+65,1008,y+83),radius=9,fill="#4D86B5")
         y+=105
     if not rows:_txt(d,(72,330),"No comparable team statistics were returned.",24,MUTED)
     _footer(d,height-75); return _save(im)
@@ -222,7 +227,6 @@ def top_players_card(home,away,home_players,away_players,home_logo=None,away_log
             d.rounded_rectangle((72,y,1008,y+92),radius=18,fill=PANEL,outline=LINE,width=1)
             _portrait(im,(player_photos or {}).get(p["name"]),(88,y+8,158,y+84)); d=ImageDraw.Draw(im)
             _txt(d,(185,y+46),p["name"],24,WHITE,True,"lm")
-            _txt(d,(850,y+46),"#"+str(p["rank"]),22,MUTED,True,"rm")
             _txt(d,(970,y+46),f'{p["rating"]:.2f}',29,GOLD,True,"rm")
             y+=105
         y+=20
