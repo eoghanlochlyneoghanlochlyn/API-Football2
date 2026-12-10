@@ -245,9 +245,13 @@ def fixture_selection_reason(
     extra_hit = bool(names & set(extra_names)) or bool(ids & mapped_extra_ids)
     extra_country = _country(entry.get("extra_country"))
     country_mapping = bsd_mapping.get("extra_country_teams", {}).get(source_comp_id, {})
-    mapped_country_ids = {
-        _id(x) for x in country_mapping.get("team_ids", [])
-    } if isinstance(country_mapping, dict) and country_mapping.get("status") == "MATCHED" else set()
+    mapped_country_ids = set()
+    if isinstance(country_mapping, dict):
+        if country_mapping.get("status") == "MATCHED":
+            mapped_country_ids.update(_id(x) for x in country_mapping.get("team_ids", []))
+        # A partial set is safe to use only for its explicitly verified IDs;
+        # it must not be mistaken for complete country-wide coverage.
+        mapped_country_ids.update(_id(x) for x in country_mapping.get("verified_team_ids", []))
     country_name_hit = bool(extra_country and (
         (home_country == extra_country and not _is_national_side(home, home_country))
         or (away_country == extra_country and not _is_national_side(away, away_country))
