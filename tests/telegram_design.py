@@ -187,11 +187,10 @@ def top_players_card(home: str, away: str, home_players: list[dict], away_player
             continue
         for player in rows:
             rank = player["rank"]
-            medal = "🥇" if rank == 1 else "🥈" if rank == 2 else "🥉" if rank == 3 else f"{rank}."
             draw.rounded_rectangle((92, y, W - 92, y + 76), radius=16, fill="#203336")
-            _text(draw, (W - 122, y + 38), player["name"], 26, WHITE, True, "rm")
-            _text(draw, (145, y + 38), f'{player["rating"]:.2f}', 30, GOLD, True, "lm")
-            _text(draw, (W - 105, y + 38), medal, 22, GREEN, True, "rm")
+            _text(draw, (W - 135, y + 38), player["name"], 26, WHITE, True, "rm")
+            _text(draw, (120, y + 38), f"رتبه {rank}", 21, GREEN, True, "lm")
+            _text(draw, (285, y + 38), f'{player["rating"]:.2f}', 30, GOLD, True, "lm")
             y += 88
         y += 20
     _footer(draw, height - 112)
