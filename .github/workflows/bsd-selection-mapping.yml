@@ -15,6 +15,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: bsd-selection-mapping
+  cancel-in-progress: true
+
 jobs:
   mapping:
     runs-on: ubuntu-latest
