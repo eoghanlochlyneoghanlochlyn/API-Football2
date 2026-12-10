@@ -120,6 +120,16 @@ def fetch_all(path, params=None):
     return output
 
 
+def _is_national_team_name(team_name, country_name):
+    name = norm(team_name)
+    country = norm(country_name)
+    return bool(name and country and (
+        name == country or name.startswith(country + " u")
+        or name.startswith(country + " women")
+        or name.startswith(country + " national")
+    ))
+
+
 def country_of(row):
     value = row.get("country") or row.get("country_name") or row.get("country_code") or ""
     if isinstance(value, dict):
@@ -645,32 +655,96 @@ def main():
                 int(x.get("id")) for x in club_teams
                 if x.get("id") is not None and str(x.get("id")).isdigit()
             })
-            # Probe well-known clubs as a cross-check for teams with blank country_code.
-            # A name match alone is never enough to add an ID to the runtime allow-list.
+            # The country_code filter is authoritative when populated. Some
+            # clubs have blank country metadata, so probe representative clubs
+            # and inspect their profiles before accepting any additional IDs.
             probes = {}
+            verified_team_ids = set()
+            country_leagues = fetch_all(
+                "/leagues/", {"country": country_name, "include_inactive": "true"}
+            )
+            country_league_evidence = []
+            for country_league in country_leagues:
+                league_id = country_league.get("id") or country_league.get("league_id")
+                season = fetch_current_season(league_id)
+                league_events = (
+                    fetch_season_events(league_id, season["id"])
+                    if season.get("id") else []
+                )
+                league_team_rows = {}
+                for match in league_events:
+                    for side in ("home", "away"):
+                        team = event_team(match, side)
+                        if team.get("id") is not None:
+                            league_team_rows[str(team["id"])] = team["name"]
+                country_league_evidence.append({
+                    "league_id": league_id,
+                    "league_name": country_league.get("name") or country_league.get("league_name"),
+                    "season_id": season.get("id"),
+                    "team_ids": sorted(league_team_rows),
+                    "team_names": list(league_team_rows.values()),
+                })
             if country_name == "Iran":
                 for probe_name in ("Persepolis", "Esteghlal", "Sepahan", "Tractor"):
                     probe_payload = get("/teams/", {
                         "name": probe_name, "gender": "M", "limit": 50, "offset": 0,
                     })
-                    probes[probe_name] = [
-                        {
-                            "id": x.get("id"), "name": x.get("name"),
-                            "country": country_of(x),
-                            "country_code": x.get("country_code"),
-                            "gender": x.get("gender"),
-                        }
-                        for x in rows(probe_payload) if isinstance(x, dict)
-                    ]
+                    probe_rows = []
+                    for team in rows(probe_payload):
+                        if not isinstance(team, dict):
+                            continue
+                        team_id = team.get("id")
+                        profile = {}
+                        if team_id is not None:
+                            profile_payload = get(f"/teams/{team_id}/")
+                            profile = profile_payload.get("team", profile_payload)
+                            if not isinstance(profile, dict):
+                                profile = {}
+                        profile_country = (
+                            profile.get("country_name") or profile.get("country")
+                            or profile.get("country_code") or team.get("country")
+                            or team.get("country_code") or ""
+                        )
+                        profile_country_code = (
+                            profile.get("country_code") or team.get("country_code") or ""
+                        )
+                        verified_iran = (
+                            norm(profile_country) == norm(country_name)
+                            or str(profile_country_code).upper() == country_code
+                        )
+                        if verified_iran and team_id is not None and not _is_national_team_name(
+                            profile.get("name") or team.get("name"), country_name
+                        ):
+                            verified_team_ids.add(int(team_id))
+                        probe_rows.append({
+                            "id": team_id,
+                            "name": profile.get("name") or team.get("name"),
+                            "country": profile_country,
+                            "country_code": profile_country_code,
+                            "gender": profile.get("gender") or team.get("gender"),
+                            "country_verified": bool(verified_iran),
+                        })
+                    probes[probe_name] = probe_rows
+            country_team_ids = sorted(set(team_ids) | verified_team_ids)
+            full_country_match = bool(team_ids)
             mapping["extra_country_teams"][source_comp_id] = {
-                "status": "MATCHED" if team_ids else "NOT_FOUND",
+                "status": "MATCHED" if full_country_match else (
+                    "PARTIAL" if verified_team_ids else "NOT_FOUND"
+                ),
                 "country": country_name, "country_code": country_code,
                 "team_ids": team_ids,
+                "verified_team_ids": sorted(verified_team_ids),
                 "team_names": [x.get("name") for x in club_teams if x.get("id") is not None],
                 "national_teams_excluded": [
                     x.get("name") for x in country_teams if x not in club_teams
                 ],
                 "name_search_probes": probes,
+                "domestic_league_evidence": country_league_evidence,
+                "coverage_note": (
+                    "PARTIAL: only explicitly verified club IDs are safe to use; "
+                    "the API country_code filter did not enumerate all clubs."
+                    if not full_country_match else None
+                ),
             }
         except Exception as exc:
             mapping["extra_country_teams"][source_comp_id] = {
