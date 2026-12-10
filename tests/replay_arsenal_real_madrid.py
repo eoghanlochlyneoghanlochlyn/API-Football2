@@ -218,10 +218,14 @@ def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
         if isinstance(bench, dict):
             bench = first(bench, "players", "substitutes", default=[])
         bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
+        coach = first(team, "coach", "manager", "head_coach", "coach_name", default="")
+        coach_name = person_name(coach) if isinstance(coach, dict) else str(coach or "")
         lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
         lines.append(", ".join(starters) if starters else "Starting lineup unavailable.")
         if bench_names:
             lines.append("SUBSTITUTES: " + ", ".join(bench_names))
+        if coach_name:
+            lines.append("COACH: " + coach_name)
     return "\n".join(lines)
 
 
@@ -630,14 +634,22 @@ def main() -> int:
         ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n{home} - {away}", ""),
     ]
     timeline = []
+    running_score = {"home": 0, "away": 0}
     for row in goals:
         side = str(first(row, "team", "side", default="")).lower()
         is_home = row.get("is_home")
-        scoring_team = home if is_home is True or side == "home" else away if is_home is False or side == "away" else "تیم نامشخص"
+        scoring_side = "home" if is_home is True or side == "home" else "away" if is_home is False or side == "away" else None
+        scoring_team = home if scoring_side == "home" else away if scoring_side == "away" else "تیم نامشخص"
         player = person_name(first(row, "player", "scorer", "player_name", default=""))
         assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
         score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
-        score = f"{score_data.get('home', '?')} - {score_data.get('away', '?')}"
+        event_home = first(score_data, "home", "home_score", default=first(row, "home_score"))
+        event_away = first(score_data, "away", "away_score", default=first(row, "away_score"))
+        if event_home is not None and event_away is not None:
+            running_score = {"home": int(event_home), "away": int(event_away)}
+        elif scoring_side:
+            running_score[scoring_side] += 1
+        score = f"{running_score['home']} - {running_score['away']}"
         goal_player_id = first(row, "player_id", default=first(row.get("player", {}), "id") if isinstance(row.get("player"), dict) else None)
         portrait = get_image("player", goal_player_id) or player_photos.get(player)
         card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score, home_logo, away_logo, portrait)
