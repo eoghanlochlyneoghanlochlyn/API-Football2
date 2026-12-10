@@ -81,7 +81,7 @@ def _save(im):
 def _clean(s): return re.sub(r"<[^>]+>","",str(s)).replace("&amp;","&").strip()
 
 def _iran_kickoff(kickoff):
-    raw=str(kickoff or "").strip().replace("Z","+00:00")
+    raw=str(kickoff or "").strip().replace("Z","+00:00").removesuffix(" UTC")
     try:
         dt=datetime.fromisoformat(raw)
         if dt.tzinfo is None:
