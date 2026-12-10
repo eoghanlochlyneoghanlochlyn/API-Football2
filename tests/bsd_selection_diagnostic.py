@@ -177,12 +177,27 @@ def event_team(event, side):
     }
 
 
-def fetch_season_events(league_id, season_id):
+def fetch_season_events(league_id, season_id, max_pages=2):
+    """Fetch at most two 200-row pages; enough for team identity and stage samples."""
+    output = []
     try:
-        return fetch_all("/events/", {"league_id": league_id, "season_id": season_id})
+        for page_number in range(max_pages):
+            offset = page_number * 200
+            payload = get("/events/", {
+                "league_id": league_id, "season_id": season_id,
+                "limit": 200, "offset": offset,
+            })
+            page = [x for x in rows(payload) if isinstance(x, dict)]
+            if not page:
+                break
+            output.extend(page)
+            count = payload.get("count") if isinstance(payload, dict) else None
+            if len(page) < 200 or (count is not None and offset + len(page) >= int(count)):
+                break
+        return output
     except Exception as exc:
         print(f"  Event sample unavailable for league {league_id}, season {season_id}: {exc}")
-        return []
+        return output
 
 
 def event_sample(event):
