@@ -1,8 +1,10 @@
 name: English graphic-card rendering validation
 on:
+  workflow_dispatch:
   push:
     branches: [design/modern-mixed-messages]
     paths:
+      - "tests/assets/**"
       - "tests/telegram_design.py"
       - "tests/test_telegram_design.py"
       - "tests/render_design_previews.py"
