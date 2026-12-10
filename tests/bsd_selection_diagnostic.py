@@ -95,7 +95,7 @@ def rows(payload):
     if isinstance(payload, list):
         return payload
     if isinstance(payload, dict):
-        for key in ("results", "leagues", "teams", "fixtures", "matches", "events", "items", "data"):
+        for key in ("results", "leagues", "seasons", "teams", "fixtures", "matches", "events", "items", "data"):
             if isinstance(payload.get(key), list):
                 return payload[key]
     return []
@@ -771,7 +771,16 @@ def main():
                     "Sepahan": {"aliases": ["Sepahan S.C.", "Sepahan"]},
                     "Tractor": {"aliases": ["Tractor FC"]},
                 }
+                asian_competition_catalog = [
+                    league for league in (leagues + inactive_leagues)
+                    if any(term in norm(league.get("name") or league.get("league_name"))
+                           for term in ("afc champions", "asian champions", "afc cup", "asian cup"))
+                ]
                 target_league_ids = {
+                    str(league.get("id") or league.get("league_id"))
+                    for league in asian_competition_catalog
+                    if league.get("id") is not None or league.get("league_id") is not None
+                } | {
                     str(v.get("bsd_id")) for source_id, v in mapping["competitions"].items()
                     if source_id in {"525", "9469"} and v.get("status") == "MATCHED"
                 }
@@ -852,6 +861,12 @@ def main():
                 ],
                 "name_search_probes": probes,
                 "domestic_league_evidence": country_league_evidence,
+                "asian_competition_catalog": [
+                    {"id": x.get("id") or x.get("league_id"),
+                     "name": x.get("name") or x.get("league_name"),
+                     "country": country_of(x)}
+                    for x in asian_competition_catalog
+                ] if country_name == "Iran" else [],
                 "coverage_note": (
                     "PARTIAL: only explicitly verified club IDs are safe to use; "
                     "the API country_code filter did not enumerate all clubs."
