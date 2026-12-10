@@ -37,7 +37,14 @@ def request_json(url: str, *, token: str | None = None, body: dict[str, Any] | N
                 raise RuntimeError(f"HTTP {response.status}")
             return json.loads(raw.decode("utf-8")) if raw else {}
     except HTTPError as exc:
-        # Never include response body: it may contain reflected credentials.
+        # Telegram's JSON description is safe diagnostic text; never print request data.
+        if "api.telegram.org" in url:
+            try:
+                error_payload = json.loads(exc.read().decode("utf-8"))
+                description = str(error_payload.get("description") or "Telegram rejected the request")
+            except Exception:
+                description = "Telegram rejected the request"
+            raise RuntimeError(f"Telegram HTTP {exc.code}: {description}") from None
         raise RuntimeError(f"HTTP {exc.code} from {url.split('?')[0]}") from None
     except (URLError, TimeoutError, OSError) as exc:
         raise RuntimeError(f"Network error ({type(exc).__name__})") from None
