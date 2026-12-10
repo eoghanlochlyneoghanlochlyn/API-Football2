@@ -213,6 +213,15 @@ def fixture_selection_reason(
 
     entry = source_by_id[source_comp_id]
     mode = str(entry.get("mode") or "").lower()
+    division_filter = bsd_mapping.get("competition_team_filters", {}).get(source_comp_id)
+    if isinstance(division_filter, dict):
+        if division_filter.get("status") != "MATCHED":
+            return None
+        allowed_team_ids = {_id(x) for x in division_filter.get("team_ids", [])}
+        # A division-scoped competition must have both participating team IDs
+        # inside the verified division set. Missing IDs fail closed.
+        if len(ids) != 2 or not ids.issubset(allowed_team_ids):
+            return None
     extra_names = [_norm(x) for x in entry.get("extra_teams", [])]
     extra_mapping = bsd_mapping.get("extra_teams", {}).get(source_comp_id, {})
     mapped_extra_ids = {
