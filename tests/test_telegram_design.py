@@ -11,14 +11,14 @@ from telegram_design import (
 assert BRAND_LOGO_PATH.is_file(), f"Missing Hooshball logo asset: {BRAND_LOGO_PATH}"
 assert _iran_kickoff("2026-12-09T20:00:00Z").strftime("%H:%M") == "23:30"
 
-sample_lineup = (
-    "Lineup status: confirmed\\n"
-    "Arsenal — 4-3-3\\n"
-    "Raya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli\\n"
-    "SUBSTITUTES: Kepa, Mosquera, Hincapie\\n"
-    "Real Madrid — 4-3-3\\n"
-    "Courtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius"
-)
+sample_lineup = "\n".join([
+    "Lineup status: confirmed",
+    "Arsenal — 4-3-3",
+    "Raya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli",
+    "SUBSTITUTES: Kepa, Mosquera, Hincapie",
+    "Real Madrid — 4-3-3",
+    "Courtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius",
+])
 parsed_sheets = _team_sheet_data(sample_lineup, "Arsenal", "Real Madrid")
 assert len(parsed_sheets["Arsenal"]["starters"]) == 11
 assert parsed_sheets["Arsenal"]["subs"] == ["Kepa", "Mosquera", "Hincapie"]
