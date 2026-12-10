@@ -101,3 +101,28 @@ assert "COACH: Xabi Alonso" in coach_text
 assert channel_post("🏟 Arsenal vs Real Madrid").endswith("🧠⚽️ @Hooshball")
 assert channel_post("post\n\n🧠⚽️ @Hooshball").count("@Hooshball") == 1
 assert "T.me/Hooshball" in open("tests/telegram_design.py", encoding="utf-8").read()
+
+
+from goal_adjudication import adjudicate_goals, disallowed_goal_decisions
+
+_goal_rows = [
+    {"type": "goal", "player_id": 77, "player": {"id": 77, "name": "A. Striker"},
+     "is_home": False, "minute": 64, "period_second": 3840},
+    {"type": "goal", "player_id": 77, "player": {"id": 77, "name": "A. Striker"},
+     "is_home": False, "minute": 81, "period_second": 4860},
+    {"type": "goal", "player_id": 88, "player": {"id": 88, "name": "B. Forward"},
+     "is_home": True, "minute": 70, "period_second": 4200},
+]
+_var_rows = [
+    {"type": "varDecision", "decision": "goalNotAwarded", "confirmed": False,
+     "player": "A. Striker", "player_id": 77, "is_home": False, "minute": 65},
+    {"type": "varDecision", "decision": "goalNotAwarded", "confirmed": True,
+     "player": "B. Forward", "player_id": 88, "is_home": True, "minute": 70},
+    {"type": "varDecision", "decision": "review", "confirmed": False,
+     "player": "B. Forward", "player_id": 88, "is_home": True, "minute": 70},
+]
+_valid_goals, _cancelled = adjudicate_goals(_goal_rows, _var_rows)
+assert len(disallowed_goal_decisions(_var_rows)) == 1
+assert [g["minute"] for g in _valid_goals] == [81, 70]
+assert len(_cancelled) == 1 and _cancelled[0][0]["minute"] == 64
+print("BSD VAR goal-adjudication tests passed.")
