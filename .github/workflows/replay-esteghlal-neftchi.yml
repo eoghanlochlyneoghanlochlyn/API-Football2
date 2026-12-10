@@ -21,8 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MATCH_DATE: "2026-12-07"
+      MATCH_DATE_FROM: "2026-12-06"
+      MATCH_DATE_TO: "2026-12-08"
+      MATCH_HOME: "Esteghlal"
+      MATCH_AWAY: "Neftchi"
+      MATCH_HOME_ALIASES: "Esteghlal,Esteghlal FC,Esteghlal Tehran"
+      MATCH_AWAY_ALIASES: "Neftchi,PFC Neftchi,Neftchi Fergana,Neftchi Fargona"
+      REPORT_PATH: "reports/esteghlal-neftchi-telegram-test.json"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,14 +54,14 @@ jobs:
         shell: bash
         run: |
           missing=0
-          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+          for name in BZZOIRO_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Required Actions secret is missing: $name"
               missing=1
             fi
           done
           exit "$missing"
-      - name: Replay real match events in chronological order
+      - name: Fetch BSD match data and replay using the full Arsenal–Real Madrid pipeline
         run: python tests/replay_esteghlal_neftchi.py
       - name: Upload replay report
         if: always()
