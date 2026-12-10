@@ -20,8 +20,8 @@ MAPPING_PATH = ROOT / "config" / "bsd_mapping.json"
 STAGE_ALIASES = {
     "round of 16": {"round of 16", "last 16", "1 8", "round of sixteen"},
     "round of 32": {"round of 32", "last 32", "1 16", "round of thirty two"},
-    "quarterfinal": {"quarterfinal", "quarter finals", "quarter final", "last 8"},
-    "semifinal": {"semifinal", "semi final", "semi finals", "last 4"},
+    "quarterfinal": {"quarterfinal", "quarterfinals", "quarter finals", "quarter final", "last 8"},
+    "semifinal": {"semifinal", "semifinals", "semi final", "semi finals", "last 4"},
     "final": {"final", "finals", "championship final"},
     "third place": {"third place", "third place playoff", "bronze final"},
     "group stage": {"group stage", "groups"},
