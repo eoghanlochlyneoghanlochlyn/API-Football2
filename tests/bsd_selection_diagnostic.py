@@ -2,6 +2,7 @@
 """Read-only BSD catalogue diagnostic: verified teams, leagues and season stages."""
 # Test suite now validates Nations League A division-only selection.
 # Country exception tests now cover BSD team IDs as well as event country labels.
+# Country-wide lookup excludes national sides; season lifecycle and stage threshold are reported.
 from __future__ import annotations
 
 import json
