@@ -22,6 +22,8 @@ API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 MATCH_DATE = "2026-12-07"
+MATCH_DATE_FROM = "2026-12-06"
+MATCH_DATE_TO = "2026-12-09"
 REPORT = "reports/esteghlal-neftchi-telegram-test.json"
 
 
@@ -120,8 +122,9 @@ def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if (is_esteghlal(home) and is_neftchi(away)) or (is_neftchi(home) and is_esteghlal(away)):
             return row
     raise RuntimeError(
-        f"No Esteghlal–Neftchi fixture found for {MATCH_DATE}; "
-        f"received {len(rows)} finished matches"
+        f"No Esteghlal–Neftchi fixture found between {MATCH_DATE_FROM} and {MATCH_DATE_TO}; "
+        f"received {len(rows)} finished matches. Candidates: "
+        + repr([(side_name(r, "home"), side_name(r, "away")) for r in rows if "esteghlal" in norm(side_name(r, "home")) or "esteghlal" in norm(side_name(r, "away")) or "neftchi" in norm(side_name(r, "home")) or "neftchi" in norm(side_name(r, "away"))])
     )
 
 
@@ -598,7 +601,7 @@ def main() -> int:
         raise RuntimeError("Missing GitHub Actions secret(s): " + ", ".join(missing))
 
     print(f"Looking up Esteghlal vs Neftchi on {MATCH_DATE} (UTC)")
-    payload = get_api("/events/", {"date_from": MATCH_DATE, "date_to": MATCH_DATE, "status": "finished", "limit": 200, "offset": 0})
+    payload = get_api("/events/", {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO, "status": "finished", "limit": 200, "offset": 0})
     rows = collection(payload, ("results", "events", "data"))
     match = pick_match(rows)
     mid = event_id(match)
