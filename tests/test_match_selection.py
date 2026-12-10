@@ -90,6 +90,16 @@ def test_iran_country_exception_uses_team_country_not_competition_country():
     assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:525:exception"
 
 
+
+
+def test_country_exception_uses_verified_country_team_ids():
+    config, catalog, mapping, stages = sample_data()
+    mapping["extra_country_teams"] = {
+        "525": {"status": "MATCHED", "team_ids": [9001, 9003]}
+    }
+    event = fixture("Iranian Club", "Other FC", 701, "league-phase")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:525:exception"
+
 def test_team_only_competition_checks_only_configured_national_teams():
     config, catalog, mapping, stages = sample_data()
     event = fixture("England", "Other National Team", 703, "qualification-round")
