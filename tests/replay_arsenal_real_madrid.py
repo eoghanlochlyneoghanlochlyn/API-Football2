@@ -238,7 +238,7 @@ def player_stats_text(payload: Any, home_name: str, away_name: str) -> list[str]
 
 def telegram_send(message: str) -> None:
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML", "disable_web_page_preview": True}
+    # Send plain text: player/team names may contain HTML-sensitive characters.\n    plain = re.sub(r"</?b>", "", message)\n    payload = {"chat_id": CHAT_ID, "text": plain, "disable_web_page_preview": True}
     response = request_json(url, body=payload)
     if not isinstance(response, dict) or response.get("ok") is not True:
         raise RuntimeError("Telegram API rejected a message")
