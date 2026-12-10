@@ -493,6 +493,7 @@ def main():
             # Stage dates describe the actual competition window more accurately
             # than season-level calendar-year boundaries.
             start_date = min(stage_starts) if stage_starts else (chosen_season.get("start_date") or "")
+            stage_end_date = max(stage_ends) if stage_ends else (chosen_season.get("end_date") or "")
             final_rows = [
                 x for x in chosen_season.get("stages", [])
                 if norm(x.get("stage")) == "final" or norm(x.get("stage_name")) == "final"
@@ -510,7 +511,7 @@ def main():
                 lifecycle = "ACTIVE_OR_CURRENT"
             competition_results[source_id]["season_lifecycle"] = lifecycle
             competition_results[source_id]["season_dates"] = {
-                "start_date": start_date, "end_date": end_date,
+                "start_date": start_date, "end_date": stage_end_date,
                 "season_start_date": chosen_season.get("start_date"),
                 "season_end_date": chosen_season.get("end_date"),
             }
