@@ -8,10 +8,18 @@ from telegram_design import (
     stats_card, top_players_card,
 )
 from replay_arsenal_real_madrid import channel_post, lineup_text
+from replay_arsenal_real_madrid import fmt_minute_caption
+from name_translations import translate_team, translate_competition, translate_country
 
 assert BRAND_LOGO_PATH.is_file(), f"Missing Hooshball logo asset: {BRAND_LOGO_PATH}"
 assert _iran_kickoff("2026-12-09T20:00:00Z").strftime("%H:%M") == "23:30"
 assert _iran_kickoff("2026-12-09 20:00:00 UTC").strftime("%H:%M") == "23:30"
+assert translate_team("Arsenal") == "آرسنال"
+assert translate_team("Liverpool") == "لیورپول"
+assert translate_competition("UEFA Champions League") == "لیگ قهرمانان اروپا"
+assert translate_country("England") == "انگلیس"
+assert fmt_minute_caption({"minute": 45}) == "45"
+assert fmt_minute_caption({"minute": 90, "added_time": 3}) == "90+3"
 
 sample_lineup = "\n".join([
     "Lineup status: confirmed",
