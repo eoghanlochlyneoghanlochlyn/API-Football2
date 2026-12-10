@@ -1,7 +1,8 @@
-"""Apply Ftbllrslts auto_matches.json rules to BSD fixtures by names.
+"""Select BSD fixtures using verified BSD IDs and each season's own stage order.
 
-FotMob IDs are never treated as BSD IDs. The source_catalog maps configured
-FotMob IDs to names; BSD fixture records are matched by normalized names.
+FotMob configuration remains the source of selection intent only. Its IDs are
+never used as BSD IDs. Competition/team mappings must be supplied from the
+read-only BSD diagnostic artifact after ambiguous matches are reviewed.
 """
 from __future__ import annotations
 
@@ -14,45 +15,24 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "auto_matches.json"
 CATALOG_PATH = ROOT / "config" / "source_catalog.json"
+MAPPING_PATH = ROOT / "config" / "bsd_mapping.json"
 
-STAGE_RANK = {
-    "final": 0, "third_place": 1, "semi_final": 2, "quarter_final": 3,
-    "round_of_16": 4, "round_of_32": 5, "playoff": 6, "playoffs": 6,
-    "knockout": 7, "league_phase": 8, "group_stage": 9, "group": 9,
-    "regular_season": 10,
-}
 STAGE_ALIASES = {
-    "finale": "final", "third place": "third_place",
-    "semi final": "semi_final", "semi-final": "semi_final",
-    "semifinal": "semi_final", "quarter final": "quarter_final",
-    "quarter-final": "quarter_final", "quarterfinal": "quarter_final",
-    "round of 16": "round_of_16", "round-of-16": "round_of_16",
-    "last 16": "round_of_16", "1/8": "round_of_16",
-    "round of 32": "round_of_32", "round-of-32": "round_of_32",
-    "last 32": "round_of_32", "1/16": "round_of_32",
-    "play-off": "playoff", "playoffs": "playoffs",
-    "knockout stage": "knockout", "league phase": "league_phase",
-    "group stage": "group_stage", "regular season": "regular_season",
+    "round of 16": {"round of 16", "last 16", "1 8", "round of sixteen"},
+    "round of 32": {"round of 32", "last 32", "1 16", "round of thirty two"},
+    "quarterfinal": {"quarterfinal", "quarter finals", "quarter final", "last 8"},
+    "semifinal": {"semifinal", "semi final", "semi finals", "last 4"},
+    "final": {"final", "finals", "championship final"},
+    "third place": {"third place", "third place playoff", "bronze final"},
+    "group stage": {"group stage", "groups"},
+    "league phase": {"league phase", "league stage"},
+    "regular season": {"regular season", "regular league"},
+    "playoff": {"playoff", "playoffs", "play off"},
 }
-TEAM_ALIASES = {
-    "inter milan": "inter", "fc inter": "inter",
-    "milan": "ac milan", "atletico madrid": "atletico",
-    "atletico": "atletico madrid", "bayern munich": "bayern munchen",
-    "borussia dortmund": "dortmund",
-    "paris saint germain": "paris saint germain",
-    "psg": "paris saint germain", "barca": "barcelona",
-}
-COMPETITION_ALIASES = {
-    "uefa champions league": "champions league",
-    "uefa europa league": "europa league",
-    "uefa conference league": "conference league",
-    "fifa world cup qualification": "world cup qualifiers",
-    "world cup qualification": "world cup qualifiers",
-    "world cup qualifiers": "world cup qualifiers",
-    "world cup qualifiers europe": "world cup qualifiers europe",
-    "world cup qualifiers south america": "world cup qualifiers south america",
-    "conmebol world cup qualifiers": "world cup qualifiers south america",
-    "uefa world cup qualifiers": "world cup qualifiers europe",
+COUNTRY_CODES = {
+    "ir": "iran", "br": "brazil", "ar": "argentina", "gb": "england",
+    "eng": "england", "fr": "france", "pt": "portugal", "be": "belgium",
+    "nl": "netherlands", "de": "germany", "hr": "croatia", "it": "italy",
 }
 
 
@@ -62,171 +42,227 @@ def _norm(value: Any) -> str:
     return re.sub(r"[^a-z0-9]+", " ", raw).strip()
 
 
-def _team_norm(value: Any) -> str:
+def _country(value: Any) -> str:
     raw = _norm(value)
-    return _norm(TEAM_ALIASES.get(raw, raw))
+    return COUNTRY_CODES.get(raw, raw)
 
 
-def _comp_norm(value: Any) -> str:
-    raw = _norm(value)
-    return _norm(COMPETITION_ALIASES.get(raw, raw))
-
-
-def normalize_stage(value: Any) -> str | None:
-    raw = _norm(value).replace(" ", "_")
-    if raw in STAGE_RANK:
-        return raw
-    spaced = raw.replace("_", " ")
-    return STAGE_ALIASES.get(spaced) or STAGE_ALIASES.get(_norm(value))
-
-
-def load_selection() -> tuple[dict[str, Any], dict[str, Any]]:
-    config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    return config, catalog
-
-
-def _team_names(config: dict[str, Any], catalog: dict[str, Any]) -> set[str]:
-    selected_ids = {str(x) for x in config.get("team_ids", [])}
-    return {
-        _team_norm(row.get("name"))
-        for row in catalog.get("teams", [])
-        if str(row.get("id")) in selected_ids and row.get("name")
-    }
-
-
-def _team_parts(value: Any) -> tuple[str, str]:
+def _stage_key(value: Any) -> str:
     if isinstance(value, dict):
-        return (
-            str(value.get("name") or value.get("team_name") or value.get("short_name") or ""),
-            str(value.get("country") or value.get("country_name") or ""),
-        )
-    return str(value or ""), ""
+        value = value.get("stage") or value.get("slug") or value.get("stage_name") or value.get("name") or value.get("label")
+    raw = _norm(value)
+    if not raw:
+        return ""
+    for canonical, aliases in STAGE_ALIASES.items():
+        if raw == _norm(canonical) or raw in {_norm(x) for x in aliases}:
+            return canonical
+    return raw
 
 
-def _competition_parts(event: dict[str, Any]) -> tuple[str, str]:
-    league = event.get("league") or event.get("competition") or event.get("tournament") or {}
-    if isinstance(league, dict):
-        name = league.get("name") or league.get("league_name") or league.get("title") or ""
-        country = league.get("country") or league.get("country_name") or ""
-    else:
-        name, country = str(league or ""), ""
-    if not name:
-        name = event.get("league_name") or event.get("competition_name") or ""
-    if not country:
-        country = event.get("country") or event.get("country_name") or ""
-    return str(name), str(country)
+def _stage_rows(season_stages: Any) -> list[dict[str, Any]]:
+    if isinstance(season_stages, dict):
+        season_stages = season_stages.get("stages", [])
+    return [x for x in (season_stages or []) if isinstance(x, dict)]
 
 
-def _event_stage(event: dict[str, Any]) -> str | None:
+def resolve_stage_index(value: Any, season_stages: Any) -> int | None:
+    """Resolve a source threshold to one unique position in this BSD season."""
+    rows = _stage_rows(season_stages)
+    wanted = _stage_key(value)
+    if not wanted:
+        return None
+    matches = []
+    for index, row in enumerate(rows):
+        keys = {
+            _stage_key(row.get("stage")),
+            _stage_key(row.get("stage_name")),
+            _stage_key(row.get("name")),
+        } - {""}
+        if wanted in keys:
+            matches.append(index)
+            continue
+        # Canonical aliases can differ between a source's stage label and BSD's
+        # slug/name. Only accept a unique semantic family match.
+        if any(_stage_key(k) == wanted for k in keys):
+            matches.append(index)
+    return matches[0] if len(set(matches)) == 1 else None
+
+
+def resolve_event_stage_index(event: dict[str, Any], season_stages: Any) -> int | None:
+    rows = _stage_rows(season_stages)
     candidates = [
-        event.get("stage"), event.get("round"), event.get("round_name"),
-        event.get("stage_name"), event.get("phase"), event.get("round_info"),
+        event.get("stage"),
+        event.get("stage_slug"),
+        event.get("round"),
+        event.get("stage_name"),
+        event.get("round_name"),
     ]
     for candidate in candidates:
-        if isinstance(candidate, dict):
-            candidate = candidate.get("name") or candidate.get("stage") or candidate.get("label")
-        stage = normalize_stage(candidate)
-        if stage:
-            return stage
+        key = _stage_key(candidate)
+        if not key:
+            continue
+        matches = []
+        for index, row in enumerate(rows):
+            row_keys = {
+                _stage_key(row.get("stage")),
+                _stage_key(row.get("stage_name")),
+                _stage_key(row.get("name")),
+            } - {""}
+            if key in row_keys:
+                matches.append(index)
+        if len(set(matches)) == 1:
+            return matches[0]
     return None
 
 
-def _source_competition(config_entry: dict[str, Any], catalog: dict[str, Any]) -> dict[str, Any]:
-    source_id = str(config_entry.get("id"))
-    return next(
-        (row for row in catalog.get("competitions", []) if str(row.get("id")) == source_id),
-        {},
+def load_selection() -> tuple[dict[str, Any], dict[str, Any]]:
+    return (
+        json.loads(CONFIG_PATH.read_text(encoding="utf-8")),
+        json.loads(CATALOG_PATH.read_text(encoding="utf-8")),
     )
 
 
-def _competition_match(event_name: str, entry: dict[str, Any], catalog: dict[str, Any]) -> bool:
-    source = _source_competition(entry, catalog)
-    target = _comp_norm(source.get("source_name"))
-    candidate = _comp_norm(event_name)
-    if target and candidate:
-        if target == candidate or target in candidate or candidate in target:
-            return True
-    aliases = entry.get("name_aliases", [])
-    return any(_comp_norm(alias) == candidate for alias in aliases)
+def load_bsd_mapping() -> dict[str, Any]:
+    if not MAPPING_PATH.exists():
+        return {"competitions": {}, "teams": {}}
+    return json.loads(MAPPING_PATH.read_text(encoding="utf-8"))
+
+
+def _id(value: Any) -> str:
+    return str(value) if value is not None else ""
+
+
+def _team_parts(value: Any) -> tuple[str, str, str]:
+    if not isinstance(value, dict):
+        return str(value or ""), "", ""
+    name = value.get("name") or value.get("team_name") or value.get("short_name") or ""
+    country = value.get("country_name") or value.get("country") or value.get("country_code") or ""
+    return str(name), _id(value.get("id") or value.get("team_id")), _country(country)
+
+
+def _competition_id(event: dict[str, Any]) -> str:
+    league = event.get("league") or event.get("competition") or event.get("tournament") or {}
+    if isinstance(league, dict):
+        return _id(league.get("id") or league.get("league_id"))
+    return _id(event.get("league_id") or event.get("competition_id"))
+
+
+def _source_team_names(config: dict[str, Any], catalog: dict[str, Any]) -> dict[str, str]:
+    selected = {_id(x) for x in config.get("team_ids", [])}
+    return {
+        _id(row.get("id")): _norm(row.get("name"))
+        for row in catalog.get("teams", [])
+        if _id(row.get("id")) in selected and row.get("name")
+    }
+
+
+def _mapping_entry(mapping: dict[str, Any], section: str, source_id: Any) -> dict[str, Any]:
+    value = mapping.get(section, {}).get(_id(source_id), {})
+    return value if isinstance(value, dict) else {}
+
+
+def _is_extra_team(names: set[str], ids: set[str], configured: list[Any],
+                   mapping: dict[str, Any], source_comp_id: Any) -> bool:
+    configured_norm = {_norm(x) for x in configured}
+    if names & configured_norm:
+        return True
+    # Extra teams are national teams in the source config. Resolve their BSD IDs
+    # from the mapping artifact when available; names remain a safe fallback.
+    extras = mapping.get("extra_teams", {}).get(_id(source_comp_id), {})
+    mapped_ids = {_id(x) for x in extras.values() if x is not None}
+    return bool(ids & mapped_ids)
 
 
 def fixture_selection_reason(
     event: dict[str, Any],
     config: dict[str, Any] | None = None,
     catalog: dict[str, Any] | None = None,
+    bsd_mapping: dict[str, Any] | None = None,
+    season_stages: Any = None,
 ) -> str | None:
-    """Return a reason string when selected, otherwise None.
-
-    Selected clubs always override a competition's stage restriction. Competition
-    extras are scoped to that competition; team_only competitions require an
-    extra-team match. Unmapped source competitions are reported by diagnostics.
-    """
+    """Return a reason when selected; unresolved mappings/stages fail closed."""
     if config is None or catalog is None:
         config, catalog = load_selection()
+    if bsd_mapping is None:
+        bsd_mapping = load_bsd_mapping()
 
-    selected_clubs = _team_names(config, catalog)
-    home, home_country = _team_parts(event.get("home_team") or event.get("home"))
-    away, away_country = _team_parts(event.get("away_team") or event.get("away"))
-    names = {_team_norm(home), _team_norm(away)} - {""}
-    countries = {_norm(home_country), _norm(away_country)} - {""}
-    selected_hit = bool(names & selected_clubs)
-    competition_name, competition_country = _competition_parts(event)
+    selected_names = set(_source_team_names(config, catalog).values())
+    home, home_id, home_country = _team_parts(event.get("home_team") or event.get("home"))
+    away, away_id, away_country = _team_parts(event.get("away_team") or event.get("away"))
+    names = {_norm(home), _norm(away)} - {""}
+    ids = {home_id, away_id} - {""}
 
-    # A configured club match is an unconditional include, independent of stage.
-    if selected_hit:
+    mapped_selected_ids = {
+        _id(_mapping_entry(bsd_mapping, "teams", source_id).get("bsd_id"))
+        for source_id in _source_team_names(config, catalog)
+        if _mapping_entry(bsd_mapping, "teams", source_id).get("status", "MATCHED") == "MATCHED"
+    } - {""}
+    if (mapped_selected_ids and ids & mapped_selected_ids) or (not mapped_selected_ids and names & selected_names):
         return "selected_club"
 
-    for entry in config.get("competitions", []):
-        if not _competition_match(competition_name, entry, catalog):
-            continue
+    source_by_id = {_id(row.get("id")): row for row in config.get("competitions", [])}
+    source_comp_id = None
+    bsd_comp_id = _competition_id(event)
+    for source_id, row in source_by_id.items():
+        mapped = _mapping_entry(bsd_mapping, "competitions", source_id)
+        if mapped.get("status") == "MATCHED" and _id(mapped.get("bsd_id")) == bsd_comp_id:
+            source_comp_id = source_id
+            break
+    if source_comp_id is None:
+        return None
 
-        mode = str(entry.get("mode") or "").lower()
-        extra_names = {_team_norm(x) for x in entry.get("extra_teams", [])}
-        extra_countries = {_norm(x) for x in countries}
-        extra_team_hit = bool(names & extra_names)
-        configured_country = _norm(entry.get("extra_country"))
-        country_hit = bool(configured_country and (
-            configured_country in extra_countries
-            or configured_country == _norm(competition_country)
-        ))
+    entry = source_by_id[source_comp_id]
+    mode = str(entry.get("mode") or "").lower()
+    extra_names = [_norm(x) for x in entry.get("extra_teams", [])]
+    extra_hit = bool(names & set(extra_names))
+    extra_country = _country(entry.get("extra_country"))
+    country_hit = bool(extra_country and extra_country in {home_country, away_country})
 
-        if mode == "all":
-            return f"competition:{entry.get('id')}:all"
-        if mode == "team_only":
-            if extra_team_hit:
-                return f"competition:{entry.get('id')}:extra_team"
-            continue
-        if mode == "final_only":
-            if _event_stage(event) == "final":
-                return f"competition:{entry.get('id')}:final"
-            if extra_team_hit or country_hit:
-                return f"competition:{entry.get('id')}:exception"
-            continue
-        if mode == "from":
-            if extra_team_hit or country_hit:
-                return f"competition:{entry.get('id')}:exception"
-            actual = _event_stage(event)
-            threshold = normalize_stage(entry.get("stage"))
-            if actual is None or threshold is None:
-                continue
-            if STAGE_RANK[actual] <= STAGE_RANK[threshold]:
-                return f"competition:{entry.get('id')}:stage:{actual}"
-
+    if mode == "all":
+        return f"competition:{source_comp_id}:all"
+    if mode == "team_only":
+        return f"competition:{source_comp_id}:extra_team" if extra_hit else None
+    if mode == "final_only":
+        stage_index = resolve_event_stage_index(event, season_stages)
+        rows = _stage_rows(season_stages)
+        if stage_index is not None and _stage_key(rows[stage_index].get("stage")) == "final":
+            return f"competition:{source_comp_id}:final"
+        if extra_hit or country_hit:
+            return f"competition:{source_comp_id}:exception"
+        return None
+    if mode == "from":
+        if extra_hit or country_hit:
+            return f"competition:{source_comp_id}:exception"
+        threshold_index = resolve_stage_index(entry.get("stage"), season_stages)
+        actual_index = resolve_event_stage_index(event, season_stages)
+        if threshold_index is None or actual_index is None:
+            return None
+        if actual_index >= threshold_index:
+            return f"competition:{source_comp_id}:stage:{actual_index}"
     return None
 
 
-def unmapped_competitions(config: dict[str, Any] | None = None, catalog: dict[str, Any] | None = None) -> list[str]:
+def mapping_diagnostics(config: dict[str, Any] | None = None,
+                        catalog: dict[str, Any] | None = None,
+                        bsd_mapping: dict[str, Any] | None = None) -> dict[str, list[str]]:
     if config is None or catalog is None:
         config, catalog = load_selection()
-    mapped = {str(row.get("id")) for row in catalog.get("competitions", []) if row.get("source_name")}
-    return [str(row.get("id")) for row in config.get("competitions", []) if str(row.get("id")) not in mapped]
+    bsd_mapping = bsd_mapping or load_bsd_mapping()
+    missing_competitions = [
+        _id(row.get("id")) for row in config.get("competitions", [])
+        if _mapping_entry(bsd_mapping, "competitions", row.get("id")).get("status") != "MATCHED"
+    ]
+    missing_teams = [
+        source_id for source_id in _source_team_names(config, catalog)
+        if _mapping_entry(bsd_mapping, "teams", source_id).get("status") != "MATCHED"
+    ]
+    return {"unmapped_competitions": missing_competitions, "unmapped_teams": missing_teams}
 
 
 if __name__ == "__main__":
     cfg, cat = load_selection()
-    print(f"Configured teams: {len(_team_names(cfg, cat))}")
+    diag = mapping_diagnostics(cfg, cat)
+    print(f"Configured teams: {len(cfg.get('team_ids', []))}")
     print(f"Configured competitions: {len(cfg.get('competitions', []))}")
-    missing = unmapped_competitions(cfg, cat)
-    if missing:
-        print("Unmapped source competition IDs (must be resolved against BSD catalogue): " + ", ".join(missing))
+    print("Unmapped BSD competition IDs: " + ", ".join(diag["unmapped_competitions"]))
+    print("Unmapped BSD team source IDs: " + ", ".join(diag["unmapped_teams"]))
