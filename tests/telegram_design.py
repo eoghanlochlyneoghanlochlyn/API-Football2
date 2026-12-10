@@ -96,6 +96,21 @@ def match_card(home: str, away: str, competition: str, kickoff: str, score: str,
     return _save(image)
 
 
+def goal_card(home: str, away: str, team: str, player: str, assist: str, minute: str, score: str) -> bytes:
+    image, draw = _canvas(900)
+    _text(draw, (W - 88, 125), "گل مسابقه", 38, GREEN, True)
+    _text(draw, (W - 90, 225), minute, 34, MUTED, True)
+    _text(draw, (W // 2, 360), "⚽", 82, GREEN, True, "mm")
+    _text(draw, (W // 2, 470), player or "گلزن نامشخص", 46, WHITE, True, "mm")
+    if assist:
+        _text(draw, (W // 2, 545), f"پاس گل: {assist}", 27, MUTED, False, "mm")
+    _text(draw, (W // 2, 640), team, 31, GREEN, True, "mm")
+    draw.rounded_rectangle((110, 690, W - 110, 790), radius=22, fill="#10201D", outline=GREEN, width=2)
+    _text(draw, (W // 2, 740), f"{home}  {score}  {away}", 29, WHITE, True, "mm")
+    _footer(draw, 820)
+    return _save(image)
+
+
 def result_card(home: str, away: str, competition: str, score: str) -> bytes:
     image, draw = _canvas(900)
     _text(draw, (W - 88, 130), "پایان مسابقه", 36, GREEN, True)
