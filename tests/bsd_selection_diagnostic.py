@@ -31,8 +31,13 @@ BSD_COMPETITION_ALIASES = {
     "Champions League": ["UEFA Champions League"],
     "Europa League": ["UEFA Europa League"],
     "Conference League": ["UEFA Conference League", "UEFA Europa Conference League"],
-    "World Cup": ["FIFA World Cup"],
-    "Copa América": ["Copa America", "CONMEBOL Copa America"],
+    "World Cup": ["FIFA World Cup", "World Cup 2026"],
+    "European Championship": ["UEFA European Championship", "UEFA Euro", "UEFA Euro 2024"],
+    "UEFA Nations League A": ["UEFA Nations League"],
+    "Copa América": ["Copa America", "CONMEBOL Copa America", "Copa America 2024"],
+    "AFC Asian Cup": ["AFC Asian Cup 2023"],
+    "Africa Cup of Nations": ["Africa Cup of Nations 2023"],
+    "EFL Cup": ["Carabao Cup"],
     "AFC Champions League Elite": ["AFC Champions League"],
     "AFC Champions League Two": ["AFC Cup"],
     "EFL Cup": ["League Cup", "English League Cup"],
@@ -81,7 +86,7 @@ def rows(payload):
     if isinstance(payload, list):
         return payload
     if isinstance(payload, dict):
-        for key in ("results", "leagues", "teams", "fixtures", "matches", "items", "data"):
+        for key in ("results", "leagues", "teams", "fixtures", "matches", "events", "items", "data"):
             if isinstance(payload.get(key), list):
                 return payload[key]
     return []
@@ -155,6 +160,112 @@ def fetch_current_season(league_id):
         return {"status": "NO_CURRENT_SEASON", "raw": payload}
     except Exception as exc:
         return {"status": "SEASON_FETCH_ERROR", "error": str(exc)}
+
+
+
+def event_team(event, side):
+    raw = event.get(f"{side}_team") or event.get(side) or {}
+    if isinstance(raw, dict):
+        return {
+            "id": raw.get("id") or raw.get("team_id") or event.get(f"{side}_team_id"),
+            "name": raw.get("name") or raw.get("team_name") or raw.get("short_name")
+                    or event.get(f"{side}_team_name") or "",
+        }
+    return {
+        "id": event.get(f"{side}_team_id"),
+        "name": str(raw or event.get(f"{side}_team_name") or ""),
+    }
+
+
+def fetch_season_events(league_id, season_id):
+    try:
+        return fetch_all("/events/", {"league_id": league_id, "season_id": season_id})
+    except Exception as exc:
+        print(f"  Event sample unavailable for league {league_id}, season {season_id}: {exc}")
+        return []
+
+
+def event_sample(event):
+    home = event_team(event, "home")
+    away = event_team(event, "away")
+    return {
+        "event_id": event.get("id") or event.get("event_id"),
+        "date": event.get("event_date") or event.get("date"),
+        "status": event.get("status"),
+        "stage": event.get("stage"),
+        "stage_name": event.get("stage_name"),
+        "round": event.get("round") or event.get("round_number"),
+        "round_name": event.get("round_name"),
+        "group": event.get("group") or event.get("group_name"),
+        "home_team": home,
+        "away_team": away,
+    }
+
+
+def collect_domestic_team_evidence(leagues):
+    domestic = {
+        "England": "Premier League",
+        "Spain": "La Liga",
+        "Italy": "Serie A",
+        "Germany": "Bundesliga",
+        "France": "Ligue 1",
+    }
+    evidence = {}
+    for country, league_name in domestic.items():
+        matches = [
+            league for league in leagues
+            if norm(league.get("name") or league.get("league_name")) == norm(league_name)
+            and norm(country_of(league)) == norm(country)
+        ]
+        if len(matches) != 1:
+            evidence[country] = {"status": "LEAGUE_NOT_UNIQUE", "candidates": len(matches)}
+            continue
+        league = matches[0]
+        league_id = league.get("id") or league.get("league_id")
+        season = fetch_current_season(league_id)
+        if not season.get("id"):
+            evidence[country] = {"status": "NO_SEASON", "league_id": league_id, "season": season}
+            continue
+        events = fetch_season_events(league_id, season["id"])
+        teams = {}
+        for event in events:
+            for side in ("home", "away"):
+                team = event_team(event, side)
+                if team.get("id") is not None and team.get("name"):
+                    teams.setdefault(norm(team["name"]), {})[str(team["id"])] = team["name"]
+        evidence[country] = {
+            "status": "OK", "league_id": league_id,
+            "league_name": league_name, "season_id": season["id"],
+            "event_count": len(events),
+            "teams": [
+                {"id": int(team_id) if team_id.isdigit() else team_id, "name": team_name}
+                for name_map in teams.values() for team_id, team_name in name_map.items()
+            ],
+            "events_sample": [event_sample(x) for x in events[:8]],
+        }
+    return evidence
+
+
+def resolve_selected_team_from_domestic(source_team, domestic_evidence):
+    source_name = source_team.get("name")
+    aliases = {norm(x) for x in [source_name, *BSD_TEAM_ALIASES.get(source_name, [])]}
+    country = source_team.get("country")
+    league_data = domestic_evidence.get(country, {})
+    if league_data.get("status") != "OK":
+        return None
+    matches = []
+    for team in league_data.get("teams", []):
+        if norm(team.get("name")) in aliases:
+            matches.append(team)
+    unique = {str(x.get("id")): x for x in matches}
+    if len(unique) == 1:
+        row = next(iter(unique.values()))
+        return {"status": "MATCHED", "bsd_id": row.get("id"), "bsd_name": row.get("name"),
+                "country": country, "resolution_source": "domestic_season_fixtures"}
+    if len(unique) > 1:
+        return {"status": "AMBIGUOUS", "candidates": list(unique.values()),
+                "resolution_source": "domestic_season_fixtures"}
+    return None
 
 
 def fetch_fixture_evidence(team_id):
@@ -302,6 +413,12 @@ def main():
             "source_stage_intent": source.get("stage"),
             "status": status, "candidates": records,
         }
+        if status == "MATCHED" and records and records[0].get("season", {}).get("id"):
+            events = fetch_season_events(records[0]["bsd_id"], records[0]["season"]["id"])
+            competition_results[source_id]["event_sample"] = [
+                event_sample(x) for x in events[:20]
+            ]
+            competition_results[source_id]["event_count"] = len(events)
         if status == "MATCHED":
             chosen = records[0]
             mapping["competitions"][source_id] = {
@@ -313,10 +430,11 @@ def main():
         else:
             mapping["competitions"][source_id] = {"status": status}
 
+    domestic_team_evidence = collect_domestic_team_evidence(leagues)
     team_results = {}
     for team in catalog.get("teams", []):
         source_id = str(team.get("id"))
-        result = fetch_team_match(team)
+        result = resolve_selected_team_from_domestic(team, domestic_team_evidence) or fetch_team_match(team)
         team_results[source_id] = {"source_name": team.get("name"), **result}
         if result.get("status") == "MATCHED":
             mapping["teams"][source_id] = {
@@ -373,6 +491,7 @@ def main():
         ],
         "competition_mappings": competition_results,
         "team_mappings": team_results,
+        "domestic_team_evidence": domestic_team_evidence,
         "extra_team_mappings": extra_team_results,
         "world_cup_qualifier_candidates": qualifier_candidates,
         "runtime_mapping_candidate": mapping,
