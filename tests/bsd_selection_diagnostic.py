@@ -680,6 +680,10 @@ def main():
     out = ROOT / "reports" / "selection-mapping.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    mapping_out = ROOT / "config" / "bsd_mapping.json"
+    mapping_out.parent.mkdir(parents=True, exist_ok=True)
+    mapping_out.write_text(json.dumps(mapping, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Runtime mapping: {mapping_out}")
     print("Competition mapping summary:")
     for key, value in competition_results.items():
         cands = value.get("candidates", [])
