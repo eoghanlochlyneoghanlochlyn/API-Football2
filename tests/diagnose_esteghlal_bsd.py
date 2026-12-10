@@ -51,7 +51,7 @@ def paginate(path, params=None, page_size=200, max_pages=100):
         total = data.get("count") if isinstance(data, dict) else None
         offset += len(page)
         if len(page) < page_size or (isinstance(total, int) and offset >= total): break
-    return all_rows, meta
+    return {"results": all_rows, "pages": meta}
 
 def name(obj):
     if isinstance(obj, dict): return str(obj.get("name") or obj.get("team_name") or "")
@@ -113,9 +113,8 @@ def main():
         fixtures_b = report["sections"]["fixtures_endpoint"]
         event_rows = []
         for source in (fixtures_a, fixtures_b):
-            if isinstance(source, tuple): source = source[1]
-            if isinstance(source, dict) and "data" in source: event_rows.extend(rows(source["data"]))
-            elif isinstance(source, list): event_rows.extend(source)
+            if isinstance(source, dict):
+                event_rows.extend(rows(source.get("results", [])))
         event_rows = unique(event_rows, "id")
         event_rows.sort(key=lambda e: str(e.get("event_date") or e.get("date") or ""), reverse=True)
         report["sections"]["fixture_summary"] = {
