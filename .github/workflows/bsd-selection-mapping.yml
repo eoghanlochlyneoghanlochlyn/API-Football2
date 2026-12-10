@@ -7,6 +7,7 @@ on:
     paths:
       - "tests/bsd_selection_diagnostic.py"
       - "src/match_selection.py"
+      - "tests/test_match_selection.py"
       - "config/**"
       - ".github/workflows/bsd-selection-mapping.yml"
   workflow_dispatch:
@@ -17,9 +18,9 @@ permissions:
 jobs:
   mapping:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     env:
-      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY: \${{ secrets.BZZOIRO_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,9 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate selection rules
+      - name: Validate BSD-native selection logic
         run: python tests/test_match_selection.py
-      - name: Query BSD competition catalogue
+      - name: Query BSD catalog, teams and season stages
         run: python tests/bsd_selection_diagnostic.py
       - name: Upload mapping report
         uses: actions/upload-artifact@v4
