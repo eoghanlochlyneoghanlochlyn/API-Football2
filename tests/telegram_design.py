@@ -111,7 +111,7 @@ def _team_sheet_data(lineup, home, away):
 
 def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_logo=None,league_logo=None):
     sheets=_team_sheet_data(lineup,home,away)
-    max_sub_lines=max((max(1,(len(s["subs"])+2)//3) for s in sheets.values()),default=1)
+    max_sub_lines=max((max(1,(len(s["subs"])+1)//2) for s in sheets.values()),default=1)
     height=max(1570,1390+max_sub_lines*30)
     im,d=_base(height,"MATCHDAY  /  OFFICIAL LINEUPS")
     _logo(im,home_logo,(105,170,285,350)); _logo(im,away_logo,(795,170,975,350))
@@ -147,8 +147,8 @@ def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_lo
         if sheet["subs"]:
             _txt(d,(x0,sub_y),"SUBSTITUTES",17,GOLD,True)
             sub_y+=34
-            for offset in range(0,len(sheet["subs"]),3):
-                _txt(d,(x0,sub_y),"  •  ".join(sheet["subs"][offset:offset+3]),19,MUTED)
+            for offset in range(0,len(sheet["subs"]),2):
+                _txt(d,(x0,sub_y),"  •  ".join(sheet["subs"][offset:offset+2]),23,MUTED)
                 sub_y+=29
     _footer(d,height-75)
     return _save(im)
