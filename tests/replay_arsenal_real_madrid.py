@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 from typing import Any
 
 from telegram_design import _iran_kickoff, goal_card, match_card, result_card, stats_card, top_players_card
+from name_translations import translate_team, translate_competition, translate_country
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
@@ -171,6 +172,11 @@ def fmt_minute(row: dict[str, Any]) -> str:
     return f"{minute}+{added}'" if added else f"{minute}'"
 
 
+def fmt_minute_caption(row: dict[str, Any]) -> str:
+    """Minute without ASCII apostrophe for Persian RTL captions."""
+    return fmt_minute(row).removesuffix("'")
+
+
 def person_name(value: Any) -> str:
     if isinstance(value, dict):
         for key in ("name", "player_name", "full_name", "display_name", "common_name", "short_name"):
@@ -272,7 +278,7 @@ def red_cards_text(payload: Any, home_name: str, away_name: str) -> tuple[list[s
         is_home = row.get("is_home")
         team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
         player = person_name(first(row, "player", "offender", "player_name", default=""))
-        output.append(f"🟥 کارت قرمز | {fmt_minute(row)}\n{player or 'بازیکن نامشخص'} — {team}")
+        output.append(f"🟥 کارت قرمز | دقیقه {fmt_minute_caption(row)}\n{player or 'بازیکن نامشخص'} — {team}")
     return output, found
 
 
@@ -575,13 +581,20 @@ def main() -> int:
 
     home = side_name(detail, "home") or side_name(match, "home") or "Arsenal"
     away = side_name(detail, "away") or side_name(match, "away") or "Real Madrid"
-    competition = text(first(detail, "league", "competition", "tournament", default=first(match, "league", "competition", default="UEFA Champions League")))
+    home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
+    away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
+    competition_obj = first(detail, "league", "competition", "tournament", default=first(match, "league", "competition", default="UEFA Champions League"))
+    competition = text(competition_obj)
+    competition_id = first(competition_obj, "id", "competition_id", "league_id") if isinstance(competition_obj, dict) else first(detail, "league_id", "competition_id")
+    home_fa = translate_team(home, first(home_obj, "id", "team_id"))
+    away_fa = translate_team(away, first(away_obj, "id", "team_id"))
+    competition_fa = translate_competition(competition_obj, competition_id)
+    competition_country = first(competition_obj, "country", "country_name", "region") if isinstance(competition_obj, dict) else first(detail, "country", "country_name")
+    country_fa = translate_country(competition_country)
     kickoff = str(first(detail, "event_date", "date", "kickoff", default=first(match, "event_date", "date", default=MATCH_DATE)))
     kickoff = kickoff.replace("T", " ").replace("Z", " UTC")
     final_score = score_text(detail, match)
 
-    home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
-    away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
     home_meta = {**home_obj}
     away_meta = {**away_obj}
     for key in ("coach", "manager", "head_coach", "coach_name", "manager_name", "coach_data"):
@@ -590,7 +603,7 @@ def main() -> int:
             if value not in (None, "") and key not in meta:
                 meta[key] = value
     iran_kickoff = _iran_kickoff(kickoff)
-    iran_time_text = iran_kickoff.strftime("%H:%M — %d %b %Y") if iran_kickoff else "زمان نامشخص"
+    iran_time_text = iran_kickoff.strftime("%H:%M") if iran_kickoff else "زمان نامشخص"
     lineup_message = (
         f"🏟 <b>{home} vs {away}</b>\n"
         f"🏆 {competition}\n"
@@ -598,7 +611,7 @@ def main() -> int:
         f"{lineup_text(lineups, home, away, home_meta, away_meta)}"
     )
     _, goals = goals_text(incidents, home, away)
-    red_card_messages, red_cards = red_cards_text(incidents, home, away)
+    red_card_messages, red_cards = red_cards_text(incidents, home_fa, away_fa)
     lineup_sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
     home_sheet = lineup_sheets.get("home", {}) if isinstance(lineup_sheets, dict) else {}
     away_sheet = lineup_sheets.get("away", {}) if isinstance(lineup_sheets, dict) else {}
@@ -648,8 +661,8 @@ def main() -> int:
     league_logo = get_image("league", league_id)
     player_photos = {name: get_image("player", pid) for name, pid in player_ids.items()}
     messages: list[tuple[str, str, Any, str]] = [
-        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message, home_logo, away_logo, league_logo), f"🏟 ترکیب رسمی پیش از بازی\n{home} vs {away}\n🏆 {competition}\n🕒 ساعت شروع: {iran_time_text} به وقت ایران"),
-        ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n🏟 {home} vs {away}", ""),
+        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message, home_logo, away_logo, league_logo), f"🏟 ترکیب رسمی پیش از بازی\n{home_fa} vs {away_fa}\n🏆 {competition_fa}" + (f"\n🌍 {country_fa}" if country_fa else "") + f"\n🕒 ساعت شروع: {iran_time_text} به وقت ایران"),
+        ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n🏟 {home_fa} vs {away_fa}", ""),
     ]
     timeline = []
     running_score = {"home": 0, "away": 0}
@@ -663,7 +676,7 @@ def main() -> int:
             else "away" if is_home is False or side == "away" or side_norm == norm(away)
             else None
         )
-        scoring_team = home if scoring_side == "home" else away if scoring_side == "away" else "تیم نامشخص"
+        scoring_team = home_fa if scoring_side == "home" else away_fa if scoring_side == "away" else "تیم نامشخص"
         player = person_name(first(row, "player", "scorer", "player_name", default=""))
         assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
         score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
@@ -684,21 +697,21 @@ def main() -> int:
         goal_player_id = first(row, "player_id", default=first(row.get("player", {}), "id") if isinstance(row.get("player"), dict) else None)
         portrait = get_image("player", goal_player_id) or player_photos.get(player)
         card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score, home_logo, away_logo, portrait)
-        goal_caption = f"⚽️گل برای {scoring_team}\n👤 {player or 'گلزن نامشخص'}\n⏱ دقیقه {fmt_minute(row)}\n📊 {home} {score} {away}"
+        goal_caption = f"⚽️گل برای {scoring_team}\n👤 {player or 'گلزن نامشخص'}\n⏱ دقیقه {fmt_minute_caption(row)}\n📊 {home_fa} {score} {away_fa}"
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, goal_caption))
     for row, message in zip(red_cards, red_card_messages):
-        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, f"🟥 کارت قرمز در بازی {home} vs {away}"))
+        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, f"🟥 کارت قرمز در بازی {home_fa} vs {away_fa}"))
     timeline.sort(key=lambda item: item[0])
     for index, (_, kind, content, caption) in enumerate(timeline, 1):
         label = "Goal event" if kind == "goal" else "Red card"
         messages.append((f"{label} {index}", "photo" if kind == "goal" else "text", content, caption))
     if not goals and not red_cards:
-        messages.append(("Match incidents", "text", f"ℹ️ رویداد مهمی در بازی {home} vs {away} ثبت نشده است.", ""))
+        messages.append(("Match incidents", "text", f"ℹ️ رویداد مهمی در بازی {home_fa} vs {away_fa} ثبت نشده است.", ""))
     messages.extend([
-        ("نتیجهٔ نهایی مسابقه", "photo", result_card(home, away, competition, final_score, home_logo, away_logo, league_logo), f"🏁 نتیجهٔ نهایی بازی\n🏟 {home} {final_score} {away}\n🏆 {competition}"),
-        ("Team statistics", "photo", stats_card(home, away, stats_message, home_logo, away_logo), f"📊 آمار مسابقه\n🏟 {home} vs {away}"),
+        ("نتیجهٔ نهایی مسابقه", "photo", result_card(home, away, competition, final_score, home_logo, away_logo, league_logo), f"🏁 نتیجهٔ نهایی بازی\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {competition_fa}" + (f"\n🌍 {country_fa}" if country_fa else "")"),
+        ("Team statistics", "photo", stats_card(home, away, stats_message, home_logo, away_logo), f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}"),
     ])
-    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players, home_logo, away_logo, player_photos), f"⭐️ برترین بازیکنان مسابقه\n🏟 {home} و {away}"))
+    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players, home_logo, away_logo, player_photos), f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}"))
 
     sent = []
     for label, kind, content, caption in messages:
