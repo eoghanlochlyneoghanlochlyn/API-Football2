@@ -5,7 +5,9 @@ on:
     branches: [design/modern-mixed-messages]
     paths:
       - "tests/assets/**"
+      - "tests/name_translations.py"
       - "tests/telegram_design.py"
+      - "tests/name_translations.py"
       - "tests/test_telegram_design.py"
       - "tests/render_design_previews.py"
       - "tests/replay_arsenal_real_madrid.py"
