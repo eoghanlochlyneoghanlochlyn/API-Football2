@@ -36,6 +36,7 @@ def sample_data():
             "10607": {"bsd_id": 703, "status": "MATCHED"},
             "10199": {"bsd_id": 704, "status": "MATCHED"},
             "9806": {"bsd_id": 705, "status": "MATCHED"},
+            "44": {"bsd_id": 708, "status": "MATCHED"},
         },
     }
     stages = [
@@ -138,6 +139,16 @@ def test_nations_league_a_filter_excludes_other_divisions():
     assert fixture_selection_reason(allowed, config, catalog, mapping, stages) == "competition:9806:all"
     other_division = fixture("France", "Romania", 705, "group-stage", home_id=31, away_id=33)
     assert fixture_selection_reason(other_division, config, catalog, mapping, stages) is None
+
+
+
+def test_copa_america_uses_bsd_quarterfinal_as_knockout_start():
+    config, catalog, mapping, stages = sample_data()
+    mapping["competition_stage_thresholds"] = {
+        "44": {"status": "RESOLVED", "source_intent": "round_of_16", "bsd_stage": "quarter_final"}
+    }
+    event = fixture("Other FC", "Another FC", 708, "quarterfinals")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:44:stage:2"
 
 def test_unmapped_competitions_are_reported_until_verified():
     config, catalog, mapping, _ = sample_data()
