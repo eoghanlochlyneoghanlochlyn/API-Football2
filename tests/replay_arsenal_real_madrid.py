@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from typing import Any
 
-from telegram_design import goal_card, match_card, result_card, stats_card
+from telegram_design import goal_card, match_card, result_card, stats_card, top_players_card
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
@@ -355,6 +355,80 @@ def player_stats_text(
     return messages, diagnostics
 
 
+def top_rated_players(
+    payload: Any, home_name: str, away_name: str,
+    home_id: Any = None, away_id: Any = None,
+    player_names: dict[str, str] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
+    rows = collection(payload, ("player_stats", "players", "stats", "results", "data"))
+    player_names = player_names or {}
+    teams: dict[str, list[dict[str, Any]]] = {home_name: [], away_name: []}
+    diagnostics = {"rated_home": 0, "rated_away": 0, "missing_rating": 0}
+
+    def nested_id(value: Any) -> Any:
+        return first(value, "id", "team_id") if isinstance(value, dict) else value
+
+    for row in rows:
+        stats = first(row, "stats", "statistics", "values", default=row)
+        if not isinstance(stats, dict):
+            stats = row
+        minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes", default=0))
+        try:
+            if float(minutes or 0) <= 0:
+                continue
+        except (TypeError, ValueError):
+            continue
+
+        team_obj = first(row, "team", "club", "team_data", default={})
+        team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
+        team_id = first(row, "team_id", "club_id", default=nested_id(team_obj))
+        side = str(first(row, "side", "team_side", "_team_side", default="")).lower()
+        if isinstance(team_obj, str) and team_obj.lower() in {"home", "away"}:
+            side = team_obj.lower()
+
+        if home_id is not None and str(team_id) == str(home_id):
+            target = home_name
+        elif away_id is not None and str(team_id) == str(away_id):
+            target = away_name
+        elif norm(team_name) == norm(home_name):
+            target = home_name
+        elif norm(team_name) == norm(away_name):
+            target = away_name
+        elif side == "home" or row.get("is_home") is True:
+            target = home_name
+        elif side == "away" or row.get("is_home") is False:
+            target = away_name
+        else:
+            continue
+
+        raw_rating = first(row, "rating", "rating_score", "average_rating", "rating_value",
+                           default=first(stats, "rating", "rating_score", "average_rating", "rating_value"))
+        if isinstance(raw_rating, dict):
+            raw_rating = first(raw_rating, "actual", "value", "score")
+        try:
+            rating = float(str(raw_rating).replace(",", "."))
+        except (TypeError, ValueError):
+            diagnostics["missing_rating"] += 1
+            continue
+        if not 0 <= rating <= 10:
+            diagnostics["missing_rating"] += 1
+            continue
+
+        player_id = first(row, "player_id", default=nested_id(first(row, "player", default={})))
+        name = player_names.get(str(player_id), "")
+        if not name:
+            name = person_name(first(row, "player", "athlete", "participant", "person", default={}))
+        if not name:
+            name = person_name(first(row, "player_name", "name", "full_name", default=""))
+        if not name:
+            continue
+
+        teams[target].append({"name": name, "rating": rating})
+    diagnostics["rated_home"] = len(teams[home_name])
+    diagnostics["rated_away"] = len(teams[away_name])
+    return teams[home_name], teams[away_name], diagnostics
+
+
 def telegram_send(message: str) -> None:
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
     # Plain text avoids parse failures from special characters in player names.
@@ -480,6 +554,9 @@ def main() -> int:
     player_messages, player_diagnostics = player_stats_text(
         player_stats, home, away, home_team_id, away_team_id, player_names
     )
+    home_top_players, away_top_players, rating_diagnostics = top_rated_players(
+        player_stats, home, away, home_team_id, away_team_id, player_names
+    )
 
     available = availability.get("available", {}) if isinstance(availability, dict) else {}
     if isinstance(available, dict) and available.get("lineups") and lineups.get("lineup_status") == "confirmed":
@@ -494,6 +571,7 @@ def main() -> int:
     print(f"Goal events extracted: {len(goals)}")
     print(f"Red-card events extracted: {len(red_cards)}")
     print(f"Player stats diagnostics: {json.dumps(player_diagnostics, ensure_ascii=False, sort_keys=True)}")
+    print(f"Player rating diagnostics: {json.dumps(rating_diagnostics, ensure_ascii=False, sort_keys=True)}")
 
     stats_message = team_stats_text(stats, home, away)
     messages: list[tuple[str, str, Any, str]] = [
@@ -523,7 +601,7 @@ def main() -> int:
         ("Full-time result", "photo", result_card(home, away, competition, final_score), "نتیجه نهایی مسابقه"),
         ("Team statistics", "photo", stats_card(home, away, stats_message), "آمار تیمی مسابقه"),
     ])
-    messages.extend((f"Player statistics ({i+1})", "text", part, "") for i, part in enumerate(player_messages))
+    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players), "برترین بازیکنان هر تیم بر اساس امتیاز"))
 
     sent = []
     for label, kind, content, caption in messages:
