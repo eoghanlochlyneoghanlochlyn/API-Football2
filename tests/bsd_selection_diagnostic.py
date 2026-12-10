@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Read-only mapping diagnostic: FotMob selection catalog -> BSD competition catalog."""
+"""Read-only BSD catalogue diagnostic: verified team/league mapping + season stages."""
 from __future__ import annotations
 
 import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode
@@ -17,6 +18,11 @@ from match_selection import load_selection
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 TOKEN = os.getenv("BZZOIRO_API_KEY", "").strip()
+HEADERS = {
+    "Accept": "application/json",
+    "Authorization": f"Token {TOKEN}",
+    "User-Agent": "Hooshball-BSD-Native-Mapping/2.0",
+}
 
 
 def norm(value):
@@ -27,12 +33,8 @@ def norm(value):
 
 def get(path, params=None):
     query = urlencode(params or {})
-    req = Request(
-        BASE + path + ("?" + query if query else ""),
-        headers={"Accept": "application/json", "Authorization": f"Token {TOKEN}",
-                 "User-Agent": "Hooshball-Mapping-Diagnostic/1.0"},
-    )
-    with urlopen(req, timeout=30) as response:
+    req = Request(BASE + path + ("?" + query if query else ""), headers=HEADERS)
+    with urlopen(req, timeout=35) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
@@ -40,10 +42,103 @@ def rows(payload):
     if isinstance(payload, list):
         return payload
     if isinstance(payload, dict):
-        for key in ("results", "leagues", "items", "data"):
+        for key in ("results", "leagues", "teams", "items", "data"):
             if isinstance(payload.get(key), list):
                 return payload[key]
     return []
+
+
+def fetch_all(path, params=None):
+    params = dict(params or {})
+    params["limit"] = 200
+    output = []
+    offset = 0
+    while True:
+        params["offset"] = offset
+        payload = get(path, params)
+        page = [x for x in rows(payload) if isinstance(x, dict)]
+        output.extend(page)
+        if len(page) < 200:
+            break
+        offset += len(page)
+        count = payload.get("count") if isinstance(payload, dict) else None
+        if count is not None and offset >= int(count):
+            break
+    return output
+
+
+def country_of(row):
+    value = row.get("country") or row.get("country_name") or row.get("country_code") or ""
+    if isinstance(value, dict):
+        value = value.get("name") or value.get("code") or ""
+    return str(value)
+
+
+def exact_candidates(source_name, leagues, source_country=None):
+    target = norm(source_name)
+    if not target:
+        return []
+    matches = []
+    for league in leagues:
+        name = league.get("name") or league.get("league_name") or league.get("title") or ""
+        if norm(name) != target:
+            continue
+        country = country_of(league)
+        if source_country and norm(country) != norm(source_country):
+            continue
+        matches.append(league)
+    return matches
+
+
+def fetch_current_season(league_id):
+    try:
+        season = get(f"/leagues/{league_id}/season/")
+        if isinstance(season, dict) and season.get("id"):
+            return {
+                "id": season.get("id"),
+                "name": season.get("name"),
+                "year": season.get("year"),
+                "stages": season.get("stages") or [],
+            }
+        return {"status": "NO_CURRENT_SEASON", "raw": season}
+    except Exception as exc:
+        return {"status": "SEASON_FETCH_ERROR", "error": str(exc)}
+
+
+def fetch_team_match(source_team):
+    name = source_team.get("name")
+    try:
+        payload = get("/teams/", {"name": name, "limit": 50, "offset": 0})
+        candidates = rows(payload)
+        exact = [x for x in candidates if norm(x.get("name")) == norm(name)]
+        # Team names can be shared by men's/women's or national/club teams.
+        # Require a unique exact name and matching country where available.
+        source_country = norm(source_team.get("country"))
+        if source_country:
+            country_matches = [
+                x for x in exact
+                if norm(country_of(x)) in {source_country, ""}
+            ]
+            if country_matches:
+                exact = country_matches
+        if len(exact) == 1:
+            team = exact[0]
+            return {
+                "status": "MATCHED", "bsd_id": team.get("id"),
+                "bsd_name": team.get("name"), "country": country_of(team),
+                "gender": team.get("gender"),
+                "candidates": [{"id": x.get("id"), "name": x.get("name"),
+                                "country": country_of(x), "gender": x.get("gender")} for x in exact],
+            }
+        return {
+            "status": "AMBIGUOUS" if exact else "NOT_FOUND",
+            "candidates": [{"id": x.get("id"), "name": x.get("name"),
+                            "country": country_of(x), "gender": x.get("gender")} for x in exact[:20]],
+            "search_candidates": [{"id": x.get("id"), "name": x.get("name"),
+                                   "country": country_of(x), "gender": x.get("gender")} for x in candidates[:10]],
+        }
+    except Exception as exc:
+        return {"status": "FETCH_ERROR", "error": str(exc)}
 
 
 def main():
@@ -51,67 +146,106 @@ def main():
         raise RuntimeError("BZZOIRO_API_KEY is missing")
 
     config, catalog = load_selection()
-    payload = get("/leagues/", {"limit": 200, "offset": 0})
-    leagues = [x for x in rows(payload) if isinstance(x, dict)]
-    total = payload.get("count", len(leagues)) if isinstance(payload, dict) else len(leagues)
-    while len(leagues) < total:
-        page = get("/leagues/", {"limit": 200, "offset": len(leagues)})
-        more = [x for x in rows(page) if isinstance(x, dict)]
-        if not more:
-            break
-        leagues.extend(more)
+    leagues = fetch_all("/leagues/")
+    print(f"BSD leagues fetched: {len(leagues)}")
 
-    output = []
+    competition_results = {}
+    mapping = {"competitions": {}, "teams": {}, "extra_teams": {}}
     for source in catalog.get("competitions", []):
-        source_name = source.get("source_name")
-        if not source_name:
-            output.append({
-                "fotmob_id": source.get("id"), "fotmob_name": None,
-                "bsd_matches": [], "status": "SOURCE_NAME_MISSING",
-            })
+        source_id = str(source.get("id"))
+        name = source.get("source_name")
+        if not name:
+            competition_results[source_id] = {
+                "source_name": None, "status": "SOURCE_NAME_MISSING",
+                "note": "Must be identified from BSD catalogue/fixtures; no numeric ID assumption.",
+            }
+            mapping["competitions"][source_id] = {"status": "SOURCE_NAME_MISSING"}
             continue
-        target = norm(source_name)
-        matches = []
-        for league in leagues:
-            name = str(league.get("name") or league.get("league_name") or league.get("title") or "")
-            candidate = norm(name)
-            if target == candidate or (target and candidate and (target in candidate or candidate in target)):
-                matches.append({
-                    "bsd_id": league.get("id", league.get("league_id")),
-                    "bsd_name": name,
-                    "country": league.get("country", league.get("country_name")),
-                })
-        output.append({
-            "fotmob_id": source.get("id"), "fotmob_name": source_name,
-            "mode": source.get("mode"), "stage": source.get("stage"),
-            "bsd_matches": matches, "status": "MATCHED" if matches else "NOT_FOUND",
-        })
-
-    special = []
-    for league in leagues:
-        name = str(league.get("name") or league.get("league_name") or "")
-        if any(term in norm(name) for term in ("world cup", "qualif", "qualification")):
-            special.append({
-                "bsd_id": league.get("id", league.get("league_id")),
-                "bsd_name": name, "country": league.get("country", league.get("country_name")),
+        candidates = exact_candidates(name, leagues)
+        status = "MATCHED" if len(candidates) == 1 else ("AMBIGUOUS" if candidates else "NOT_FOUND")
+        records = []
+        for league in candidates:
+            bsd_id = league.get("id") or league.get("league_id")
+            season = fetch_current_season(bsd_id)
+            records.append({
+                "bsd_id": bsd_id,
+                "bsd_name": league.get("name") or league.get("league_name"),
+                "country": country_of(league),
+                "season": season,
             })
+            time.sleep(0.08)
+        competition_results[source_id] = {
+            "source_name": name, "mode": source.get("mode"),
+            "source_stage_intent": source.get("stage"),
+            "status": status, "candidates": records,
+        }
+        if status == "MATCHED":
+            chosen = records[0]
+            mapping["competitions"][source_id] = {
+                "status": "MATCHED", "bsd_id": chosen["bsd_id"],
+                "bsd_name": chosen["bsd_name"], "season_id": chosen["season"].get("id"),
+                "stages": chosen["season"].get("stages", []),
+            }
+        else:
+            mapping["competitions"][source_id] = {"status": status}
+
+    team_results = {}
+    for team in catalog.get("teams", []):
+        source_id = str(team.get("id"))
+        result = fetch_team_match(team)
+        team_results[source_id] = {"source_name": team.get("name"), **result}
+        if result.get("status") == "MATCHED":
+            mapping["teams"][source_id] = {
+                "status": "MATCHED", "bsd_id": result.get("bsd_id"),
+                "bsd_name": result.get("bsd_name"), "country": result.get("country"),
+            }
+        else:
+            mapping["teams"][source_id] = {"status": result.get("status")}
+
+    # Identify missing-name qualifier competitions from BSD's actual catalogue.
+    # This is intentionally a candidate list, not an automatic selection.
+    qualifier_candidates = []
+    for league in leagues:
+        name = league.get("name") or league.get("league_name") or ""
+        n = norm(name)
+        if "world cup" in n and any(x in n for x in ("qualif", "qualification")):
+            bsd_id = league.get("id") or league.get("league_id")
+            qualifier_candidates.append({
+                "bsd_id": bsd_id, "bsd_name": name, "country": country_of(league),
+                "season": fetch_current_season(bsd_id),
+            })
+            time.sleep(0.08)
 
     report = {
-        "bsd_league_records": len(leagues),
-        "bsd_reported_count": total,
-        "fotmob_config_competitions": len(config.get("competitions", [])),
-        "mapping": output,
-        "world_cup_qualifier_candidates": special,
+        "source": "Ftbllrslts/auto_matches.json",
+        "bsd_api": BASE,
+        "bsd_league_count": len(leagues),
+        "competition_mappings": competition_results,
+        "team_mappings": team_results,
+        "missing_source_name_competitions": {
+            "10607": "European World Cup qualifiers intent; candidates require review",
+            "10199": "South American World Cup qualifiers intent; candidates require review",
+        },
+        "world_cup_qualifier_candidates": qualifier_candidates,
+        "runtime_mapping_candidate": mapping,
+        "selection_policy": {
+            "competition_identity": "verified BSD league ID only",
+            "team_identity": "verified BSD team ID only",
+            "stage_order": "current season stages array order from BSD; no global rank",
+            "ambiguous_or_missing": "fail closed and report for review",
+        },
     }
     out = ROOT / "reports" / "selection-mapping.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    for item in output:
-        print(f"[{item['status']}] FotMob {item['fotmob_id']} {item['fotmob_name']} -> {item['bsd_matches']}")
-    print(f"BSD catalogue records fetched: {len(leagues)} / reported {total}")
-    print("Potential World Cup qualifier competitions:")
-    for item in special:
-        print(f"  {item}")
+    print("Competition mapping summary:")
+    for key, value in competition_results.items():
+        cands = value.get("candidates", [])
+        print(f"  FotMob {key}: {value['status']} - {[(x.get('bsd_id'), x.get('bsd_name')) for x in cands]}")
+    print("Team mapping summary:")
+    for key, value in team_results.items():
+        print(f"  FotMob team {key} {value.get('source_name')}: {value.get('status')} -> {value.get('bsd_id')}")
+    print(f"Qualifier candidates: {len(qualifier_candidates)}")
     print(f"Report: {out}")
 
 
