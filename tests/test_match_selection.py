@@ -106,8 +106,12 @@ def test_all_mode_selects_every_fixture_in_verified_competition():
 
 def test_unmapped_competitions_are_reported_until_verified():
     config, catalog, mapping, _ = sample_data()
-    diagnostics = mapping_diagnostics(config, catalog, mapping)
-    assert "10607" in diagnostics["unmapped_competitions"]
+    partial_mapping = {
+        **mapping,
+        "competitions": {k: v for k, v in mapping["competitions"].items() if k != "10199"},
+    }
+    diagnostics = mapping_diagnostics(config, catalog, partial_mapping)
+    assert "10199" in diagnostics["unmapped_competitions"]
     assert "8650" in diagnostics["unmapped_teams"]
 
 
