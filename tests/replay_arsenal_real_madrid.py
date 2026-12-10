@@ -166,7 +166,7 @@ def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
     lines: list[str] = []
     status = root.get("lineup_status")
     if status:
-        lines.append(f"وضعیت ترکیب: {status}")
+        lines.append(f"Lineup status: {status}")
 
     # BSD v2 stores both team sheets under the top-level "lineups" object.
     sheets = root.get("lineups")
@@ -192,9 +192,9 @@ def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
             bench = first(bench, "players", "substitutes", default=[])
         bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
         lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
-        lines.append(", ".join(starters) if starters else "ترکیب اصلی در پاسخ API موجود نبود.")
+        lines.append(", ".join(starters) if starters else "Starting lineup unavailable.")
         if bench_names:
-            lines.append("ذخیره‌ها: " + ", ".join(bench_names))
+            lines.append("SUBSTITUTES: " + ", ".join(bench_names))
     return "\n".join(lines)
 
 
@@ -207,15 +207,15 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str],
     for goal in goals:
         side = str(first(goal, "team", "side", default="")).lower()
         is_home = goal.get("is_home")
-        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
+        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "Unknown team"
         player = person_name(first(goal, "player", "scorer", "player_name", default=""))
         assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
-        line = f"⚽ {fmt_minute(goal)} <b>{player or 'گلزن نامشخص'}</b> — {team}"
+        line = f"⚽ {fmt_minute(goal)} <b>{player or 'Unknown scorer'}</b> — {team}"
         if assist:
-            line += f"\nپاس گل: {assist}"
+            line += f"\nAssist: {assist}"
         score = goal.get("score")
         if isinstance(score, dict) and score.get("home") is not None and score.get("away") is not None:
-            line += f"\nنتیجه: {score['home']} - {score['away']}"
+            line += f"\nScore: {score['home']} - {score['away']}"
         output.append(line)
     return output, goals
 
@@ -237,9 +237,9 @@ def red_cards_text(payload: Any, home_name: str, away_name: str) -> tuple[list[s
     for row in found:
         side = str(first(row, "team", "side", default="")).lower()
         is_home = row.get("is_home")
-        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
+        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "Unknown team"
         player = person_name(first(row, "player", "offender", "player_name", default=""))
-        output.append(f"🟥 کارت قرمز | {fmt_minute(row)}\n{player or 'بازیکن نامشخص'} — {team}")
+        output.append(f"🟥 RED CARD | {fmt_minute(row)}\n{player or 'Unknown player'} — {team}")
     return output, found
 
 
@@ -255,14 +255,14 @@ def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
     home = stats.get("home", {}) if isinstance(stats, dict) else {}
     away = stats.get("away", {}) if isinstance(stats, dict) else {}
     if not isinstance(home, dict) or not isinstance(away, dict):
-        return "آمار تیمی در قالب قابل‌خواندن دریافت نشد."
+        return "Team statistics were returned in an unsupported format."
     labels = {
-        "ball_possession": "مالکیت توپ", "total_shots": "کل شوت", "shots_on_target": "شوت در چارچوب",
-        "shots_off_target": "شوت خارج چارچوب", "corner_kicks": "کرنر", "fouls": "خطا",
-        "red_cards": "کارت قرمز", "offsides": "آفساید",
-        "expected_goals": "امید گل",
+        "ball_possession": "Possession", "total_shots": "Total shots", "shots_on_target": "Shots on target",
+        "shots_off_target": "Shots off target", "corner_kicks": "Corners", "fouls": "Fouls",
+        "red_cards": "RED CARD", "offsides": "Offsides",
+        "expected_goals": "Expected goals",
     }
-    lines = [f"<b>{'آمار تیمی'}</b>", f"{'شاخص':<18} | {home_name} | {away_name}"]
+    lines = [f"<b>{'TEAM STATISTICS'}</b>", f"{'Metric':<18} | {home_name} | {away_name}"]
     count = 0
     for key, label in labels.items():
         hv, av = home.get(key), away.get(key)
@@ -274,7 +274,7 @@ def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
             av = av.get("actual", av.get("value"))
         lines.append(f"{label}: {hv if hv is not None else '—'} | {av if av is not None else '—'}")
         count += 1
-    return "\n".join(lines) if count else "شاخص آماری قابل نمایش در پاسخ API نبود."
+    return "\n".join(lines) if count else "No displayable team statistics were returned by the API."
 
 
 def player_stats_text(
@@ -350,7 +350,7 @@ def player_stats_text(
     diagnostics["away_players"] = len(grouped[away_name])
     messages = []
     for team in (home_name, away_name):
-        body = "\n".join(grouped[team]) if grouped[team] else "آمار بازیکنان این تیم در پاسخ API موجود نبود."
+        body = "\n".join(grouped[team]) if grouped[team] else "Player statistics unavailable for this team."
         messages.append(f"<b>{team}</b>\n{body}")
     return messages, diagnostics
 
@@ -529,7 +529,7 @@ def main() -> int:
     lineup_message = (
         f"🏟 <b>{home} vs {away}</b>\n"
         f"🏆 {competition}\n"
-        f"🗓 {kickoff} (زمان ثبت‌شده در API)\n"
+        f"🗓 {kickoff} (API timestamp)\n"
         f"{lineup_text(lineups, home, away)}"
     )
     _, goals = goals_text(incidents, home, away)
@@ -575,20 +575,20 @@ def main() -> int:
 
     stats_message = team_stats_text(stats, home, away)
     messages: list[tuple[str, str, Any, str]] = [
-        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message), "ترکیب رسمی و اطلاعات مسابقه"),
-        ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n{home} - {away}", ""),
+        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message), "Official lineups and match details"),
+        ("Kick-off announcement", "text", f"🟢 KICK-OFF!\n{home} - {away}", ""),
     ]
     timeline = []
     for row in goals:
         side = str(first(row, "team", "side", default="")).lower()
         is_home = row.get("is_home")
-        scoring_team = home if is_home is True or side == "home" else away if is_home is False or side == "away" else "تیم نامشخص"
+        scoring_team = home if is_home is True or side == "home" else away if is_home is False or side == "away" else "Unknown team"
         player = person_name(first(row, "player", "scorer", "player_name", default=""))
         assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
         score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
         score = f"{score_data.get('home', '?')} - {score_data.get('away', '?')}"
         card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score)
-        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, f"گل {player or 'مسابقه'}"))
+        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, f"Goal: {player or 'Match'}"))
     for row, message in zip(red_cards, red_card_messages):
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, ""))
     timeline.sort(key=lambda item: item[0])
@@ -596,12 +596,12 @@ def main() -> int:
         label = "Goal event" if kind == "goal" else "Red card"
         messages.append((f"{label} {index}", "photo" if kind == "goal" else "text", content, caption))
     if not goals and not red_cards:
-        messages.append(("Match incidents", "text", "رویداد مهمی در داده‌های دریافتی ثبت نشده است.", ""))
+        messages.append(("Match incidents", "text", "No key incidents were recorded in the available data.", ""))
     messages.extend([
-        ("Full-time result", "photo", result_card(home, away, competition, final_score), "نتیجه نهایی مسابقه"),
-        ("Team statistics", "photo", stats_card(home, away, stats_message), "آمار تیمی مسابقه"),
+        ("Full-time result", "photo", result_card(home, away, competition, final_score), "Full-time result"),
+        ("Team statistics", "photo", stats_card(home, away, stats_message), "Match statistics"),
     ])
-    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players), "برترین بازیکنان هر تیم بر اساس امتیاز"))
+    messages.append(("Top-rated players", "photo", top_players_card(home, away, home_top_players, away_top_players), "Top-rated players from each team"))
 
     sent = []
     for label, kind, content, caption in messages:
