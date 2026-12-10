@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - design/modern-mixed-messages
     paths:
       - ".github/workflows/bzzoiro-api-tests.yml"
       - "tests/bzzoiro_api_smoke.py"
