@@ -33,7 +33,7 @@ def _base(height,tag):
     except (OSError, ValueError):
         pass
     d=ImageDraw.Draw(im)
-    d.text((154,54),"T.me/hooshball",font=_font(25,True),fill=WHITE)
+    d.text((154,54),"T.me/Hooshball",font=_font(25,True),fill=WHITE)
     d.text((W-72,54),tag.upper(),font=_font(21,True),fill=LIME,anchor="ra")
     d.line((72,100,W-72,100),fill=LINE,width=2)
     return im,d
