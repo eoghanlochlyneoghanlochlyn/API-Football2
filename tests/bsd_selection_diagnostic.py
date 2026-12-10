@@ -2,6 +2,7 @@
 """Read-only BSD catalogue diagnostic: verified team/league mapping + season stages."""
 # Keep the default-branch dispatch workflow path filter aware of test-suite revisions.
 # Qualifier policy tests cover European and South American national-team exceptions.
+# Test fixture now verifies partial mapping states remain visible as unresolved.
 from __future__ import annotations
 
 import json
