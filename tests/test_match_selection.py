@@ -60,6 +60,18 @@ def test_dynamic_stage_order_resolves_real_bsd_slugs():
     assert resolve_event_stage_index({"stage": "quarterfinals"}, stages) == 2
 
 
+
+
+def test_dynamic_stage_order_matches_actual_bsd_unhyphenated_labels():
+    stages = [
+        {"stage": "group-stage", "stage_name": "Group stage"},
+        {"stage": "quarterfinals", "stage_name": "Quarterfinals"},
+        {"stage": "semifinals", "stage_name": "Semifinals"},
+        {"stage": "final", "stage_name": "Final"},
+    ]
+    assert resolve_stage_index("quarter_final", stages) == 1
+    assert resolve_stage_index("semi_final", stages) == 2
+
 def test_selected_club_uses_mapped_bsd_team_id_and_overrides_stage():
     config, catalog, mapping, stages = sample_data()
     event = fixture("Barcelona", "Other FC", 999, stage="league-phase", home_id=9901)
