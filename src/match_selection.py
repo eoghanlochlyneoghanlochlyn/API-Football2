@@ -197,7 +197,7 @@ def fixture_selection_reason(
         for source_id in _source_team_names(config, catalog)
         if _mapping_entry(bsd_mapping, "teams", source_id).get("status", "MATCHED") == "MATCHED"
     } - {""}
-    if (mapped_selected_ids and ids & mapped_selected_ids) or (not mapped_selected_ids and names & selected_names):
+    if (ids & mapped_selected_ids) or (names & selected_names):
         return "selected_club"
 
     source_by_id = {_id(row.get("id")): row for row in config.get("competitions", [])}
@@ -214,7 +214,13 @@ def fixture_selection_reason(
     entry = source_by_id[source_comp_id]
     mode = str(entry.get("mode") or "").lower()
     extra_names = [_norm(x) for x in entry.get("extra_teams", [])]
-    extra_hit = bool(names & set(extra_names))
+    extra_mapping = bsd_mapping.get("extra_teams", {}).get(source_comp_id, {})
+    mapped_extra_ids = {
+        _id(value.get("bsd_id"))
+        for value in extra_mapping.values()
+        if isinstance(value, dict) and value.get("status") == "MATCHED"
+    } - {""}
+    extra_hit = bool(names & set(extra_names)) or bool(ids & mapped_extra_ids)
     extra_country = _country(entry.get("extra_country"))
     country_hit = bool(extra_country and extra_country in {home_country, away_country})
 
@@ -225,7 +231,11 @@ def fixture_selection_reason(
     if mode == "final_only":
         stage_index = resolve_event_stage_index(event, season_stages)
         rows = _stage_rows(season_stages)
-        if stage_index is not None and _stage_key(rows[stage_index].get("stage")) == "final":
+        if stage_index is not None and "final" in {
+            _stage_key(rows[stage_index].get("stage")),
+            _stage_key(rows[stage_index].get("stage_name")),
+            _stage_key(rows[stage_index].get("name")),
+        }:
             return f"competition:{source_comp_id}:final"
         if extra_hit or country_hit:
             return f"competition:{source_comp_id}:exception"
