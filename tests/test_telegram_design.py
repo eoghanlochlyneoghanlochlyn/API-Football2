@@ -17,12 +17,14 @@ sample_lineup = "\n".join([
     "Arsenal — 4-3-3",
     "Raya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli",
     "SUBSTITUTES: Kepa, Mosquera, Hincapie",
+    "COACH: Mikel Arteta",
     "Real Madrid — 4-3-3",
     "Courtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius",
 ])
 parsed_sheets = _team_sheet_data(sample_lineup, "Arsenal", "Real Madrid")
 assert len(parsed_sheets["Arsenal"]["starters"]) == 11
 assert parsed_sheets["Arsenal"]["subs"] == ["Kepa", "Mosquera", "Hincapie"]
+assert parsed_sheets["Arsenal"]["coach"] == "Mikel Arteta"
 assert len(parsed_sheets["Real Madrid"]["starters"]) == 11
 
 font = _font(32)
