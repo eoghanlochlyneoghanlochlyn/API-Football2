@@ -48,7 +48,9 @@ def _country_map() -> dict[str, str]:
         "bosniaandherzegovina": "بوسنی و هرزگوین",
         "capeverde": "کیپ ورد", "curacao": "کوراسائو",
         "england": "انگلیس", "scotland": "اسکاتلند", "wales": "ولز",
-        "northernireland": "ایرلند شمالی",
+        "northernireland": "ایرلند شمالی", "europe": "اروپا",
+        "asia": "آسیا", "africa": "آفریقا", "southamerica": "آمریکای جنوبی",
+        "northamerica": "آمریکای شمالی", "oceania": "اقیانوسیه", "world": "جهانی",
     })
     return result
 
@@ -72,7 +74,7 @@ def translate_team(value: Any, team_id: Any = None) -> str:
 
 def translate_country(value: Any) -> str:
     if isinstance(value, dict):
-        value = value.get("persian") or value.get("name_fa") or value.get("name") or value.get("country_name") or ""
+        value = value.get("persian") or value.get("name_fa") or value.get("name") or value.get("name_en") or value.get("country_name") or value.get("country") or ""
     name = str(value or "").strip()
     if not name:
         return ""
