@@ -209,6 +209,40 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str],
     return output, goals
 
 
+def score_text(detail: dict[str, Any], match: dict[str, Any]) -> str:
+    home = first(detail, "home_score", default=first(match, "home_score", default="?"))
+    away = first(detail, "away_score", default=first(match, "away_score", default="?"))
+    return f"{home} - {away}"
+
+
+def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
+    root = payload if isinstance(payload, dict) else {}
+    stats = root.get("stats") if isinstance(root.get("stats"), dict) else root
+    home = stats.get("home", {}) if isinstance(stats, dict) else {}
+    away = stats.get("away", {}) if isinstance(stats, dict) else {}
+    if not isinstance(home, dict) or not isinstance(away, dict):
+        return "آمار تیمی در قالب قابل‌خواندن دریافت نشد."
+    labels = {
+        "ball_possession": "مالکیت توپ", "total_shots": "کل شوت", "shots_on_target": "شوت در چارچوب",
+        "shots_off_target": "شوت خارج چارچوب", "corner_kicks": "کرنر", "fouls": "خطا",
+        "yellow_cards": "کارت زرد", "red_cards": "کارت قرمز", "offsides": "آفساید",
+        "expected_goals": "امید گل",
+    }
+    lines = [f"<b>{'آمار تیمی'}</b>", f"{'شاخص':<18} | {home_name} | {away_name}"]
+    count = 0
+    for key, label in labels.items():
+        hv, av = home.get(key), away.get(key)
+        if hv is None and av is None:
+            continue
+        if isinstance(hv, dict):
+            hv = hv.get("actual", hv.get("value"))
+        if isinstance(av, dict):
+            av = av.get("actual", av.get("value"))
+        lines.append(f"{label}: {hv if hv is not None else '—'} | {av if av is not None else '—'}")
+        count += 1
+    return "\n".join(lines) if count else "شاخص آماری قابل نمایش در پاسخ API نبود."
+
+
 def player_stats_text(
     payload: Any, home_name: str, away_name: str,
     home_id: Any = None, away_id: Any = None,
@@ -277,71 +311,6 @@ def player_stats_text(
         body = "\n".join(grouped[team]) if grouped[team] else "آمار بازیکنان این تیم در پاسخ API موجود نبود."
         messages.append(f"<b>{team}</b>\n{body}")
     return messages, diagnostics
-
-
-def score_text(detail: dict[str, Any], match: dict[str, Any]) -> str:
-    home = first(detail, "home_score", default=first(match, "home_score", default="?"))
-    away = first(detail, "away_score", default=first(match, "away_score", default="?"))
-    return f"{home} - {away}"
-
-
-def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
-    root = payload if isinstance(payload, dict) else {}
-    stats = root.get("stats") if isinstance(root.get("stats"), dict) else root
-    home = stats.get("home", {}) if isinstance(stats, dict) else {}
-    away = stats.get("away", {}) if isinstance(stats, dict) else {}
-    if not isinstance(home, dict) or not isinstance(away, dict):
-        return "آمار تیمی در قالب قابل‌خواندن دریافت نشد."
-    labels = {
-        "ball_possession": "مالکیت توپ", "total_shots": "کل شوت", "shots_on_target": "شوت در چارچوب",
-        "shots_off_target": "شوت خارج چارچوب", "corner_kicks": "کرنر", "fouls": "خطا",
-        "yellow_cards": "کارت زرد", "red_cards": "کارت قرمز", "offsides": "آفساید",
-        "expected_goals": "امید گل",
-    }
-    lines = [f"<b>{'آمار تیمی'}</b>", f"{'شاخص':<18} | {home_name} | {away_name}"]
-    count = 0
-    for key, label in labels.items():
-        hv, av = home.get(key), away.get(key)
-        if hv is None and av is None:
-            continue
-        if isinstance(hv, dict):
-            hv = hv.get("actual", hv.get("value"))
-        if isinstance(av, dict):
-            av = av.get("actual", av.get("value"))
-        lines.append(f"{label}: {hv if hv is not None else '—'} | {av if av is not None else '—'}")
-        count += 1
-    return "\n".join(lines) if count else "شاخص آماری قابل نمایش در پاسخ API نبود."
-
-
-def player_stats_text(payload: Any, home_name: str, away_name: str) -> list[str]:
-    rows = collection(payload, ("players", "player_stats", "stats", "results", "data"))
-    rows = [r for r in rows if int(r.get("minutes_played") or 0) > 0]
-    if not rows:
-        return ["آمار بازیکنان در پاسخ API موجود نبود."]
-    grouped: dict[str, list[str]] = {home_name: [], away_name: []}
-    for row in rows:
-        team = row.get("team")
-        team_name = text(team) or str(row.get("team_name") or "")
-        if norm(team_name) == norm(home_name):
-            target = home_name
-        elif norm(team_name) == norm(away_name):
-            target = away_name
-        else:
-            target = home_name if row.get("is_home") is True else away_name if row.get("is_home") is False else home_name
-        name = person_name(first(row, "player", "name", "player_name", default="بازیکن"))
-        stats = row.get("stats") if isinstance(row.get("stats"), dict) else row
-        parts = [f"{k}: {v}" for k, v in (
-            ("دقیقه", row.get("minutes_played")), ("گل", first(stats, "goals")),
-            ("پاس گل", first(stats, "assists")), ("شوت", first(stats, "total_shots")),
-            ("پاس", first(stats, "total_passes")), ("تکل", first(stats, "tackles")),
-            ("امتیاز", first(row, "rating")),
-        ) if v is not None]
-        grouped[target].append(f"• {name} — " + "، ".join(parts))
-    messages = []
-    for team in (home_name, away_name):
-        if grouped[team]:
-            messages.append(f"<b>{team}</b>\n" + "\n".join(grouped[team]))
-    return messages or ["آمار بازیکنان در پاسخ API موجود نبود."]
 
 
 def telegram_send(message: str) -> None:
