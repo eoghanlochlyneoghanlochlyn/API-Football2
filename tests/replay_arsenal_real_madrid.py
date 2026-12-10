@@ -13,6 +13,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from typing import Any
 
+from telegram_design import match_card, result_card, stats_card
+
 BASE = "https://sports.bzzoiro.com/api/v2"
 API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
@@ -218,6 +220,29 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str],
     return output, goals
 
 
+def red_cards_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
+    rows = collection(payload, ("incidents", "events", "results", "data"))
+    found = []
+    for row in rows:
+        kind = str(first(row, "type", "incident_type", "event_type", default="")).lower().replace("-", "_").replace(" ", "_")
+        card = first(row, "card", "card_type", "colour", "color", "incident_subtype", default="")
+        if isinstance(card, dict):
+            card = first(card, "name", "type", "color", default="")
+        card = str(card).lower()
+        if not ("red" in kind or "red" in card or "second_yellow" in kind or "second_yellow" in card):
+            continue
+        found.append(row)
+    found.sort(key=lambda r: (float(r.get("period_second") or 0), float(r.get("minute") or r.get("min") or 0)))
+    output = []
+    for row in found:
+        side = str(first(row, "team", "side", default="")).lower()
+        is_home = row.get("is_home")
+        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
+        player = person_name(first(row, "player", "offender", "player_name", default=""))
+        output.append(f"🟥 کارت قرمز | {fmt_minute(row)}\n{player or 'بازیکن نامشخص'} — {team}")
+    return output, found
+
+
 def score_text(detail: dict[str, Any], match: dict[str, Any]) -> str:
     home = first(detail, "home_score", default=first(match, "home_score", default="?"))
     away = first(detail, "away_score", default=first(match, "away_score", default="?"))
@@ -339,6 +364,46 @@ def telegram_send(message: str) -> None:
     if not isinstance(response, dict) or response.get("ok") is not True:
         raise RuntimeError("Telegram API rejected a message")
 
+def telegram_send_photo(photo: bytes, caption: str = "") -> None:
+    boundary = f"----Hooshball{time.time_ns()}"
+    chunks = []
+    def field(name: str, value: str) -> None:
+        chunks.extend([
+            f"--{boundary}\r\n".encode(),
+            f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode(),
+            value.encode("utf-8"), b"\r\n",
+        ])
+    field("chat_id", CHAT_ID)
+    if caption:
+        field("caption", caption[:900])
+    chunks.extend([
+        f"--{boundary}\r\n".encode(),
+        b'Content-Disposition: form-data; name="photo"; filename="hooshball.png"\r\n',
+        b"Content-Type: image/png\r\n\r\n", photo, b"\r\n",
+        f"--{boundary}--\r\n".encode(),
+    ])
+    req = Request(
+        f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto",
+        data=b"".join(chunks),
+        headers={"Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": "API-Football2-Telegram-Replay/1.0"},
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=45) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        try:
+            detail = json.loads(exc.read().decode("utf-8")).get("description", "Telegram rejected the photo")
+        except Exception:
+            detail = "Telegram rejected the photo"
+        raise RuntimeError(f"Telegram photo HTTP {exc.code}: {detail}") from None
+    except (URLError, TimeoutError, OSError) as exc:
+        raise RuntimeError(f"Telegram photo network error ({type(exc).__name__})") from None
+    if not isinstance(result, dict) or result.get("ok") is not True:
+        raise RuntimeError("Telegram API rejected a photo")
+    time.sleep(0.8)
+
+
 def send_chunked(message: str, limit: int = 3800) -> None:
     if len(message) <= limit:
         telegram_send(message)
@@ -395,6 +460,7 @@ def main() -> int:
         f"{lineup_text(lineups, home, away)}"
     )
     goal_messages, goals = goals_text(incidents, home, away)
+    red_card_messages, red_cards = red_cards_text(incidents, home, away)
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
     lineup_sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
@@ -427,28 +493,38 @@ def main() -> int:
     print(f"Availability: {json.dumps(availability, ensure_ascii=False, sort_keys=True)[:1200]}")
     print(f"Lineup status: {lineups.get('lineup_status') if isinstance(lineups, dict) else 'unknown'}")
     print(f"Goal events extracted: {len(goals)}")
+    print(f"Red-card events extracted: {len(red_cards)}")
     print(f"Player stats diagnostics: {json.dumps(player_diagnostics, ensure_ascii=False, sort_keys=True)}")
 
-    messages = [
-        ("Match header + lineups", lineup_message),
-        ("Kick-off announcement", f"🟢 <b>سوت آغاز بازی!</b>\n{home} - {away}\nاین پیام بازسازی ترتیب رویدادهای مسابقهٔ ۹ دسامبر ۲۰۲۶ است."),
+    stats_message = team_stats_text(stats, home, away)
+    messages: list[tuple[str, str, Any, str]] = [
+        ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message), "ترکیب رسمی و اطلاعات مسابقه"),
+        ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n{home} - {away}", ""),
     ]
-    if goal_messages:
-        messages.extend((f"Goal event {i+1}", f"⚽ <b>رویداد گل</b>\n{goal}") for i, goal in enumerate(goal_messages))
-    else:
-        messages.append(("Goal events", "رویداد گلزنی در خروجی API ثبت نشده است."))
+    timeline = []
+    for row, message in zip(goals, goal_messages):
+        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", message))
+    for row, message in zip(red_cards, red_card_messages):
+        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message))
+    timeline.sort(key=lambda item: item[0])
+    for index, (_, kind, message) in enumerate(timeline, 1):
+        label = "Goal event" if kind == "goal" else "Red card"
+        messages.append((f"{label} {index}", "text", message, ""))
+    if not goals:
+        messages.append(("Goal events", "text", "در این مسابقه گلی در داده‌های دریافتی ثبت نشده است.", ""))
     messages.extend([
-        ("Full-time result", f"🏁 <b>پایان بازی</b>\n{home} <b>{final_score}</b> {away}\nنتیجه نهایی ثبت‌شده در API."),
-        ("Team statistics", team_stats_text(stats, home, away)),
+        ("Full-time result", "photo", result_card(home, away, competition, final_score), "نتیجه نهایی مسابقه"),
+        ("Team statistics", "photo", stats_card(home, away, stats_message), "آمار تیمی مسابقه"),
     ])
-    messages.extend((f"Player statistics ({i+1})", part) for i, part in enumerate(player_messages))
-
-
+    messages.extend((f"Player statistics ({i+1})", "text", part, "") for i, part in enumerate(player_messages))
 
     sent = []
-    for label, message in messages:
-        print(f"Sending: {label}")
-        send_chunked(message)
+    for label, kind, content, caption in messages:
+        print(f"Sending: {label} ({kind})")
+        if kind == "photo":
+            telegram_send_photo(content, caption)
+        else:
+            send_chunked(str(content))
         sent.append(label)
 
     import pathlib
@@ -456,9 +532,9 @@ def main() -> int:
     pathlib.Path(REPORT).write_text(json.dumps({
         "match_id": mid, "date": MATCH_DATE, "home": home, "away": away,
         "competition": competition, "kickoff": kickoff, "final_score": final_score,
-        "goals": len(goals), "messages_sent": sent, "sent_at": datetime.now(timezone.utc).isoformat(),
+        "goals": len(goals), "red_cards": len(red_cards), "messages_sent": sent, "sent_at": datetime.now(timezone.utc).isoformat(),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Successfully sent {len(sent)} ordered Telegram messages.")
+    print(f"Successfully sent {len(sent)} ordered Telegram messages (including 3 image cards).")
     return 0
 
 
