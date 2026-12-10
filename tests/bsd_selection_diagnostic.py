@@ -527,15 +527,27 @@ def main():
             continue
         try:
             country_teams = fetch_all("/teams/", {"country_code": country_code, "gender": "M"})
+            # The country filter can return national sides (e.g. Iran, Iran U23).
+            # The FotMob extra_country rule here means clubs based in that country,
+            # so national teams must not satisfy it.
+            club_teams = [
+                x for x in country_teams
+                if norm(x.get("name")) != norm(country_name)
+                and not re.search(r"\\bu(?:17|19|20|21|23)\\b", norm(x.get("name")))
+                and "women" not in norm(x.get("name"))
+            ]
             team_ids = sorted({
-                int(x.get("id")) for x in country_teams
+                int(x.get("id")) for x in club_teams
                 if x.get("id") is not None and str(x.get("id")).isdigit()
             })
             mapping["extra_country_teams"][source_comp_id] = {
                 "status": "MATCHED" if team_ids else "NOT_FOUND",
                 "country": country_name, "country_code": country_code,
                 "team_ids": team_ids,
-                "team_names": [x.get("name") for x in country_teams if x.get("id") is not None],
+                "team_names": [x.get("name") for x in club_teams if x.get("id") is not None],
+                "national_teams_excluded": [
+                    x.get("name") for x in country_teams if x not in club_teams
+                ],
             }
         except Exception as exc:
             mapping["extra_country_teams"][source_comp_id] = {
