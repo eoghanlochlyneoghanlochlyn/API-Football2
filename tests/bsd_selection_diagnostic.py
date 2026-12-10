@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only BSD catalogue diagnostic: verified team/league mapping + season stages."""
 # Keep the default-branch dispatch workflow path filter aware of test-suite revisions.
+# Qualifier policy tests cover European and South American national-team exceptions.
 from __future__ import annotations
 
 import json
