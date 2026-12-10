@@ -1,15 +1,32 @@
 #!/usr/bin/env python3
 """Offline rendering and ranking tests for Hooshball Telegram cards."""
 from io import BytesIO
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont, features
+from fontTools.ttLib import TTFont
 
 from telegram_design import (
     _font, _rating_rows, goal_card, match_card, result_card,
-    shape_rtl, stats_card, top_players_card,
+    stats_card, top_players_card,
 )
 
-assert shape_rtl("سلام فارسی") != "سلام فارسی", "Persian text was not shaped for RTL rendering"
-assert "Noto" in _font(32).path, f"Expected Noto Arabic font, got {_font(32).path}"
+assert features.check_feature("raqm"), "Pillow must include libraqm for native Persian shaping"
+font = _font(32)
+assert "Noto" in font.path, f"Expected Noto Arabic font, got {font.path}"
+
+# A font-family name is not proof of Persian coverage. Inspect the actual
+# character map so missing glyphs cannot silently become tofu squares.
+coverage_text = "سلام فارسی گزارش مسابقه آرسنال رئال مادرید ترکیب بازیکنان گل پایان نتیجه آمار برترین بازیکنان"
+cmap = TTFont(font.path, lazy=True).getBestCmap()
+missing = sorted({char for char in coverage_text if not char.isspace() and ord(char) not in cmap})
+assert not missing, f"Selected font lacks Persian glyphs: {missing!r}"
+
+probe = Image.new("RGB", (900, 120), "#19282A")
+probe_draw = ImageDraw.Draw(probe)
+probe_draw.text(
+    (880, 60), coverage_text, font=font, fill="#F4F7F5",
+    anchor="rm", direction="rtl", language="fa",
+)
+assert probe.getbbox() is not None
 
 players = [
     {"name": "بازیکن اول", "rating": 9.1},
