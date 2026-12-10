@@ -25,8 +25,11 @@ def _base(height,tag):
     for x in range(70,W,72): d.line((x,0,x,height),fill="#0D2637",width=1)
     d.rectangle((0,0,14,height),fill=LIME)
     try:
-        brand_logo=BRAND_LOGO_PATH.read_bytes()
-        _logo(im,brand_logo,(72,22,132,88))
+        brand=Image.open(BRAND_LOGO_PATH).convert("RGBA")
+        brand=ImageOps.fit(brand,(64,64),method=Image.Resampling.LANCZOS)
+        circle=Image.new("L",(64,64),0)
+        ImageDraw.Draw(circle).ellipse((0,0,63,63),fill=255)
+        im.paste(brand,(72,22),circle)
     except (OSError, ValueError):
         pass
     d=ImageDraw.Draw(im)
