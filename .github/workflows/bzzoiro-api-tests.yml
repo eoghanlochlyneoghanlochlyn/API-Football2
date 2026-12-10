@@ -1,0 +1,54 @@
+name: BSD Football API integration tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/bzzoiro-api-tests.yml"
+      - "tests/bzzoiro_api_smoke.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bzzoiro-api-tests
+  cancel-in-progress: false
+
+jobs:
+  integration:
+    name: Read-only REST API checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify secret is configured
+        shell: bash
+        run: |
+          if [[ -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::BZZOIRO_API_KEY is missing. Add it in repository Actions secrets."
+            exit 1
+          fi
+          echo "API secret is present (value hidden)."
+
+      - name: Run BSD API diagnostics
+        run: python tests/bzzoiro_api_smoke.py
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzzoiro-api-test-report
+          path: reports/bzzoiro-api-test-report.json
+          if-no-files-found: warn
+          retention-days: 14
