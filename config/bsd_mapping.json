@@ -1102,7 +1102,9 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           },
           {
             "id": 10070,
@@ -1110,7 +1112,9 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ],
         "Esteghlal": [
@@ -1120,15 +1124,21 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
-          },
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
+          }
+        ],
+        "Esteghlal Khuzestan": [
           {
             "id": 8194,
             "name": "Esteghlal Khuzestan",
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ],
         "Sepahan": [
@@ -1138,29 +1148,37 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ],
         "Tractor": [
-          {
-            "id": 8201,
-            "name": "Arab Contractors FC",
-            "country": "",
-            "country_code": "",
-            "gender": "",
-            "country_verified": false
-          },
           {
             "id": 2323,
             "name": "Tractor FC",
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ]
       },
       "domestic_league_evidence": [],
+      "asian_competition_catalog": [
+        {
+          "id": 68,
+          "name": "AFC Asian Cup 2023",
+          "country": "Asia"
+        },
+        {
+          "id": 125,
+          "name": "AFC Women's Asian Cup",
+          "country": "Asia"
+        }
+      ],
       "coverage_note": "PARTIAL: only explicitly verified club IDs are safe to use; the API country_code filter did not enumerate all clubs."
     },
     "9469": {
@@ -1182,7 +1200,9 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           },
           {
             "id": 10070,
@@ -1190,7 +1210,9 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ],
         "Esteghlal": [
@@ -1200,15 +1222,21 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
-          },
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
+          }
+        ],
+        "Esteghlal Khuzestan": [
           {
             "id": 8194,
             "name": "Esteghlal Khuzestan",
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ],
         "Sepahan": [
@@ -1218,29 +1246,37 @@
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ],
         "Tractor": [
-          {
-            "id": 8201,
-            "name": "Arab Contractors FC",
-            "country": "",
-            "country_code": "",
-            "gender": "",
-            "country_verified": false
-          },
           {
             "id": 2323,
             "name": "Tractor FC",
             "country": "",
             "country_code": "",
             "gender": "",
-            "country_verified": false
+            "country_verified": false,
+            "asian_competition_fixtures": [],
+            "verified_iranian_club": false
           }
         ]
       },
       "domestic_league_evidence": [],
+      "asian_competition_catalog": [
+        {
+          "id": 68,
+          "name": "AFC Asian Cup 2023",
+          "country": "Asia"
+        },
+        {
+          "id": 125,
+          "name": "AFC Women's Asian Cup",
+          "country": "Asia"
+        }
+      ],
       "coverage_note": "PARTIAL: only explicitly verified club IDs are safe to use; the API country_code filter did not enumerate all clubs."
     }
   },
@@ -1309,72 +1345,338 @@
     "50": {
       "source_intent": "round_of_16",
       "bsd_stage": "round_of_16",
-      "status": "RESOLVED"
+      "status": "RESOLVED",
+      "current_season_id": 1413,
+      "historical_evidence": null
     },
     "44": {
       "source_intent": "round_of_16",
       "bsd_stage": "quarter_final",
-      "status": "RESOLVED"
+      "status": "RESOLVED",
+      "current_season_id": 1130,
+      "historical_evidence": null
     },
     "290": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1080,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1081,
+        "year": 2023,
+        "season_name": "AFC Asian Cup 2023",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 3,
+        "checked_seasons": [
+          {
+            "season_id": 1632,
+            "year": 2026,
+            "name": "2026/2027",
+            "stage_order": [],
+            "matched_index": null
+          },
+          {
+            "season_id": 1081,
+            "year": 2023,
+            "name": "AFC Asian Cup 2023",
+            "stage_order": [
+              "league-phase",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 3
+          }
+        ]
+      }
     },
     "289": {
       "source_intent": "semi_final",
       "bsd_stage": "semi_final",
-      "status": "RESOLVED"
+      "status": "RESOLVED",
+      "current_season_id": 211,
+      "historical_evidence": null
     },
     "45": {
       "source_intent": "round_of_16",
       "bsd_stage": "round_of_16",
-      "status": "RESOLVED"
+      "status": "RESOLVED",
+      "current_season_id": 96,
+      "historical_evidence": null
     },
     "42": {
       "source_intent": "round_of_16",
-      "bsd_stage": "round_of_16",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "round-of-16",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1112,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 268,
+        "year": 2025,
+        "season_name": "UEFA Champions League 25/26",
+        "stage": "round-of-16",
+        "stage_name": "Round of 16",
+        "stage_index": 5,
+        "checked_seasons": [
+          {
+            "season_id": 268,
+            "year": 2025,
+            "name": "UEFA Champions League 25/26",
+            "stage_order": [
+              "qualification-round-1",
+              "qualification-round-2",
+              "qualification-round-3",
+              "playoff-round",
+              "league-phase",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 5
+          }
+        ]
+      }
     },
     "73": {
       "source_intent": "quarter_final",
-      "bsd_stage": "quarter_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "quarterfinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1269,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 280,
+        "year": 2025,
+        "season_name": "UEFA Europa League 25/26",
+        "stage": "quarterfinals",
+        "stage_name": "Quarterfinals",
+        "stage_index": 6,
+        "checked_seasons": [
+          {
+            "season_id": 280,
+            "year": 2025,
+            "name": "UEFA Europa League 25/26",
+            "stage_order": [
+              "qualification-round-1",
+              "qualification-round-2",
+              "qualification-round-3",
+              "playoff-round",
+              "league-phase",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 6
+          }
+        ]
+      }
     },
     "10216": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1606,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1607,
+        "year": 2025,
+        "season_name": "UEFA Conference League 25/26",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 7,
+        "checked_seasons": [
+          {
+            "season_id": 1607,
+            "year": 2025,
+            "name": "UEFA Conference League 25/26",
+            "stage_order": [
+              "qualification-round-1",
+              "qualification-round-2",
+              "qualification-round-3",
+              "playoff-round",
+              "league-phase",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 7
+          }
+        ]
+      }
     },
     "132": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1961,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1270,
+        "year": 2025,
+        "season_name": "FA Cup 25/26",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 6,
+        "checked_seasons": [
+          {
+            "season_id": 1270,
+            "year": 2025,
+            "name": "FA Cup 25/26",
+            "stage_order": [
+              "round-1",
+              "round-2",
+              "round-3",
+              "round-4",
+              "round-5",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 6
+          }
+        ]
+      }
     },
     "133": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1092,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1093,
+        "year": 2025,
+        "season_name": "EFL Cup 25/26",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 6,
+        "checked_seasons": [
+          {
+            "season_id": 1093,
+            "year": 2025,
+            "name": "EFL Cup 25/26",
+            "stage_order": [
+              "preliminary",
+              "round-1",
+              "round-2",
+              "round-3",
+              "round-4",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 6
+          }
+        ]
+      }
     },
     "209": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1210,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1211,
+        "year": 2025,
+        "season_name": "DFB Pokal 25/26",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 4,
+        "checked_seasons": [
+          {
+            "season_id": 1211,
+            "year": 2025,
+            "name": "DFB Pokal 25/26",
+            "stage_order": [
+              "round-1",
+              "round-2",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 4
+          }
+        ]
+      }
     },
     "141": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 1155,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1156,
+        "year": 2025,
+        "season_name": "Coppa Italia 25/26",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 5,
+        "checked_seasons": [
+          {
+            "season_id": 1156,
+            "year": 2025,
+            "name": "Coppa Italia 25/26",
+            "stage_order": [
+              "preliminary",
+              "round-of-64",
+              "round-of-32",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 5
+          }
+        ]
+      }
     },
     "134": {
       "source_intent": "semi_final",
       "bsd_stage": "semi_final",
-      "status": "RESOLVED"
+      "status": "RESOLVED",
+      "current_season_id": 2240,
+      "historical_evidence": null
     },
     "138": {
       "source_intent": "semi_final",
-      "bsd_stage": "semi_final",
-      "status": "WAITING_FOR_STAGE"
+      "bsd_stage": "semifinals",
+      "status": "RESOLVED_FROM_PREVIOUS_SEASON",
+      "current_season_id": 2052,
+      "historical_evidence": {
+        "status": "FOUND_IN_PREVIOUS_SEASON",
+        "season_id": 1137,
+        "year": 2025,
+        "season_name": "Copa del Rey 25/26",
+        "stage": "semifinals",
+        "stage_name": "Semifinals",
+        "stage_index": 6,
+        "checked_seasons": [
+          {
+            "season_id": 1137,
+            "year": 2025,
+            "name": "Copa del Rey 25/26",
+            "stage_order": [
+              "preliminary",
+              "round-1",
+              "round-2",
+              "round-of-32",
+              "round-of-16",
+              "quarterfinals",
+              "semifinals",
+              "final"
+            ],
+            "matched_index": 6
+          }
+        ]
+      }
     }
   }
 }
