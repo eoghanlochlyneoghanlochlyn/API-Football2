@@ -1,0 +1,51 @@
+name: BSD AFC competitions coverage audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - design/modern-mixed-messages
+    paths:
+      - tests/diagnose_afc_competitions_bsd.py
+      - .github/workflows/diagnose-afc-competitions-bsd.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bsd-afc-competitions-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      REPORT_PATH: reports/afc-competitions-audit.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: design/modern-mixed-messages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate diagnostic script
+        run: python -m py_compile tests/diagnose_afc_competitions_bsd.py
+      - name: Check API secret exists
+        shell: bash
+        run: |
+          if [[ -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::BZZOIRO_API_KEY secret is missing"
+            exit 1
+          fi
+      - name: Query AFC competitions, seasons and matches
+        run: python tests/diagnose_afc_competitions_bsd.py
+      - name: Upload complete raw data report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-afc-competitions-audit
+          path: reports/afc-competitions-audit.json
+          if-no-files-found: warn
+          retention-days: 30
