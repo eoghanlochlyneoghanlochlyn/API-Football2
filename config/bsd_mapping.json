@@ -1092,7 +1092,66 @@
       "national_teams_excluded": [
         "Iran",
         "Iran U23"
-      ]
+      ],
+      "name_search_probes": {
+        "Persepolis": [
+          {
+            "id": 2320,
+            "name": "Persepolis FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          },
+          {
+            "id": 10070,
+            "name": "Persepolis Tehran Fc",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ],
+        "Esteghlal": [
+          {
+            "id": 2321,
+            "name": "Esteghlal FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          },
+          {
+            "id": 8194,
+            "name": "Esteghlal Khuzestan",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ],
+        "Sepahan": [
+          {
+            "id": 2366,
+            "name": "Sepahan S.C.",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ],
+        "Tractor": [
+          {
+            "id": 8201,
+            "name": "Arab Contractors FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          },
+          {
+            "id": 2323,
+            "name": "Tractor FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ]
+      }
     },
     "9469": {
       "status": "NOT_FOUND",
@@ -1103,7 +1162,66 @@
       "national_teams_excluded": [
         "Iran",
         "Iran U23"
-      ]
+      ],
+      "name_search_probes": {
+        "Persepolis": [
+          {
+            "id": 2320,
+            "name": "Persepolis FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          },
+          {
+            "id": 10070,
+            "name": "Persepolis Tehran Fc",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ],
+        "Esteghlal": [
+          {
+            "id": 2321,
+            "name": "Esteghlal FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          },
+          {
+            "id": 8194,
+            "name": "Esteghlal Khuzestan",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ],
+        "Sepahan": [
+          {
+            "id": 2366,
+            "name": "Sepahan S.C.",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ],
+        "Tractor": [
+          {
+            "id": 8201,
+            "name": "Arab Contractors FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          },
+          {
+            "id": 2323,
+            "name": "Tractor FC",
+            "country": "",
+            "country_code": "",
+            "gender": ""
+          }
+        ]
+      }
     }
   },
   "competition_team_filters": {
