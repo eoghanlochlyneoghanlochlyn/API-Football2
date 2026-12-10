@@ -108,9 +108,9 @@ def test_country_exception_does_not_accept_national_team_ids():
         "525": {"status": "NOT_FOUND", "team_ids": []}
     }
     event = fixture("Iran", "Other FC", 701, "league-phase", home_country="IR")
-    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:525:exception"
-    event = fixture("Iranian Club", "Other FC", 701, "league-phase")
     assert fixture_selection_reason(event, config, catalog, mapping, stages) is None
+    event = fixture("Iranian Club", "Other FC", 701, "league-phase", home_country="IR")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:525:exception
 
 def test_team_only_competition_checks_only_configured_national_teams():
     config, catalog, mapping, stages = sample_data()
