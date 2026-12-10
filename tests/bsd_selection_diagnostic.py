@@ -482,8 +482,8 @@ def main():
                 groups = extract_grouped_team_ids(standings)
                 league_a = [
                     group for group in groups
-                    if re.search(r"\\bleague\\s*a\\b", norm(group["group"]))
-                    or re.search(r"\\bgroup\\s*a[1-4]\\b", norm(group["group"]))
+                    if re.search(r"\bleague\s*a\b", norm(group["group"]))
+                    or re.search(r"\bgroup\s*a[1-4]\b", norm(group["group"]))
                     or re.fullmatch(r"a[1-4]", norm(group["group"]))
                 ]
                 team_ids = sorted({team_id for group in league_a for team_id in group["team_ids"]})
