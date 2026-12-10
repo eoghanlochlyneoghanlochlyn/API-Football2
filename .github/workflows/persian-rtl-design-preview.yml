@@ -20,6 +20,7 @@ on:
       - "tests/telegram_design.py"
       - "tests/test_telegram_design.py"
       - "tests/replay_arsenal_real_madrid.py"
+      - "tests/synthetic_barcelona_dortmund.py"
       - ".github/workflows/persian-rtl-design-preview.yml"
 
 permissions:
