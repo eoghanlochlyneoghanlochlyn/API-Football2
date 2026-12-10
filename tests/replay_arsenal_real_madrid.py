@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from typing import Any
 
-from telegram_design import match_card, result_card, stats_card
+from telegram_design import goal_card, match_card, result_card, stats_card
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
@@ -259,7 +259,7 @@ def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
     labels = {
         "ball_possession": "مالکیت توپ", "total_shots": "کل شوت", "shots_on_target": "شوت در چارچوب",
         "shots_off_target": "شوت خارج چارچوب", "corner_kicks": "کرنر", "fouls": "خطا",
-        "yellow_cards": "کارت زرد", "red_cards": "کارت قرمز", "offsides": "آفساید",
+        "red_cards": "کارت قرمز", "offsides": "آفساید",
         "expected_goals": "امید گل",
     }
     lines = [f"<b>{'آمار تیمی'}</b>", f"{'شاخص':<18} | {home_name} | {away_name}"]
@@ -456,7 +456,6 @@ def main() -> int:
         f"🏟 <b>{home} vs {away}</b>\n"
         f"🏆 {competition}\n"
         f"🗓 {kickoff} (زمان ثبت‌شده در API)\n"
-        f"📊 نتیجه نهایی: {final_score}\n\n"
         f"{lineup_text(lineups, home, away)}"
     )
     goal_messages, goals = goals_text(incidents, home, away)
@@ -502,16 +501,24 @@ def main() -> int:
         ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n{home} - {away}", ""),
     ]
     timeline = []
-    for row, message in zip(goals, goal_messages):
-        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", message))
+    for row in goals:
+        side = str(first(row, "team", "side", default="")).lower()
+        is_home = row.get("is_home")
+        scoring_team = home if is_home is True or side == "home" else away if is_home is False or side == "away" else "تیم نامشخص"
+        player = person_name(first(row, "player", "scorer", "player_name", default=""))
+        assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
+        score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
+        score = f"{score_data.get('home', '?')} - {score_data.get('away', '?')}"
+        card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score)
+        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, f"گل {player or 'مسابقه'}"))
     for row, message in zip(red_cards, red_card_messages):
-        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message))
+        timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, ""))
     timeline.sort(key=lambda item: item[0])
-    for index, (_, kind, message) in enumerate(timeline, 1):
+    for index, (_, kind, content, caption) in enumerate(timeline, 1):
         label = "Goal event" if kind == "goal" else "Red card"
-        messages.append((f"{label} {index}", "text", message, ""))
-    if not goals:
-        messages.append(("Goal events", "text", "در این مسابقه گلی در داده‌های دریافتی ثبت نشده است.", ""))
+        messages.append((f"{label} {index}", "photo" if kind == "goal" else "text", content, caption))
+    if not goals and not red_cards:
+        messages.append(("Match incidents", "text", "رویداد مهمی در داده‌های دریافتی ثبت نشده است.", ""))
     messages.extend([
         ("Full-time result", "photo", result_card(home, away, competition, final_score), "نتیجه نهایی مسابقه"),
         ("Team statistics", "photo", stats_card(home, away, stats_message), "آمار تیمی مسابقه"),
