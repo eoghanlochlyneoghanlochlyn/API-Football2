@@ -26,7 +26,7 @@ incidents = [
      "is_home": False, "minute": 15, "period_second": 900, "score": {"home": 1, "away": 1}},
     {"type": "varDecision", "decision": "goalNotAwarded", "confirmed": False,
      "player": "Dortmund Scorer", "player_id": 2001, "is_home": False,
-     "minute": 15, "period_second": 930},
+     "minute": 15, "period_second": 900},
     {"type": "redCard", "card": "red", "player_id": 1002,
      "player": {"id": 1002, "name": "Barcelona Defender"},
      "is_home": True, "minute": 65, "period_second": 3900},
