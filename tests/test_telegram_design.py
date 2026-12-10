@@ -7,6 +7,7 @@ from telegram_design import (
     _font, _rating_rows, _parse_stats, _portrait, _iran_kickoff, _team_sheet_data, BRAND_LOGO_PATH, goal_card, match_card, result_card,
     stats_card, top_players_card,
 )
+from replay_arsenal_real_madrid import channel_post, lineup_text
 
 assert BRAND_LOGO_PATH.is_file(), f"Missing Hooshball logo asset: {BRAND_LOGO_PATH}"
 assert _iran_kickoff("2026-12-09T20:00:00Z").strftime("%H:%M") == "23:30"
@@ -72,3 +73,21 @@ for index, data in enumerate(samples, 1):
     assert len(data) > 5000
     print(f"Image card {index}: {image.width}x{image.height}, {len(data)} bytes")
 print("English LTR rendering, DejaVu font, tied-third ranking, and all image-card tests passed.")
+
+
+# Captions must retain both teams, Iran-local kickoff time, coach names, and channel footer.
+coach_payload = {
+    "lineup_status": "confirmed",
+    "lineups": {
+        "home": {"starting_xi": [{"name": "Player A"}], "bench": [{"name": "Sub A"}]},
+        "away": {"starting_xi": [{"name": "Player B"}], "bench": [{"name": "Sub B"}]},
+    },
+}
+coach_text = lineup_text(coach_payload, "Arsenal", "Real Madrid",
+                         {"manager": {"name": "Mikel Arteta"}},
+                         {"head_coach": {"name": "Xabi Alonso"}})
+assert "COACH: Mikel Arteta" in coach_text
+assert "COACH: Xabi Alonso" in coach_text
+assert channel_post("🏟 Arsenal vs Real Madrid").endswith("🧠⚽️ @Hooshball")
+assert channel_post("post\n\n🧠⚽️ @Hooshball").count("@Hooshball") == 1
+assert "T.me/Hooshball" in open("tests/telegram_design.py", encoding="utf-8").read()
