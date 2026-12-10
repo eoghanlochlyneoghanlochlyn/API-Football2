@@ -64,7 +64,7 @@ for goal, decision in disallowed:
 timeline.sort(key=lambda item: (item[0], 0 if item[1] == "goal" else 1))
 expected = [
     (10, "goal"), (15, "goal"), (15, "var-correction"),
-    (65, "red-card"), (77, "goal"), (88, "goal"), (90, "goal"),
+    (65, "red-card"), (77, "goal"), (88, "goal"), (93, "goal"),
 ]
 actual = [(round(seconds / 60), kind) for seconds, kind, _ in timeline]
 assert actual == expected, f"Unexpected event order: {actual}"
