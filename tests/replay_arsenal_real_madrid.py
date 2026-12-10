@@ -117,10 +117,13 @@ def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 
-def get_image(kind: str, entity_id: Any, *, cutout: bool = False) -> bytes | None:
+def get_image(kind: str, entity_id: Any) -> bytes | None:
+    """Load the provider's standard image, retaining the player's original background."""
     if entity_id in (None, "", 0, "0"):
         return None
-    variants = ["?sor=true&bg=transparent", ""] if kind == "player" and cutout else (["?bg=transparent", ""] if kind == "team" else [""])
+    # Player portraits deliberately use the plain endpoint: no sor/cut-out query.
+    # Team badges may use a transparent canvas; player photos must keep their background.
+    variants = ["?bg=transparent", ""] if kind == "team" else [""]
     for query in variants:
         url = f"https://sports.bzzoiro.com/img/{kind}/{entity_id}/{query}"
         for attempt in range(3):
@@ -129,7 +132,7 @@ def get_image(kind: str, entity_id: Any, *, cutout: bool = False) -> bytes | Non
                 with urlopen(req, timeout=18) as response:
                     raw = response.read()
                     if response.status == 200 and (raw[:8] == bytes.fromhex("89504e470d0a1a0a") or raw[:4] == b"RIFF" or raw[:3] == bytes.fromhex("ffd8ff")):
-                        print(f"Image loaded: {kind} id={entity_id} bytes={len(raw)}")
+                        print(f"Image loaded: {kind} id={entity_id} bytes={len(raw)} (standard background)")
                         return raw
                     break
             except (URLError, TimeoutError, OSError) as exc:
@@ -621,7 +624,7 @@ def main() -> int:
     home_logo = get_image("team", home_logo_id)
     away_logo = get_image("team", away_logo_id)
     league_logo = get_image("league", league_id)
-    player_photos = {name: get_image("player", pid, cutout=True) for name, pid in player_ids.items()}
+    player_photos = {name: get_image("player", pid) for name, pid in player_ids.items()}
     messages: list[tuple[str, str, Any, str]] = [
         ("Match header + lineups", "photo", match_card(home, away, competition, kickoff, "VS", lineup_message, home_logo, away_logo, league_logo), "ترکیب رسمی و اطلاعات مسابقه"),
         ("Kick-off announcement", "text", f"🟢 سوت آغاز بازی!\n{home} - {away}", ""),
@@ -636,7 +639,7 @@ def main() -> int:
         score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
         score = f"{score_data.get('home', '?')} - {score_data.get('away', '?')}"
         goal_player_id = first(row, "player_id", default=first(row.get("player", {}), "id") if isinstance(row.get("player"), dict) else None)
-        portrait = get_image("player", goal_player_id, cutout=True) or player_photos.get(player)
+        portrait = get_image("player", goal_player_id) or player_photos.get(player)
         card = goal_card(home, away, scoring_team, player, assist, fmt_minute(row), score, home_logo, away_logo, portrait)
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, f"Goal: {player or 'Match'}"))
     for row, message in zip(red_cards, red_card_messages):
