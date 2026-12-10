@@ -126,3 +126,17 @@ assert len(disallowed_goal_decisions(_var_rows)) == 1
 assert [g["minute"] for g in _valid_goals] == [81, 70]
 assert len(_cancelled) == 1 and _cancelled[0][0]["minute"] == 64
 print("BSD VAR goal-adjudication tests passed.")
+
+
+_ambiguous_goals = [
+    {"type": "goal", "player_id": 99, "player": {"id": 99, "name": "Same Player"},
+     "is_home": True, "minute": 50},
+    {"type": "goal", "player_id": 99, "player": {"id": 99, "name": "Same Player"},
+     "is_home": True, "minute": 50},
+]
+_ambiguous_var = [
+    {"type": "varDecision", "decision": "goalNotAwarded", "confirmed": False,
+     "player_id": 99, "is_home": True, "minute": 50},
+]
+_still_valid, _unmatched_decisions = adjudicate_goals(_ambiguous_goals, _ambiguous_var)
+assert len(_still_valid) == 2 and not _unmatched_decisions
