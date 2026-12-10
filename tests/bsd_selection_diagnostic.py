@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only BSD catalogue diagnostic: verified team/league mapping + season stages."""
-# Keep the default-branch dispatch workflow path filter aware of test-suite revisions.
-# Qualifier policy tests cover European and South American national-team exceptions.
-# Test fixture now verifies partial mapping states remain visible as unresolved.
+"""Read-only BSD catalogue diagnostic: verified teams, leagues and season stages."""
 from __future__ import annotations
 
 import json
@@ -11,7 +8,9 @@ import re
 import sys
 import time
 import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -24,7 +23,35 @@ TOKEN = os.getenv("BZZOIRO_API_KEY", "").strip()
 HEADERS = {
     "Accept": "application/json",
     "Authorization": f"Token {TOKEN}",
-    "User-Agent": "Hooshball-BSD-Native-Mapping/2.0",
+    "User-Agent": "Hooshball-BSD-Native-Mapping/2.1",
+}
+
+BSD_COMPETITION_ALIASES = {
+    "European Championship": ["UEFA European Championship", "UEFA Euro"],
+    "Champions League": ["UEFA Champions League"],
+    "Europa League": ["UEFA Europa League"],
+    "Conference League": ["UEFA Conference League", "UEFA Europa Conference League"],
+    "World Cup": ["FIFA World Cup"],
+    "Copa América": ["Copa America", "CONMEBOL Copa America"],
+    "AFC Champions League Elite": ["AFC Champions League"],
+    "AFC Champions League Two": ["AFC Cup"],
+    "EFL Cup": ["League Cup", "English League Cup"],
+    "Community Shield": ["FA Community Shield"],
+    "Supercopa de España": ["Spanish Super Cup"],
+    "Supercoppa Italiana": ["Italian Super Cup"],
+    "DFL-Supercup": ["German Super Cup"],
+    "Trophée des Champions": ["French Super Cup"],
+    "FIFA Club World Cup": ["Club World Cup"],
+}
+
+BSD_TEAM_ALIASES = {
+    "Liverpool": ["Liverpool FC"],
+    "Barcelona": ["FC Barcelona", "Barcelona FC"],
+}
+
+SPECIAL_COMPETITIONS = {
+    "10607": {"expected_names": ["World Cup Qualification UEFA"], "expected_region": "Europe"},
+    "10199": {"expected_names": ["World Cup Qualification CONMEBOL"], "expected_region": "South America"},
 }
 
 
@@ -40,12 +67,11 @@ def get(path, params=None):
     try:
         with urlopen(req, timeout=35) as response:
             return json.loads(response.read().decode("utf-8"))
-    except Exception as exc:
-        code = getattr(exc, "code", None)
-        if code == 401:
+    except HTTPError as exc:
+        if exc.code == 401:
             raise RuntimeError(
-                "BSD rejected BZZOIRO_API_KEY (HTTP 401). The secret exists in GitHub, "
-                "but the API did not accept its value. Recheck/regenerate the key in the BSD dashboard "
+                "BSD rejected BZZOIRO_API_KEY (HTTP 401). The GitHub secret was passed, "
+                "but its value was not accepted. Recheck/regenerate the key in the BSD dashboard "
                 "and update the GitHub Actions secret; do not paste it into chat."
             ) from None
         raise
@@ -87,15 +113,6 @@ def country_of(row):
     return str(value)
 
 
-BSD_COMPETITION_ALIASES = {
-    "European Championship": ["UEFA European Championship", "UEFA Euro"],
-    "Champions League": ["UEFA Champions League"],
-    "Europa League": ["UEFA Europa League"],
-    "Conference League": ["UEFA Conference League", "UEFA Europa Conference League"],
-    "World Cup": ["FIFA World Cup"],
-}
-
-
 def exact_candidates(source_name, leagues, source_country=None, aliases=None):
     names = {norm(source_name)}
     names.update(norm(x) for x in (aliases or []))
@@ -113,29 +130,71 @@ def exact_candidates(source_name, leagues, source_country=None, aliases=None):
     return matches
 
 
+def unwrap_season(payload):
+    if not isinstance(payload, dict):
+        return {}
+    # BSD's current-season endpoint wraps the season object under "season".
+    nested = payload.get("season")
+    if isinstance(nested, dict):
+        return nested
+    return payload
+
+
 def fetch_current_season(league_id):
     try:
-        season = get(f"/leagues/{league_id}/season/")
-        if isinstance(season, dict) and season.get("id"):
+        payload = get(f"/leagues/{league_id}/season/")
+        season = unwrap_season(payload)
+        if season.get("id"):
             return {
                 "id": season.get("id"),
                 "name": season.get("name"),
                 "year": season.get("year"),
+                "is_current": season.get("is_current"),
                 "stages": season.get("stages") or [],
             }
-        return {"status": "NO_CURRENT_SEASON", "raw": season}
+        return {"status": "NO_CURRENT_SEASON", "raw": payload}
     except Exception as exc:
         return {"status": "SEASON_FETCH_ERROR", "error": str(exc)}
 
 
+def fetch_fixture_evidence(team_id):
+    today = date.today()
+    params = {
+        "date_from": (today - timedelta(days=30)).isoformat(),
+        "date_to": (today + timedelta(days=30)).isoformat(),
+        "limit": 100,
+        "offset": 0,
+    }
+    try:
+        payload = get(f"/teams/{team_id}/fixtures/", params)
+        matches = rows(payload)
+        evidence = []
+        for match in matches[:30]:
+            league = match.get("league") or match.get("competition") or {}
+            if not isinstance(league, dict):
+                league = {"name": str(league)}
+            evidence.append({
+                "event_id": match.get("id") or match.get("event_id"),
+                "date": match.get("event_date") or match.get("date"),
+                "status": match.get("status"),
+                "league_id": league.get("id") or league.get("league_id"),
+                "league_name": league.get("name") or league.get("league_name"),
+                "home_team": match.get("home_team"),
+                "away_team": match.get("away_team"),
+            })
+        return {"fixture_count": len(matches), "fixtures": evidence}
+    except Exception as exc:
+        return {"fixture_error": str(exc), "fixture_count": 0, "fixtures": []}
+
+
 def fetch_team_match(source_team):
     name = source_team.get("name")
+    aliases = [name, *BSD_TEAM_ALIASES.get(name, [])]
     try:
-        payload = get("/teams/", {"name": name, "limit": 50, "offset": 0})
+        payload = get("/teams/", {"name": name, "gender": "M", "limit": 50, "offset": 0})
         candidates = rows(payload)
-        exact = [x for x in candidates if norm(x.get("name")) == norm(name)]
-        # Team names can be shared by men's/women's or national/club teams.
-        # Require a unique exact name and matching country where available.
+        accepted_names = {norm(x) for x in aliases}
+        exact = [x for x in candidates if norm(x.get("name")) in accepted_names]
         source_country = norm(source_team.get("country"))
         if source_country:
             country_matches = [
@@ -144,21 +203,33 @@ def fetch_team_match(source_team):
             ]
             if country_matches:
                 exact = country_matches
-        if len(exact) == 1:
-            team = exact[0]
+
+        enriched = []
+        for team in exact[:10]:
+            team_id = team.get("id")
+            evidence = fetch_fixture_evidence(team_id) if team_id is not None else {}
+            enriched.append({
+                "id": team_id, "name": team.get("name"),
+                "country": country_of(team), "gender": team.get("gender"),
+                **evidence,
+            })
+            time.sleep(0.05)
+
+        if len(enriched) == 1:
+            team = enriched[0]
             return {
                 "status": "MATCHED", "bsd_id": team.get("id"),
-                "bsd_name": team.get("name"), "country": country_of(team),
-                "gender": team.get("gender"),
-                "candidates": [{"id": x.get("id"), "name": x.get("name"),
-                                "country": country_of(x), "gender": x.get("gender")} for x in exact],
+                "bsd_name": team.get("name"), "country": team.get("country"),
+                "gender": team.get("gender"), "candidates": enriched,
             }
         return {
-            "status": "AMBIGUOUS" if exact else "NOT_FOUND",
-            "candidates": [{"id": x.get("id"), "name": x.get("name"),
-                            "country": country_of(x), "gender": x.get("gender")} for x in exact[:20]],
-            "search_candidates": [{"id": x.get("id"), "name": x.get("name"),
-                                   "country": country_of(x), "gender": x.get("gender")} for x in candidates[:10]],
+            "status": "AMBIGUOUS" if enriched else "NOT_FOUND",
+            "candidates": enriched,
+            "search_candidates": [
+                {"id": x.get("id"), "name": x.get("name"),
+                 "country": country_of(x), "gender": x.get("gender")}
+                for x in candidates[:12]
+            ],
         }
     except Exception as exc:
         return {"status": "FETCH_ERROR", "error": str(exc)}
@@ -174,18 +245,45 @@ def main():
 
     competition_results = {}
     mapping = {"competitions": {}, "teams": {}, "extra_teams": {}}
-    extra_team_results = {}
-    extra_team_cache = {}
     for source in catalog.get("competitions", []):
         source_id = str(source.get("id"))
         name = source.get("source_name")
         if not name:
+            special = SPECIAL_COMPETITIONS.get(source_id)
+            candidates = []
+            if special:
+                expected = {norm(x) for x in special["expected_names"]}
+                candidates = [
+                    league for league in leagues
+                    if norm(league.get("name") or league.get("league_name")) in expected
+                    and norm(country_of(league)) == norm(special["expected_region"])
+                ]
+            status = "MATCHED" if len(candidates) == 1 else ("AMBIGUOUS" if candidates else "SOURCE_NAME_MISSING")
+            records = []
+            for league in candidates:
+                bsd_id = league.get("id") or league.get("league_id")
+                season = fetch_current_season(bsd_id)
+                records.append({
+                    "bsd_id": bsd_id, "bsd_name": league.get("name"),
+                    "country": country_of(league), "season": season,
+                })
             competition_results[source_id] = {
-                "source_name": None, "status": "SOURCE_NAME_MISSING",
-                "note": "Must be identified from BSD catalogue/fixtures; no numeric ID assumption.",
+                "source_name": None, "mode": source.get("mode"),
+                "status": status, "candidates": records,
+                "note": "Mapped only by exact regional competition identity; no source numeric ID reuse.",
             }
-            mapping["competitions"][source_id] = {"status": "SOURCE_NAME_MISSING"}
+            if status == "MATCHED":
+                chosen = records[0]
+                mapping["competitions"][source_id] = {
+                    "status": "MATCHED", "bsd_id": chosen["bsd_id"],
+                    "bsd_name": chosen["bsd_name"],
+                    "season_id": chosen["season"].get("id"),
+                    "stages": chosen["season"].get("stages", []),
+                }
+            else:
+                mapping["competitions"][source_id] = {"status": status}
             continue
+
         candidates = exact_candidates(name, leagues, aliases=source.get("name_aliases", []))
         status = "MATCHED" if len(candidates) == 1 else ("AMBIGUOUS" if candidates else "NOT_FOUND")
         records = []
@@ -198,7 +296,7 @@ def main():
                 "country": country_of(league),
                 "season": season,
             })
-            time.sleep(0.08)
+            time.sleep(0.05)
         competition_results[source_id] = {
             "source_name": name, "mode": source.get("mode"),
             "source_stage_intent": source.get("stage"),
@@ -208,7 +306,8 @@ def main():
             chosen = records[0]
             mapping["competitions"][source_id] = {
                 "status": "MATCHED", "bsd_id": chosen["bsd_id"],
-                "bsd_name": chosen["bsd_name"], "season_id": chosen["season"].get("id"),
+                "bsd_name": chosen["bsd_name"],
+                "season_id": chosen["season"].get("id"),
                 "stages": chosen["season"].get("stages", []),
             }
         else:
@@ -227,7 +326,8 @@ def main():
         else:
             mapping["teams"][source_id] = {"status": result.get("status")}
 
-    # Resolve configured national-team exceptions to BSD team IDs as well.
+    extra_team_results = {}
+    extra_team_cache = {}
     for source_comp in config.get("competitions", []):
         source_comp_id = str(source_comp.get("id"))
         mapping["extra_teams"][source_comp_id] = {}
@@ -248,8 +348,6 @@ def main():
                     "status": result.get("status")
                 }
 
-    # Identify missing-name qualifier competitions from BSD's actual catalogue.
-    # This is intentionally a candidate list, not an automatic selection.
     qualifier_candidates = []
     for league in leagues:
         name = league.get("name") or league.get("league_name") or ""
@@ -260,24 +358,27 @@ def main():
                 "bsd_id": bsd_id, "bsd_name": name, "country": country_of(league),
                 "season": fetch_current_season(bsd_id),
             })
-            time.sleep(0.08)
+            time.sleep(0.05)
 
     report = {
         "source": "Ftbllrslts/auto_matches.json",
         "bsd_api": BASE,
         "bsd_league_count": len(leagues),
+        "bsd_leagues": [
+            {"id": x.get("id") or x.get("league_id"),
+             "name": x.get("name") or x.get("league_name"),
+             "country": country_of(x),
+             "is_women": x.get("is_women")}
+            for x in leagues
+        ],
         "competition_mappings": competition_results,
         "team_mappings": team_results,
         "extra_team_mappings": extra_team_results,
-        "missing_source_name_competitions": {
-            "10607": "European World Cup qualifiers intent; candidates require review",
-            "10199": "South American World Cup qualifiers intent; candidates require review",
-        },
         "world_cup_qualifier_candidates": qualifier_candidates,
         "runtime_mapping_candidate": mapping,
         "selection_policy": {
             "competition_identity": "verified BSD league ID only",
-            "team_identity": "verified BSD team ID only",
+            "team_identity": "verified BSD team ID only; ambiguous duplicates include fixture evidence",
             "stage_order": "current season stages array order from BSD; no global rank",
             "ambiguous_or_missing": "fail closed and report for review",
         },
@@ -288,10 +389,11 @@ def main():
     print("Competition mapping summary:")
     for key, value in competition_results.items():
         cands = value.get("candidates", [])
-        print(f"  FotMob {key}: {value['status']} - {[(x.get('bsd_id'), x.get('bsd_name')) for x in cands]}")
+        print(f"  FotMob {key}: {value['status']} - {[(x.get('bsd_id'), x.get('bsd_name'), x.get('season', {}).get('id')) for x in cands]}")
     print("Team mapping summary:")
     for key, value in team_results.items():
-        print(f"  FotMob team {key} {value.get('source_name')}: {value.get('status')} -> {value.get('bsd_id')}")
+        cands = value.get("candidates", [])
+        print(f"  FotMob team {key} {value.get('source_name')}: {value.get('status')} -> {value.get('bsd_id')}; candidates={[(x.get('id'), x.get('fixture_count')) for x in cands]}")
     print("National-team exception mapping:")
     for comp_id, entries in extra_team_results.items():
         unresolved = [name for name, result in entries.items() if result.get("status") != "MATCHED"]
