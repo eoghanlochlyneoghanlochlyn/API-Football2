@@ -12,6 +12,7 @@ on:
       - "tests/render_design_previews.py"
       - "tests/replay_arsenal_real_madrid.py"
       - "tests/goal_adjudication.py"
+      - "tests/synthetic_barcelona_dortmund.py"
       - ".github/workflows/persian-rtl-design-preview.yml"
   pull_request:
     branches: [main]
@@ -43,12 +44,15 @@ jobs:
         run: |
           python -m compileall -q tests
           python tests/test_telegram_design.py
+          python tests/synthetic_barcelona_dortmund.py
           python tests/render_design_previews.py
       - name: Upload visual review images
         uses: actions/upload-artifact@v4
         with:
           name: hooshball-design-previews
-          path: reports/design-previews/*.png
+          path: |
+            reports/design-previews/*.png
+            reports/synthetic-barcelona-dortmund/*
           if-no-files-found: error
           retention-days: 7
       - name: Keep PR validation side-effect free
