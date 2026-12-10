@@ -21,8 +21,14 @@ BASE = "https://sports.bzzoiro.com/api/v2"
 API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-MATCH_DATE = "2026-12-09"
-REPORT = "reports/arsenal-real-madrid-telegram-test.json"
+MATCH_DATE = os.getenv("MATCH_DATE", "2026-12-09").strip()
+MATCH_DATE_FROM = os.getenv("MATCH_DATE_FROM", MATCH_DATE).strip()
+MATCH_DATE_TO = os.getenv("MATCH_DATE_TO", MATCH_DATE).strip()
+HOME_QUERY = os.getenv("MATCH_HOME", "Arsenal").strip()
+AWAY_QUERY = os.getenv("MATCH_AWAY", "Real Madrid").strip()
+HOME_ALIASES = [x.strip() for x in os.getenv("MATCH_HOME_ALIASES", HOME_QUERY).split(",") if x.strip()]
+AWAY_ALIASES = [x.strip() for x in os.getenv("MATCH_AWAY_ALIASES", AWAY_QUERY).split(",") if x.strip()]
+REPORT = os.getenv("REPORT_PATH", "reports/arsenal-real-madrid-telegram-test.json").strip()
 
 
 def request_json(url: str, *, token: str | None = None, body: dict[str, Any] | None = None) -> Any:
@@ -110,12 +116,29 @@ def event_id(event: dict[str, Any]) -> int | None:
         return None
 
 
+def _matches_alias(value: str, aliases: list[str]) -> bool:
+    candidate = norm(value)
+    if not candidate:
+        return False
+    return any(
+        candidate == norm(alias) or norm(alias) in candidate or candidate in norm(alias)
+        for alias in aliases
+    )
+
+
 def pick_match(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for row in rows:
-        home, away = norm(side_name(row, "home")), norm(side_name(row, "away"))
-        if ("arsenal" in home and "realmadrid" in away) or ("realmadrid" in home and "arsenal" in away):
+        home, away = side_name(row, "home"), side_name(row, "away")
+        if (
+            _matches_alias(home, HOME_ALIASES) and _matches_alias(away, AWAY_ALIASES)
+        ) or (
+            _matches_alias(home, AWAY_ALIASES) and _matches_alias(away, HOME_ALIASES)
+        ):
             return row
-    raise RuntimeError(f"No Arsenal–Real Madrid fixture found for {MATCH_DATE}; received {len(rows)} finished matches")
+    raise RuntimeError(
+        f"No {HOME_QUERY} vs {AWAY_QUERY} fixture found between {MATCH_DATE_FROM} and {MATCH_DATE_TO}; "
+        f"received {len(rows)} finished matches. No Telegram posts were sent."
+    )
 
 
 
@@ -590,8 +613,8 @@ def main() -> int:
     if missing:
         raise RuntimeError("Missing GitHub Actions secret(s): " + ", ".join(missing))
 
-    print(f"Looking up Arsenal vs Real Madrid on {MATCH_DATE} (UTC)")
-    payload = get_api("/events/", {"date_from": MATCH_DATE, "date_to": MATCH_DATE, "status": "finished", "limit": 200, "offset": 0})
+    print(f"Looking up {HOME_QUERY} vs {AWAY_QUERY} between {MATCH_DATE_FROM} and {MATCH_DATE_TO} (UTC)")
+    payload = get_api("/events/", {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO, "status": "finished", "limit": 200, "offset": 0})
     rows = collection(payload, ("results", "events", "data"))
     match = pick_match(rows)
     mid = event_id(match)
@@ -606,8 +629,8 @@ def main() -> int:
     stats = get_api(f"/events/{mid}/stats/")
     player_stats = get_api(f"/events/{mid}/player-stats/")
 
-    home = side_name(detail, "home") or side_name(match, "home") or "Arsenal"
-    away = side_name(detail, "away") or side_name(match, "away") or "Real Madrid"
+    home = side_name(detail, "home") or side_name(match, "home") or HOME_QUERY
+    away = side_name(detail, "away") or side_name(match, "away") or AWAY_QUERY
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
     competition_obj = first(detail, "league", "competition", "tournament", default=first(match, "league", "competition", default="UEFA Champions League"))
