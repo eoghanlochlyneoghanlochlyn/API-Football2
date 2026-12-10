@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only BSD catalogue diagnostic: verified teams, leagues and season stages."""
+# Test suite now validates Nations League A division-only selection.
 from __future__ import annotations
 
 import json
