@@ -7,7 +7,7 @@ import re
 import textwrap
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 W = 1080
 BG = "#101A1C"
@@ -39,6 +39,61 @@ def _font(size: int, bold: bool = False):
                     return ImageFont.truetype(str(matches[0]), size)
     raise RuntimeError("DejaVu Sans font not found; install fonts-dejavu-core")
 
+
+
+def _gradient(size, top="#101A24", bottom="#1C3435"):
+    width, height = size
+    image = Image.new("RGB", size)
+    pixels = image.load()
+    a = tuple(int(top[i:i+2], 16) for i in (1, 3, 5))
+    b = tuple(int(bottom[i:i+2], 16) for i in (1, 3, 5))
+    for y in range(height):
+        t = y / max(1, height - 1)
+        color = tuple(int(a[k] * (1 - t) + b[k] * t) for k in range(3))
+        for x in range(width):
+            pixels[x, y] = color
+    return image
+
+
+def _premium_canvas(height: int):
+    image = _gradient((W, height))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, W, 13), fill=GREEN)
+    draw.polygon([(760, 0), (W, 0), (W, 430), (970, 330)], fill="#142B2D")
+    draw.ellipse((760, 90, 1320, 650), outline="#25413D", width=5)
+    draw.ellipse((-300, height - 520, 360, height + 140), outline="#203A38", width=5)
+    draw.rounded_rectangle((34, 30, W - 34, height - 30), radius=34, outline="#34514B", width=2)
+    return image, ImageDraw.Draw(image)
+
+
+def _paste_badge(image, raw, center, size=132):
+    if not raw:
+        return
+    try:
+        badge = Image.open(io.BytesIO(raw)).convert("RGBA")
+        badge.thumbnail((size, size), Image.Resampling.LANCZOS)
+        x, y = center
+        shadow = Image.new("RGBA", (size + 24, size + 24), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(shadow)
+        sd.ellipse((3, 3, size + 21, size + 21), fill=(0, 0, 0, 105))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(8))
+        image.paste(shadow, (x - size // 2 - 12, y - size // 2 - 12), shadow)
+        image.paste(badge, (x - badge.width // 2, y - badge.height // 2), badge)
+    except Exception:
+        return
+
+
+def _paste_portrait(image, raw, box, radius=28):
+    if not raw:
+        return
+    try:
+        portrait = Image.open(io.BytesIO(raw)).convert("RGBA")
+        portrait = ImageOps.fit(portrait, (box[2] - box[0], box[3] - box[1]), method=Image.Resampling.LANCZOS)
+        mask = Image.new("L", portrait.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, portrait.width, portrait.height), radius=radius, fill=255)
+        image.paste(portrait, (box[0], box[1]), mask)
+    except Exception:
+        return
 
 def _canvas(height: int):
     image = Image.new("RGB", (W, height), BG)
@@ -78,11 +133,15 @@ def _save(image):
     return out.getvalue()
 
 
-def match_card(home: str, away: str, competition: str, kickoff: str, score: str, lineup: str) -> bytes:
+def match_card(home: str, away: str, competition: str, kickoff: str, score: str, lineup: str, home_logo=None, away_logo=None, league_logo=None) -> bytes:
     lines = _wrapped_lines(lineup, 43)
     height = max(1480, 1050 + len(lines) * 46)
-    image, draw = _canvas(height)
-    _text(draw, (W - 88, 112), "MATCH REPORT", 34, GREEN, True)
+    image, draw = _premium_canvas(height)
+    _paste_badge(image, home_logo, (250, 375), 145)
+    _paste_badge(image, away_logo, (830, 375), 145)
+    _paste_badge(image, league_logo, (W // 2, 235), 68)
+    draw = ImageDraw.Draw(image)
+    _text(draw, (W - 88, 112), "MATCHDAY / OFFICIAL LINEUPS", 34, GREEN, True)
     _text(draw, (W - 88, 190), competition, 29, MUTED)
     _text(draw, (W // 2, 310), home, 43, WHITE, True, "mm")
     _text(draw, (W // 2, 385), "VS", 24, MUTED, False, "mm")
@@ -103,9 +162,13 @@ def match_card(home: str, away: str, competition: str, kickoff: str, score: str,
     return _save(image)
 
 
-def goal_card(home: str, away: str, team: str, player: str, assist: str, minute: str, score: str) -> bytes:
-    image, draw = _canvas(900)
-    _text(draw, (W - 88, 125), "GOAL", 38, GREEN, True)
+def goal_card(home: str, away: str, team: str, player: str, assist: str, minute: str, score: str, home_logo=None, away_logo=None, player_photo=None) -> bytes:
+    image, draw = _premium_canvas(960)
+    _paste_badge(image, home_logo, (170, 735), 92)
+    _paste_badge(image, away_logo, (910, 735), 92)
+    _paste_portrait(image, player_photo, (340, 250, 740, 650))
+    draw = ImageDraw.Draw(image)
+    _text(draw, (W - 88, 125), "THE MOMENT / GOAL", 38, GREEN, True)
     _text(draw, (W - 90, 225), minute, 34, MUTED, True)
     _text(draw, (W // 2, 360), "⚽", 82, GREEN, True, "mm")
     _text(draw, (W // 2, 470), player or "Unknown scorer", 46, WHITE, True, "mm")
@@ -118,9 +181,13 @@ def goal_card(home: str, away: str, team: str, player: str, assist: str, minute:
     return _save(image)
 
 
-def result_card(home: str, away: str, competition: str, score: str) -> bytes:
-    image, draw = _canvas(900)
-    _text(draw, (W - 88, 130), "FULL TIME", 36, GREEN, True)
+def result_card(home: str, away: str, competition: str, score: str, home_logo=None, away_logo=None, league_logo=None) -> bytes:
+    image, draw = _premium_canvas(900)
+    _paste_badge(image, home_logo, (245, 440), 160)
+    _paste_badge(image, away_logo, (835, 440), 160)
+    _paste_badge(image, league_logo, (W // 2, 250), 76)
+    draw = ImageDraw.Draw(image)
+    _text(draw, (W - 88, 130), "90 MINUTES / FULL TIME", 36, GREEN, True)
     _text(draw, (W // 2, 270), competition, 28, MUTED, False, "mm")
     _text(draw, (W // 2, 390), home, 42, WHITE, True, "mm")
     _text(draw, (W // 2, 475), score, 76, GREEN, True, "mm")
@@ -130,11 +197,14 @@ def result_card(home: str, away: str, competition: str, score: str) -> bytes:
     return _save(image)
 
 
-def stats_card(home: str, away: str, stats_message: str) -> bytes:
+def stats_card(home: str, away: str, stats_message: str, home_logo=None, away_logo=None) -> bytes:
     lines = _wrapped_lines(stats_message, 48)
     height = max(1000, 420 + len(lines) * 55)
-    image, draw = _canvas(height)
-    _text(draw, (W - 88, 125), "MATCH STATISTICS", 38, GREEN, True)
+    image, draw = _premium_canvas(height)
+    _paste_badge(image, home_logo, (170, 205), 86)
+    _paste_badge(image, away_logo, (910, 205), 86)
+    draw = ImageDraw.Draw(image)
+    _text(draw, (W - 88, 125), "THE NUMBERS / MATCH STATISTICS", 38, GREEN, True)
     _text(draw, (W - 90, 205), f"{home}  |  {away}", 25, MUTED)
     y = 300
     for line in lines:
@@ -157,13 +227,16 @@ def _rating_rows(players: list[dict], cutoff: float | None = None):
     return result
 
 
-def top_players_card(home: str, away: str, home_players: list[dict], away_players: list[dict]) -> bytes:
+def top_players_card(home: str, away: str, home_players: list[dict], away_players: list[dict], home_logo=None, away_logo=None, player_photos=None) -> bytes:
     home_rows = _rating_rows(home_players)
     away_rows = _rating_rows(away_players)
     total_rows = len(home_rows) + len(away_rows)
     height = max(1020, 520 + total_rows * 92 + 190)
-    image, draw = _canvas(height)
-    _text(draw, (W - 88, 120), "TOP-RATED PLAYERS", 38, GREEN, True)
+    image, draw = _premium_canvas(height)
+    _paste_badge(image, home_logo, (150, 178), 72)
+    _paste_badge(image, away_logo, (930, 178), 72)
+    draw = ImageDraw.Draw(image)
+    _text(draw, (W - 88, 120), "PLAYER INDEX / TOP-RATED", 38, GREEN, True)
     _text(draw, (W - 90, 190), "Based on match ratings", 24, MUTED)
     y = 270
     for team_name, rows in ((home, home_rows), (away, away_rows)):
