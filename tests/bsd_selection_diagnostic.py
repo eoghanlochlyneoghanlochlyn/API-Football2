@@ -37,8 +37,18 @@ def norm(value):
 def get(path, params=None):
     query = urlencode(params or {})
     req = Request(BASE + path + ("?" + query if query else ""), headers=HEADERS)
-    with urlopen(req, timeout=35) as response:
-        return json.loads(response.read().decode("utf-8"))
+    try:
+        with urlopen(req, timeout=35) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except Exception as exc:
+        code = getattr(exc, "code", None)
+        if code == 401:
+            raise RuntimeError(
+                "BSD rejected BZZOIRO_API_KEY (HTTP 401). The secret exists in GitHub, "
+                "but the API did not accept its value. Recheck/regenerate the key in the BSD dashboard "
+                "and update the GitHub Actions secret; do not paste it into chat."
+            ) from None
+        raise
 
 
 def rows(payload):
@@ -77,14 +87,24 @@ def country_of(row):
     return str(value)
 
 
-def exact_candidates(source_name, leagues, source_country=None):
-    target = norm(source_name)
-    if not target:
-        return []
+BSD_COMPETITION_ALIASES = {
+    "European Championship": ["UEFA European Championship", "UEFA Euro"],
+    "Champions League": ["UEFA Champions League"],
+    "Europa League": ["UEFA Europa League"],
+    "Conference League": ["UEFA Conference League", "UEFA Europa Conference League"],
+    "World Cup": ["FIFA World Cup"],
+}
+
+
+def exact_candidates(source_name, leagues, source_country=None, aliases=None):
+    names = {norm(source_name)}
+    names.update(norm(x) for x in (aliases or []))
+    names.update(norm(x) for x in BSD_COMPETITION_ALIASES.get(source_name, []))
+    names.discard("")
     matches = []
     for league in leagues:
         name = league.get("name") or league.get("league_name") or league.get("title") or ""
-        if norm(name) != target:
+        if norm(name) not in names:
             continue
         country = country_of(league)
         if source_country and norm(country) != norm(source_country):
@@ -154,6 +174,8 @@ def main():
 
     competition_results = {}
     mapping = {"competitions": {}, "teams": {}, "extra_teams": {}}
+    extra_team_results = {}
+    extra_team_cache = {}
     for source in catalog.get("competitions", []):
         source_id = str(source.get("id"))
         name = source.get("source_name")
@@ -164,7 +186,7 @@ def main():
             }
             mapping["competitions"][source_id] = {"status": "SOURCE_NAME_MISSING"}
             continue
-        candidates = exact_candidates(name, leagues)
+        candidates = exact_candidates(name, leagues, aliases=source.get("name_aliases", []))
         status = "MATCHED" if len(candidates) == 1 else ("AMBIGUOUS" if candidates else "NOT_FOUND")
         records = []
         for league in candidates:
@@ -205,6 +227,27 @@ def main():
         else:
             mapping["teams"][source_id] = {"status": result.get("status")}
 
+    # Resolve configured national-team exceptions to BSD team IDs as well.
+    for source_comp in config.get("competitions", []):
+        source_comp_id = str(source_comp.get("id"))
+        mapping["extra_teams"][source_comp_id] = {}
+        extra_team_results[source_comp_id] = {}
+        for extra_name in source_comp.get("extra_teams", []):
+            cache_key = norm(extra_name)
+            if cache_key not in extra_team_cache:
+                extra_team_cache[cache_key] = fetch_team_match({"name": extra_name, "country": ""})
+            result = extra_team_cache[cache_key]
+            extra_team_results[source_comp_id][extra_name] = result
+            if result.get("status") == "MATCHED":
+                mapping["extra_teams"][source_comp_id][extra_name] = {
+                    "status": "MATCHED", "bsd_id": result.get("bsd_id"),
+                    "bsd_name": result.get("bsd_name"),
+                }
+            else:
+                mapping["extra_teams"][source_comp_id][extra_name] = {
+                    "status": result.get("status")
+                }
+
     # Identify missing-name qualifier competitions from BSD's actual catalogue.
     # This is intentionally a candidate list, not an automatic selection.
     qualifier_candidates = []
@@ -225,6 +268,7 @@ def main():
         "bsd_league_count": len(leagues),
         "competition_mappings": competition_results,
         "team_mappings": team_results,
+        "extra_team_mappings": extra_team_results,
         "missing_source_name_competitions": {
             "10607": "European World Cup qualifiers intent; candidates require review",
             "10199": "South American World Cup qualifiers intent; candidates require review",
@@ -248,6 +292,10 @@ def main():
     print("Team mapping summary:")
     for key, value in team_results.items():
         print(f"  FotMob team {key} {value.get('source_name')}: {value.get('status')} -> {value.get('bsd_id')}")
+    print("National-team exception mapping:")
+    for comp_id, entries in extra_team_results.items():
+        unresolved = [name for name, result in entries.items() if result.get("status") != "MATCHED"]
+        print(f"  Competition {comp_id}: {len(entries) - len(unresolved)}/{len(entries)} resolved; unresolved={unresolved}")
     print(f"Qualifier candidates: {len(qualifier_candidates)}")
     print(f"Report: {out}")
 
