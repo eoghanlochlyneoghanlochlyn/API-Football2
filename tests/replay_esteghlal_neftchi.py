@@ -601,9 +601,27 @@ def main() -> int:
         raise RuntimeError("Missing GitHub Actions secret(s): " + ", ".join(missing))
 
     print(f"Looking up Esteghlal vs Neftchi on {MATCH_DATE} (UTC)")
-    payload = get_api("/events/", {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO, "status": "finished", "limit": 200, "offset": 0})
-    rows = collection(payload, ("results", "events", "data"))
-    match = pick_match(rows)
+    # The broad date listing can omit fixtures when its result window is crowded.
+    # Start with the exact-name Esteghlal team candidate discovered in BSD's team catalog.
+    team_id = 2321
+    payload = get_api(
+        f"/teams/{team_id}/fixtures/",
+        {"date_from": MATCH_DATE_FROM, "date_to": MATCH_DATE_TO, "limit": 200},
+    )
+    rows = collection(payload, ("results", "events", "fixtures", "data"))
+    print(f"Esteghlal team-fixtures lookup returned {len(rows)} rows")
+    try:
+        match = pick_match(rows)
+    except RuntimeError:
+        # Fallback to the event collection filtered by the same team ID.
+        payload = get_api(
+            "/events/",
+            {"team_id": team_id, "date_from": MATCH_DATE_FROM,
+             "date_to": MATCH_DATE_TO, "status": "finished", "limit": 200, "offset": 0},
+        )
+        rows = collection(payload, ("results", "events", "fixtures", "data"))
+        print(f"Esteghlal event lookup returned {len(rows)} rows")
+        match = pick_match(rows)
     mid = event_id(match)
     if mid is None:
         raise RuntimeError("Matched fixture has no numeric event id")
