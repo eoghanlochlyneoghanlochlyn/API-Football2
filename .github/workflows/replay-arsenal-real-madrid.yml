@@ -8,6 +8,12 @@ on:
       - ".github/workflows/replay-arsenal-real-madrid.yml"
       - "tests/replay_arsenal_real_madrid.py"
   workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Code branch to replay (use the tested graphic-design branch)"
+        required: true
+        type: string
+        default: "design/modern-mixed-messages"
 
 permissions:
   contents: read
@@ -26,10 +32,26 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.ref }}
+      - name: Confirm replay source
+        run: |
+          echo "Replay source ref: ${{ inputs.source_ref || github.ref }}"
+          git log -1 --format='Replay commit: %H%nCommit subject: %s'
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install image rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow fonttools
+      - name: Validate graphic templates before sending anything
+        run: |
+          python -m compileall -q tests
+          python tests/test_telegram_design.py
       - name: Validate required secrets without revealing values
         shell: bash
         run: |
