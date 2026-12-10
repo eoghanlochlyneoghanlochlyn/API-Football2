@@ -21,7 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
-      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
@@ -46,7 +45,7 @@ jobs:
         shell: bash
         run: |
           missing=0
-          for name in BZZOIRO_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Required Actions secret is missing: $name"
               missing=1
