@@ -415,8 +415,21 @@ def main():
         raise RuntimeError("BZZOIRO_API_KEY is missing")
 
     config, catalog = load_selection()
+    # The default catalogue hides competitions BSD no longer syncs.
+    # Inspect those separately so NOT_FOUND is not confused with INACTIVE_ONLY.
     leagues = fetch_all("/leagues/")
-    print(f"BSD leagues fetched: {len(leagues)}")
+    all_leagues = fetch_all("/leagues/", {"include_inactive": "true"})
+    active_ids = {
+        str(x.get("id") or x.get("league_id")) for x in leagues
+    }
+    inactive_leagues = [
+        x for x in all_leagues
+        if str(x.get("id") or x.get("league_id")) not in active_ids
+    ]
+    print(
+        f"BSD leagues fetched: {len(leagues)} active; "
+        f"{len(inactive_leagues)} additional inactive"
+    )
 
     competition_results = {}
     mapping = {
@@ -464,7 +477,31 @@ def main():
             continue
 
         candidates = exact_candidates(name, leagues, aliases=source.get("name_aliases", []))
-        status = "MATCHED" if len(candidates) == 1 else ("AMBIGUOUS" if candidates else "NOT_FOUND")
+        inactive_candidates = []
+        inactive_records = []
+        if not candidates:
+            inactive_candidates = exact_candidates(
+                name, inactive_leagues, aliases=source.get("name_aliases", [])
+            )
+            for league in inactive_candidates:
+                bsd_id = league.get("id") or league.get("league_id")
+                inactive_records.append({
+                    "bsd_id": bsd_id,
+                    "bsd_name": league.get("name") or league.get("league_name"),
+                    "country": country_of(league),
+                    "season": fetch_current_season(bsd_id),
+                })
+                time.sleep(0.05)
+        if len(candidates) == 1:
+            status = "MATCHED"
+        elif len(candidates) > 1:
+            status = "AMBIGUOUS"
+        elif len(inactive_records) == 1:
+            status = "INACTIVE_ONLY"
+        elif len(inactive_records) > 1:
+            status = "AMBIGUOUS_INACTIVE"
+        else:
+            status = "NOT_FOUND"
         records = []
         for league in candidates:
             bsd_id = league.get("id") or league.get("league_id")
@@ -480,6 +517,12 @@ def main():
             "source_name": name, "mode": source.get("mode"),
             "source_stage_intent": source.get("stage"),
             "status": status, "candidates": records,
+            "inactive_candidates": inactive_records,
+            "note": (
+                "Inactive-only competitions are reported for diagnosis but are "
+                "deliberately excluded from the runtime selector."
+                if status in {"INACTIVE_ONLY", "AMBIGUOUS_INACTIVE"} else None
+            ),
         }
         if status == "MATCHED" and records and records[0].get("season", {}).get("id"):
             chosen_season = records[0]["season"]
@@ -602,6 +645,23 @@ def main():
                 int(x.get("id")) for x in club_teams
                 if x.get("id") is not None and str(x.get("id")).isdigit()
             })
+            # Probe well-known clubs as a cross-check for teams with blank country_code.
+            # A name match alone is never enough to add an ID to the runtime allow-list.
+            probes = {}
+            if country_name == "Iran":
+                for probe_name in ("Persepolis", "Esteghlal", "Sepahan", "Tractor"):
+                    probe_payload = get("/teams/", {
+                        "name": probe_name, "gender": "M", "limit": 50, "offset": 0,
+                    })
+                    probes[probe_name] = [
+                        {
+                            "id": x.get("id"), "name": x.get("name"),
+                            "country": country_of(x),
+                            "country_code": x.get("country_code"),
+                            "gender": x.get("gender"),
+                        }
+                        for x in rows(probe_payload) if isinstance(x, dict)
+                    ]
             mapping["extra_country_teams"][source_comp_id] = {
                 "status": "MATCHED" if team_ids else "NOT_FOUND",
                 "country": country_name, "country_code": country_code,
@@ -610,6 +670,7 @@ def main():
                 "national_teams_excluded": [
                     x.get("name") for x in country_teams if x not in club_teams
                 ],
+                "name_search_probes": probes,
             }
         except Exception as exc:
             mapping["extra_country_teams"][source_comp_id] = {
@@ -654,6 +715,15 @@ def main():
         "source": "Ftbllrslts/auto_matches.json",
         "bsd_api": BASE,
         "bsd_league_count": len(leagues),
+        "bsd_inactive_league_count": len(inactive_leagues),
+        "bsd_inactive_leagues": [
+            {
+                "id": x.get("id") or x.get("league_id"),
+                "name": x.get("name") or x.get("league_name"),
+                "country": country_of(x),
+            }
+            for x in inactive_leagues
+        ],
         "bsd_leagues": [
             {"id": x.get("id") or x.get("league_id"),
              "name": x.get("name") or x.get("league_name"),
