@@ -12,10 +12,10 @@ from match_selection import (
 )
 
 
-def fixture(home, away, league_id, stage=None, **extra):
+def fixture(home, away, league_id, stage=None, home_id=9001, away_id=9002, **extra):
     event = {
-        "home_team": {"id": 9001, "name": home, "country_name": extra.get("home_country", "")},
-        "away_team": {"id": 9002, "name": away, "country_name": extra.get("away_country", "")},
+        "home_team": {"id": home_id, "name": home, "country_name": extra.get("home_country", "")},
+        "away_team": {"id": away_id, "name": away, "country_name": extra.get("away_country", "")},
         "league": {"id": league_id, "name": "BSD competition"},
     }
     if stage:
@@ -27,7 +27,7 @@ def sample_data():
     config, catalog = load_selection()
     mapping = {
         "teams": {
-            "8634": {"bsd_id": 9001, "status": "MATCHED"},
+            "8634": {"bsd_id": 9901, "status": "MATCHED"},
         },
         "competitions": {
             "42": {"bsd_id": 700, "status": "MATCHED"},
@@ -56,7 +56,7 @@ def test_dynamic_stage_order_resolves_real_bsd_slugs():
 
 def test_selected_club_uses_mapped_bsd_team_id_and_overrides_stage():
     config, catalog, mapping, stages = sample_data()
-    event = fixture("Barcelona", "Other FC", 999, stage="league-phase")
+    event = fixture("Barcelona", "Other FC", 999, stage="league-phase", home_id=9901)
     assert fixture_selection_reason(event, config, catalog, mapping, stages) == "selected_club"
 
 
@@ -65,13 +65,13 @@ def test_competition_from_mode_includes_threshold_and_later_stages():
     for stage, expected_index in [("round-of-16", 1), ("quarterfinals", 2),
                                   ("semifinals", 3), ("final", 4)]:
         event = fixture("Other FC", "Another FC", 700, stage=stage)
-        assert fixture_selection_reason(event, config, catalog, mapping, stages) == f"competition:42:stage:{expected_index}"
+        actual = fixture_selection_reason(event, config, catalog, mapping, stages)
+        assert actual == f"competition:42:stage:{expected_index}", (stage, actual)
 
 
 def test_competition_from_mode_excludes_earlier_stages():
     config, catalog, mapping, stages = sample_data()
-    for stage in ("league-phase",):
-        assert fixture_selection_reason(fixture("Other FC", "Another FC", 700, stage), config, catalog, mapping, stages) is None
+    assert fixture_selection_reason(fixture("Other FC", "Another FC", 700, "league-phase"), config, catalog, mapping, stages) is None
 
 
 def test_unknown_stage_fails_closed_instead_of_guessing():
