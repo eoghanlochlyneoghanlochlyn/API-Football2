@@ -273,7 +273,9 @@ def fixture_selection_reason(
     if mode == "from":
         if extra_hit or country_hit:
             return f"competition:{source_comp_id}:exception"
-        threshold_index = resolve_stage_index(entry.get("stage"), season_stages)
+        threshold_info = bsd_mapping.get("competition_stage_thresholds", {}).get(source_comp_id, {})
+        threshold_value = threshold_info.get("bsd_stage") if isinstance(threshold_info, dict) else None
+        threshold_index = resolve_stage_index(threshold_value or entry.get("stage"), season_stages)
         actual_index = resolve_event_stage_index(event, season_stages)
         if threshold_index is None or actual_index is None:
             return None
