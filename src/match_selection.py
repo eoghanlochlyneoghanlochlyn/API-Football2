@@ -142,6 +142,17 @@ def _team_parts(value: Any) -> tuple[str, str, str]:
     return str(name), _id(value.get("id") or value.get("team_id")), _country(country)
 
 
+def _is_national_side(team_name: str, country_name: str) -> bool:
+    name = _norm(team_name)
+    country = _country(country_name)
+    return bool(name and country and (
+        name == country
+        or name.startswith(country + " u")
+        or name.startswith(country + " women")
+        or name.startswith(country + " national")
+    ))
+
+
 def _competition_id(event: dict[str, Any]) -> str:
     league = event.get("league") or event.get("competition") or event.get("tournament") or {}
     if isinstance(league, dict):
@@ -237,9 +248,11 @@ def fixture_selection_reason(
     mapped_country_ids = {
         _id(x) for x in country_mapping.get("team_ids", [])
     } if isinstance(country_mapping, dict) and country_mapping.get("status") == "MATCHED" else set()
-    country_hit = bool(extra_country and (
-        extra_country in {home_country, away_country} or bool(ids & mapped_country_ids)
+    country_name_hit = bool(extra_country and (
+        (home_country == extra_country and not _is_national_side(home, home_country))
+        or (away_country == extra_country and not _is_national_side(away, away_country))
     ))
+    country_hit = bool(extra_country and (country_name_hit or bool(ids & mapped_country_ids)))
 
     if mode == "all":
         return f"competition:{source_comp_id}:all"
