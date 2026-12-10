@@ -18,6 +18,8 @@ assert translate_team("Arsenal") == "آرسنال"
 assert translate_team("Liverpool") == "لیورپول"
 assert translate_competition("UEFA Champions League") == "لیگ قهرمانان اروپا"
 assert translate_country("England") == "انگلیس"
+assert translate_country("Europe") == "اروپا"
+assert translate_country({"name_en": "Spain"}) == "اسپانیا"
 assert fmt_minute_caption({"minute": 45}) == "45"
 assert fmt_minute_caption({"minute": 90, "added_time": 3}) == "90+3"
 
