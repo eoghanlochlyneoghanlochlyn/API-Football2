@@ -6,66 +6,108 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from match_selection import fixture_selection_reason, load_selection, unmapped_competitions
+from match_selection import (
+    fixture_selection_reason, load_selection, resolve_event_stage_index,
+    resolve_stage_index, mapping_diagnostics,
+)
 
 
-def selected(home, away, league, **extra):
-    config, catalog = load_selection()
+def fixture(home, away, league_id, stage=None, **extra):
     event = {
-        "home_team": {"name": home, "country": extra.get("home_country", "")},
-        "away_team": {"name": away, "country": extra.get("away_country", "")},
-        "league": {"name": league, "country": extra.get("league_country", "")},
-        **{k: v for k, v in extra.items() if k not in {"home_country", "away_country", "league_country"}},
+        "home_team": {"id": 9001, "name": home, "country_name": extra.get("home_country", "")},
+        "away_team": {"id": 9002, "name": away, "country_name": extra.get("away_country", "")},
+        "league": {"id": league_id, "name": "BSD competition"},
     }
-    return fixture_selection_reason(event, config, catalog)
+    if stage:
+        event["stage"] = stage
+    return event
 
 
-def test_selected_club_overrides_competition_and_stage():
-    reason = selected("Barcelona", "Borussia Dortmund", "Unconfigured Friendly")
-    assert reason == "selected_club"
-
-
-def test_all_mode_selects_every_fixture_in_competition():
-    reason = selected("Other FC", "Another FC", "World Cup")
-    assert reason == "competition:77:all"
-
-
-def test_from_mode_includes_threshold_and_later_stages():
-    assert selected("Other FC", "Another FC", "Champions League", stage="round_of_16") == "competition:42:stage:round_of_16"
-    assert selected("Other FC", "Another FC", "Champions League", stage="quarter_final") == "competition:42:stage:quarter_final"
-    assert selected("Other FC", "Another FC", "Champions League", stage="final") == "competition:42:stage:final"
-
-
-def test_from_mode_excludes_earlier_stages():
-    assert selected("Other FC", "Another FC", "Champions League", stage="league_phase") is None
-    assert selected("Other FC", "Another FC", "Champions League", stage="group_stage") is None
-
-
-def test_extra_teams_exception_selects_before_stage_threshold():
-    assert selected("Brazil", "Other National Team", "Copa América", stage="group_stage") == "competition:44:exception"
-
-
-def test_extra_country_exception_selects_iranian_club():
-    reason = selected(
-        "Persepolis", "Other FC", "AFC Champions League Elite",
-        home_country="Iran", stage="group_stage",
-    )
-    assert reason == "competition:525:exception"
-
-
-def test_team_only_competition_requires_extra_team():
-    assert selected("Brazil", "Other National Team", "World Cup Qualifiers South America") is None
-    assert selected("Brazil", "Argentina", "World Cup Qualifiers South America") is None
-
-
-def test_unmapped_source_competitions_are_explicit():
+def sample_data():
     config, catalog = load_selection()
-    missing = unmapped_competitions(config, catalog)
-    assert "10607" in missing and "10199" in missing
+    mapping = {
+        "teams": {
+            "8634": {"bsd_id": 9001, "status": "MATCHED"},
+        },
+        "competitions": {
+            "42": {"bsd_id": 700, "status": "MATCHED"},
+            "525": {"bsd_id": 701, "status": "MATCHED"},
+            "77": {"bsd_id": 702, "status": "MATCHED"},
+            "10607": {"bsd_id": 703, "status": "MATCHED"},
+        },
+    }
+    stages = [
+        {"stage": "league-phase", "stage_name": "League phase"},
+        {"stage": "round-of-16", "stage_name": "Round of 16"},
+        {"stage": "quarterfinals", "stage_name": "Quarter-finals"},
+        {"stage": "semifinals", "stage_name": "Semi-finals"},
+        {"stage": "final", "stage_name": "Final"},
+    ]
+    return config, catalog, mapping, stages
+
+
+def test_dynamic_stage_order_resolves_real_bsd_slugs():
+    _, _, _, stages = sample_data()
+    assert resolve_stage_index("round_of_16", stages) == 1
+    assert resolve_stage_index("quarter_final", stages) == 2
+    assert resolve_stage_index("semi_final", stages) == 3
+    assert resolve_event_stage_index({"stage": "quarterfinals"}, stages) == 2
+
+
+def test_selected_club_uses_mapped_bsd_team_id_and_overrides_stage():
+    config, catalog, mapping, stages = sample_data()
+    event = fixture("Barcelona", "Other FC", 999, stage="league-phase")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "selected_club"
+
+
+def test_competition_from_mode_includes_threshold_and_later_stages():
+    config, catalog, mapping, stages = sample_data()
+    for stage, expected_index in [("round-of-16", 1), ("quarterfinals", 2),
+                                  ("semifinals", 3), ("final", 4)]:
+        event = fixture("Other FC", "Another FC", 700, stage=stage)
+        assert fixture_selection_reason(event, config, catalog, mapping, stages) == f"competition:42:stage:{expected_index}"
+
+
+def test_competition_from_mode_excludes_earlier_stages():
+    config, catalog, mapping, stages = sample_data()
+    for stage in ("league-phase",):
+        assert fixture_selection_reason(fixture("Other FC", "Another FC", 700, stage), config, catalog, mapping, stages) is None
+
+
+def test_unknown_stage_fails_closed_instead_of_guessing():
+    config, catalog, mapping, stages = sample_data()
+    assert fixture_selection_reason(fixture("Other FC", "Another FC", 700, "unknown-round"), config, catalog, mapping, stages) is None
+
+
+def test_iran_country_exception_uses_team_country_not_competition_country():
+    config, catalog, mapping, stages = sample_data()
+    event = fixture("Persepolis", "Other FC", 701, "league-phase", home_country="IR")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:525:exception"
+
+
+def test_team_only_competition_checks_only_configured_national_teams():
+    config, catalog, mapping, stages = sample_data()
+    event = fixture("Brazil", "Other National Team", 703, "qualification-round")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:10607:extra_team"
+    event = fixture("Other FC", "Another FC", 703, "qualification-round")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) is None
+
+
+def test_all_mode_selects_every_fixture_in_verified_competition():
+    config, catalog, mapping, stages = sample_data()
+    event = fixture("Other FC", "Another FC", 702, "group-stage")
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "competition:77:all"
+
+
+def test_unmapped_competitions_are_reported_until_verified():
+    config, catalog, mapping, _ = sample_data()
+    diagnostics = mapping_diagnostics(config, catalog, mapping)
+    assert "10199" in diagnostics["unmapped_competitions"]
+    assert "8650" in diagnostics["unmapped_teams"]
 
 
 if __name__ == "__main__":
     tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
     for test_case in tests:
         test_case()
-    print(f"PASS: {len(tests)} match-selection tests")
+    print(f"PASS: {len(tests)} BSD-native selection tests")
