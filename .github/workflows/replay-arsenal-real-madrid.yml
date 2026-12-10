@@ -3,7 +3,7 @@ name: Replay Arsenal vs Real Madrid match to Telegram
 
 on:
   push:
-    branches: [main]
+    branches: [main, design/modern-mixed-messages]
     paths:
       - ".github/workflows/replay-arsenal-real-madrid.yml"
       - "tests/replay_arsenal_real_madrid.py"
