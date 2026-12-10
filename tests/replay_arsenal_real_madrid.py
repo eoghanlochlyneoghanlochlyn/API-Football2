@@ -53,11 +53,27 @@ def request_json(url: str, *, token: str | None = None, body: dict[str, Any] | N
 def collection(payload: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
     if isinstance(payload, list):
         return [x for x in payload if isinstance(x, dict)]
-    if isinstance(payload, dict):
-        for key in keys:
-            value = payload.get(key)
-            if isinstance(value, list):
-                return [x for x in value if isinstance(x, dict)]
+    if not isinstance(payload, dict):
+        return []
+
+    for key in keys:
+        value = payload.get(key)
+        if isinstance(value, list):
+            return [x for x in value if isinstance(x, dict)]
+        if isinstance(value, dict):
+            nested = collection(value, keys)
+            if nested:
+                return nested
+
+    # Some endpoints group rows by side instead of returning one flat list.
+    grouped: list[dict[str, Any]] = []
+    for side in ("home", "away"):
+        value = payload.get(side)
+        if isinstance(value, list):
+            grouped.extend({**row, "_team_side": side} for row in value if isinstance(row, dict))
+    if grouped:
+        return grouped
+
     return []
 
 
@@ -164,11 +180,11 @@ def lineup_text(payload: Any, home_name: str, away_name: str) -> str:
         if isinstance(bench, dict):
             bench = first(bench, "players", "substitutes", default=[])
         bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
-        lines.append(f"\\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
+        lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
         lines.append(", ".join(starters) if starters else "ترکیب اصلی در پاسخ API موجود نبود.")
         if bench_names:
             lines.append("ذخیره‌ها: " + ", ".join(bench_names))
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
@@ -185,10 +201,10 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str],
         assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
         line = f"⚽ {fmt_minute(goal)} <b>{player or 'گلزن نامشخص'}</b> — {team}"
         if assist:
-            line += f"\\nپاس گل: {assist}"
+            line += f"\nپاس گل: {assist}"
         score = goal.get("score")
         if isinstance(score, dict) and score.get("home") is not None and score.get("away") is not None:
-            line += f"\\nنتیجه: {score['home']} - {score['away']}"
+            line += f"\nنتیجه: {score['home']} - {score['away']}"
         output.append(line)
     return output, goals
 
@@ -220,7 +236,7 @@ def player_stats_text(
         team_obj = first(row, "team", "club", "team_data", default={})
         team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
         team_id = first(row, "team_id", "club_id", default=nested_id(team_obj))
-        side = str(first(row, "side", "team_side", default="")).lower()
+        side = str(first(row, "side", "team_side", "_team_side", default="")).lower()
         if isinstance(team_obj, str) and team_obj.lower() in {"home", "away"}:
             side = team_obj.lower()
 
@@ -258,8 +274,8 @@ def player_stats_text(
     diagnostics["away_players"] = len(grouped[away_name])
     messages = []
     for team in (home_name, away_name):
-        body = "\\n".join(grouped[team]) if grouped[team] else "آمار بازیکنان این تیم در پاسخ API موجود نبود."
-        messages.append(f"<b>{team}</b>\\n{body}")
+        body = "\n".join(grouped[team]) if grouped[team] else "آمار بازیکنان این تیم در پاسخ API موجود نبود."
+        messages.append(f"<b>{team}</b>\n{body}")
     return messages, diagnostics
 
 
@@ -386,10 +402,10 @@ def main() -> int:
     final_score = score_text(detail, match)
 
     lineup_message = (
-        f"🏟 <b>{home} vs {away}</b>\\n"
-        f"🏆 {competition}\\n"
-        f"🗓 {kickoff} (زمان ثبت‌شده در API)\\n"
-        f"📊 نتیجه نهایی: {final_score}\\n\\n"
+        f"🏟 <b>{home} vs {away}</b>\n"
+        f"🏆 {competition}\n"
+        f"🗓 {kickoff} (زمان ثبت‌شده در API)\n"
+        f"📊 نتیجه نهایی: {final_score}\n\n"
         f"{lineup_text(lineups, home, away)}"
     )
     goal_messages, goals = goals_text(incidents, home, away)
@@ -406,14 +422,14 @@ def main() -> int:
 
     messages = [
         ("Match header + lineups", lineup_message),
-        ("Kick-off announcement", f"🟢 <b>سوت آغاز بازی!</b>\\n{home} - {away}\\nاین پیام بازسازی ترتیب رویدادهای مسابقهٔ ۹ دسامبر ۲۰۲۶ است."),
+        ("Kick-off announcement", f"🟢 <b>سوت آغاز بازی!</b>\n{home} - {away}\nاین پیام بازسازی ترتیب رویدادهای مسابقهٔ ۹ دسامبر ۲۰۲۶ است."),
     ]
     if goal_messages:
-        messages.extend((f"Goal event {i+1}", f"⚽ <b>رویداد گل</b>\\n{goal}") for i, goal in enumerate(goal_messages))
+        messages.extend((f"Goal event {i+1}", f"⚽ <b>رویداد گل</b>\n{goal}") for i, goal in enumerate(goal_messages))
     else:
         messages.append(("Goal events", "رویداد گلزنی در خروجی API ثبت نشده است."))
     messages.extend([
-        ("Full-time result", f"🏁 <b>پایان بازی</b>\\n{home} <b>{final_score}</b> {away}\\nنتیجه نهایی ثبت‌شده در API."),
+        ("Full-time result", f"🏁 <b>پایان بازی</b>\n{home} <b>{final_score}</b> {away}\nنتیجه نهایی ثبت‌شده در API."),
         ("Team statistics", team_stats_text(stats, home, away)),
     ])
     messages.extend((f"Player statistics ({i+1})", part) for i, part in enumerate(player_messages))
