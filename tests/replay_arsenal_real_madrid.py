@@ -15,6 +15,7 @@ from typing import Any
 
 from telegram_design import _iran_kickoff, goal_card, match_card, result_card, stats_card, top_players_card
 from name_translations import translate_team, translate_competition, translate_country
+from goal_adjudication import adjudicate_goals
 
 BASE = "https://sports.bzzoiro.com/api/v2"
 API_KEY = os.getenv("BZZOIRO_API_KEY", "").strip()
@@ -257,6 +258,18 @@ def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str],
             line += f"\nنتیجه: {score['home']} - {score['away']}"
         output.append(line)
     return output, goals
+
+
+def _is_home_side(decision: dict[str, Any], goal: dict[str, Any]) -> bool:
+    for row in (decision, goal):
+        if isinstance(row.get("is_home"), bool):
+            return row["is_home"]
+        side = str(first(row, "team", "side", default="")).lower()
+        if side == "home":
+            return True
+        if side == "away":
+            return False
+    return True
 
 
 def red_cards_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
@@ -610,7 +623,8 @@ def main() -> int:
         f"🕒 ساعت شروع: {iran_time_text} به وقت ایران\n"
         f"{lineup_text(lineups, home, away, home_meta, away_meta)}"
     )
-    _, goals = goals_text(incidents, home, away)
+    _, all_goal_rows = goals_text(incidents, home, away)
+    goals, disallowed_goals = adjudicate_goals(all_goal_rows, incidents)
     red_card_messages, red_cards = red_cards_text(incidents, home_fa, away_fa)
     lineup_sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
     home_sheet = lineup_sheets.get("home", {}) if isinstance(lineup_sheets, dict) else {}
@@ -646,7 +660,7 @@ def main() -> int:
 
     print(f"Availability: {json.dumps(availability, ensure_ascii=False, sort_keys=True)[:1200]}")
     print(f"Lineup status: {lineups.get('lineup_status') if isinstance(lineups, dict) else 'unknown'}")
-    print(f"Goal events extracted: {len(goals)}")
+    print(f"Valid goal events: {len(goals)}; overturned by VAR: {len(disallowed_goals)}")
     print(f"Red-card events extracted: {len(red_cards)}")
     print(f"Player stats diagnostics: {json.dumps(player_diagnostics, ensure_ascii=False, sort_keys=True)}")
     print(f"Player rating diagnostics: {json.dumps(rating_diagnostics, ensure_ascii=False, sort_keys=True)}")
@@ -666,7 +680,8 @@ def main() -> int:
     ]
     timeline = []
     running_score = {"home": 0, "away": 0}
-    for row in goals:
+    # Publish the original goal first, then its later VAR correction if overturned.
+    for row in all_goal_rows:
         team_value = first(row, "team", "side", default="")
         side = str(team_value).lower()
         side_norm = norm(team_value)
@@ -701,9 +716,25 @@ def main() -> int:
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "goal", card, goal_caption))
     for row, message in zip(red_cards, red_card_messages):
         timeline.append((float(row.get("period_second") or row.get("minute") or row.get("min") or 0), "red-card", message, f"🟥 کارت قرمز در بازی {home_fa} vs {away_fa}"))
-    timeline.sort(key=lambda item: item[0])
+    for goal_row, decision in disallowed_goals:
+        side = "home" if _is_home_side(decision, goal_row) else "away"
+        cancelled_team = home_fa if side == "home" else away_fa
+        player = person_name(first(decision, "player", "player_name", default=first(goal_row, "player", "scorer", "player_name", default="")))
+        minute_row = decision if first(decision, "minute", "min") is not None else goal_row
+        correction = (
+            f"❌ گل {cancelled_team} مردود اعلام شد!\n"
+            f"👤 {player or 'گلزن نامشخص'}\n"
+            f"⏱ دقیقه {fmt_minute_caption(minute_row)}\n"
+            f"📺 تصمیم نهایی VAR: گل پذیرفته نشد."
+        )
+        timeline.append((
+            float(decision.get("period_second") or decision.get("minute") or decision.get("min") or 0),
+            "goal-disallowed", correction, f"❌ گل {cancelled_team} مردود شد | {home_fa} vs {away_fa}"
+        ))
+    # At identical timestamps, publish the goal before its VAR correction.
+    timeline.sort(key=lambda item: (item[0], 0 if item[1] == "goal" else 1))
     for index, (_, kind, content, caption) in enumerate(timeline, 1):
-        label = "Goal event" if kind == "goal" else "Red card"
+        label = "Goal event" if kind == "goal" else "Red card" if kind == "red-card" else "VAR disallowed-goal correction"
         messages.append((f"{label} {index}", "photo" if kind == "goal" else "text", content, caption))
     if not goals and not red_cards:
         messages.append(("Match incidents", "text", f"ℹ️ رویداد مهمی در بازی {home_fa} vs {away_fa} ثبت نشده است.", ""))
@@ -727,7 +758,7 @@ def main() -> int:
     pathlib.Path(REPORT).write_text(json.dumps({
         "match_id": mid, "date": MATCH_DATE, "home": home, "away": away,
         "competition": competition, "kickoff": kickoff, "final_score": final_score,
-        "goals": len(goals), "red_cards": len(red_cards), "messages_sent": sent, "sent_at": datetime.now(timezone.utc).isoformat(),
+        "goals": len(goals), "disallowed_goals": len(disallowed_goals), "red_cards": len(red_cards), "messages_sent": sent, "sent_at": datetime.now(timezone.utc).isoformat(),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Successfully sent {len(sent)} ordered Telegram messages, including image cards.")
     return 0
