@@ -636,17 +636,30 @@ def main() -> int:
     timeline = []
     running_score = {"home": 0, "away": 0}
     for row in goals:
-        side = str(first(row, "team", "side", default="")).lower()
+        team_value = first(row, "team", "side", default="")
+        side = str(team_value).lower()
+        side_norm = norm(team_value)
         is_home = row.get("is_home")
-        scoring_side = "home" if is_home is True or side == "home" else "away" if is_home is False or side == "away" else None
+        scoring_side = (
+            "home" if is_home is True or side == "home" or side_norm == norm(home)
+            else "away" if is_home is False or side == "away" or side_norm == norm(away)
+            else None
+        )
         scoring_team = home if scoring_side == "home" else away if scoring_side == "away" else "تیم نامشخص"
         player = person_name(first(row, "player", "scorer", "player_name", default=""))
         assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
         score_data = row.get("score") if isinstance(row.get("score"), dict) else {}
         event_home = first(score_data, "home", "home_score", default=first(row, "home_score"))
         event_away = first(score_data, "away", "away_score", default=first(row, "away_score"))
-        if event_home is not None and event_away is not None:
-            running_score = {"home": int(event_home), "away": int(event_away)}
+        try:
+            event_score = (
+                int(float(event_home)) if event_home is not None else None,
+                int(float(event_away)) if event_away is not None else None,
+            )
+        except (TypeError, ValueError):
+            event_score = (None, None)
+        if event_score[0] is not None and event_score[1] is not None:
+            running_score = {"home": event_score[0], "away": event_score[1]}
         elif scoring_side:
             running_score[scoring_side] += 1
         score = f"{running_score['home']} - {running_score['away']}"
