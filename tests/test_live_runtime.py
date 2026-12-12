@@ -32,6 +32,8 @@ from live_bot import (
     lineup_is_publishable,
     _team_stats_complete,
     _player_stats_complete,
+    _live_events_by_id,
+    discover_live_matches,
 )
 
 
@@ -302,3 +304,48 @@ def test_complete_stats_require_both_teams_and_three_rated_players_each():
     assert not _team_stats_complete({"stats": {"home": {"possession": 55}, "away": {}}})
     assert _player_stats_complete(_players("H", 3), _players("A", 3))
     assert not _player_stats_complete(_players("H", 3), _players("A", 2))
+
+
+
+def test_live_event_discovery_audits_every_event_and_adds_flat_liverpool_fixture():
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as folder:
+        state = RuntimeState(Path(folder) / "state.json")
+        raw = {
+            "results": [
+                {
+                    "event_id": 213101,
+                    "home": "Liverpool FC",
+                    "away": "Leeds United",
+                    "home_team_id": 1,
+                    "away_team_id": 2,
+                    "status": "live",
+                    "league_id": 1,
+                },
+                {
+                    "event_id": 213102,
+                    "home": "Unselected FC",
+                    "away": "Another FC",
+                    "home_team_id": 90001,
+                    "away_team_id": 90002,
+                    "status": "live",
+                    "league_id": 99999,
+                },
+            ]
+        }
+        live_by_id = _live_events_by_id(raw)
+        assert set(live_by_id) == {"213101", "213102"}
+        config = {"team_ids": ["8650"], "competitions": []}
+        catalog = {"teams": [{"id": "8650", "name": "Liverpool"}]}
+        mapping = {"teams": {"8650": {"bsd_id": 1, "status": "MATCHED"}}, "competitions": {}}
+        with patch("live_bot.load_selection", return_value=(config, catalog)), \
+             patch("live_bot.load_bsd_mapping", return_value=mapping):
+            added = discover_live_matches(state, live_by_id)
+        assert added == 1
+        assert "213101" in state.matches
+        audit = state.data["live_discovery"]
+        assert audit["received"] == 2
+        assert audit["selected"][0]["event_id"] == "213101"
+        assert audit["selected"][0]["home_team_id"] == "1"
+        assert audit["rejected"][0]["event_id"] == "213102"
+        assert audit["rejected"][0]["reason"] == "not_selected_by_team_or_competition"
