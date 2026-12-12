@@ -236,6 +236,43 @@ def send_once(
     return True
 
 
+def final_score_text(detail: dict[str, Any], fallback: dict[str, Any] | None = None) -> str:
+    """Format the final score, adding extra-time goals and an explicit shootout score."""
+    fallback = fallback or {}
+    home = first(detail, "home_score", default=first(fallback, "home_score"))
+    away = first(detail, "away_score", default=first(fallback, "away_score"))
+    try:
+        home_total, away_total = int(home), int(away)
+    except (TypeError, ValueError):
+        return score_text(detail, fallback)
+
+    extra = detail.get("extra_time_score")
+    if isinstance(extra, dict):
+        extra_home = first(extra, "home", "home_score")
+        extra_away = first(extra, "away", "away_score")
+        try:
+            if extra_home is not None and extra_away is not None:
+                home_total += int(extra_home)
+                away_total += int(extra_away)
+        except (TypeError, ValueError):
+            pass
+
+    result = f"{home_total} - {away_total}"
+    penalties = detail.get("penalty_shootout")
+    if isinstance(penalties, dict):
+        pen_home = first(penalties, "home_score", "home", "home_goals")
+        pen_away = first(penalties, "away_score", "away", "away_goals")
+        if isinstance(pen_home, dict):
+            pen_home = first(pen_home, "score", "goals")
+        if isinstance(pen_away, dict):
+            pen_away = first(pen_away, "score", "goals")
+        try:
+            result += f" (pen. {int(pen_home)} - {int(pen_away)})"
+        except (TypeError, ValueError):
+            pass
+    return result
+
+
 def _unpack_names(record: dict[str, Any], detail: dict[str, Any] | None = None) -> tuple[str, str, str, str, str, str]:
     event = detail or record.get("event", {})
     saved = record.get("event", {})
@@ -556,6 +593,7 @@ def process_event_detail(
     if status in DISRUPTED_STATUSES:
         record["status"] = status
         record["disrupted_at"] = record.get("disrupted_at") or utc_iso(datetime.now(timezone.utc))
+        record["replacement_lookup_at"] = utc_iso(datetime.now(timezone.utc))
         _handle_replacement(client, state, event_id, detail)
         state.save()
         return
@@ -572,7 +610,7 @@ def process_event_detail(
         if not record.get("sent", {}).get("full_time"):
             home, away, competition, home_fa, away_fa, comp_fa = _unpack_names(record, detail)
             home_logo, away_logo, league_logo = event_images(client, detail)
-            final_score = score_text(detail, current)
+            final_score = final_score_text(detail, current)
             caption = f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}"
             send_once(
                 state, event_id, "full_time", "photo",
@@ -595,13 +633,16 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     if age < timedelta(minutes=STATS_SETTLE_MINUTES):
         return
     if age > timedelta(hours=STATS_GIVE_UP_HOURS):
-        record["final_stats_closed"] = True
-        record["status"] = "finished"
-        state.save()
+        # A dry run must not permanently close production notifications.
+        if not dry_run:
+            record["final_stats_closed"] = True
+            record["status"] = "finished"
+            state.save()
         return
-    if not interval_due(record.get("final_stats_checked_at"), now, STATS_RECHECK_MINUTES):
+    checked_key = "final_stats_dry_run_checked_at" if dry_run else "final_stats_checked_at"
+    if not interval_due(record.get(checked_key), now, STATS_RECHECK_MINUTES):
         return
-    record["final_stats_checked_at"] = utc_iso(now)
+    record[checked_key] = utc_iso(now)
 
     availability = client.event_resource(event_id, "availability")
     available = availability.get("available", {}) if isinstance(availability, dict) else {}
@@ -792,15 +833,19 @@ def main() -> int:
             api_status = record.get("api_status") or first(event, "status", default="")
             if is_disrupted({"status": api_status}):
                 record["status"] = status_text(api_status)
+                replacement_id = first(event, "replaced_by")
+                if replacement_id is not None and str(replacement_id) not in state.matches:
+                    if interval_due(record.get("replacement_lookup_at"), now, 60):
+                        record["replacement_lookup_at"] = utc_iso(now)
+                        _handle_replacement(client, state, key, event)
                 continue
-            if is_finished({"status": api_status}) or record.get("status") == "finished_pending_stats":
-                if record.get("final_stats_closed") or record.get("status") == "finished":
+            if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
+                all_final_sent = all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players"))
+                if (record.get("final_stats_closed") and record.get("sent", {}).get("full_time")) or all_final_sent:
                     continue
                 candidates.append(key)
                 continue
             kickoff = event_datetime(event)
-            if record.get("status") == "finished":
-                continue
             if record.get("status") == "live" or (
                 kickoff is not None and kickoff <= now + timedelta(minutes=75)
             ):
