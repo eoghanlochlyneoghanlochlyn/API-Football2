@@ -3,6 +3,15 @@ name: Hooshball live football bot
 on:
   schedule:
     - cron: "*/5 * * * *"
+  push:
+    branches:
+      - design/modern-mixed-messages
+    paths:
+      - "src/**"
+      - "tests/test_runtime.py"
+      - "config/auto_matches.json"
+      - "config/bsd_mapping.json"
+      - ".github/workflows/live-football-bot.yml"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,7 +35,7 @@ jobs:
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+      DRY_RUN: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
       TZ: Asia/Tehran
     steps:
       - name: Checkout experimental branch
