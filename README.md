@@ -69,7 +69,7 @@ BZZOIRO_API_KEY19
 BZZOIRO_API_KEY20
 ```
 
-Only the first key is required; any other slots may remain empty. I cannot create repository secrets through this code change, so add the values in GitHub **Settings → Secrets and variables → Actions**.
+At least one key must be configured; any of the 20 slots may be used, and the remaining slots may stay empty. I cannot create repository secrets through this code change, so add the values in GitHub **Settings → Secrets and variables → Actions**.
 
 ## Running
 
@@ -96,7 +96,7 @@ Manual entries bypass automatic selection but still use BSD event IDs. Do not pu
 
 ## Persistence and delivery semantics
 
-The bot writes local state only after Telegram confirms a message. The scheduled workflow commits `data/runtime_state.json` back to the experimental branch. This prevents normal repeat notifications across successful runs. As with any remote messaging system, a hard runner termination between Telegram accepting a message and the next state commit can still cause a duplicate on a later run; Telegram and Git commits cannot be made one atomic transaction.
+The bot writes local state only after Telegram confirms a message. When a manual run is started with dry-run disabled, the workflow commits `data/runtime_state.json` back to `main`. Push-triggered dry runs do not send Telegram messages or persist runtime state. As with any remote messaging system, a hard runner termination between Telegram accepting a message and the next state commit can still cause a duplicate on a later run; Telegram and Git commits cannot be made one atomic transaction.
 
 ## Important data coverage limits
 
