@@ -641,6 +641,7 @@ def _handle_replacement(
     replacement_id = first(detail, "replaced_by")
     if not record or replacement_id is None or str(replacement_id) == str(event_id):
         return
+    record["replacement_event_id"] = str(replacement_id)
     if str(replacement_id) in state.matches:
         return
     try:
@@ -923,11 +924,25 @@ def main() -> int:
             api_status = record.get("api_status") or first(event, "status", default="")
             if is_disrupted({"status": api_status}):
                 record["status"] = status_text(api_status)
-                replacement_id = first(event, "replaced_by")
-                if replacement_id is not None and str(replacement_id) not in state.matches:
-                    if interval_due(record.get("replacement_lookup_at"), now, 60):
-                        record["replacement_lookup_at"] = utc_iso(now)
+                record["disrupted_at"] = record.get("disrupted_at") or utc_iso(now)
+                if status_text(api_status) == "postponed" and interval_due(record.get("replacement_lookup_at"), now, 60):
+                    record["replacement_lookup_at"] = utc_iso(now)
+                    replacement_id = first(event, "replaced_by")
+                    if replacement_id is None:
+                        # BSD may attach the replacement after the original
+                        # postponed row was first observed. Refresh only these
+                        # disrupted records, at most hourly, until that link appears.
+                        try:
+                            refreshed = client.event(key)
+                            record["event"] = {**event, **refreshed}
+                            record["api_status"] = status_text(refreshed.get("status") or api_status)
+                            event = record["event"]
+                            replacement_id = first(event, "replaced_by")
+                        except BSDAPIError as exc:
+                            print(f"Postponed event refresh for {key} failed: {exc}")
+                    if replacement_id is not None and str(replacement_id) not in state.matches:
                         _handle_replacement(client, state, key, event)
+                    state.save()
                 continue
             if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
                 all_final_sent = all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players"))
