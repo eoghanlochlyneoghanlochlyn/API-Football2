@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from state_manager import RuntimeState, load_manual_matches
 from live_bot import in_discovery_window
+from bsd_client import BSDClient, BSDAPIError
 
 
 def test_state_preserves_sent_markers_and_manual_source():
@@ -39,6 +40,24 @@ def test_manual_match_file_accepts_object_or_list():
         assert load_manual_matches(path) == [{"id": 8}]
 
 
+def test_client_loads_up_to_twenty_api_keys():
+    import os
+    from unittest.mock import patch
+
+    env = {"BZZOIRO_API_KEY": "key-one"}
+    env.update({f"BZZOIRO_API_KEY{i}": f"key-{i}" for i in range(2, 21)})
+    with patch.dict(os.environ, env, clear=True):
+        client = BSDClient()
+    assert len(client.tokens) == 20
+    assert client.tokens[0] == "key-one"
+    assert client.tokens[1] == "key-2"
+    assert client.tokens[-1] == "key-20"
+
+    with patch.dict(os.environ, {"BZZOIRO_API_KEY2": "secondary-only"}, clear=True):
+        client = BSDClient()
+    assert client.tokens == ["secondary-only"]
+
+
 def test_discovery_window_is_exactly_rolling_24_hours():
     now = datetime(2026, 12, 12, 5, 0, tzinfo=timezone.utc)
     assert in_discovery_window({"event_date": (now + timedelta(hours=24)).isoformat()}, now, 24)
@@ -51,4 +70,5 @@ if __name__ == "__main__":
     test_state_preserves_sent_markers_and_manual_source()
     test_manual_match_file_accepts_object_or_list()
     test_discovery_window_is_exactly_rolling_24_hours()
-    print("Runtime persistence and exact-window tests passed.")
+    test_client_loads_up_to_twenty_api_keys()
+    print("Runtime persistence, exact-window and 20-key configuration tests passed.")
