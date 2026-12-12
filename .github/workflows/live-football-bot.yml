@@ -70,6 +70,14 @@ jobs:
           fi
       - name: Discover eligible fixtures and monitor live matches
         run: python src/live_bot.py
+      - name: Upload safe run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hooshball-live-bot-report
+          path: reports/live-bot-run.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Persist match queue and notification state
         if: always() && github.event_name == 'schedule'
         run: |
