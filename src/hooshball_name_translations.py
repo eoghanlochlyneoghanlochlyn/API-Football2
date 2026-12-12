@@ -96,6 +96,22 @@ def _unique_team_names() -> dict[str, dict[str, Any]]:
     return result
 
 
+# Prefer exact provider names before normalized aliases. This keeps "Liverpool"
+# (England) distinct from "Liverpool FC" (Uruguay).
+def _unique_exact_team_names() -> dict[str, dict[str, Any]]:
+    candidates: dict[str, list[dict[str, Any]]] = {}
+    for row in _TEAMS:
+        if row.get("name"):
+            candidates.setdefault(_norm(row.get("name")), []).append(row)
+    result: dict[str, dict[str, Any]] = {}
+    for key, rows in candidates.items():
+        translations = {str(row.get("persian") or "") for row in rows}
+        if key and len(translations) == 1:
+            result[key] = rows[0]
+    return result
+
+
+_TEAM_BY_EXACT_NAME = _unique_exact_team_names()
 _TEAM_BY_NAME = _unique_team_names()
 
 
@@ -143,6 +159,8 @@ def translate_team(value: Any, team_id: Any = None) -> str:
         row = _TEAM_BY_ID.get(source_id) if source_id is not None else None
     else:
         row = None
+    if row is None:
+        row = _TEAM_BY_EXACT_NAME.get(_norm(name))
     if row is None:
         row = _TEAM_BY_NAME.get(_team_norm(name))
     return str((row or {}).get("persian") or name or "نامشخص")
