@@ -11,20 +11,18 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ROOT / "tests"
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(TESTS))
 
 from bsd_client import BSDAPIError, BSDClient, BSDQuotaExhausted
 from match_selection import fixture_selection_reason, load_selection, load_bsd_mapping
 from state_manager import RuntimeState, load_manual_matches
 from telegram_sender import send_text, send_photo
-from replay_arsenal_real_madrid import (
+from match_helpers import (
     first, person_name, side_name, fmt_minute_caption, _timeline_second,
     lineup_text, score_text, team_stats_text, top_rated_players,
 )
-from telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
-from name_translations import translate_team, translate_competition
+from hooshball_telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
+from hooshball_name_translations import translate_team, translate_competition
 
 
 IRAN_TZ = "Asia/Tehran"
