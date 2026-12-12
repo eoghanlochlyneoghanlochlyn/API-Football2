@@ -1,13 +1,6 @@
 name: Replay Esteghlal vs Neftchi match to Telegram
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - tests/replay_esteghlal_neftchi.py
-      - tests/replay_arsenal_real_madrid.py
-      - .github/workflows/replay-esteghlal-neftchi.yml
   workflow_dispatch:
 
 permissions:
