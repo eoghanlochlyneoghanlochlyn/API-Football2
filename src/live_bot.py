@@ -65,12 +65,18 @@ def status_text(value: Any) -> str:
 
 def is_live(event: dict[str, Any]) -> bool:
     status = status_text(event.get("status"))
-    return any(x in status for x in ("live", "in progress", "1st half", "2nd half", "half time", "extra time", "penalty"))
+    return status in {"1h", "2h", "ht", "et", "pen", "playing"} or any(
+        x in status for x in ("live", "in progress", "in play", "playing",
+                              "1st half", "2nd half", "first half", "second half",
+                              "half time", "extra time", "penalt")
+    )
 
 
 def is_finished(event: dict[str, Any]) -> bool:
     status = status_text(event.get("status"))
-    return any(x in status for x in ("finished", "full time", "ft", "after penalties", "after extra time"))
+    return status in {"ft", "aet", "ap", "finished"} or any(
+        x in status for x in ("finished", "full time", "after penalties", "after extra time", "ended", "completed")
+    )
 
 
 def competition_mapping_for_event(event: dict[str, Any], config: dict, mapping: dict) -> tuple[str | None, Any]:
@@ -201,7 +207,7 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
             send_once(state, event_id, "lineups", "photo",
                       match_card(home, away, competition, kickoff, "VS", lineup, home_logo, away_logo, league_logo), caption)
 
-    if live and not record.get("sent", {}).get("kickoff"):
+    if (live or finished) and not record.get("sent", {}).get("kickoff"):
         if not dry_run:
             send_once(state, event_id, "kickoff", "text",
                       f"🟢 سوت آغاز بازی!\n🏟 {home_fa} vs {away_fa}")
@@ -320,6 +326,47 @@ def main() -> int:
             # One malformed or temporarily unavailable match must not block others.
             print(f"Match {event_id} processing failed: {type(exc).__name__}: {exc}")
     state.save()
+    report = {
+        "generated_at": utc_iso(datetime.now(timezone.utc)),
+        "dry_run": dry_run,
+        "last_scan": state.data.get("last_scan"),
+        "eligible_queue_size": len(state.matches),
+        "matches": [
+            {
+                "event_id": key,
+                "home": side_name(row.get("event", {}), "home"),
+                "away": side_name(row.get("event", {}), "away"),
+                "kickoff": first(row.get("event", {}), "event_date", "date", "kickoff"),
+                "selection_reason": row.get("selection_reason"),
+                "source": row.get("source"),
+                "status": row.get("status"),
+                "notifications_sent": sorted((row.get("sent") or {}).keys()),
+            }
+            for key, row in sorted(state.matches.items())
+        ],
+    }
+    report_path = ROOT / "reports" / "live-bot-run.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    summary_path = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        lines = [
+            "# Hooshball live bot run",
+            "",
+            f"- Dry run: **{dry_run}**",
+            f"- Fixtures scanned: **{(state.data.get('last_scan') or {}).get('fixtures_seen', 0)}**",
+            f"- Eligible queue: **{len(state.matches)}**",
+            "",
+            "| Event | Match | Selection reason | Status | Sent keys |",
+            "|---|---|---|---|---|",
+        ]
+        for row in report["matches"]:
+            label = f"{row['home']} vs {row['away']}".replace("|", "/")
+            lines.append(
+                f"| {row['event_id']} | {label} | {row['selection_reason']} | "
+                f"{row['status']} | {', '.join(row['notifications_sent'])} |"
+            )
+        Path(summary_path).write_text("\\n".join(lines) + "\\n", encoding="utf-8")
     return 0
 
 
