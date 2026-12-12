@@ -685,10 +685,11 @@ def process_event_detail(
     if not record:
         return
     current = record.get("event", {})
+    compact_detail = {name: value for name, value in detail.items() if name != "head_to_head"}
     if isinstance(current, dict):
-        merged = {**current, **detail}
+        merged = {**current, **compact_detail}
     else:
-        merged = detail
+        merged = compact_detail
     record["event"] = merged
     status = status_text(detail.get("status"))
     record["api_status"] = status
@@ -836,7 +837,8 @@ def apply_fixture_changes(client: BSDClient, state: RuntimeState) -> int:
                 record["disrupted_at"] = change.get("changed_at") or utc_iso(now)
                 try:
                     detail = client.event(event_id)
-                    record["event"] = {**event, **detail}
+                    compact_detail = {name: value for name, value in detail.items() if name != "head_to_head"}
+                    record["event"] = {**event, **compact_detail}
                     _handle_replacement(client, state, event_id, detail)
                 except BSDAPIError as exc:
                     print(f"Could not inspect changed fixture {event_id}: {exc}")
