@@ -322,6 +322,24 @@ def _is_goal_cancellation(row: dict[str, Any]) -> bool:
     return any(pattern in text for pattern in patterns)
 
 
+def _is_red_card_incident(row: dict[str, Any]) -> bool:
+    kind = status_text(first(row, "type", "incident_type", "event_type", default=""))
+    card = first(row, "card", "card_type", "colour", "color", "incident_subtype", default="")
+    if isinstance(card, dict):
+        card = first(card, "name", "type", "color", default="")
+    marker = f"{kind} {card}".lower().replace("-", "_").replace(" ", "_")
+    return "red" in marker or "second_yellow" in marker
+
+
+def _is_red_card_rescission(row: dict[str, Any]) -> bool:
+    if status_text(row.get("type")) != "var":
+        return False
+    text = " ".join(str(first(row, key, default="")) for key in ("text", "commentary", "description", "decision")).lower()
+    card_terms = ("red card", "sending off", "second yellow", "second-yellow")
+    reversal_terms = ("rescinded", "overturned", "withdrawn", "annulled", "cancelled", "canceled", "reversed")
+    return any(term in text for term in card_terms) and any(term in text for term in reversal_terms)
+
+
 def _same_card(row: dict[str, Any], incident: dict[str, Any]) -> bool:
     row_player = first(row, "player_id", default=first(row.get("player", {}) if isinstance(row.get("player"), dict) else {}, "id"))
     inc_player = first(incident, "player_id", default=first(incident.get("player", {}) if isinstance(incident.get("player"), dict) else {}, "id"))
@@ -346,7 +364,12 @@ def _card_is_rescinded(row: dict[str, Any], incidents: Any) -> bool:
     if row.get("rescinded") is True:
         return True
     incident_rows = BSDClient.rows(incidents, keys=("incidents", "events", "results", "data"))
-    return any(_same_card(row, incident) and incident.get("rescinded") is True for incident in incident_rows)
+    return any(
+        _is_red_card_incident(incident)
+        and _same_card(row, incident)
+        and incident.get("rescinded") is True
+        for incident in incident_rows
+    )
 
 
 def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> int:
@@ -376,7 +399,8 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
         if status_text(row.get("type")) in {"red_card", "second_yellow_card"}
         and row.get("rescinded") is not True
     ]
-    incidents = client.event_resource(event_id, "incidents") if new_cards else []
+    red_card_reversals = [row for row in rows if _is_red_card_rescission(row)]
+    incidents = client.event_resource(event_id, "incidents") if (new_cards or red_card_reversals) else []
     sent_count = 0
 
     for index, row in enumerate(rows):
@@ -434,8 +458,58 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
                 f"🟥 کارت قرمز | دقیقه {minute}\n"
                 f"{player or 'بازیکن نامشخص'} — {team_fa}"
             )
-            if send_once(state, event_id, key, "text", message, dry_run=dry_run):
+            sent_now = send_once(state, event_id, key, "text", message, dry_run=dry_run)
+            if sent_now:
                 sent_count += 1
+            if not dry_run and (sent_now or key in record.get("sent", {})):
+                announced = record.setdefault("announced_red_cards", {})
+                announced[str(stable_id)] = {
+                    "commentary_id": str(stable_id),
+                    "player_id": first(row, "player_id", default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None),
+                    "player": player,
+                    "minute": first(row, "minute", "min"),
+                    "side": side,
+                    "correction_sent": False,
+                }
+                state.save()
+
+        elif kind == "var" and _is_red_card_rescission(row):
+            announced = record.setdefault("announced_red_cards", {})
+            player_id = first(row, "player_id", default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None)
+            minute_value = first(row, "minute", "min")
+            matching_id = None
+            for card_id, card in announced.items():
+                if card.get("correction_sent"):
+                    continue
+                if player_id is not None and card.get("player_id") is not None:
+                    if str(player_id) != str(card.get("player_id")):
+                        continue
+                elif player and str(card.get("player") or "").casefold() != player.casefold():
+                    continue
+                if side != "unknown" and card.get("side") not in (None, "unknown", side):
+                    continue
+                try:
+                    if minute_value is not None and card.get("minute") is not None:
+                        if abs(float(minute_value) - float(card["minute"])) > 2:
+                            continue
+                except (TypeError, ValueError):
+                    pass
+                matching_id = card_id
+                break
+            if matching_id is not None:
+                card = announced[matching_id]
+                team_fa = home_fa if card.get("side") == "home" else away_fa if card.get("side") == "away" else "تیم نامشخص"
+                message = (
+                    f"⚠️ کارت قرمز {team_fa} پس از بازبینی VAR لغو شد.\n"
+                    f"👤 {card.get('player') or player or 'بازیکن نامشخص'}\n"
+                    f"⏱ دقیقه {card.get('minute') or minute_value or '?'}\n"
+                    "📺 تصمیم نهایی: اخراج تأیید نشد."
+                )
+                correction_key = f"red-card-correction:{stable_id}"
+                if send_once(state, event_id, correction_key, "text", message, dry_run=dry_run):
+                    sent_count += 1
+                    card["correction_sent"] = True
+                    state.save()
 
     # Advance only after every new line has been processed. If Telegram fails,
     # already-acknowledged lines remain idempotent and the rest are retried.
