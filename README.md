@@ -1,106 +1,91 @@
 # Hooshball BSD live bot
 
-Production-oriented live match notifier built around the BSD Football API v2.
+Live football-event notifier for the BSD Football API v2, using GitHub Actions and Telegram.
 
-## Current implementation
+## Runtime architecture
 
-- Scans the next 24 hours of BSD fixtures and applies the existing eligibility rules from `config/auto_matches.json`, `config/source_catalog.json`, and the verified BSD IDs/stages in `config/bsd_mapping.json`.
-- A mapped selected club overrides competition stage, as in the previous selector.
-- Competition modes `all`, `from`, `final_only`, and `team_only` are retained. Unknown competitions and unresolved stages fail closed.
-- Manually pinned BSD event IDs in `data/manual_matches.json` are preserved separately from automatically discovered fixtures.
-- Stores discovered fixture IDs and match metadata in `data/runtime_state.json`; discovery is refreshed at most once per hour, while every minute run reuses the saved queue.
-- Tracks each notification in the same persistent state file; dry-run executions also save the fixture queue but never mark unsent notifications as sent.
-- Sends confirmed starting lineups, kickoff, each valid goal, final VAR goal cancellation, red cards, full-time result, team statistics, and top-rated players.
+- Fixture discovery scans the next 24 hours at most once per hour and applies the selection rules in 'config/auto_matches.json', 'config/source_catalog.json', and the verified IDs/stages in 'config/bsd_mapping.json'.
+- A selected mapped club overrides competition stage. Competition modes 'all', 'from', 'final_only', and 'team_only' are supported; unknown competition mappings and unresolved stages fail closed.
+- Manually pinned BSD event IDs in 'data/manual_matches.json' are kept separately from automatically discovered fixtures.
+- Near kickoff or during live play, the bot makes one aggregate request to '/events/live/' rather than fetching every selected event detail once per minute.
+- Per-match events are consumed incrementally from '/events/{id}/commentary/?since=<last-line-id>'. Stable commentary IDs and per-message delivery markers prevent normal replay duplicates.
+- The disruption feed '/fixtures/changes/' is checked every five minutes to apply postponements, cancellations, and kickoff changes. When BSD provides 'replaced_by', the replacement event is added to the queue.
+- Confirmed lineups are checked every five minutes, starting 75 minutes before kickoff. Predicted lineups are not announced as official.
+- Full-time result cards are sent when a finished status is confirmed. Team and player statistics are checked after a two-hour settling period, then at most hourly for up to eight hours. Empty or unavailable data is not marked as successfully sent.
+- Rescinded red cards are filtered using the incident record. Goal-cancellation announcements require a final disallowance decision, not a generic VAR review.
 - Yellow cards, substitutions, and half-time announcements are intentionally not sent.
-- Reuses the existing Hooshball image-card design and Persian team/competition translations.
+- The existing Hooshball image-card design and Persian team/competition translations are retained.
 
-## GitHub Actions secrets
+## BSD API key configuration
 
-Configure these repository Actions secrets:
+The preferred configuration supports an arbitrary number of keys without adding a new workflow environment line for each one.
 
-- `BZZOIRO_API_KEY` (first key)
-- `BZZOIRO_API_KEY2`
-- `BZZOIRO_API_KEY3`
-- `BZZOIRO_API_KEY4`
-- `BZZOIRO_API_KEY5`
-- `BZZOIRO_API_KEY6`
-- `BZZOIRO_API_KEY7`
-- `BZZOIRO_API_KEY8`
-- `BZZOIRO_API_KEY9`
-- `BZZOIRO_API_KEY10`
-- `BZZOIRO_API_KEY11`
-- `BZZOIRO_API_KEY12`
-- `BZZOIRO_API_KEY13`
-- `BZZOIRO_API_KEY14`
-- `BZZOIRO_API_KEY15`
-- `BZZOIRO_API_KEY16`
-- `BZZOIRO_API_KEY17`
-- `BZZOIRO_API_KEY18`
-- `BZZOIRO_API_KEY19`
-- `BZZOIRO_API_KEY20`
-- `TELEGRAM_BOT_TOKEN`
-- `TELEGRAM_CHAT_ID`
+### Preferred: multiline secret
 
-The BSD API uses `Authorization: Token <key>`.
+In GitHub, open **Settings → Secrets and variables → Actions**.
 
-## BSD API key slots
+Create a repository secret named 'BZZOIRO_API_KEYS' and put one API token on each line:
 
-Add whichever keys you have as GitHub Actions repository secrets. Use exactly these names in order:
+~~~text
+token-from-account-one
+another-token-from-account-one
+token-from-account-two
+~~~
 
-```text
-BZZOIRO_API_KEY
-BZZOIRO_API_KEY2
-BZZOIRO_API_KEY3
-BZZOIRO_API_KEY4
-BZZOIRO_API_KEY5
-BZZOIRO_API_KEY6
-BZZOIRO_API_KEY7
-BZZOIRO_API_KEY8
-BZZOIRO_API_KEY9
-BZZOIRO_API_KEY10
-BZZOIRO_API_KEY11
-BZZOIRO_API_KEY12
-BZZOIRO_API_KEY13
-BZZOIRO_API_KEY14
-BZZOIRO_API_KEY15
-BZZOIRO_API_KEY16
-BZZOIRO_API_KEY17
-BZZOIRO_API_KEY18
-BZZOIRO_API_KEY19
-BZZOIRO_API_KEY20
-```
+Optionally create a repository variable named 'BZZOIRO_API_KEY_GROUPS' with one account label per token, in the same order:
 
-At least one key must be configured; any of the 20 slots may be used, and the remaining slots may stay empty. I cannot create repository secrets through this code change, so add the values in GitHub **Settings → Secrets and variables → Actions**.
+~~~text
+account-one
+account-one
+account-two
+~~~
+
+Keys with the same label are treated as keys belonging to one BSD account and share one daily quota. A different label means a genuinely different BSD account. If the group variable is omitted, all multiline keys are conservatively treated as one account.
+
+**Important:** BSD's free football quota is 7,500 requests per account per day and resets at midnight UTC. Two keys from the same BSD account do not create two daily quotas. Additional quota is not obtained merely by adding more keys to the same account. BSD also publishes a fair-use policy, so do not use account rotation to evade provider limits.
+
+### Legacy compatibility
+
+The existing secrets 'BZZOIRO_API_KEY' through 'BZZOIRO_API_KEY20' remain supported. They are treated as one account by default. To label legacy keys from different accounts, add repository variables named 'BZZOIRO_API_ACCOUNT', 'BZZOIRO_API_ACCOUNT2', and so on, using the same account label for keys from the same account.
+
+The API client reads BSD's 'RateLimit' and 'Retry-After' headers. A daily-quota exhaustion blocks that account group until its reset time; the per-IP burst limit is handled separately. API tokens and authorization headers are never written to runtime state or logs.
+
+The BSD API uses 'Authorization: Token <key>'.
 
 ## Running
 
-Workflow: `.github/workflows/live-football-bot.yml`
+Main workflow: '.github/workflows/live-football-bot.yml'
 
-- Pushes to `main` run tests and an API-backed dry run; no Telegram messages are sent.
-- Manual workflow dispatch defaults to dry run. Turn dry run off only when deliberately sending Telegram messages.
-- **No workflow in this repository has a scheduled trigger.** All runs are manual or event-triggered.
-- The API client rotates through all configured keys between requests and retries a request with the next key after HTTP 401, 403, or 429 responses. Empty key slots are ignored.
+- A push to 'main' runs tests and an API-backed dry run. It does not send Telegram messages.
+- Manual workflow dispatch defaults to dry run. Turn dry run off only when deliberately sending real Telegram messages from 'main'.
+- A manual run on a non-main branch is forced to dry run and cannot persist state to 'main'.
+- '.github/workflows/ci.yml' runs offline tests on branch pushes and pull requests.
+- **No workflow in this repository has a scheduled trigger.** Use the external scheduler to invoke the workflow at the chosen cadence.
 
 ## Manual matches
 
-Add BSD event IDs to `data/manual_matches.json`:
+Add BSD event IDs to 'data/manual_matches.json':
 
-```json
+~~~json
 {
   "matches": [
     { "event_id": 123456 }
   ]
 }
-```
+~~~
 
 Manual entries bypass automatic selection but still use BSD event IDs. Do not put FotMob IDs in this file.
 
 ## Persistence and delivery semantics
 
-The bot writes notification markers only after Telegram confirms a message. Successful workflow runs persist `data/runtime_state.json` back to `main`, including dry runs, so the discovered fixture queue and hourly discovery timestamp survive between executions. Dry runs never mark notifications as sent. As with any remote messaging system, a hard runner termination between Telegram accepting a message and the next state commit can still cause a duplicate on a later run; Telegram and Git commits cannot be made one atomic transaction.
+The bot stores fixture selection, the last commentary line ID, disruption-feed cursor, account-quota cooldowns, and per-notification markers in 'data/runtime_state.json'. Runtime-state writes are atomic and heartbeat-only changes are skipped, avoiding a Git commit on every poll when no meaningful state changes.
 
-## Important data coverage limits
+A notification marker is written only after Telegram confirms a message. Dry runs never mark notifications as sent or advance the production commentary cursor. A hard runner termination between Telegram accepting a message and the next state commit can still cause a duplicate on a later run; Telegram and Git commits cannot be made one atomic transaction.
 
-Competition/team mappings are deliberately not guessed. The current mapping audit had 15/15 selected teams matched, but only 20/30 configured competitions matched. Unmapped competitions remain ineligible unless a selected mapped club qualifies. AFC Champions League Elite and AFC Champions League Two were not confirmed as currently synced by BSD in the earlier provider checks.
+## Current data coverage limits
 
-The project is intended to run from `main` after promotion.
+Competition/team mappings are deliberately not guessed. The current checked mapping has all 15/15 selected teams matched, but only 20/30 configured competitions matched. Unmapped competitions remain ineligible unless a selected mapped club qualifies. AFC Champions League Elite and AFC Champions League Two were not confirmed as currently synced by BSD in the last mapping audit. Re-run the mapping diagnostics before treating the configured competition list as fully covered.
+
+## Validation
+
+The offline suite checks competition selection, graphic rendering, runtime persistence, event-status normalization, commentary/VAR logic, and account-aware quota handling. API-backed discovery and live-feed behavior still depend on current BSD provider data and must be monitored through the uploaded run report.
