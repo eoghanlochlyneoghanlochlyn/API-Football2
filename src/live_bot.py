@@ -173,8 +173,9 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
         return
     detail = client.event(event_id)
     incidents = client.event_resource(event_id, "incidents")
-    lineups = client.event_resource(event_id, "lineups")
-    availability = client.event_resource(event_id, "availability")
+    kickoff_dt = event_datetime(detail) or event_datetime(record.get("event", {}))
+    need_lineups = not record.get("sent", {}).get("lineups") and kickoff_dt is not None and kickoff_dt > datetime.now(timezone.utc)
+    lineups = client.event_resource(event_id, "lineups") if need_lineups else {}
     home = side_name(detail, "home") or side_name(record.get("event", {}), "home") or "Home"
     away = side_name(detail, "away") or side_name(record.get("event", {}), "away") or "Away"
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
@@ -199,7 +200,6 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
     confirmed = (str(lineups.get("lineup_status", "")).lower() == "confirmed"
                  and isinstance(home_players, list) and len(home_players) == 11
                  and isinstance(away_players, list) and len(away_players) == 11)
-    available = availability.get("available", {}) if isinstance(availability, dict) else {}
     if confirmed and not record.get("sent", {}).get("lineups"):
         lineup = lineup_text(lineups, home, away, home_obj, away_obj)
         caption = f"🏟 ترکیب رسمی مسابقه\n{home_fa} vs {away_fa}\n🏆 {comp_fa}"
