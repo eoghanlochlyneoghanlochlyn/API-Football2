@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bsd_client import BSDAPIError, BSDClient, BSDQuotaExhausted
-from match_selection import fixture_selection_reason, load_selection, load_bsd_mapping
+from match_selection import fixture_selection_reason, load_selection, load_bsd_mapping, event_team_parts
 from state_manager import RuntimeState, load_manual_matches
 from telegram_sender import send_text, send_photo
 from match_helpers import (
@@ -979,6 +979,9 @@ def _write_report(state: RuntimeState, client: BSDClient, dry_run: bool) -> None
         "last_scan": state.data.get("last_scan"),
         "eligible_queue_size": len(state.matches),
         "api": client.quota_report(),
+        "live_discovery": state.data.get("live_discovery", {
+            "received": 0, "selected": [], "already_queued": [], "rejected": []
+        }),
         "matches": [
             {
                 "event_id": key,
@@ -1025,26 +1028,60 @@ def _write_report(state: RuntimeState, client: BSDClient, dry_run: bool) -> None
 
 
 def discover_live_matches(state: RuntimeState, live_by_id: dict[str, dict[str, Any]]) -> int:
-    """Add selected matches that were already live when the hourly fixture scan ran."""
-    if not live_by_id:
-        return 0
+    """Select unseen live matches and retain an auditable decision for every feed row."""
     config, catalog = load_selection()
     mapping = load_bsd_mapping()
     added = 0
+    audit = {
+        "received": len(live_by_id),
+        "selected": [],
+        "already_queued": [],
+        "rejected": [],
+    }
     for event_id, event in live_by_id.items():
-        if state.get(event_id) or is_disrupted(event) or is_finished(event):
+        home, home_id, _ = event_team_parts(event, "home")
+        away, away_id, _ = event_team_parts(event, "away")
+        source_comp, _ = competition_mapping_for_event(event, mapping)
+        base = {
+            "event_id": str(event_id),
+            "home": home,
+            "away": away,
+            "home_team_id": home_id or None,
+            "away_team_id": away_id or None,
+            "bsd_competition_id": _event_competition_id(event) or None,
+            "mapped_source_competition_id": source_comp,
+            "status": status_text(event.get("status")),
+        }
+        if state.get(event_id):
+            audit["already_queued"].append(base)
+            continue
+        if is_disrupted(event) or is_finished(event):
+            audit["rejected"].append({**base, "reason": "disrupted_or_finished"})
             continue
         _, stages = competition_mapping_for_event(event, mapping)
         reason = fixture_selection_reason(event, config, catalog, mapping, stages)
         if not reason:
+            audit["rejected"].append({**base, "reason": "not_selected_by_team_or_competition"})
             continue
         state.upsert_match(event, reason, "auto")
+        audit["selected"].append({**base, "selection_reason": reason})
         added += 1
-    if added:
-        state.save()
-    if added:
-        print(f"Live discovery: added {added} previously unseen selected match(es).")
+    state.data["live_discovery"] = audit
+    state.save()
+    print(
+        f"Live discovery audit: {audit['received']} received, {added} added, "
+        f"{len(audit['already_queued'])} already queued, {len(audit['rejected'])} rejected."
+    )
     return added
+
+
+def _event_competition_id(event: dict[str, Any]) -> str:
+    league = event.get("league") or event.get("competition") or event.get("tournament")
+    if isinstance(league, dict):
+        value = league.get("id") or league.get("league_id")
+    else:
+        value = first(event, "league_id", "competition_id")
+    return str(value) if value is not None else ""
 
 
 def _match_items_snapshot(state: RuntimeState) -> list[tuple[str, dict[str, Any]]]:
