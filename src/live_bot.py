@@ -268,6 +268,7 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
             if key in record.get("sent", {}):
                 continue
             scorer = person_name(first(goal, "player", "scorer", "player_name", default="")) or "گلزن نامشخص"
+            assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
             minute = fmt_minute_caption(goal)
             score_value = f"{running_home} - {running_away}"
             team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
@@ -277,7 +278,7 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
             portrait = client.image("player", player_id)
             if not dry_run:
                 send_once(state, event_id, key, "photo",
-                          goal_card(home, away, team_en, scorer, "", f"{minute}′", score_value, home_logo, away_logo, portrait), caption)
+                          goal_card(home, away, team_en, scorer, assist, f"{minute}′", score_value, home_logo, away_logo, portrait), caption)
 
         elif kind == "var":
             goal, decision = payload
