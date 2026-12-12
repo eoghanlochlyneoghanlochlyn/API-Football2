@@ -722,8 +722,8 @@
           ]
         },
         "home_coach_id": 284,
-        "home_score": 1,
-        "home_score_ht": 1,
+        "home_score": 2,
+        "home_score_ht": 2,
         "home_team": "Borussia Dortmund",
         "home_team_id": 92,
         "id": 213778,
@@ -758,10 +758,15 @@
       },
       "event_id": "213778",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
+      "last_commentary_id": "2b57460c08cbc037",
       "last_dry_run_commentary_id": "255293db85f8c18b",
       "lineup_dry_run_checked_at": "2026-12-12T13:48:32.725874+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "commentary:2b57460c08cbc037": "2026-12-12T14:58:27.062996+00:00",
+        "commentary:ec75bef48165064d": "2026-12-12T14:58:25.408873+00:00",
+        "kickoff": "2026-12-12T14:58:23.306732+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "live"
@@ -1280,5 +1285,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-12T14:54:08.776054+00:00"
+  "updated_at": "2026-12-12T14:58:27.066781+00:00"
 }
