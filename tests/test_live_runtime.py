@@ -28,6 +28,7 @@ from live_bot import (
     _is_red_card_rescission,
     final_score_text,
     has_final_score,
+    _match_items_snapshot,
 )
 
 
@@ -153,6 +154,20 @@ def test_state_save_skips_heartbeat_only_writes_and_tracks_api_status():
         assert state.save() is True
         assert state.save() is False
 
+
+
+def test_match_iteration_uses_snapshot_when_replacement_is_added():
+    with tempfile.TemporaryDirectory() as folder:
+        state = RuntimeState(Path(folder) / "state.json")
+        state.upsert_match({"id": 209680, "status": "postponed"}, "selected_club")
+
+        snapshot = _match_items_snapshot(state)
+        state.upsert_match({"id": 642951, "status": "notstarted"}, "replacement")
+
+        # Iterating the original snapshot remains safe after the live mapping grows.
+        visited = [key for key, _record in snapshot]
+        assert visited == ["209680"]
+        assert "642951" in state.matches
 
 def test_extra_time_and_penalty_score_formatting():
     assert has_final_score({"home_score": 0, "away_score": 0})
