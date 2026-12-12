@@ -846,7 +846,7 @@
       },
       "event_id": "213778",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
-      "last_commentary_id": "4b7d2663ccbc5a9a",
+      "last_commentary_id": "8f22f83fcdb42d35",
       "last_dry_run_commentary_id": "8f22f83fcdb42d35",
       "lineup_dry_run_checked_at": "2026-12-12T13:48:32.725874+00:00",
       "selection_reason": "selected_club",
@@ -1375,5 +1375,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-12T15:25:20.830300+00:00"
+  "updated_at": "2026-12-12T15:27:08.856040+00:00"
 }
