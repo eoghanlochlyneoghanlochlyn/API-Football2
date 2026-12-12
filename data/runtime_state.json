@@ -1,6 +1,121 @@
 {
   "schema_version": 1,
-  "updated_at": null,
-  "last_scan": null,
-  "matches": {}
+  "updated_at": "2026-12-12T06:21:48+00:00",
+  "last_scan": {
+    "at": "2026-12-12T06:21:48+00:00",
+    "window_from": "2026-12-12",
+    "window_to": "2026-12-13",
+    "fixtures_seen": 361,
+    "eligible_added_or_refreshed": 6
+  },
+  "matches": {
+    "209680": {
+      "event_id": "209680",
+      "selection_reason": "selected_club",
+      "source": "auto",
+      "event": {
+        "id": 209680,
+        "home_team": {
+          "name": "Hull City"
+        },
+        "away_team": {
+          "name": "Tottenham Hotspur"
+        }
+      },
+      "discovered_at": "2026-12-12T06:21:48+00:00",
+      "sent": {},
+      "sent_event_ids": [],
+      "status": "scheduled"
+    },
+    "209683": {
+      "event_id": "209683",
+      "selection_reason": "selected_club",
+      "source": "auto",
+      "event": {
+        "id": 209683,
+        "home_team": {
+          "name": "Manchester City"
+        },
+        "away_team": {
+          "name": "Chelsea"
+        }
+      },
+      "discovered_at": "2026-12-12T06:21:48+00:00",
+      "sent": {},
+      "sent_event_ids": [],
+      "status": "scheduled"
+    },
+    "210560": {
+      "event_id": "210560",
+      "selection_reason": "selected_club",
+      "source": "auto",
+      "event": {
+        "id": 210560,
+        "home_team": {
+          "name": "Paris Saint-Germain"
+        },
+        "away_team": {
+          "name": "Paris FC"
+        }
+      },
+      "discovered_at": "2026-12-12T06:21:48+00:00",
+      "sent": {},
+      "sent_event_ids": [],
+      "status": "scheduled"
+    },
+    "213778": {
+      "event_id": "213778",
+      "selection_reason": "selected_club",
+      "source": "auto",
+      "event": {
+        "id": 213778,
+        "home_team": {
+          "name": "Borussia Dortmund"
+        },
+        "away_team": {
+          "name": "FC Augsburg"
+        }
+      },
+      "discovered_at": "2026-12-12T06:21:48+00:00",
+      "sent": {},
+      "sent_event_ids": [],
+      "status": "scheduled"
+    },
+    "215334": {
+      "event_id": "215334",
+      "selection_reason": "selected_club",
+      "source": "auto",
+      "event": {
+        "id": 215334,
+        "home_team": {
+          "name": "Deportivo Alavés"
+        },
+        "away_team": {
+          "name": "Real Madrid"
+        }
+      },
+      "discovered_at": "2026-12-12T06:21:48+00:00",
+      "sent": {},
+      "sent_event_ids": [],
+      "status": "scheduled"
+    },
+    "656088": {
+      "event_id": "656088",
+      "selection_reason": "selected_club",
+      "source": "auto",
+      "event": {
+        "id": 656088,
+        "home_team": {
+          "name": "FC Toulouse"
+        },
+        "away_team": {
+          "name": "Paris Saint-Germain"
+        }
+      },
+      "discovered_at": "2026-12-12T06:21:48+00:00",
+      "sent": {},
+      "sent_event_ids": [],
+      "status": "scheduled"
+    }
+  }
 }
