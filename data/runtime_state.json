@@ -1,121 +1,1018 @@
 {
-  "schema_version": 1,
-  "updated_at": "2026-12-12T06:21:48+00:00",
   "last_scan": {
-    "at": "2026-12-12T06:21:48+00:00",
-    "window_from": "2026-12-12",
-    "window_to": "2026-12-13",
+    "at": "2026-12-12T07:32:39.816235+00:00",
+    "eligible_added_or_refreshed": 6,
     "fixtures_seen": 361,
-    "eligible_added_or_refreshed": 6
+    "window_from": "2026-12-12",
+    "window_to": "2026-12-13"
   },
   "matches": {
     "209680": {
-      "event_id": "209680",
-      "selection_reason": "selected_club",
-      "source": "auto",
-      "event": {
-        "id": 209680,
-        "home_team": {
-          "name": "Hull City"
-        },
-        "away_team": {
-          "name": "Tottenham Hotspur"
-        }
-      },
       "discovered_at": "2026-12-12T06:21:48+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Italy",
+          "defensive_line": "high",
+          "id": 563,
+          "name": "Roberto De Zerbi",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.632,
+          "short_name": "R. D. Zerbi",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "ball_dominant",
+            "tiki_taka"
+          ]
+        },
+        "away_coach_id": 563,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Tottenham Hotspur",
+        "away_team_id": 9,
+        "current_minute": null,
+        "event_date": "2026-12-12T15:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "head_to_head": {
+          "avg_total_goals": 3.0,
+          "away_goals": 25,
+          "away_win_rate": 0.6363636363636364,
+          "away_wins": 7,
+          "draws": 3,
+          "home_goals": 8,
+          "home_win_rate": 0.09090909090909091,
+          "home_wins": 1,
+          "recent_matches": [
+            {
+              "away": "Tottenham Hotspur",
+              "away_score": 7,
+              "away_team_id": 9,
+              "date": "2017-05-21T14:00:00+00:00",
+              "event_id": 367178,
+              "home": "Hull City",
+              "home_score": 1,
+              "home_team_id": 204,
+              "score": "1-7"
+            },
+            {
+              "away": "Hull City",
+              "away_score": 0,
+              "away_team_id": 204,
+              "date": "2016-12-14T20:00:00+00:00",
+              "event_id": 366952,
+              "home": "Tottenham Hotspur",
+              "home_score": 3,
+              "home_team_id": 9,
+              "score": "3-0"
+            },
+            {
+              "away": "Hull City",
+              "away_score": 0,
+              "away_team_id": 204,
+              "date": "2015-05-16T14:00:00+00:00",
+              "event_id": 400834,
+              "home": "Tottenham Hotspur",
+              "home_score": 2,
+              "home_team_id": 9,
+              "score": "2-0"
+            },
+            {
+              "away": "Tottenham Hotspur",
+              "away_score": 2,
+              "away_team_id": 9,
+              "date": "2014-11-23T16:00:00+00:00",
+              "event_id": 400587,
+              "home": "Hull City",
+              "home_score": 1,
+              "home_team_id": 204,
+              "score": "1-2"
+            },
+            {
+              "away": "Tottenham Hotspur",
+              "away_score": 1,
+              "away_team_id": 9,
+              "date": "2014-02-01T15:00:00+00:00",
+              "event_id": 416062,
+              "home": "Hull City",
+              "home_score": 1,
+              "home_team_id": 204,
+              "score": "1-1"
+            },
+            {
+              "away": "Hull City",
+              "away_score": 2,
+              "away_team_id": 204,
+              "date": "2013-10-30T19:45:00+00:00",
+              "event_id": 406511,
+              "home": "Tottenham Hotspur",
+              "home_score": 2,
+              "home_team_id": 9,
+              "score": "2-2"
+            },
+            {
+              "away": "Hull City",
+              "away_score": 0,
+              "away_team_id": 204,
+              "date": "2013-10-27T16:00:00+00:00",
+              "event_id": 415916,
+              "home": "Tottenham Hotspur",
+              "home_score": 1,
+              "home_team_id": 9,
+              "score": "1-0"
+            },
+            {
+              "away": "Hull City",
+              "away_score": 0,
+              "away_team_id": 204,
+              "date": "2010-01-16T15:00:00+00:00",
+              "event_id": 470131,
+              "home": "Tottenham Hotspur",
+              "home_score": 0,
+              "home_team_id": 9,
+              "score": "0-0"
+            },
+            {
+              "away": "Tottenham Hotspur",
+              "away_score": 5,
+              "away_team_id": 9,
+              "date": "2009-08-19T18:45:00+00:00",
+              "event_id": 469922,
+              "home": "Hull City",
+              "home_score": 1,
+              "home_team_id": 204,
+              "score": "1-5"
+            },
+            {
+              "away": "Tottenham Hotspur",
+              "away_score": 2,
+              "away_team_id": 9,
+              "date": "2009-02-23T20:00:00+00:00",
+              "event_id": 481350,
+              "home": "Hull City",
+              "home_score": 1,
+              "home_team_id": 204,
+              "score": "1-2"
+            }
+          ],
+          "total_matches": 11
+        },
+        "highlights": [],
+        "home_coach": {
+          "country": "Croatia",
+          "defensive_line": "mid",
+          "id": 186,
+          "name": "Sergej Jakirović",
+          "preferred_formation": "5-4-1",
+          "pressing_intensity": 0.509,
+          "short_name": "S. Jakirović",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "terrorist_fb",
+            "no_midfield"
+          ]
+        },
+        "home_coach_id": 186,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Hull City",
+        "home_team_id": 204,
+        "id": 209680,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 1,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": false,
+        "referee_id": null,
+        "replaced_by": 642951,
+        "round_label": "Regular season · Matchday 15",
+        "round_name": "",
+        "round_number": 15,
+        "season_id": 1058,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "postponed",
+        "travel_distance_km": 239,
+        "venue_id": 199,
+        "weather": {
+          "code": null,
+          "description": null,
+          "temperature_c": null,
+          "wind_speed": null
+        },
+        "websocket_plus": false
+      },
+      "event_id": "209680",
+      "last_checked_at": "2026-12-12T07:32:42.303800+00:00",
+      "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
+      "source": "auto",
       "status": "scheduled"
     },
     "209683": {
-      "event_id": "209683",
-      "selection_reason": "selected_club",
-      "source": "auto",
-      "event": {
-        "id": 209683,
-        "home_team": {
-          "name": "Manchester City"
-        },
-        "away_team": {
-          "name": "Chelsea"
-        }
-      },
       "discovered_at": "2026-12-12T06:21:48+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Spain",
+          "defensive_line": "mid",
+          "id": 1786,
+          "name": "Xabi Alonso",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.539,
+          "short_name": "X. Alonso",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "away_coach_id": 1786,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Chelsea",
+        "away_team_id": 13,
+        "current_minute": null,
+        "event_date": "2026-12-12T17:30:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "head_to_head": {
+          "avg_total_goals": 2.4558823529411766,
+          "away_goals": 86,
+          "away_win_rate": 0.4411764705882353,
+          "away_wins": 30,
+          "draws": 11,
+          "home_goals": 81,
+          "home_win_rate": 0.39705882352941174,
+          "home_wins": 27,
+          "recent_matches": [
+            {
+              "away": "Manchester City",
+              "away_score": 1,
+              "away_team_id": 12,
+              "date": "2026-05-16T14:00:00+00:00",
+              "event_id": 206701,
+              "home": "Chelsea",
+              "home_score": 0,
+              "home_team_id": 13,
+              "score": "0-1"
+            },
+            {
+              "away": "Manchester City",
+              "away_score": 3,
+              "away_team_id": 12,
+              "date": "2026-04-12T15:30:00+00:00",
+              "event_id": 317,
+              "home": "Chelsea",
+              "home_score": 0,
+              "home_team_id": 13,
+              "score": "0-3"
+            },
+            {
+              "away": "Chelsea",
+              "away_score": 1,
+              "away_team_id": 13,
+              "date": "2026-01-04T17:30:00+00:00",
+              "event_id": 200,
+              "home": "Manchester City",
+              "home_score": 1,
+              "home_team_id": 12,
+              "score": "1-1"
+            },
+            {
+              "away": "Chelsea",
+              "away_score": 1,
+              "away_team_id": 13,
+              "date": "2025-01-25T17:30:00+00:00",
+              "event_id": 306877,
+              "home": "Manchester City",
+              "home_score": 3,
+              "home_team_id": 12,
+              "score": "3-1"
+            },
+            {
+              "away": "Manchester City",
+              "away_score": 2,
+              "away_team_id": 12,
+              "date": "2024-08-18T15:30:00+00:00",
+              "event_id": 306659,
+              "home": "Chelsea",
+              "home_score": 0,
+              "home_team_id": 13,
+              "score": "0-2"
+            },
+            {
+              "away": "Chelsea",
+              "away_score": 0,
+              "away_team_id": 13,
+              "date": "2024-04-20T16:15:00+00:00",
+              "event_id": 242791,
+              "home": "Manchester City",
+              "home_score": 1,
+              "home_team_id": 12,
+              "score": "1-0"
+            },
+            {
+              "away": "Chelsea",
+              "away_score": 1,
+              "away_team_id": 13,
+              "date": "2024-02-17T17:30:00+00:00",
+              "event_id": 312369,
+              "home": "Manchester City",
+              "home_score": 1,
+              "home_team_id": 12,
+              "score": "1-1"
+            },
+            {
+              "away": "Manchester City",
+              "away_score": 4,
+              "away_team_id": 12,
+              "date": "2023-11-12T16:30:00+00:00",
+              "event_id": 312242,
+              "home": "Chelsea",
+              "home_score": 4,
+              "home_team_id": 13,
+              "score": "4-4"
+            },
+            {
+              "away": "Chelsea",
+              "away_score": 0,
+              "away_team_id": 13,
+              "date": "2023-05-21T15:00:00+00:00",
+              "event_id": 317292,
+              "home": "Manchester City",
+              "home_score": 1,
+              "home_team_id": 12,
+              "score": "1-0"
+            },
+            {
+              "away": "Chelsea",
+              "away_score": 0,
+              "away_team_id": 13,
+              "date": "2023-01-08T16:30:00+00:00",
+              "event_id": 253909,
+              "home": "Manchester City",
+              "home_score": 4,
+              "home_team_id": 12,
+              "score": "4-0"
+            }
+          ],
+          "total_matches": 68
+        },
+        "highlights": [],
+        "home_coach": {
+          "country": "Italy",
+          "defensive_line": "high",
+          "id": 1916,
+          "name": "Enzo Maresca",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.531,
+          "short_name": "E. Maresca",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "home_coach_id": 1916,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Manchester City",
+        "home_team_id": 12,
+        "id": 209683,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 1,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 1748,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 15",
+        "round_name": "",
+        "round_number": 15,
+        "season_id": 1058,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": 262,
+        "venue_id": 12,
+        "weather": {
+          "code": 51,
+          "description": null,
+          "temperature_c": 5,
+          "wind_speed": 8.9
+        },
+        "websocket_plus": true
+      },
+      "event_id": "209683",
+      "last_checked_at": "2026-12-12T07:32:44.222358+00:00",
+      "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
+      "source": "auto",
       "status": "scheduled"
     },
     "210560": {
-      "event_id": "210560",
-      "selection_reason": "selected_club",
-      "source": "auto",
-      "event": {
-        "id": 210560,
-        "home_team": {
-          "name": "Paris Saint-Germain"
-        },
-        "away_team": {
-          "name": "Paris FC"
-        }
-      },
       "discovered_at": "2026-12-12T06:21:48+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "England",
+          "defensive_line": "high",
+          "id": 558,
+          "name": "Liam Rosenior",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.576,
+          "short_name": "L. Rosenior",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "ball_dominant",
+            "tiki_taka"
+          ]
+        },
+        "away_coach_id": 558,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Paris FC",
+        "away_team_id": 108,
+        "current_minute": null,
+        "event_date": "2026-12-12T16:15:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "head_to_head": {
+          "avg_total_goals": 2.6,
+          "away_goals": 7,
+          "away_win_rate": 0.4,
+          "away_wins": 2,
+          "draws": 2,
+          "home_goals": 6,
+          "home_win_rate": 0.2,
+          "home_wins": 1,
+          "recent_matches": [
+            {
+              "away": "Paris Saint-Germain",
+              "away_score": 1,
+              "away_team_id": 114,
+              "date": "2026-05-17T19:00:00+00:00",
+              "event_id": 2067,
+              "home": "Paris FC",
+              "home_score": 2,
+              "home_team_id": 108,
+              "score": "2-1"
+            },
+            {
+              "away": "Paris FC",
+              "away_score": 1,
+              "away_team_id": 108,
+              "date": "2026-01-12T20:10:00+00:00",
+              "event_id": 203575,
+              "home": "Paris Saint-Germain",
+              "home_score": 0,
+              "home_team_id": 114,
+              "score": "0-1"
+            },
+            {
+              "away": "Paris FC",
+              "away_score": 1,
+              "away_team_id": 108,
+              "date": "2026-01-04T19:45:00+00:00",
+              "event_id": 1915,
+              "home": "Paris Saint-Germain",
+              "home_score": 2,
+              "home_team_id": 114,
+              "score": "2-1"
+            },
+            {
+              "away": "Paris Saint-Germain",
+              "away_score": 1,
+              "away_team_id": 114,
+              "date": "1978-12-17T19:00:00+00:00",
+              "event_id": 568221,
+              "home": "Paris FC",
+              "home_score": 1,
+              "home_team_id": 108,
+              "score": "1-1"
+            },
+            {
+              "away": "Paris FC",
+              "away_score": 2,
+              "away_team_id": 108,
+              "date": "1978-08-18T19:00:00+00:00",
+              "event_id": 568040,
+              "home": "Paris Saint-Germain",
+              "home_score": 2,
+              "home_team_id": 114,
+              "score": "2-2"
+            }
+          ],
+          "total_matches": 5
+        },
+        "highlights": [],
+        "home_coach": {
+          "country": "Spain",
+          "defensive_line": "mid",
+          "id": 201,
+          "name": "Luis Enrique",
+          "preferred_formation": "4-3-3",
+          "pressing_intensity": 0.654,
+          "short_name": "L. Enrique",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "positional"
+          ]
+        },
+        "home_coach_id": 201,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Paris Saint-Germain",
+        "home_team_id": 114,
+        "id": 210560,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 6,
+        "live_websocket": false,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 2113,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 14",
+        "round_name": "",
+        "round_number": 14,
+        "season_id": 1311,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": null,
+        "venue_id": 112,
+        "weather": {
+          "code": 0,
+          "description": "unknown",
+          "temperature_c": 7,
+          "wind_speed": 5.4
+        },
+        "websocket_plus": true
+      },
+      "event_id": "210560",
+      "last_checked_at": "2026-12-12T07:32:45.642212+00:00",
+      "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
+      "source": "auto",
       "status": "scheduled"
     },
     "213778": {
-      "event_id": "213778",
-      "selection_reason": "selected_club",
-      "source": "auto",
-      "event": {
-        "id": 213778,
-        "home_team": {
-          "name": "Borussia Dortmund"
-        },
-        "away_team": {
-          "name": "FC Augsburg"
-        }
-      },
       "discovered_at": "2026-12-12T06:21:48+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Germany",
+          "defensive_line": "high",
+          "id": 240,
+          "name": "Manuel Baum",
+          "preferred_formation": "3-4-2-1",
+          "pressing_intensity": 0.426,
+          "short_name": "M. Baum",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "chaos_ball",
+            "wing_play"
+          ]
+        },
+        "away_coach_id": 240,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "FC Augsburg",
+        "away_team_id": 90,
+        "current_minute": null,
+        "event_date": "2026-12-12T14:30:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "head_to_head": {
+          "avg_total_goals": 3.5161290322580645,
+          "away_goals": 36,
+          "away_win_rate": 0.16129032258064516,
+          "away_wins": 5,
+          "draws": 7,
+          "home_goals": 73,
+          "home_win_rate": 0.6129032258064516,
+          "home_wins": 19,
+          "recent_matches": [
+            {
+              "away": "FC Augsburg",
+              "away_score": 0,
+              "away_team_id": 90,
+              "date": "2026-03-14T14:30:00+00:00",
+              "event_id": 1683,
+              "home": "Borussia Dortmund",
+              "home_score": 2,
+              "home_team_id": 92,
+              "score": "2-0"
+            },
+            {
+              "away": "Borussia Dortmund",
+              "away_score": 1,
+              "away_team_id": 92,
+              "date": "2025-10-31T19:30:00+00:00",
+              "event_id": 1529,
+              "home": "FC Augsburg",
+              "home_score": 0,
+              "home_team_id": 90,
+              "score": "0-1"
+            },
+            {
+              "away": "FC Augsburg",
+              "away_score": 1,
+              "away_team_id": 90,
+              "date": "2025-03-08T14:30:00+00:00",
+              "event_id": 303785,
+              "home": "Borussia Dortmund",
+              "home_score": 0,
+              "home_team_id": 92,
+              "score": "0-1"
+            },
+            {
+              "away": "Borussia Dortmund",
+              "away_score": 1,
+              "away_team_id": 92,
+              "date": "2024-10-26T13:30:00+00:00",
+              "event_id": 303631,
+              "home": "FC Augsburg",
+              "home_score": 2,
+              "home_team_id": 90,
+              "score": "2-1"
+            },
+            {
+              "away": "FC Augsburg",
+              "away_score": 1,
+              "away_team_id": 90,
+              "date": "2024-05-04T13:30:00+00:00",
+              "event_id": 309368,
+              "home": "Borussia Dortmund",
+              "home_score": 5,
+              "home_team_id": 92,
+              "score": "5-1"
+            },
+            {
+              "away": "Borussia Dortmund",
+              "away_score": 1,
+              "away_team_id": 92,
+              "date": "2023-12-16T14:30:00+00:00",
+              "event_id": 309217,
+              "home": "FC Augsburg",
+              "home_score": 1,
+              "home_team_id": 90,
+              "score": "1-1"
+            },
+            {
+              "away": "Borussia Dortmund",
+              "away_score": 3,
+              "away_team_id": 92,
+              "date": "2023-05-21T15:30:00+00:00",
+              "event_id": 314686,
+              "home": "FC Augsburg",
+              "home_score": 0,
+              "home_team_id": 90,
+              "score": "0-3"
+            },
+            {
+              "away": "FC Augsburg",
+              "away_score": 3,
+              "away_team_id": 90,
+              "date": "2023-01-22T14:30:00+00:00",
+              "event_id": 314533,
+              "home": "Borussia Dortmund",
+              "home_score": 4,
+              "home_team_id": 92,
+              "score": "4-3"
+            },
+            {
+              "away": "Borussia Dortmund",
+              "away_score": 1,
+              "away_team_id": 92,
+              "date": "2022-02-27T16:30:00+00:00",
+              "event_id": 318357,
+              "home": "FC Augsburg",
+              "home_score": 1,
+              "home_team_id": 90,
+              "score": "1-1"
+            },
+            {
+              "away": "FC Augsburg",
+              "away_score": 1,
+              "away_team_id": 90,
+              "date": "2021-10-02T13:30:00+00:00",
+              "event_id": 318197,
+              "home": "Borussia Dortmund",
+              "home_score": 2,
+              "home_team_id": 92,
+              "score": "2-1"
+            }
+          ],
+          "total_matches": 31
+        },
+        "highlights": [],
+        "home_coach": {
+          "country": "Croatia",
+          "defensive_line": "mid",
+          "id": 284,
+          "name": "Niko Kovač",
+          "preferred_formation": "3-4-2-1",
+          "pressing_intensity": 0.496,
+          "short_name": "N. Kovač",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "positional"
+          ]
+        },
+        "home_coach_id": 284,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Borussia Dortmund",
+        "home_team_id": 92,
+        "id": 213778,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 5,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 2198,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 13",
+        "round_name": "",
+        "round_number": 13,
+        "season_id": 1091,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": 431,
+        "venue_id": 90,
+        "weather": {
+          "code": null,
+          "description": null,
+          "temperature_c": 7,
+          "wind_speed": 20.2
+        },
+        "websocket_plus": true
+      },
+      "event_id": "213778",
+      "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
+      "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
+      "source": "auto",
       "status": "scheduled"
     },
     "215334": {
-      "event_id": "215334",
-      "selection_reason": "selected_club",
-      "source": "auto",
-      "event": {
-        "id": 215334,
-        "home_team": {
-          "name": "Deportivo Alavés"
-        },
-        "away_team": {
-          "name": "Real Madrid"
-        }
-      },
       "discovered_at": "2026-12-12T06:21:48+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Spain",
+          "defensive_line": "high",
+          "id": 33,
+          "name": "Pau Quesada",
+          "preferred_formation": "4-3-3",
+          "pressing_intensity": 0.546,
+          "short_name": "P. Quesada",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "total_football",
+            "ball_dominant"
+          ]
+        },
+        "away_coach_id": 33,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Real Madrid",
+        "away_team_id": 926,
+        "current_minute": null,
+        "event_date": "2026-12-12T19:30:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "head_to_head": {
+          "avg_total_goals": 3.75,
+          "away_goals": 12,
+          "away_win_rate": 0.75,
+          "away_wins": 3,
+          "draws": 1,
+          "home_goals": 3,
+          "home_win_rate": 0.0,
+          "home_wins": 0,
+          "recent_matches": [
+            {
+              "away": "Real Madrid",
+              "away_score": 3,
+              "away_team_id": 926,
+              "date": "2023-01-25T18:00:00+00:00",
+              "event_id": 256605,
+              "home": "Deportivo Alavés",
+              "home_score": 1,
+              "home_team_id": 3884,
+              "score": "1-3"
+            },
+            {
+              "away": "Deportivo Alavés",
+              "away_score": 1,
+              "away_team_id": 3884,
+              "date": "2022-10-16T10:00:00+00:00",
+              "event_id": 256517,
+              "home": "Real Madrid",
+              "home_score": 7,
+              "home_team_id": 926,
+              "score": "7-1"
+            },
+            {
+              "away": "Real Madrid",
+              "away_score": 1,
+              "away_team_id": 926,
+              "date": "2022-04-17T09:00:00+00:00",
+              "event_id": 269759,
+              "home": "Deportivo Alavés",
+              "home_score": 0,
+              "home_team_id": 3884,
+              "score": "0-1"
+            },
+            {
+              "away": "Deportivo Alavés",
+              "away_score": 1,
+              "away_team_id": 3884,
+              "date": "2021-11-21T17:30:00+00:00",
+              "event_id": 269626,
+              "home": "Real Madrid",
+              "home_score": 1,
+              "home_team_id": 926,
+              "score": "1-1"
+            }
+          ],
+          "total_matches": 4
+        },
+        "highlights": [],
+        "home_coach": {
+          "country": "Spain",
+          "defensive_line": "mid",
+          "id": 3182,
+          "name": "Andrea Esteban",
+          "preferred_formation": "4-3-3",
+          "pressing_intensity": 0.487,
+          "short_name": "A. Esteban",
+          "tactical_profile": "defensive",
+          "top_styles": [
+            "no_midfield",
+            "low_counter"
+          ]
+        },
+        "home_coach_id": 3182,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Deportivo Alavés",
+        "home_team_id": 3884,
+        "id": 215334,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 36,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": null,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 14",
+        "round_name": "",
+        "round_number": 14,
+        "season_id": 1308,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": 274,
+        "venue_id": null,
+        "weather": {
+          "code": null,
+          "description": null,
+          "temperature_c": null,
+          "wind_speed": null
+        },
+        "websocket_plus": true
+      },
+      "event_id": "215334",
+      "last_checked_at": "2026-12-12T07:32:49.298552+00:00",
+      "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
+      "source": "auto",
       "status": "scheduled"
     },
     "656088": {
-      "event_id": "656088",
-      "selection_reason": "selected_club",
-      "source": "auto",
-      "event": {
-        "id": 656088,
-        "home_team": {
-          "name": "FC Toulouse"
-        },
-        "away_team": {
-          "name": "Paris Saint-Germain"
-        }
-      },
       "discovered_at": "2026-12-12T06:21:48+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Brazil",
+          "defensive_line": "",
+          "id": 5471,
+          "name": "Paulo Cesar Arruda Parente",
+          "preferred_formation": "4-4-2",
+          "pressing_intensity": null,
+          "short_name": "P. C. A. Parente",
+          "tactical_profile": "attacking",
+          "top_styles": []
+        },
+        "away_coach_id": 5471,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Paris Saint-Germain",
+        "away_team_id": 9561,
+        "current_minute": null,
+        "event_date": "2026-12-12T17:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "head_to_head": null,
+        "highlights": [],
+        "home_coach": {
+          "country": "France",
+          "defensive_line": "",
+          "id": 5399,
+          "name": "Antoine Gerard",
+          "preferred_formation": "",
+          "pressing_intensity": null,
+          "short_name": "A. Gerard",
+          "tactical_profile": "",
+          "top_styles": []
+        },
+        "home_coach_id": 5399,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "FC Toulouse",
+        "home_team_id": 9557,
+        "id": 656088,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 117,
+        "live_websocket": false,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 3560,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 11",
+        "round_name": "",
+        "round_number": 11,
+        "season_id": 2381,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": null,
+        "venue_id": 3255,
+        "weather": {
+          "code": null,
+          "description": null,
+          "temperature_c": null,
+          "wind_speed": null
+        },
+        "websocket_plus": true
+      },
+      "event_id": "656088",
+      "last_checked_at": "2026-12-12T07:32:50.426587+00:00",
+      "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
+      "source": "auto",
       "status": "scheduled"
     }
-  }
+  },
+  "schema_version": 1,
+  "updated_at": "2026-12-12T07:32:50.426600+00:00"
 }
