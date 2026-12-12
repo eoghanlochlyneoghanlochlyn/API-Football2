@@ -27,6 +27,7 @@ from live_bot import (
     _card_is_rescinded,
     _is_red_card_rescission,
     final_score_text,
+    has_final_score,
 )
 
 
@@ -150,6 +151,8 @@ def test_state_save_skips_heartbeat_only_writes_and_tracks_api_status():
 
 
 def test_extra_time_and_penalty_score_formatting():
+    assert has_final_score({"home_score": 0, "away_score": 0})
+    assert not has_final_score({"home_score": None, "away_score": None})
     assert final_score_text({"home_score": 2, "away_score": 1}) == "2 - 1"
     assert final_score_text({
         "home_score": 1,
