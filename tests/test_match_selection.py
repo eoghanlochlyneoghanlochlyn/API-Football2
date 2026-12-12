@@ -178,3 +178,39 @@ if __name__ == "__main__":
     for test_case in tests:
         test_case()
     print(f"PASS: {len(tests)} BSD-native selection tests")
+
+
+
+def test_flat_bsd_live_event_team_ids_select_liverpool_even_with_fc_suffix():
+    config, catalog, mapping, stages = sample_data()
+    mapping["teams"]["8650"] = {"bsd_id": 1, "status": "MATCHED"}
+    # BSD's compact event shape stores names and stable IDs at the event root.
+    event = {
+        "event_id": 213101,
+        "home": "Liverpool FC",
+        "away": "Leeds United",
+        "home_team_id": 1,
+        "away_team_id": 2,
+        "status": "live",
+        "league_id": 1,
+    }
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "selected_club"
+
+
+def test_nested_and_flat_team_shapes_are_both_supported():
+    config, catalog, mapping, stages = sample_data()
+    mapping["teams"]["8650"] = {"bsd_id": 1, "status": "MATCHED"}
+    nested = {
+        "id": 10,
+        "home_team": {"id": 1, "name": "Liverpool FC"},
+        "away_team": {"id": 2, "name": "Leeds United"},
+    }
+    flat = {
+        "id": 11,
+        "home": "Liverpool",
+        "away": "Leeds United",
+        "home_team_id": 1,
+        "away_team_id": 2,
+    }
+    assert fixture_selection_reason(nested, config, catalog, mapping, stages) == "selected_club"
+    assert fixture_selection_reason(flat, config, catalog, mapping, stages) == "selected_club"
