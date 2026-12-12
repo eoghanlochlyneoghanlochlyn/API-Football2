@@ -249,6 +249,18 @@ def send_once(
     return True
 
 
+def has_final_score(detail: dict[str, Any], fallback: dict[str, Any] | None = None) -> bool:
+    fallback = fallback or {}
+    home = first(detail, "home_score", default=first(fallback, "home_score"))
+    away = first(detail, "away_score", default=first(fallback, "away_score"))
+    try:
+        float(home)
+        float(away)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
 def final_score_text(detail: dict[str, Any], fallback: dict[str, Any] | None = None) -> str:
     """Format the final score, adding extra-time goals and an explicit shootout score."""
     fallback = fallback or {}
@@ -699,15 +711,21 @@ def process_event_detail(
         process_commentary(client, state, event_id, dry_run)
         _send_kickoff(state, event_id, dry_run)
         if not record.get("sent", {}).get("full_time"):
-            home, away, competition, home_fa, away_fa, comp_fa = _unpack_names(record, detail)
-            home_logo, away_logo, league_logo = event_images(client, detail)
-            final_score = final_score_text(detail, current)
-            caption = f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}"
-            send_once(
-                state, event_id, "full_time", "photo",
-                result_card(home, away, competition, final_score, home_logo, away_logo, league_logo),
-                caption, dry_run,
-            )
+            if has_final_score(detail, current):
+                home, away, competition, home_fa, away_fa, comp_fa = _unpack_names(record, detail)
+                home_logo, away_logo, league_logo = event_images(client, detail)
+                final_score = final_score_text(detail, current)
+                caption = f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}"
+                send_once(
+                    state, event_id, "full_time", "photo",
+                    result_card(home, away, competition, final_score, home_logo, away_logo, league_logo),
+                    caption, dry_run,
+                )
+                record.pop("full_time_score_pending", None)
+            else:
+                record["full_time_score_pending"] = True
+                record["full_time_score_checked_at"] = utc_iso(datetime.now(timezone.utc))
+                print(f"Final score is not available yet for match {event_id}; will retry in five minutes.")
         maybe_send_final_stats(client, state, event_id, dry_run)
         state.save()
 
@@ -974,7 +992,12 @@ def main() -> int:
                     continue
                 if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
                     if not record.get("sent", {}).get("full_time"):
-                        process_event_detail(client, state, event_id, record.get("event", {}), dry_run)
+                        detail = record.get("event", {})
+                        if not has_final_score(detail, detail) and interval_due(
+                            record.get("full_time_score_checked_at"), now, STATUS_RECHECK_MINUTES
+                        ):
+                            detail = client.event(event_id)
+                        process_event_detail(client, state, event_id, detail, dry_run)
                     else:
                         maybe_send_final_stats(client, state, event_id, dry_run)
                     record.pop("last_error", None)
