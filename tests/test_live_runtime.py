@@ -352,3 +352,18 @@ if __name__ == "__main__":
     for case in tests:
         case()
     print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
+
+
+
+def test_live_event_id_and_flat_team_fields_regression_contract():
+    event = {
+        "event_id": 213101,
+        "home": "Liverpool FC",
+        "away": "Leeds United",
+        "home_team_id": 1,
+        "away_team_id": 2,
+        "status": "live",
+    }
+    parsed = _live_events_by_id({"results": [event]})
+    assert parsed["213101"]["home_team_id"] == 1
+    assert parsed["213101"]["away_team_id"] == 2
