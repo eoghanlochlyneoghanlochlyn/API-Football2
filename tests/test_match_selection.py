@@ -173,11 +173,7 @@ def test_unmapped_competitions_are_reported_until_verified():
     assert "8650" in diagnostics["unmapped_teams"]
 
 
-if __name__ == "__main__":
-    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
-    for test_case in tests:
-        test_case()
-    print(f"PASS: {len(tests)} BSD-native selection tests")
+
 
 
 
@@ -214,3 +210,10 @@ def test_nested_and_flat_team_shapes_are_both_supported():
     }
     assert fixture_selection_reason(nested, config, catalog, mapping, stages) == "selected_club"
     assert fixture_selection_reason(flat, config, catalog, mapping, stages) == "selected_club"
+
+
+if __name__ == "__main__":
+    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
+    for test_case in tests:
+        test_case()
+    print(f"PASS: {len(tests)} BSD-native selection tests")
