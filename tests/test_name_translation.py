@@ -59,3 +59,16 @@ def test_bsd_direct_translation_catalog_has_valid_entries():
     catalog = json.loads((ROOT / "src/assets/bsd_team_translations.json").read_text(encoding="utf-8"))
     assert len(catalog) == 172
     assert all(str(team_id).isdigit() and isinstance(name, str) and name for team_id, name in catalog.items())
+
+
+
+if __name__ == "__main__":
+    test_bsd_liverpool_id_resolves_to_english_liverpool()
+    test_bsd_leeds_id_resolves_to_leeds_united()
+    test_augbsurg_translation_accepts_provider_fc_prefix()
+    test_known_source_name_translation_still_works()
+    test_exact_names_disambiguate_liverpool_clubs()
+    test_missing_and_ambiguous_bsd_team_ids_have_direct_translations()
+    test_target_bsd_competition_ids_are_translated_directly()
+    test_bsd_direct_translation_catalog_has_valid_entries()
+    print("PASS: BSD team and competition translation tests")
