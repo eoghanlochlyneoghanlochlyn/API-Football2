@@ -212,69 +212,98 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
             send_once(state, event_id, "kickoff", "text",
                       f"🟢 سوت آغاز بازی!\n🏟 {home_fa} vs {away_fa}")
 
-    all_goal_text, all_goals = goals_text(incidents, home, away)
-    valid_goals, overturned = adjudicate_goals(all_goals, incidents)
+    _, all_goals = goals_text(incidents, home, away)
+    _, overturned = adjudicate_goals(all_goals, incidents)
     red_messages, red_cards = red_cards_text(incidents, home_fa, away_fa)
-    valid_keys = {id(row) for row in valid_goals}
+    red_message_by_id = {id(row): message for row, message in zip(red_cards, red_messages)}
+    timeline: list[tuple[float, int, str, int, Any]] = []
+    for index, row in enumerate(all_goals):
+        timeline.append((_timeline_second(row), 0, "goal", index, row))
+    for index, pair in enumerate(overturned):
+        goal, decision = pair
+        timeline.append((_timeline_second(decision), 1, "var", index, pair))
+    for index, row in enumerate(red_cards):
+        timeline.append((_timeline_second(row), 2, "red-card", index, row))
+    timeline.sort(key=lambda item: (item[0], item[1]))
+
     running_home = 0
     running_away = 0
-    for index, goal in enumerate(all_goals):
-        key = event_key(goal, index, "goal")
-        score_data = goal.get("score") if isinstance(goal.get("score"), dict) else {}
-        raw_home = first(score_data, "home", "home_score", default=first(goal, "home_score"))
-        raw_away = first(score_data, "away", "away_score", default=first(goal, "away_score"))
-        scoring_side = "home" if goal.get("is_home") is True or str(goal.get("team", "")).lower() == "home" else "away"
-        try:
-            if raw_home is not None and raw_away is not None:
-                running_home, running_away = int(float(raw_home)), int(float(raw_away))
-            elif scoring_side == "home":
-                running_home += 1
+    for _, _, kind, index, payload in timeline:
+        if kind == "goal":
+            goal = payload
+            key = event_key(goal, index, "goal")
+            is_home = goal.get("is_home")
+            team_value = str(first(goal, "team", "side", default="")).strip().lower()
+            if is_home is True or team_value in {"home", home.lower()}:
+                side = "home"
+            elif is_home is False or team_value in {"away", away.lower()}:
+                side = "away"
             else:
-                running_away += 1
-        except (TypeError, ValueError):
-            pass
-        if id(goal) not in valid_keys or key in record.get("sent", {}):
-            continue
-        side = scoring_side
-        scorer = person_name(first(goal, "player", "scorer", "player_name", default="")) or "گلزن نامشخص"
-        minute = fmt_minute_caption(goal)
-        score_text_value = f"{running_home} - {running_away}"
-        team_fa = home_fa if side == "home" else away_fa
-        caption = f"⚽️ گل برای {team_fa}\n👤 {scorer}\n⏱ دقیقه {minute}\n📊 {home_fa} {score_text_value} {away_fa}"
-        player_id = first(goal, "player_id", default=(goal.get("player") or {}).get("id") if isinstance(goal.get("player"), dict) else None)
-        portrait = client.image("player", player_id)
-        if not dry_run:
-            send_once(state, event_id, key, "photo",
-                      goal_card(home, away, team_fa, scorer, "", f"{minute}′", score_text_value, home_logo, away_logo, portrait), caption)
+                side = "unknown"
+            score_data = goal.get("score") if isinstance(goal.get("score"), dict) else {}
+            raw_home = first(score_data, "home", "home_score", default=first(goal, "home_score"))
+            raw_away = first(score_data, "away", "away_score", default=first(goal, "away_score"))
+            try:
+                if raw_home is not None and raw_away is not None:
+                    running_home, running_away = int(float(raw_home)), int(float(raw_away))
+                elif side == "home":
+                    running_home += 1
+                elif side == "away":
+                    running_away += 1
+            except (TypeError, ValueError):
+                pass
+            if key in record.get("sent", {}):
+                continue
+            scorer = person_name(first(goal, "player", "scorer", "player_name", default="")) or "گلزن نامشخص"
+            minute = fmt_minute_caption(goal)
+            score_value = f"{running_home} - {running_away}"
+            team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
+            team_en = home if side == "home" else away if side == "away" else "Unknown team"
+            caption = f"⚽️ گل برای {team_fa}\\n👤 {scorer}\\n⏱ دقیقه {minute}\\n📊 {home_fa} {score_value} {away_fa}"
+            player_id = first(goal, "player_id", default=(goal.get("player") or {}).get("id") if isinstance(goal.get("player"), dict) else None)
+            portrait = client.image("player", player_id)
+            if not dry_run:
+                send_once(state, event_id, key, "photo",
+                          goal_card(home, away, team_en, scorer, "", f"{minute}′", score_value, home_logo, away_logo, portrait), caption)
 
-    for index, (goal, decision) in enumerate(overturned):
-        key = event_key(decision, index, "var")
-        player = person_name(first(decision, "player", "player_name", default=first(goal, "player", "scorer", default="")))
-        minute = fmt_minute_caption(decision if first(decision, "minute", "min") is not None else goal)
-        side = "home" if decision.get("is_home") is True else "away"
-        team_fa = home_fa if side == "home" else away_fa
-        corrected = goal.get("score") if isinstance(goal.get("score"), dict) else {}
-        corrected_home = first(corrected, "home", "home_score", default=None)
-        corrected_away = first(corrected, "away", "away_score", default=None)
-        corrected_score = ""
-        try:
-            if corrected_home is not None and corrected_away is not None:
-                corrected_home, corrected_away = int(corrected_home), int(corrected_away)
+        elif kind == "var":
+            goal, decision = payload
+            key = event_key(decision, index, "var")
+            is_home = first(decision, "is_home", default=goal.get("is_home"))
+            side_value = str(first(decision, "team", "side", default=first(goal, "team", "side", default=""))).strip().lower()
+            if is_home is True or side_value in {"home", home.lower()}:
+                side = "home"
+            elif is_home is False or side_value in {"away", away.lower()}:
+                side = "away"
+            else:
+                side = "unknown"
+            corrected = goal.get("score") if isinstance(goal.get("score"), dict) else {}
+            corrected_home = first(corrected, "home", "home_score", default=None)
+            corrected_away = first(corrected, "away", "away_score", default=None)
+            try:
+                if corrected_home is not None and corrected_away is not None:
+                    running_home, running_away = int(float(corrected_home)), int(float(corrected_away))
                 if side == "home":
-                    corrected_home = max(0, corrected_home - 1)
-                else:
-                    corrected_away = max(0, corrected_away - 1)
-                corrected_score = f"\n📊 نتیجه پس از بازبینی: {corrected_home} - {corrected_away}"
-        except (TypeError, ValueError):
-            pass
-        message = f"❌ گل {team_fa} مردود اعلام شد!\n👤 {player or 'بازیکن نامشخص'}\n⏱ دقیقه {minute}\n📺 تصمیم نهایی VAR: گل پذیرفته نشد.{corrected_score}"
-        if not dry_run:
-            send_once(state, event_id, key, "text", message)
+                    running_home = max(0, running_home - 1)
+                elif side == "away":
+                    running_away = max(0, running_away - 1)
+                corrected_score = f"\\n📊 نتیجه پس از بازبینی: {running_home} - {running_away}"
+            except (TypeError, ValueError):
+                corrected_score = ""
+            player = person_name(first(decision, "player", "player_name", default=first(goal, "player", "scorer", default="")))
+            minute_row = decision if first(decision, "minute", "min") is not None else goal
+            minute = fmt_minute_caption(minute_row)
+            team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
+            message = f"❌ گل {team_fa} مردود اعلام شد!\\n👤 {player or 'بازیکن نامشخص'}\\n⏱ دقیقه {minute}\\n📺 تصمیم نهایی VAR: گل پذیرفته نشد.{corrected_score}"
+            if not dry_run:
+                send_once(state, event_id, key, "text", message)
 
-    for index, row in enumerate(red_cards):
-        key = event_key(row, index, "red-card")
-        if not dry_run:
-            send_once(state, event_id, key, "text", red_messages[index] if index < len(red_messages) else "🟥 کارت قرمز ثبت شد.")
+        else:
+            row = payload
+            key = event_key(row, index, "red-card")
+            if not dry_run:
+                send_once(state, event_id, key, "text",
+                          red_message_by_id.get(id(row), "🟥 کارت قرمز ثبت شد."))
 
     if finished:
         final_score = score_text(detail, record.get("event", {}))
