@@ -115,6 +115,88 @@ def main() -> None:
             "candidate_source_ids": [str(row.get("id")) for row in candidates] if not chosen else [],
         })
 
+
+    # Hooshball translation scope: the five major European domestic leagues
+    # plus the three UEFA men's club competitions, always using the current
+    # season IDs returned by BSD rather than hard-coded season IDs.
+    target_leagues = {
+        1: "Premier League",
+        3: "La Liga",
+        4: "Serie A",
+        5: "Bundesliga",
+        6: "Ligue 1",
+        7: "Champions League",
+        8: "Europa League",
+        83: "Conference League",
+    }
+    target_competitions: list[dict[str, Any]] = []
+    target_teams_by_id: dict[str, dict[str, Any]] = {}
+    catalog_by_name: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in team_catalog:
+        catalog_by_name[team_norm(row.get("name"))].append(row)
+
+    for league_id, expected_name in target_leagues.items():
+        season_payload = client.get(f"/leagues/{league_id}/season/")
+        season = season_payload if isinstance(season_payload, dict) else {}
+        season_id = season.get("id")
+        if season_id is None:
+            target_competitions.append({
+                "bsd_id": league_id, "expected_name": expected_name,
+                "api_name": None, "season_id": None, "status": "NO_CURRENT_SEASON",
+                "teams": [],
+            })
+            continue
+        league_payload = client.get(f"/leagues/{league_id}/")
+        league = league_payload if isinstance(league_payload, dict) else {}
+        api_league_name = str(league.get("name") or expected_name)
+        scoped_teams = client.all_pages(
+            "/teams/", {"league_id": league_id, "season_id": season_id},
+            200, ("results", "teams", "data"),
+        )
+        scoped_rows = []
+        for api_team in scoped_teams:
+            team_id = str(api_team.get("id", ""))
+            team_name = str(api_team.get("name") or "")
+            mapped_source_id = bsd_team_source.get(team_id)
+            chosen = team_by_source.get(mapped_source_id) if mapped_source_id else None
+            candidates = catalog_by_name.get(team_norm(team_name), [])
+            if chosen is None and candidates:
+                unique_persian = {str(row.get("persian") or "") for row in candidates}
+                if len(unique_persian) == 1:
+                    chosen = candidates[0]
+            row = {
+                "bsd_id": team_id,
+                "api_name": team_name,
+                "country_code": api_team.get("country_code"),
+                "gender": api_team.get("gender"),
+                "persian": chosen.get("persian") if chosen else None,
+                "source_id": chosen.get("id") if chosen else None,
+                "status": "MATCHED" if chosen and chosen.get("persian") else ("AMBIGUOUS" if candidates else "MISSING"),
+            }
+            scoped_rows.append(row)
+            existing = target_teams_by_id.get(team_id)
+            if existing is None:
+                target_teams_by_id[team_id] = {
+                    **row, "competitions": [league_id],
+                }
+            elif league_id not in existing["competitions"]:
+                existing["competitions"].append(league_id)
+        target_competitions.append({
+            "bsd_id": league_id,
+            "expected_name": expected_name,
+            "api_name": api_league_name,
+            "season_id": season_id,
+            "season_name": season.get("name"),
+            "status": "OK",
+            "team_count": len(scoped_rows),
+            "matched": sum(x["status"] == "MATCHED" for x in scoped_rows),
+            "missing": sum(x["status"] == "MISSING" for x in scoped_rows),
+            "ambiguous": sum(x["status"] == "AMBIGUOUS" for x in scoped_rows),
+            "teams": scoped_rows,
+        })
+
+    target_team_rows = list(target_teams_by_id.values())
+
     report = {
         "api": "BSD Football API v2",
         "teams": {
@@ -131,6 +213,15 @@ def main() -> None:
             "missing": sum(x["status"] == "MISSING" for x in comp_rows),
             "items": comp_rows,
         },
+        "target_scope": {
+            "description": "Current-season teams in the five major European leagues and UEFA Champions League, Europa League, and Conference League",
+            "competitions": target_competitions,
+            "unique_team_count": len(target_team_rows),
+            "matched": sum(x["status"] == "MATCHED" for x in target_team_rows),
+            "ambiguous": sum(x["status"] == "AMBIGUOUS" for x in target_team_rows),
+            "missing": sum(x["status"] == "MISSING" for x in target_team_rows),
+            "teams": target_team_rows,
+        },
         "api_requests": client.request_count,
         "quota": client.quota_report(),
     }
@@ -142,6 +233,16 @@ def main() -> None:
     print(json.dumps({
         "teams": {k: v for k, v in report["teams"].items() if k != "items"},
         "competitions": {k: v for k, v in report["competitions"].items() if k != "items"},
+        "target_scope": {
+            "unique_team_count": report["target_scope"]["unique_team_count"],
+            "matched": report["target_scope"]["matched"],
+            "ambiguous": report["target_scope"]["ambiguous"],
+            "missing": report["target_scope"]["missing"],
+            "competitions": [
+                {k: v for k, v in item.items() if k != "teams"}
+                for item in report["target_scope"]["competitions"]
+            ],
+        },
         "api_requests": client.request_count,
         "quota": client.quota_report(),
     }, ensure_ascii=False, indent=2))
