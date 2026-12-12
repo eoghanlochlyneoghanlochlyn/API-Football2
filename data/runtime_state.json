@@ -213,6 +213,16 @@
         "home_team_id": "92",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Leeds United",
+        "away_team_id": "19",
+        "bsd_competition_id": "1",
+        "event_id": "209682",
+        "home": "Liverpool FC",
+        "home_team_id": "1",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 83,
@@ -1109,19 +1119,7 @@
         "status": "inprogress"
       }
     ],
-    "selected": [
-      {
-        "away": "Leeds United",
-        "away_team_id": "19",
-        "bsd_competition_id": "1",
-        "event_id": "209682",
-        "home": "Liverpool FC",
-        "home_team_id": "1",
-        "mapped_source_competition_id": null,
-        "selection_reason": "selected_club",
-        "status": "inprogress"
-      }
-    ]
+    "selected": []
   },
   "matches": {
     "209675": {
@@ -2331,5 +2329,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-12T15:33:00.062606+00:00"
+  "updated_at": "2026-12-12T15:33:18.174463+00:00"
 }
