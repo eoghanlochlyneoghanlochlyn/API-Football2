@@ -933,6 +933,11 @@ def _write_report(state: RuntimeState, client: BSDClient, dry_run: bool) -> None
         Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def _match_items_snapshot(state: RuntimeState) -> list[tuple[str, dict[str, Any]]]:
+    """Return a stable match list so replacement discovery may safely add matches."""
+    return list(state.matches.items())
+
+
 def main() -> int:
     dry_run = os.getenv("DRY_RUN", "false").strip().lower() in {"1", "true", "yes"}
     state = RuntimeState()
@@ -949,7 +954,7 @@ def main() -> int:
         now = datetime.now(timezone.utc)
         candidates: list[str] = []
         needs_live_snapshot = False
-        for key, record in state.matches.items():
+        for key, record in _match_items_snapshot(state):
             event = record.get("event", {})
             api_status = record.get("api_status") or first(event, "status", default="")
             if is_disrupted({"status": api_status}):
