@@ -113,6 +113,16 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
             continue
         if str(match_id) not in state.matches:
             state.upsert_match(manual, "manual_override", "manual")
+    # Retain finished automatic matches for six hours after kickoff for audit,
+    # then prune them. Manual entries are never pruned by this rule.
+    prune_hours = float(config.get("prune_auto_after_hours", 6))
+    for key, record in list(state.matches.items()):
+        if record.get("source") == "manual" or record.get("status") != "finished":
+            continue
+        kickoff = event_datetime(record.get("event", {}))
+        if kickoff and now > kickoff + timedelta(hours=prune_hours):
+            del state.matches[key]
+
     state.data["last_scan"] = {
         "at": utc_iso(now), "window_from": date_from, "window_to": date_to,
         "fixtures_seen": len(fixtures), "eligible_added_or_refreshed": selected,
@@ -200,15 +210,29 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
     valid_goals, overturned = adjudicate_goals(all_goals, incidents)
     red_messages, red_cards = red_cards_text(incidents, home_fa, away_fa)
     valid_keys = {id(row) for row in valid_goals}
+    running_home = 0
+    running_away = 0
     for index, goal in enumerate(all_goals):
         key = event_key(goal, index, "goal")
+        score_data = goal.get("score") if isinstance(goal.get("score"), dict) else {}
+        raw_home = first(score_data, "home", "home_score", default=first(goal, "home_score"))
+        raw_away = first(score_data, "away", "away_score", default=first(goal, "away_score"))
+        scoring_side = "home" if goal.get("is_home") is True or str(goal.get("team", "")).lower() == "home" else "away"
+        try:
+            if raw_home is not None and raw_away is not None:
+                running_home, running_away = int(float(raw_home)), int(float(raw_away))
+            elif scoring_side == "home":
+                running_home += 1
+            else:
+                running_away += 1
+        except (TypeError, ValueError):
+            pass
         if id(goal) not in valid_keys or key in record.get("sent", {}):
             continue
-        side = "home" if goal.get("is_home") is True or str(goal.get("team", "")).lower() == "home" else "away"
+        side = scoring_side
         scorer = person_name(first(goal, "player", "scorer", "player_name", default="")) or "گلزن نامشخص"
         minute = fmt_minute_caption(goal)
-        score = goal.get("score") if isinstance(goal.get("score"), dict) else {}
-        score_text_value = f"{first(score, 'home', default=detail.get('home_score', '?'))} - {first(score, 'away', default=detail.get('away_score', '?'))}"
+        score_text_value = f"{running_home} - {running_away}"
         team_fa = home_fa if side == "home" else away_fa
         caption = f"⚽️ گل برای {team_fa}\n👤 {scorer}\n⏱ دقیقه {minute}\n📊 {home_fa} {score_text_value} {away_fa}"
         player_id = first(goal, "player_id", default=(goal.get("player") or {}).get("id") if isinstance(goal.get("player"), dict) else None)
