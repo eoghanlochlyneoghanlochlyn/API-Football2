@@ -209,17 +209,30 @@ def test_invalid_key_retries_next_key_in_same_account_group():
             )
         return FakeResponse()
 
+    quota_state = {}
     with patch.dict(os.environ, {
         "BZZOIRO_API_KEYS": "bad-token\ngood-token",
         "BZZOIRO_API_KEY_GROUPS": "same-account\nsame-account",
     }, clear=True):
-        client = BSDClient()
+        client = BSDClient(quota_state=quota_state)
     with patch("bsd_client.urlopen", side_effect=fake_urlopen):
         payload = client.get("/events/live/")
     assert payload == {"ok": True}
     assert calls == ["Token bad-token", "Token good-token"]
     assert client.request_count == 2
     assert client.success_count == 1
+    assert quota_state["same-account"]["preferred_key_index"] == 1
+
+    # The next GitHub Actions run starts with the working key, not the bad one.
+    calls.clear()
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "bad-token\ngood-token",
+        "BZZOIRO_API_KEY_GROUPS": "same-account\nsame-account",
+    }, clear=True):
+        next_run_client = BSDClient(quota_state=quota_state)
+    with patch("bsd_client.urlopen", side_effect=fake_urlopen):
+        assert next_run_client.get("/events/live/") == {"ok": True}
+    assert calls == ["Token good-token"]
 
 
 if __name__ == "__main__":
