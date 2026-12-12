@@ -641,8 +641,8 @@ def process_live_snapshot(
     # Keep only dynamic fields from the aggregate feed; static match metadata
     # already stored by discovery is retained.
     for key in (
-        "status", "current_minute", "period", "period_started_at", "home_score",
-        "away_score", "home_score_ht", "away_score_ht", "extra_time_score", "penalty_shootout",
+        "status", "period", "home_score", "away_score", "home_score_ht",
+        "away_score_ht", "extra_time_score", "penalty_shootout",
     ):
         if key in live_event:
             event[key] = live_event[key]
@@ -1014,9 +1014,16 @@ def main() -> int:
                 if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
                     if not record.get("sent", {}).get("full_time"):
                         detail = record.get("event", {})
-                        if not has_final_score(detail, detail) and interval_due(
-                            record.get("full_time_score_checked_at"), now, STATUS_RECHECK_MINUTES
-                        ):
+                        if record.get("full_time_score_pending"):
+                            if not interval_due(
+                                record.get("full_time_score_checked_at"), now, STATUS_RECHECK_MINUTES
+                            ):
+                                maybe_send_final_stats(client, state, event_id, dry_run)
+                                record.pop("last_error", None)
+                                state.save()
+                                continue
+                            record["full_time_score_checked_at"] = utc_iso(now)
+                            state.save()
                             detail = client.event(event_id)
                         process_event_detail(client, state, event_id, detail, dry_run)
                     else:
