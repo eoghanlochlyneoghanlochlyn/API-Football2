@@ -57,6 +57,14 @@ def in_discovery_window(event: dict[str, Any], now: datetime, hours: float) -> b
     return start <= kickoff <= start + timedelta(hours=hours)
 
 
+def discovery_due(last_scan: dict[str, Any] | None, now: datetime, interval_minutes: float = 60) -> bool:
+    """Return whether the persisted fixture discovery cache has expired."""
+    scanned_at = parse_date((last_scan or {}).get("at"))
+    if scanned_at is None:
+        return True
+    return now.astimezone(timezone.utc) - scanned_at >= timedelta(minutes=interval_minutes)
+
+
 def event_key(row: dict[str, Any], index: int, kind: str) -> str:
     stable = first(row, "id", "event_id", "incident_id")
     if stable is not None:
@@ -101,6 +109,21 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
     config, catalog = load_selection()
     mapping = load_bsd_mapping()
     now = datetime.now(timezone.utc)
+    if not discovery_due(state.data.get("last_scan"), now, 60):
+        manual_added = 0
+        for manual in load_manual_matches():
+            match_id = first(manual, "event_id", "id", "match_id")
+            if match_id is None:
+                continue
+            if str(match_id) not in state.matches:
+                state.upsert_match(manual, "manual_override", "manual")
+                manual_added += 1
+        print(
+            "Discovery skipped: persisted fixture list is still fresh "
+            f"(last scan: {state.data.get('last_scan', {}).get('at')}); "
+            f"{len(state.matches)} saved match(es) retained."
+        )
+        return 0
     window_hours = float(config.get("window_hours", 24))
     date_from = now.date().isoformat()
     date_to = (now + timedelta(hours=window_hours)).date().isoformat()
