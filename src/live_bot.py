@@ -44,7 +44,7 @@ FINISHED_STATUSES = {
     "finished", "ft", "aet", "ap", "full_time", "completed", "ended",
 }
 DISRUPTED_STATUSES = {
-    "postponed", "cancelled", "canceled", "unresolved", "abandoned", "walkover", "awarded",
+    "postponed", "cancelled", "canceled", "unresolved", "abandoned", "suspended", "walkover", "awarded",
 }
 
 
@@ -172,10 +172,23 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool = False) -> i
         if match_id is not None and str(match_id) not in state.matches:
             state.upsert_match(manual, "manual_override", "manual")
 
-    # Retain recent final records for audit; never prune unfinished, disrupted,
-    # or manually pinned fixtures simply because their original kickoff passed.
+    # Keep completed/disrupted records briefly for audit, then remove old
+    # automatic entries. A postponed fixture with a replacement is retained
+    # until that replacement has actually been added to the queue.
     for key, record in list(state.matches.items()):
-        if record.get("source") == "manual" or record.get("status") not in {"finished", "finished_pending_stats"}:
+        if record.get("source") == "manual":
+            continue
+        record_status = status_text(
+            record.get("api_status") or first(record.get("event", {}), "status", default=record.get("status"))
+        )
+        if record_status in DISRUPTED_STATUSES:
+            disrupted_at = parse_date(record.get("disrupted_at") or record.get("last_status_change_at"))
+            replacement_id = first(record.get("event", {}), "replaced_by")
+            replacement_missing = replacement_id is not None and str(replacement_id) not in state.matches
+            if disrupted_at and now - disrupted_at > timedelta(hours=48) and not replacement_missing:
+                del state.matches[key]
+            continue
+        if record.get("status") not in {"finished", "finished_pending_stats"}:
             continue
         finished_at = parse_date(record.get("finished_at"))
         if finished_at and now - finished_at > timedelta(hours=48):
