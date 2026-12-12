@@ -13,6 +13,9 @@ on:
       - "tests/replay_arsenal_real_madrid.py"
       - "tests/goal_adjudication.py"
       - "tests/synthetic_barcelona_dortmund.py"
+      - "src/**"
+      - "tests/test_match_selection.py"
+      - "tests/test_runtime.py"
       - ".github/workflows/persian-rtl-design-preview.yml"
   pull_request:
     branches: [main]
@@ -43,7 +46,9 @@ jobs:
           python -m pip install Pillow
       - name: Compile and test English LTR rendering and rating ties
         run: |
-          python -m compileall -q tests
+          python -m compileall -q src tests
+          python tests/test_match_selection.py
+          python tests/test_runtime.py
           python tests/test_telegram_design.py
           python tests/synthetic_barcelona_dortmund.py
           python tests/render_design_previews.py
