@@ -1,33 +1,52 @@
 #!/usr/bin/env python3
-"""Production discovery + live match notifier for the BSD Football API."""
+"""Efficient live-match notifier for the BSD Football API."""
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ROOT / "tests"
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(TESTS))
 
-from bsd_client import BSDClient
+from bsd_client import BSDAPIError, BSDClient, BSDQuotaExhausted
 from match_selection import fixture_selection_reason, load_selection, load_bsd_mapping
 from state_manager import RuntimeState, load_manual_matches
 from telegram_sender import send_text, send_photo
-from goal_adjudication import adjudicate_goals
-from replay_arsenal_real_madrid import (
+from match_helpers import (
     first, person_name, side_name, fmt_minute_caption, _timeline_second,
-    lineup_text, goals_text, red_cards_text, score_text, team_stats_text,
-    top_rated_players,
+    lineup_text, score_text, team_stats_text, top_rated_players,
 )
-from telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
-from name_translations import translate_team, translate_competition, translate_country
+from hooshball_telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
+from hooshball_name_translations import translate_team, translate_competition
+
 
 IRAN_TZ = "Asia/Tehran"
+DISCOVERY_INTERVAL_MINUTES = 60
+FIXTURE_CHANGES_INTERVAL_MINUTES = 5
+STATUS_RECHECK_MINUTES = 5
+LINEUP_RECHECK_MINUTES = 5
+STATS_SETTLE_MINUTES = 120
+STATS_RECHECK_MINUTES = 60
+STATS_GIVE_UP_HOURS = 8
+POSTPONED_RECHECK_MINUTES = 60
+POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
+POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
+
+LIVE_STATUSES = {
+    "inprogress", "in_progress", "live", "playing", "1h", "2h", "ht", "et", "pen",
+    "first_half", "second_half", "half_time", "extra_time", "penalties",
+}
+FINISHED_STATUSES = {
+    "finished", "ft", "aet", "ap", "full_time", "completed", "ended",
+}
+DISRUPTED_STATUSES = {
+    "postponed", "cancelled", "canceled", "unresolved", "abandoned", "suspended", "walkover", "awarded",
+}
 
 
 def utc_iso(value: datetime) -> str:
@@ -57,12 +76,38 @@ def in_discovery_window(event: dict[str, Any], now: datetime, hours: float) -> b
     return start <= kickoff <= start + timedelta(hours=hours)
 
 
-def discovery_due(last_scan: dict[str, Any] | None, now: datetime, interval_minutes: float = 60) -> bool:
-    """Return whether the persisted fixture discovery cache has expired."""
-    scanned_at = parse_date((last_scan or {}).get("at"))
-    if scanned_at is None:
-        return True
-    return now.astimezone(timezone.utc) - scanned_at >= timedelta(minutes=interval_minutes)
+def interval_due(value: Any, now: datetime, minutes: float) -> bool:
+    checked = parse_date(value)
+    return checked is None or now.astimezone(timezone.utc) - checked >= timedelta(minutes=minutes)
+
+
+def discovery_due(last_scan: dict[str, Any] | None, now: datetime, interval_minutes: float = DISCOVERY_INTERVAL_MINUTES) -> bool:
+    return interval_due((last_scan or {}).get("at"), now, interval_minutes)
+
+
+def status_text(value: Any) -> str:
+    if isinstance(value, dict):
+        value = first(value, "name", "status", "short_name", default="")
+    return str(value or "").strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def is_live(event: dict[str, Any]) -> bool:
+    status = status_text(event.get("status"))
+    return status in LIVE_STATUSES or any(
+        token in status for token in ("in_progress", "inprogress", "playing", "first_half",
+                                      "second_half", "half_time", "extra_time", "penalt")
+    )
+
+
+def is_finished(event: dict[str, Any]) -> bool:
+    status = status_text(event.get("status"))
+    return status in FINISHED_STATUSES or any(
+        token in status for token in ("finished", "full_time", "after_penalties", "after_extra_time", "completed")
+    )
+
+
+def is_disrupted(event: dict[str, Any]) -> bool:
+    return status_text(event.get("status")) in DISRUPTED_STATUSES
 
 
 def event_key(row: dict[str, Any], index: int, kind: str) -> str:
@@ -73,29 +118,7 @@ def event_key(row: dict[str, Any], index: int, kind: str) -> str:
     return f"{kind}:{player}:{first(row, 'minute', 'min', default='?')}:{index}"
 
 
-def status_text(value: Any) -> str:
-    if isinstance(value, dict):
-        value = first(value, "name", "status", "short_name", default="")
-    return str(value or "").strip().lower().replace("_", " ").replace("-", " ")
-
-
-def is_live(event: dict[str, Any]) -> bool:
-    status = status_text(event.get("status"))
-    return status in {"1h", "2h", "ht", "et", "pen", "playing"} or any(
-        x in status for x in ("live", "in progress", "in play", "playing",
-                              "1st half", "2nd half", "first half", "second half",
-                              "half time", "extra time", "penalt")
-    )
-
-
-def is_finished(event: dict[str, Any]) -> bool:
-    status = status_text(event.get("status"))
-    return status in {"ft", "aet", "ap", "finished"} or any(
-        x in status for x in ("finished", "full time", "after penalties", "after extra time", "ended", "completed")
-    )
-
-
-def competition_mapping_for_event(event: dict[str, Any], config: dict, mapping: dict) -> tuple[str | None, Any]:
+def competition_mapping_for_event(event: dict[str, Any], mapping: dict) -> tuple[str | None, Any]:
     league = event.get("league") or event.get("competition") or event.get("tournament") or {}
     bsd_id = str((league.get("id") or league.get("league_id")) if isinstance(league, dict)
                  else first(event, "league_id", "competition_id", default=""))
@@ -105,25 +128,21 @@ def competition_mapping_for_event(event: dict[str, Any], config: dict, mapping: 
     return None, []
 
 
-def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
+def discover(client: BSDClient, state: RuntimeState, dry_run: bool = False) -> int:
     config, catalog = load_selection()
     mapping = load_bsd_mapping()
     now = datetime.now(timezone.utc)
-    if not discovery_due(state.data.get("last_scan"), now, 60):
-        manual_added = 0
+    if not discovery_due(state.data.get("last_scan"), now):
         for manual in load_manual_matches():
             match_id = first(manual, "event_id", "id", "match_id")
-            if match_id is None:
-                continue
-            if str(match_id) not in state.matches:
+            if match_id is not None and str(match_id) not in state.matches:
                 state.upsert_match(manual, "manual_override", "manual")
-                manual_added += 1
         print(
-            "Discovery skipped: persisted fixture list is still fresh "
-            f"(last scan: {state.data.get('last_scan', {}).get('at')}); "
-            f"{len(state.matches)} saved match(es) retained."
+            "Discovery skipped: cached fixture queue is fresh "
+            f"({state.data.get('last_scan', {}).get('at')}); {len(state.matches)} saved match(es)."
         )
         return 0
+
     window_hours = float(config.get("window_hours", 24))
     date_from = now.date().isoformat()
     date_to = (now + timedelta(hours=window_hours)).date().isoformat()
@@ -131,16 +150,15 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
         "/events/",
         {"date_from": date_from, "date_to": date_to, "status": "upcoming"},
         page_size=200,
+        keys=("results", "events", "fixtures", "matches", "data"),
     )
     selected = 0
     for fixture in fixtures:
-        # BSD date filters are calendar-day based; enforce the exact rolling
-        # 24-hour boundary locally so tomorrow-night fixtures are not included.
         if not in_discovery_window(fixture, now, window_hours):
             continue
-        source_comp, stages = competition_mapping_for_event(fixture, config, mapping)
-        # A selected mapped club overrides competition/stage; all other fixtures
-        # must satisfy the exact configured competition mode and verified stage.
+        if is_disrupted(fixture) or is_finished(fixture):
+            continue
+        _, stages = competition_mapping_for_event(fixture, mapping)
         reason = fixture_selection_reason(fixture, config, catalog, mapping, stages)
         if not reason:
             continue
@@ -149,36 +167,62 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
             continue
         state.upsert_match(fixture, reason, "auto")
         selected += 1
+
     for manual in load_manual_matches():
         match_id = first(manual, "event_id", "id", "match_id")
-        if match_id is None:
-            continue
-        if str(match_id) not in state.matches:
+        if match_id is not None and str(match_id) not in state.matches:
             state.upsert_match(manual, "manual_override", "manual")
-    # Retain finished automatic matches for six hours after kickoff for audit,
-    # then prune them. Manual entries are never pruned by this rule.
-    prune_hours = float(config.get("prune_auto_after_hours", 6))
+
+    # Keep completed/disrupted records briefly for audit, then remove old
+    # automatic entries. A postponed fixture with a replacement is retained
+    # until that replacement has actually been added to the queue.
     for key, record in list(state.matches.items()):
-        if record.get("source") == "manual" or record.get("status") != "finished":
+        if record.get("source") == "manual":
             continue
-        kickoff = event_datetime(record.get("event", {}))
-        if kickoff and now > kickoff + timedelta(hours=prune_hours):
-            del state.matches[key]
+        record_status = status_text(
+            record.get("api_status") or first(record.get("event", {}), "status", default=record.get("status"))
+        )
+        if record_status in DISRUPTED_STATUSES:
+            disrupted_at = parse_date(record.get("disrupted_at") or record.get("last_status_change_at"))
+            replacement_id = first(record.get("event", {}), "replaced_by")
+            replacement_missing = replacement_id is not None and str(replacement_id) not in state.matches
+            age = now - disrupted_at if disrupted_at else timedelta(0)
+            if record_status == "postponed":
+                prune_postponed = (
+                    age > timedelta(days=POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS)
+                    and replacement_id is None
+                ) or (age > timedelta(hours=48) and replacement_id is not None and not replacement_missing)
+                if prune_postponed:
+                    del state.matches[key]
+            elif disrupted_at and age > timedelta(hours=48):
+                del state.matches[key]
+            continue
+        if record.get("status") not in {"finished", "finished_pending_stats"}:
+            continue
+        finished_at = parse_date(record.get("finished_at"))
+        if finished_at and now - finished_at > timedelta(hours=48):
+            if record.get("final_stats_closed") or all(
+                k in record.get("sent", {}) for k in ("full_time", "team_stats", "top_players")
+            ):
+                del state.matches[key]
 
     state.data["last_scan"] = {
-        "at": utc_iso(now), "window_from": date_from, "window_to": date_to,
-        "fixtures_seen": len(fixtures), "eligible_added_or_refreshed": selected,
+        "at": utc_iso(now),
+        "window_from": date_from,
+        "window_to": date_to,
+        "fixtures_seen": len(fixtures),
+        "eligible_added_or_refreshed": selected,
     }
     state.save()
     print(f"Discovery: {len(fixtures)} fixtures scanned; {selected} eligible; manual matches retained.")
     return selected
 
 
-def event_images(client: BSDClient, detail: dict) -> tuple[bytes | None, bytes | None, bytes | None]:
+def event_images(client: BSDClient, detail: dict[str, Any]) -> tuple[bytes | None, bytes | None, bytes | None]:
     home = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
     league = first(detail, "league", "competition", "tournament", default={})
-    league_id = league.get("id") if isinstance(league, dict) else None
+    league_id = league.get("id") if isinstance(league, dict) else first(detail, "league_id")
     return (
         client.image("team", first(detail, "home_team_id", default=first(home, "id", "team_id"))),
         client.image("team", first(detail, "away_team_id", default=first(away, "id", "team_id"))),
@@ -186,222 +230,664 @@ def event_images(client: BSDClient, detail: dict) -> tuple[bytes | None, bytes |
     )
 
 
-def send_once(state: RuntimeState, event_id: str, key: str, kind: str, content: Any, caption: str = "") -> bool:
+def send_once(
+    state: RuntimeState,
+    event_id: str,
+    key: str,
+    kind: str,
+    content: Any,
+    caption: str = "",
+    dry_run: bool = False,
+) -> bool:
     record = state.get(event_id)
-    if not record:
+    if not record or key in record.setdefault("sent", {}):
         return False
-    if key in record.setdefault("sent", {}):
+    if dry_run:
+        print(f"DRY RUN: would send {key} for match {event_id}")
         return False
     if kind == "photo":
+        if not content:
+            raise RuntimeError(f"Cannot send {key}: image renderer returned no photo")
         send_photo(content, caption)
     else:
         send_text(str(content))
-    # Persist only after the Telegram API has acknowledged the send.
+    # Telegram acknowledgement is the commit point for this individual message.
     state.mark_sent(event_id, key)
     state.save()
     print(f"Sent {key} for match {event_id}")
     return True
 
 
-def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> None:
+def has_final_score(detail: dict[str, Any], fallback: dict[str, Any] | None = None) -> bool:
+    fallback = fallback or {}
+    home = first(detail, "home_score", default=first(fallback, "home_score"))
+    away = first(detail, "away_score", default=first(fallback, "away_score"))
+    try:
+        float(home)
+        float(away)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def final_score_text(detail: dict[str, Any], fallback: dict[str, Any] | None = None) -> str:
+    """Format the final score, adding extra-time goals and an explicit shootout score."""
+    fallback = fallback or {}
+    home = first(detail, "home_score", default=first(fallback, "home_score"))
+    away = first(detail, "away_score", default=first(fallback, "away_score"))
+    try:
+        home_total, away_total = int(home), int(away)
+    except (TypeError, ValueError):
+        return score_text(detail, fallback)
+
+    extra = detail.get("extra_time_score")
+    if isinstance(extra, dict):
+        extra_home = first(extra, "home", "home_score")
+        extra_away = first(extra, "away", "away_score")
+        try:
+            if extra_home is not None and extra_away is not None:
+                home_total += int(extra_home)
+                away_total += int(extra_away)
+        except (TypeError, ValueError):
+            pass
+
+    result = f"{home_total} - {away_total}"
+    penalties = detail.get("penalty_shootout")
+    if isinstance(penalties, dict):
+        pen_home = first(penalties, "home_score", "home", "home_goals")
+        pen_away = first(penalties, "away_score", "away", "away_goals")
+        if isinstance(pen_home, dict):
+            pen_home = first(pen_home, "score", "goals")
+        if isinstance(pen_away, dict):
+            pen_away = first(pen_away, "score", "goals")
+        try:
+            result += f" (pen. {int(pen_home)} - {int(pen_away)})"
+        except (TypeError, ValueError):
+            pass
+    return result
+
+
+def _unpack_names(record: dict[str, Any], detail: dict[str, Any] | None = None) -> tuple[str, str, str, str, str, str]:
+    event = detail or record.get("event", {})
+    saved = record.get("event", {})
+    home = side_name(event, "home") or side_name(saved, "home") or "Home"
+    away = side_name(event, "away") or side_name(saved, "away") or "Away"
+    home_obj = event.get("home_team") if isinstance(event.get("home_team"), dict) else {}
+    away_obj = event.get("away_team") if isinstance(event.get("away_team"), dict) else {}
+    competition_obj = first(event, "league", "competition", "tournament", default={})
+    competition = person_name(competition_obj) or str(competition_obj or "Football")
+    home_fa = translate_team(home, first(home_obj, "id", "team_id", default=first(event, "home_team_id")))
+    away_fa = translate_team(away, first(away_obj, "id", "team_id", default=first(event, "away_team_id")))
+    comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else first(event, "league_id")
+    competition_fa = translate_competition(competition_obj, comp_id)
+    return home, away, competition, home_fa, away_fa, competition_fa
+
+
+def _line_side(row: dict[str, Any], home: str, away: str) -> str:
+    if isinstance(row.get("is_home"), bool):
+        return "home" if row["is_home"] else "away"
+    team = row.get("team")
+    if isinstance(team, dict):
+        team = first(team, "name", "side", "id")
+    value = str(team or row.get("side") or "").strip().lower()
+    if value in {"home", home.lower()}:
+        return "home"
+    if value in {"away", away.lower()}:
+        return "away"
+    return "unknown"
+
+
+def _commentary_rows(payload: Any) -> list[dict[str, Any]]:
+    return BSDClient.rows(payload, keys=("commentary", "results", "events", "data"))
+
+
+def _is_goal_cancellation(row: dict[str, Any]) -> bool:
+    decision = str(first(row, "decision", "outcome", default="")).lower().replace("_", "").replace("-", "")
+    if decision in {"goalnotawarded", "disallowedgoal", "goaloverturned"}:
+        return True
+    text = str(first(row, "text", "commentary", "description", default="")).lower()
+    patterns = (
+        "goal disallowed", "goal is disallowed", "goal has been disallowed",
+        "goal not awarded", "goal is not awarded", "goal overturned", "goal is overturned",
+        "goal ruled out", "goal is ruled out", "goal has been ruled out",
+        "goal cancelled", "goal is cancelled", "goal canceled", "goal is canceled",
+        "disallowed goal", "not awarded", "overturned goal",
+    )
+    return any(pattern in text for pattern in patterns)
+
+
+def _is_red_card_incident(row: dict[str, Any]) -> bool:
+    kind = status_text(first(row, "type", "incident_type", "event_type", default=""))
+    card = first(row, "card", "card_type", "colour", "color", "incident_subtype", default="")
+    if isinstance(card, dict):
+        card = first(card, "name", "type", "color", default="")
+    marker = f"{kind} {card}".lower().replace("-", "_").replace(" ", "_")
+    return "red" in marker or "second_yellow" in marker
+
+
+def _is_red_card_rescission(row: dict[str, Any]) -> bool:
+    if status_text(row.get("type")) != "var":
+        return False
+    text = " ".join(str(row.get(key) or "") for key in ("text", "commentary", "description", "decision")).lower()
+    card_terms = ("red card", "sending off", "second yellow", "second-yellow")
+    reversal_terms = ("rescinded", "overturned", "withdrawn", "annulled", "cancelled", "canceled", "reversed")
+    return any(term in text for term in card_terms) and any(term in text for term in reversal_terms)
+
+
+def _same_card(row: dict[str, Any], incident: dict[str, Any]) -> bool:
+    row_player = first(row, "player_id", default=first(row.get("player", {}) if isinstance(row.get("player"), dict) else {}, "id"))
+    inc_player = first(incident, "player_id", default=first(incident.get("player", {}) if isinstance(incident.get("player"), dict) else {}, "id"))
+    if row_player is not None and inc_player is not None and str(row_player) != str(inc_player):
+        return False
+    row_min = first(row, "minute", "min")
+    inc_min = first(incident, "minute", "min")
+    try:
+        if row_min is not None and inc_min is not None and abs(float(row_min) - float(inc_min)) > 1:
+            return False
+    except (TypeError, ValueError):
+        pass
+    if _line_side(row, "home", "away") != "unknown" and _line_side(incident, "home", "away") != "unknown":
+        if _line_side(row, "home", "away") != _line_side(incident, "home", "away"):
+            return False
+    return row_player is not None or (
+        person_name(row.get("player")) and person_name(row.get("player")) == person_name(incident.get("player"))
+    )
+
+
+def _card_is_rescinded(row: dict[str, Any], incidents: Any) -> bool:
+    if row.get("rescinded") is True:
+        return True
+    incident_rows = BSDClient.rows(incidents, keys=("incidents", "events", "results", "data"))
+    return any(
+        _is_red_card_incident(incident)
+        and _same_card(row, incident)
+        and incident.get("rescinded") is True
+        for incident in incident_rows
+    )
+
+
+def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> int:
     record = state.get(event_id)
     if not record:
-        return
-    detail = client.event(event_id)
-    incidents = client.event_resource(event_id, "incidents")
-    kickoff_dt = event_datetime(detail) or event_datetime(record.get("event", {}))
-    need_lineups = not record.get("sent", {}).get("lineups") and kickoff_dt is not None and kickoff_dt > datetime.now(timezone.utc)
-    lineups = client.event_resource(event_id, "lineups") if need_lineups else {}
-    home = side_name(detail, "home") or side_name(record.get("event", {}), "home") or "Home"
-    away = side_name(detail, "away") or side_name(record.get("event", {}), "away") or "Away"
+        return 0
+    last_id = record.get("last_dry_run_commentary_id") if dry_run else record.get("last_commentary_id")
+    params = {"since": last_id} if last_id else None
+    payload = client.event_resource(event_id, "commentary", params)
+    rows = _commentary_rows(payload)
+    if not rows:
+        return 0
+
+    home, away, competition, home_fa, away_fa, _ = _unpack_names(record)
+    detail = record.get("event", {})
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
-    competition_obj = first(detail, "league", "competition", "tournament", default={})
-    competition = person_name(competition_obj) or str(competition_obj or "Football")
-    comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else None
-    home_fa = translate_team(home, first(home_obj, "id", "team_id"))
-    away_fa = translate_team(away, first(away_obj, "id", "team_id"))
-    comp_fa = translate_competition(competition_obj, comp_id)
-    kickoff = str(first(detail, "event_date", "date", "kickoff", default=""))
-    home_logo, away_logo, league_logo = event_images(client, detail)
-    status = detail.get("status") or record.get("event", {}).get("status")
-    live = is_live({"status": status})
-    finished = is_finished({"status": status})
+    cache: dict[str, Any] = {}
 
+    def assets() -> tuple[bytes | None, bytes | None, bytes | None]:
+        if "images" not in cache:
+            cache["images"] = event_images(client, detail)
+        return cache["images"]
+
+    new_cards = [
+        row for row in rows
+        if status_text(row.get("type")) in {"red_card", "second_yellow_card"}
+        and row.get("rescinded") is not True
+    ]
+    red_card_reversals = [row for row in rows if _is_red_card_rescission(row)]
+    incidents = client.event_resource(event_id, "incidents") if (new_cards or red_card_reversals) else []
+    sent_count = 0
+
+    for index, row in enumerate(rows):
+        kind = status_text(row.get("type"))
+        stable_id = first(row, "id", "event_id")
+        if stable_id is None:
+            stable_id = event_key(row, index, "commentary")
+        key = f"commentary:{stable_id}"
+        if key in record.get("sent", {}):
+            continue
+
+        minute = fmt_minute_caption(row)
+        side = _line_side(row, home, away)
+        player = person_name(first(row, "player", "scorer", "player_name", default=""))
+        if kind in {"goal", "penalty_goal", "own_goal"}:
+            score = row.get("score") if isinstance(row.get("score"), dict) else {}
+            score_value = f"{first(score, 'home', default='?')} - {first(score, 'away', default='?')}"
+            team = home if side == "home" else away if side == "away" else "Unknown team"
+            assist = person_name(first(row, "related_player", "assist", "assisted_by", default=""))
+            caption = (
+                f"⚽️ گل برای {home_fa if side == 'home' else away_fa if side == 'away' else 'تیم نامشخص'}\n"
+                f"👤 {player or 'گلزن نامشخص'}\n⏱ دقیقه {minute}\n"
+                f"📊 {home_fa} {score_value} {away_fa}"
+            )
+            portrait = client.image(
+                "player",
+                first(row, "player_id", default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None),
+            )
+            home_logo, away_logo, _ = assets()
+            photo = goal_card(home, away, team, player or "Unknown player", assist, f"{minute}′",
+                              score_value, home_logo, away_logo, portrait)
+            if send_once(state, event_id, key, "photo", photo, caption, dry_run):
+                sent_count += 1
+
+        elif kind == "var" and _is_goal_cancellation(row):
+            team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
+            score = row.get("score") if isinstance(row.get("score"), dict) else {}
+            result_line = ""
+            if score.get("home") is not None and score.get("away") is not None:
+                result_line = f"\n📊 نتیجه پس از بازبینی: {score['home']} - {score['away']}"
+            message = (
+                f"❌ گل {team_fa} مردود اعلام شد!\n"
+                f"👤 {player or 'بازیکن نامشخص'}\n⏱ دقیقه {minute}\n"
+                f"📺 تصمیم نهایی VAR: گل پذیرفته نشد.{result_line}"
+            )
+            if send_once(state, event_id, key, "text", message, dry_run=dry_run):
+                sent_count += 1
+
+        elif kind in {"red_card", "second_yellow_card"}:
+            if _card_is_rescinded(row, incidents):
+                record.setdefault("rescinded_commentary_ids", []).append(str(stable_id))
+                continue
+            team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
+            message = (
+                f"🟥 کارت قرمز | دقیقه {minute}\n"
+                f"{player or 'بازیکن نامشخص'} — {team_fa}"
+            )
+            sent_now = send_once(state, event_id, key, "text", message, dry_run=dry_run)
+            if sent_now:
+                sent_count += 1
+            if not dry_run and (sent_now or key in record.get("sent", {})):
+                announced = record.setdefault("announced_red_cards", {})
+                announced[str(stable_id)] = {
+                    "commentary_id": str(stable_id),
+                    "player_id": first(row, "player_id", default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None),
+                    "player": player,
+                    "minute": first(row, "minute", "min"),
+                    "side": side,
+                    "correction_sent": False,
+                }
+                state.save()
+
+        elif kind == "var" and _is_red_card_rescission(row):
+            announced = record.setdefault("announced_red_cards", {})
+            player_id = first(row, "player_id", default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None)
+            minute_value = first(row, "minute", "min")
+            matching_id = None
+            for card_id, card in announced.items():
+                if card.get("correction_sent"):
+                    continue
+                if player_id is not None and card.get("player_id") is not None:
+                    if str(player_id) != str(card.get("player_id")):
+                        continue
+                elif player and str(card.get("player") or "").casefold() != player.casefold():
+                    continue
+                if side != "unknown" and card.get("side") not in (None, "unknown", side):
+                    continue
+                try:
+                    if minute_value is not None and card.get("minute") is not None:
+                        if abs(float(minute_value) - float(card["minute"])) > 2:
+                            continue
+                except (TypeError, ValueError):
+                    pass
+                matching_id = card_id
+                break
+            if matching_id is not None:
+                card = announced[matching_id]
+                team_fa = home_fa if card.get("side") == "home" else away_fa if card.get("side") == "away" else "تیم نامشخص"
+                message = (
+                    f"⚠️ کارت قرمز {team_fa} پس از بازبینی VAR لغو شد.\n"
+                    f"👤 {card.get('player') or player or 'بازیکن نامشخص'}\n"
+                    f"⏱ دقیقه {card.get('minute') or minute_value or '?'}\n"
+                    "📺 تصمیم نهایی: اخراج تأیید نشد."
+                )
+                correction_key = f"red-card-correction:{stable_id}"
+                if send_once(state, event_id, correction_key, "text", message, dry_run=dry_run):
+                    sent_count += 1
+                    card["correction_sent"] = True
+                    state.save()
+
+    # Advance only after every new line has been processed. If Telegram fails,
+    # already-acknowledged lines remain idempotent and the rest are retried.
+    last_row_id = first(rows[-1], "id", "event_id")
+    if last_row_id is not None:
+        if dry_run:
+            record["last_dry_run_commentary_id"] = str(last_row_id)
+        else:
+            record["last_commentary_id"] = str(last_row_id)
+    state.save()
+    return sent_count
+
+
+def maybe_send_lineups(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> None:
+    record = state.get(event_id)
+    if not record or record.get("sent", {}).get("lineups"):
+        return
+    kickoff = event_datetime(record.get("event", {}))
+    if kickoff is None:
+        return
+    now = datetime.now(timezone.utc)
+    delta = kickoff - now
+    if delta > timedelta(minutes=75) or delta < timedelta(minutes=-15):
+        return
+    checked_key = "lineup_dry_run_checked_at" if dry_run else "lineup_checked_at"
+    if not interval_due(record.get(checked_key), now, LINEUP_RECHECK_MINUTES):
+        return
+    record[checked_key] = utc_iso(now)
+
+    availability = client.event_resource(event_id, "availability")
+    if not isinstance(availability, dict):
+        state.save()
+        return
+    lineup_status = str(availability.get("lineup_status") or "").strip().lower()
+    available = availability.get("available") if isinstance(availability.get("available"), dict) else {}
+    if lineup_status != "confirmed" and available.get("lineups") is not True:
+        state.save()
+        return
+
+    lineups = client.event_resource(event_id, "lineups")
+    home, away, competition, home_fa, away_fa, comp_fa = _unpack_names(record)
     sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
     home_sheet = sheets.get("home", {}) if isinstance(sheets, dict) else {}
     away_sheet = sheets.get("away", {}) if isinstance(sheets, dict) else {}
     home_players = first(home_sheet, "players", "starting_xi", default=[]) if isinstance(home_sheet, dict) else []
     away_players = first(away_sheet, "players", "starting_xi", default=[]) if isinstance(away_sheet, dict) else []
-    confirmed = (str(lineups.get("lineup_status", "")).lower() == "confirmed"
-                 and isinstance(home_players, list) and len(home_players) == 11
-                 and isinstance(away_players, list) and len(away_players) == 11)
-    if confirmed and not record.get("sent", {}).get("lineups"):
-        lineup = lineup_text(lineups, home, away, home_obj, away_obj)
-        caption = f"🏟 ترکیب رسمی مسابقه\n{home_fa} vs {away_fa}\n🏆 {comp_fa}"
-        if not dry_run:
-            send_once(state, event_id, "lineups", "photo",
-                      match_card(home, away, competition, kickoff, "VS", lineup, home_logo, away_logo, league_logo), caption)
+    confirmed = (
+        str(lineups.get("lineup_status", lineup_status)).lower() == "confirmed"
+        and isinstance(home_players, list) and len(home_players) == 11
+        and isinstance(away_players, list) and len(away_players) == 11
+    )
+    if not confirmed:
+        state.save()
+        return
 
-    if (live or finished) and not record.get("sent", {}).get("kickoff"):
-        if not dry_run:
-            send_once(state, event_id, "kickoff", "text",
-                      f"🟢 سوت آغاز بازی!\n🏟 {home_fa} vs {away_fa}")
+    detail = record.get("event", {})
+    home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
+    away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
+    lineup = lineup_text(lineups, home, away, home_obj, away_obj)
+    kickoff_value = str(first(detail, "event_date", "date", "kickoff", default=""))
+    caption = f"🏟 ترکیب رسمی مسابقه\n{home_fa} vs {away_fa}\n🏆 {comp_fa}"
+    home_logo, away_logo, league_logo = event_images(client, detail)
+    send_once(
+        state, event_id, "lineups", "photo",
+        match_card(home, away, competition, kickoff_value, "VS", lineup, home_logo, away_logo, league_logo),
+        caption, dry_run,
+    )
 
-    _, all_goals = goals_text(incidents, home, away)
-    _, overturned = adjudicate_goals(all_goals, incidents)
-    red_messages, red_cards = red_cards_text(incidents, home_fa, away_fa)
-    red_message_by_id = {id(row): message for row, message in zip(red_cards, red_messages)}
-    timeline: list[tuple[float, int, str, int, Any]] = []
-    for index, row in enumerate(all_goals):
-        timeline.append((_timeline_second(row), 0, "goal", index, row))
-    for index, pair in enumerate(overturned):
-        goal, decision = pair
-        timeline.append((_timeline_second(decision), 1, "var", index, pair))
-    for index, row in enumerate(red_cards):
-        timeline.append((_timeline_second(row), 2, "red-card", index, row))
-    timeline.sort(key=lambda item: (item[0], item[1]))
 
-    running_home = 0
-    running_away = 0
-    for _, _, kind, index, payload in timeline:
-        if kind == "goal":
-            goal = payload
-            key = event_key(goal, index, "goal")
-            is_home = goal.get("is_home")
-            team_value = str(first(goal, "team", "side", default="")).strip().lower()
-            if is_home is True or team_value in {"home", home.lower()}:
-                side = "home"
-            elif is_home is False or team_value in {"away", away.lower()}:
-                side = "away"
+def _send_kickoff(state: RuntimeState, event_id: str, dry_run: bool) -> None:
+    record = state.get(event_id)
+    if not record or record.get("sent", {}).get("kickoff"):
+        return
+    home, away, _, home_fa, away_fa, _ = _unpack_names(record)
+    send_once(
+        state, event_id, "kickoff", "text",
+        f"🟢 سوت آغاز بازی!\n🏟 {home_fa} vs {away_fa}",
+        dry_run=dry_run,
+    )
+
+
+def process_live_snapshot(
+    client: BSDClient,
+    state: RuntimeState,
+    event_id: str,
+    live_event: dict[str, Any],
+    dry_run: bool,
+) -> None:
+    record = state.get(event_id)
+    if not record:
+        return
+    event = record.get("event", {})
+    # Keep only dynamic fields from the aggregate feed; static match metadata
+    # already stored by discovery is retained.
+    for key in (
+        "status", "period", "home_score", "away_score", "home_score_ht",
+        "away_score_ht", "extra_time_score", "penalty_shootout",
+    ):
+        if key in live_event:
+            event[key] = live_event[key]
+    event["status"] = live_event.get("status") or "inprogress"
+    record["event"] = event
+    record["api_status"] = status_text(event.get("status"))
+    record["status"] = "live"
+    _send_kickoff(state, event_id, dry_run)
+    process_commentary(client, state, event_id, dry_run)
+
+
+def _handle_replacement(
+    client: BSDClient,
+    state: RuntimeState,
+    event_id: str,
+    detail: dict[str, Any],
+) -> None:
+    record = state.get(event_id)
+    replacement_id = first(detail, "replaced_by")
+    if not record or replacement_id is None or str(replacement_id) == str(event_id):
+        return
+    record["replacement_event_id"] = str(replacement_id)
+    if str(replacement_id) in state.matches:
+        return
+    try:
+        replacement = client.event(replacement_id)
+    except BSDAPIError as exc:
+        print(f"Replacement lookup for {event_id} -> {replacement_id} failed: {exc}")
+        return
+    config, catalog = load_selection()
+    mapping = load_bsd_mapping()
+    _, stages = competition_mapping_for_event(replacement, mapping)
+    reason = fixture_selection_reason(replacement, config, catalog, mapping, stages)
+    # A provider-linked replacement inherits the original selection decision
+    # when the source's stage metadata is incomplete for the replacement row.
+    reason = reason or record.get("selection_reason") or "replaced_fixture"
+    state.upsert_match(replacement, reason, record.get("source", "auto"))
+    record["replacement_event_id"] = str(replacement_id)
+    record["replacement_added_at"] = utc_iso(datetime.now(timezone.utc))
+    print(f"Replacement fixture added: {event_id} -> {replacement_id}")
+
+
+def process_event_detail(
+    client: BSDClient,
+    state: RuntimeState,
+    event_id: str,
+    detail: dict[str, Any],
+    dry_run: bool,
+) -> None:
+    record = state.get(event_id)
+    if not record:
+        return
+    current = record.get("event", {})
+    compact_detail = {name: value for name, value in detail.items() if name != "head_to_head"}
+    if isinstance(current, dict):
+        merged = {**current, **compact_detail}
+    else:
+        merged = compact_detail
+    record["event"] = merged
+    status = status_text(detail.get("status"))
+    record["api_status"] = status
+
+    if status in DISRUPTED_STATUSES:
+        record["status"] = status
+        record["disrupted_at"] = record.get("disrupted_at") or utc_iso(datetime.now(timezone.utc))
+        record["replacement_lookup_at"] = utc_iso(datetime.now(timezone.utc))
+        _handle_replacement(client, state, event_id, detail)
+        state.save()
+        return
+
+    if is_live({"status": status}):
+        process_live_snapshot(client, state, event_id, detail, dry_run)
+        return
+
+    if is_finished({"status": status}):
+        record["finished_at"] = record.get("finished_at") or utc_iso(datetime.now(timezone.utc))
+        record["status"] = "finished_pending_stats"
+        process_commentary(client, state, event_id, dry_run)
+        _send_kickoff(state, event_id, dry_run)
+        if not record.get("sent", {}).get("full_time"):
+            if has_final_score(detail, current):
+                home, away, competition, home_fa, away_fa, comp_fa = _unpack_names(record, detail)
+                home_logo, away_logo, league_logo = event_images(client, detail)
+                final_score = final_score_text(detail, current)
+                caption = f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}"
+                send_once(
+                    state, event_id, "full_time", "photo",
+                    result_card(home, away, competition, final_score, home_logo, away_logo, league_logo),
+                    caption, dry_run,
+                )
+                record.pop("full_time_score_pending", None)
             else:
-                side = "unknown"
-            score_data = goal.get("score") if isinstance(goal.get("score"), dict) else {}
-            raw_home = first(score_data, "home", "home_score", default=first(goal, "home_score"))
-            raw_away = first(score_data, "away", "away_score", default=first(goal, "away_score"))
-            try:
-                if raw_home is not None and raw_away is not None:
-                    running_home, running_away = int(float(raw_home)), int(float(raw_away))
-                elif side == "home":
-                    running_home += 1
-                elif side == "away":
-                    running_away += 1
-            except (TypeError, ValueError):
-                pass
-            if key in record.get("sent", {}):
-                continue
-            scorer = person_name(first(goal, "player", "scorer", "player_name", default="")) or "گلزن نامشخص"
-            assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
-            minute = fmt_minute_caption(goal)
-            score_value = f"{running_home} - {running_away}"
-            team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
-            team_en = home if side == "home" else away if side == "away" else "Unknown team"
-            caption = f"⚽️ گل برای {team_fa}\\n👤 {scorer}\\n⏱ دقیقه {minute}\\n📊 {home_fa} {score_value} {away_fa}"
-            player_id = first(goal, "player_id", default=(goal.get("player") or {}).get("id") if isinstance(goal.get("player"), dict) else None)
-            portrait = client.image("player", player_id)
-            if not dry_run:
-                send_once(state, event_id, key, "photo",
-                          goal_card(home, away, team_en, scorer, assist, f"{minute}′", score_value, home_logo, away_logo, portrait), caption)
-
-        elif kind == "var":
-            goal, decision = payload
-            key = event_key(decision, index, "var")
-            is_home = first(decision, "is_home", default=goal.get("is_home"))
-            side_value = str(first(decision, "team", "side", default=first(goal, "team", "side", default=""))).strip().lower()
-            if is_home is True or side_value in {"home", home.lower()}:
-                side = "home"
-            elif is_home is False or side_value in {"away", away.lower()}:
-                side = "away"
-            else:
-                side = "unknown"
-            corrected = goal.get("score") if isinstance(goal.get("score"), dict) else {}
-            corrected_home = first(corrected, "home", "home_score", default=None)
-            corrected_away = first(corrected, "away", "away_score", default=None)
-            try:
-                if corrected_home is not None and corrected_away is not None:
-                    running_home, running_away = int(float(corrected_home)), int(float(corrected_away))
-                if side == "home":
-                    running_home = max(0, running_home - 1)
-                elif side == "away":
-                    running_away = max(0, running_away - 1)
-                corrected_score = f"\\n📊 نتیجه پس از بازبینی: {running_home} - {running_away}"
-            except (TypeError, ValueError):
-                corrected_score = ""
-            player = person_name(first(decision, "player", "player_name", default=first(goal, "player", "scorer", default="")))
-            minute_row = decision if first(decision, "minute", "min") is not None else goal
-            minute = fmt_minute_caption(minute_row)
-            team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
-            message = f"❌ گل {team_fa} مردود اعلام شد!\\n👤 {player or 'بازیکن نامشخص'}\\n⏱ دقیقه {minute}\\n📺 تصمیم نهایی VAR: گل پذیرفته نشد.{corrected_score}"
-            if not dry_run:
-                send_once(state, event_id, key, "text", message)
-
-        else:
-            row = payload
-            key = event_key(row, index, "red-card")
-            if not dry_run:
-                send_once(state, event_id, key, "text",
-                          red_message_by_id.get(id(row), "🟥 کارت قرمز ثبت شد."))
-
-    if finished:
-        final_score = score_text(detail, record.get("event", {}))
-        if not dry_run and not record.get("sent", {}).get("full_time"):
-            send_once(state, event_id, "full_time", "photo",
-                      result_card(home, away, competition, final_score, home_logo, away_logo, league_logo),
-                      f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}")
-        if not dry_run and not record.get("sent", {}).get("team_stats"):
-            stats = client.event_resource(event_id, "stats")
-            send_once(state, event_id, "team_stats", "photo",
-                      stats_card(home, away, team_stats_text(stats, home, away), home_logo, away_logo),
-                      f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}")
-        if not dry_run and not record.get("sent", {}).get("top_players"):
-            player_stats = client.event_resource(event_id, "player-stats")
-            home_top, away_top, _ = top_rated_players(player_stats, home, away,
-                first(home_obj, "id", "team_id"), first(away_obj, "id", "team_id"))
-            send_once(state, event_id, "top_players", "photo",
-                      top_players_card(home, away, home_top, away_top, home_logo, away_logo),
-                      f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}")
-        if all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players")):
-            record["status"] = "finished"
-    elif live:
-        record["status"] = "live"
-    state.save()
+                record["full_time_score_pending"] = True
+                record["full_time_score_checked_at"] = utc_iso(datetime.now(timezone.utc))
+                print(f"Final score is not available yet for match {event_id}; will retry in five minutes.")
+        maybe_send_final_stats(client, state, event_id, dry_run)
+        state.save()
 
 
-def main() -> int:
-    dry_run = os.getenv("DRY_RUN", "false").strip().lower() in {"1", "true", "yes"}
-    client = BSDClient()
-    state = RuntimeState()
-    if not dry_run and (not os.getenv("TELEGRAM_BOT_TOKEN") or not os.getenv("TELEGRAM_CHAT_ID")):
-        raise RuntimeError("Telegram secrets are required unless DRY_RUN=true")
-    discover(client, state, dry_run)
+def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> None:
+    record = state.get(event_id)
+    if not record or record.get("final_stats_closed"):
+        return
+    finished_at = parse_date(record.get("finished_at"))
+    if finished_at is None:
+        return
     now = datetime.now(timezone.utc)
-    candidates = []
-    for key, record in state.matches.items():
-        event = record.get("event", {})
-        kickoff = event_datetime(event)
-        if record.get("status") == "finished":
-            continue
-        if kickoff and kickoff > now + timedelta(hours=26):
-            continue
-        candidates.append(key)
-    print(f"Monitoring {len(candidates)} eligible/manual match(es). dry_run={dry_run}")
-    for event_id in candidates:
-        try:
-            process_match(client, state, event_id, dry_run)
-            state.get(event_id).pop("last_error", None)
-            state.get(event_id)["last_checked_at"] = utc_iso(datetime.now(timezone.utc))
-        except Exception as exc:
-            # One malformed or temporarily unavailable match must not block others.
-            safe_error = f"{type(exc).__name__}: {exc}"
-            state.get(event_id)["last_error"] = safe_error
-            state.get(event_id)["last_checked_at"] = utc_iso(datetime.now(timezone.utc))
-            print(f"Match {event_id} processing failed: {safe_error}")
+    age = now - finished_at
+    if age < timedelta(minutes=STATS_SETTLE_MINUTES):
+        return
+    if age > timedelta(hours=STATS_GIVE_UP_HOURS):
+        # A dry run must not permanently close production notifications.
+        if not dry_run:
+            record["final_stats_closed"] = True
+            record["status"] = "finished"
+            state.save()
+        return
+    checked_key = "final_stats_dry_run_checked_at" if dry_run else "final_stats_checked_at"
+    if not interval_due(record.get(checked_key), now, STATS_RECHECK_MINUTES):
+        return
+    record[checked_key] = utc_iso(now)
+
+    availability = client.event_resource(event_id, "availability")
+    available = availability.get("available", {}) if isinstance(availability, dict) else {}
+    home, away, _, home_fa, away_fa, _ = _unpack_names(record)
+    detail = record.get("event", {})
+    home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
+    away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
+    logos: tuple[bytes | None, bytes | None, bytes | None] | None = None
+
+    if available.get("stats") is True and not record.get("sent", {}).get("team_stats"):
+        stats = client.event_resource(event_id, "stats")
+        text = team_stats_text(stats, home, away)
+        if text and not text.lower().startswith("no displayable"):
+            logos = event_images(client, detail)
+            photo = stats_card(home, away, text, logos[0], logos[1])
+            send_once(
+                state, event_id, "team_stats", "photo", photo,
+                f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}", dry_run,
+            )
+
+    if available.get("player_stats") is True and not record.get("sent", {}).get("top_players"):
+        player_stats = client.event_resource(event_id, "player-stats")
+        home_top, away_top, _ = top_rated_players(
+            player_stats, home, away,
+            first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
+            first(away_obj, "id", "team_id", default=first(detail, "away_team_id")),
+        )
+        if home_top or away_top:
+            if logos is None:
+                logos = event_images(client, detail)
+            photo = top_players_card(home, away, home_top, away_top, logos[0], logos[1])
+            send_once(
+                state, event_id, "top_players", "photo", photo,
+                f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
+            )
+
+    if all(record.get("sent", {}).get(k) for k in ("team_stats", "top_players")) and not dry_run:
+        record["final_stats_closed"] = True
+        record["status"] = "finished"
     state.save()
+
+
+def apply_fixture_changes(client: BSDClient, state: RuntimeState) -> int:
+    """Apply the provider's disruption/kickoff change feed without rescanning all fixtures."""
+    now = datetime.now(timezone.utc)
+    changes_state = state.data.setdefault("fixture_changes", {"since": None, "last_poll_at": None, "seen": []})
+    if not state.matches or not interval_due(changes_state.get("last_poll_at"), now, FIXTURE_CHANGES_INTERVAL_MINUTES):
+        return 0
+
+    since = changes_state.get("since") or utc_iso(now - timedelta(hours=24))
+    payload = client.get("/fixtures/changes/", {"since": since, "limit": 500})
+    rows = BSDClient.rows(payload, keys=("changes", "results", "data"))
+    seen = set(str(x) for x in changes_state.get("seen", []))
+    applied = 0
+
+    for change in rows:
+        event_id = first(change, "event_id", "id")
+        if event_id is None:
+            continue
+        event_id = str(event_id)
+        record = state.get(event_id)
+        if not record:
+            continue
+        signature = f"{event_id}|{change.get('change')}|{change.get('changed_at')}|{change.get('new_value')}"
+        if signature in seen:
+            continue
+        seen.add(signature)
+        kind = str(change.get("change") or "").lower()
+        new_value = change.get("new_value")
+        event = record.setdefault("event", {})
+
+        if kind == "kickoff" and new_value:
+            event["event_date"] = new_value
+            record["kickoff_changed_at"] = change.get("changed_at")
+            applied += 1
+        elif kind == "status" and new_value:
+            status = status_text(new_value)
+            event["status"] = status
+            record["api_status"] = status
+            if status in DISRUPTED_STATUSES:
+                record["status"] = status
+                record["disrupted_at"] = change.get("changed_at") or utc_iso(now)
+                try:
+                    detail = client.event(event_id)
+                    compact_detail = {name: value for name, value in detail.items() if name != "head_to_head"}
+                    record["event"] = {**event, **compact_detail}
+                    _handle_replacement(client, state, event_id, detail)
+                except BSDAPIError as exc:
+                    print(f"Could not inspect changed fixture {event_id}: {exc}")
+            elif is_live({"status": status}):
+                record["status"] = "live"
+            elif status in {"upcoming", "notstarted"}:
+                record["status"] = "scheduled"
+            applied += 1
+
+    changes_state["seen"] = list(seen)[-2000:]
+    until = payload.get("until") if isinstance(payload, dict) else None
+    truncated = bool(payload.get("truncated")) if isinstance(payload, dict) else False
+    if truncated:
+        last_changed = first(rows[-1], "changed_at") if rows else since
+        changes_state["since"] = last_changed or since
+    else:
+        changes_state["since"] = until or utc_iso(now)
+    changes_state["last_poll_at"] = utc_iso(now)
+    state.save()
+    print(f"Fixture change feed: {len(rows)} row(s), {applied} applied, truncated={truncated}.")
+    return applied
+
+
+def _live_events_by_id(payload: Any) -> dict[str, dict[str, Any]]:
+    rows = BSDClient.rows(payload, keys=("events", "results", "fixtures", "matches", "data"))
+    result: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        event_id = first(row, "id", "event_id")
+        if event_id is not None:
+            result[str(event_id)] = row
+    return result
+
+
+def _write_report(state: RuntimeState, client: BSDClient, dry_run: bool) -> None:
     report = {
         "generated_at": utc_iso(datetime.now(timezone.utc)),
         "dry_run": dry_run,
         "last_scan": state.data.get("last_scan"),
         "eligible_queue_size": len(state.matches),
+        "api": client.quota_report(),
         "matches": [
             {
                 "event_id": key,
@@ -411,8 +897,8 @@ def main() -> int:
                 "selection_reason": row.get("selection_reason"),
                 "source": row.get("source"),
                 "status": row.get("status"),
+                "api_status": row.get("api_status") or first(row.get("event", {}), "status"),
                 "notifications_sent": sorted((row.get("sent") or {}).keys()),
-                "last_checked_at": row.get("last_checked_at"),
                 "last_error": row.get("last_error"),
             }
             for key, row in sorted(state.matches.items())
@@ -420,27 +906,171 @@ def main() -> int:
     }
     report_path = ROOT / "reports" / "live-bot-run.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     summary_path = os.getenv("GITHUB_STEP_SUMMARY")
     if summary_path:
         lines = [
-            "# Hooshball live bot run",
+            "# Hooshball live bot",
             "",
             f"- Dry run: **{dry_run}**",
-            f"- Fixtures scanned: **{(state.data.get('last_scan') or {}).get('fixtures_seen', 0)}**",
-            f"- Eligible queue: **{len(state.matches)}**",
+            f"- Queue size: **{len(state.matches)}**",
+            f"- API requests this run: **{client.request_count}**",
+            f"- Image download attempts: **{client.image_request_count}**",
+            f"- Successful API requests: **{client.success_count}**",
+            f"- Failed API requests: **{client.failed_count}**",
             "",
-            "| Event | Match | Selection reason | Status | Sent keys | Last error |",
-            "|---|---|---|---|---|---|",
+            "| Match | Status | Sent notifications | Last error |",
+            "|---|---|---|---|",
         ]
-        for row in report["matches"]:
-            label = f"{row['home']} vs {row['away']}".replace("|", "/")
+        for key, row in sorted(state.matches.items()):
+            sent = ", ".join(sorted((row.get("sent") or {}).keys())) or "—"
+            error = str(row.get("last_error") or "—").replace("|", "/")
             lines.append(
-                f"| {row['event_id']} | {label} | {row['selection_reason']} | "
-                f"{row['status']} | {', '.join(row['notifications_sent'])} | "
-                f"{str(row['last_error'] or '').replace('|', '/')} |"
+                f"| {side_name(row.get('event', {}), 'home')} vs {side_name(row.get('event', {}), 'away')} "
+                f"({key}) | {row.get('status')} | {sent} | {error} |"
             )
-        Path(summary_path).write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+        Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    dry_run = os.getenv("DRY_RUN", "false").strip().lower() in {"1", "true", "yes"}
+    state = RuntimeState()
+    quota_state = state.data.setdefault("api_quota", {})
+    client = BSDClient(quota_state=quota_state)
+
+    if not dry_run and (not os.getenv("TELEGRAM_BOT_TOKEN") or not os.getenv("TELEGRAM_CHAT_ID")):
+        raise RuntimeError("Telegram secrets are required unless DRY_RUN=true")
+
+    try:
+        discover(client, state, dry_run)
+        apply_fixture_changes(client, state)
+
+        now = datetime.now(timezone.utc)
+        candidates: list[str] = []
+        needs_live_snapshot = False
+        for key, record in state.matches.items():
+            event = record.get("event", {})
+            api_status = record.get("api_status") or first(event, "status", default="")
+            if is_disrupted({"status": api_status}):
+                record["status"] = status_text(api_status)
+                record["disrupted_at"] = record.get("disrupted_at") or utc_iso(now)
+                if status_text(api_status) == "postponed":
+                    disrupted_at = parse_date(record.get("disrupted_at")) or now
+                    postponed_age = now - disrupted_at
+                    retry_minutes = (
+                        POSTPONED_RECHECK_MINUTES
+                        if postponed_age < timedelta(hours=24)
+                        else POSTPONED_RECHECK_AFTER_DAY_MINUTES
+                    )
+                    if interval_due(record.get("replacement_lookup_at"), now, retry_minutes):
+                        record["replacement_lookup_at"] = utc_iso(now)
+                        replacement_id = first(event, "replaced_by")
+                        if replacement_id is None:
+                            # BSD may attach the replacement after the original
+                            # postponed row was first observed. Refresh only these
+                            # disrupted records on a bounded backoff.
+                            try:
+                                refreshed = client.event(key)
+                                record["event"] = {**event, **refreshed}
+                                record["api_status"] = status_text(refreshed.get("status") or api_status)
+                                event = record["event"]
+                                replacement_id = first(event, "replaced_by")
+                            except BSDAPIError as exc:
+                                print(f"Postponed event refresh for {key} failed: {exc}")
+                        if replacement_id is not None and str(replacement_id) not in state.matches:
+                            _handle_replacement(client, state, key, event)
+                        state.save()
+                continue
+            if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
+                all_final_sent = all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players"))
+                if (record.get("final_stats_closed") and record.get("sent", {}).get("full_time")) or all_final_sent:
+                    continue
+                candidates.append(key)
+                continue
+            kickoff = event_datetime(event)
+            if record.get("status") == "live" or (
+                kickoff is not None and kickoff <= now + timedelta(minutes=75)
+            ):
+                candidates.append(key)
+                needs_live_snapshot = True
+
+        live_by_id: dict[str, dict[str, Any]] = {}
+        if needs_live_snapshot:
+            live_by_id = _live_events_by_id(client.get("/events/live/"))
+            print(f"Live aggregate: {len(live_by_id)} live event(s) returned.")
+
+        for event_id in candidates:
+            record = state.get(event_id)
+            if not record:
+                continue
+            try:
+                now = datetime.now(timezone.utc)
+                api_status = record.get("api_status") or first(record.get("event", {}), "status", default="")
+                if is_disrupted({"status": api_status}):
+                    continue
+                if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
+                    if not record.get("sent", {}).get("full_time"):
+                        detail = record.get("event", {})
+                        if record.get("full_time_score_pending"):
+                            if not interval_due(
+                                record.get("full_time_score_checked_at"), now, STATUS_RECHECK_MINUTES
+                            ):
+                                maybe_send_final_stats(client, state, event_id, dry_run)
+                                record.pop("last_error", None)
+                                state.save()
+                                continue
+                            record["full_time_score_checked_at"] = utc_iso(now)
+                            state.save()
+                            detail = client.event(event_id)
+                        process_event_detail(client, state, event_id, detail, dry_run)
+                    else:
+                        maybe_send_final_stats(client, state, event_id, dry_run)
+                    record.pop("last_error", None)
+                    state.save()
+                    continue
+
+                live_event = live_by_id.get(str(event_id))
+                if live_event:
+                    process_live_snapshot(client, state, event_id, live_event, dry_run)
+                    record.pop("last_error", None)
+                    state.save()
+                    continue
+
+                kickoff = event_datetime(record.get("event", {}))
+                if kickoff is not None and kickoff <= now + timedelta(minutes=75):
+                    maybe_send_lineups(client, state, event_id, dry_run)
+
+                # If the fixture should have started, or was previously live but
+                # disappeared from the aggregate endpoint, verify its real state.
+                if kickoff is not None and kickoff <= now + timedelta(minutes=2):
+                    status_check_key = "status_dry_run_checked_at" if dry_run else "status_checked_at"
+                    if interval_due(record.get(status_check_key), now, STATUS_RECHECK_MINUTES):
+                        record[status_check_key] = utc_iso(now)
+                        detail = client.event(event_id)
+                        process_event_detail(client, state, event_id, detail, dry_run)
+                record.pop("last_error", None)
+                state.save()
+            except BSDQuotaExhausted:
+                raise
+            except Exception as exc:
+                safe_error = f"{type(exc).__name__}: {exc}"
+                record["last_error"] = safe_error
+                print(f"Match {event_id} processing failed: {safe_error}")
+                state.save()
+
+    except BSDQuotaExhausted as exc:
+        print(f"API quota exhausted; safely stopping this run. Retry after approximately {exc.retry_after}s.")
+    except BSDAPIError as exc:
+        state.save()
+        raise RuntimeError(f"BSD API request failed: {exc}") from exc
+
+    state.save()
+    _write_report(state, client, dry_run)
+    print(
+        f"Finished. Matches in queue: {len(state.matches)}. "
+        f"API requests this run: {client.request_count}. dry_run={dry_run}"
+    )
     return 0
 
 

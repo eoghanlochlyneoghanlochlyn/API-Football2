@@ -6,9 +6,12 @@ on:
       - main
     paths:
       - "src/**"
-      - "tests/test_runtime.py"
+      - "tests/**"
       - "config/auto_matches.json"
+      - "config/source_catalog.json"
       - "config/bsd_mapping.json"
+      - "data/manual_matches.json"
+      - "requirements.txt"
       - ".github/workflows/live-football-bot.yml"
   workflow_dispatch:
     inputs:
@@ -30,6 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
+      # Preferred: any number of tokens, one per line.
+      BZZOIRO_API_KEYS: ${{ secrets.BZZOIRO_API_KEYS }}
+      # Optional parallel list of account labels. Same label = same BSD account/quota.
+      BZZOIRO_API_KEY_GROUPS: ${{ vars.BZZOIRO_API_KEY_GROUPS }}
+      # Legacy single-key and numbered secrets remain compatible.
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
       BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
@@ -50,47 +58,91 @@ jobs:
       BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
       BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
       BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
+      BZZOIRO_API_ACCOUNT: ${{ vars.BZZOIRO_API_ACCOUNT }}
+      BZZOIRO_API_ACCOUNT2: ${{ vars.BZZOIRO_API_ACCOUNT2 }}
+      BZZOIRO_API_ACCOUNT3: ${{ vars.BZZOIRO_API_ACCOUNT3 }}
+      BZZOIRO_API_ACCOUNT4: ${{ vars.BZZOIRO_API_ACCOUNT4 }}
+      BZZOIRO_API_ACCOUNT5: ${{ vars.BZZOIRO_API_ACCOUNT5 }}
+      BZZOIRO_API_ACCOUNT6: ${{ vars.BZZOIRO_API_ACCOUNT6 }}
+      BZZOIRO_API_ACCOUNT7: ${{ vars.BZZOIRO_API_ACCOUNT7 }}
+      BZZOIRO_API_ACCOUNT8: ${{ vars.BZZOIRO_API_ACCOUNT8 }}
+      BZZOIRO_API_ACCOUNT9: ${{ vars.BZZOIRO_API_ACCOUNT9 }}
+      BZZOIRO_API_ACCOUNT10: ${{ vars.BZZOIRO_API_ACCOUNT10 }}
+      BZZOIRO_API_ACCOUNT11: ${{ vars.BZZOIRO_API_ACCOUNT11 }}
+      BZZOIRO_API_ACCOUNT12: ${{ vars.BZZOIRO_API_ACCOUNT12 }}
+      BZZOIRO_API_ACCOUNT13: ${{ vars.BZZOIRO_API_ACCOUNT13 }}
+      BZZOIRO_API_ACCOUNT14: ${{ vars.BZZOIRO_API_ACCOUNT14 }}
+      BZZOIRO_API_ACCOUNT15: ${{ vars.BZZOIRO_API_ACCOUNT15 }}
+      BZZOIRO_API_ACCOUNT16: ${{ vars.BZZOIRO_API_ACCOUNT16 }}
+      BZZOIRO_API_ACCOUNT17: ${{ vars.BZZOIRO_API_ACCOUNT17 }}
+      BZZOIRO_API_ACCOUNT18: ${{ vars.BZZOIRO_API_ACCOUNT18 }}
+      BZZOIRO_API_ACCOUNT19: ${{ vars.BZZOIRO_API_ACCOUNT19 }}
+      BZZOIRO_API_ACCOUNT20: ${{ vars.BZZOIRO_API_ACCOUNT20 }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      DRY_RUN: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+      DRY_RUN: ${{ github.event_name == 'push' || github.ref != 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
       TZ: Asia/Tehran
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+
       - name: Install system font and Python packages
         run: |
           if ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then sudo apt-get install -y fonts-dejavu-core; fi
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+
       - name: Run offline tests
         run: |
           python -m compileall -q src tests
           python tests/test_match_selection.py
           python tests/test_telegram_design.py
           python tests/test_runtime.py
-      - name: Validate secrets (without displaying values)
+          python tests/test_live_runtime.py
+
+      - name: Validate API key configuration
         shell: bash
         run: |
           api_key_count=0
-          for name in BZZOIRO_API_KEY{2..20}; do
-            if [[ -n "${!name}" ]]; then api_key_count=$((api_key_count + 1)); fi
-          done
-          if [[ -n "$BZZOIRO_API_KEY" ]]; then api_key_count=$((api_key_count + 1)); fi
-          test "$api_key_count" -gt 0 || { echo "::error::Configure at least one BSD API key (BZZOIRO_API_KEY through BZZOIRO_API_KEY20)"; exit 1; }
+          if [[ -n "$BZZOIRO_API_KEYS" ]]; then
+            mapfile -t api_keys < <(printf '%s\n' "$BZZOIRO_API_KEYS" | sed '/^[[:space:]]*$/d')
+            api_key_count=${#api_keys[@]}
+            if [[ -n "$BZZOIRO_API_KEY_GROUPS" ]]; then
+              mapfile -t account_groups < <(printf '%s\n' "$BZZOIRO_API_KEY_GROUPS" | sed '/^[[:space:]]*$/d')
+              test "${#account_groups[@]}" -eq "$api_key_count" || {
+                echo "::error::BZZOIRO_API_KEY_GROUPS must have one line per BZZOIRO_API_KEYS token"
+                exit 1
+              }
+            fi
+          else
+            for name in BZZOIRO_API_KEY{2..20}; do
+              if [[ -n "${!name}" ]]; then api_key_count=$((api_key_count + 1)); fi
+            done
+            if [[ -n "$BZZOIRO_API_KEY" ]]; then api_key_count=$((api_key_count + 1)); fi
+          fi
+          test "$api_key_count" -gt 0 || {
+            echo "::error::Configure BZZOIRO_API_KEYS or at least one legacy BSD API key"
+            exit 1
+          }
+          echo "Configured API key count: $api_key_count"
           if [[ "$DRY_RUN" != "true" ]]; then
             test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN"; exit 1; }
             test -n "$TELEGRAM_CHAT_ID" || { echo "::error::Missing TELEGRAM_CHAT_ID"; exit 1; }
           fi
-      - name: Discover eligible fixtures and monitor live matches
+
+      - name: Discover fixtures and monitor live matches
         run: python src/live_bot.py
+
       - name: Upload safe run report
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,8 +151,9 @@ jobs:
           path: reports/live-bot-run.json
           if-no-files-found: warn
           retention-days: 14
+
       - name: Persist fixture queue and notification state
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

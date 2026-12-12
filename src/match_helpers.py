@@ -1,0 +1,286 @@
+"""Pure match formatting and data helpers shared by the live bot and offline replay tests."""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+def collection(payload: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if not isinstance(payload, dict):
+        return []
+
+    for key in keys:
+        value = payload.get(key)
+        if isinstance(value, list):
+            return [x for x in value if isinstance(x, dict)]
+        if isinstance(value, dict):
+            nested = collection(value, keys)
+            if nested:
+                return nested
+
+    # Some endpoints group rows by side instead of returning one flat list.
+    grouped: list[dict[str, Any]] = []
+    for side in ("home", "away"):
+        value = payload.get(side)
+        if isinstance(value, list):
+            grouped.extend({**row, "_team_side": side} for row in value if isinstance(row, dict))
+    if grouped:
+        return grouped
+
+    return []
+
+def text(value: Any) -> str:
+    if isinstance(value, dict):
+        return str(value.get("name") or value.get("team_name") or value.get("short_name") or "")
+    return str(value or "")
+
+def norm(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", text(value).lower())
+
+def side_name(event: dict[str, Any], side: str) -> str:
+    candidates = (
+        event.get(f"{side}_team"), event.get(side), event.get(f"{side}_name"),
+        event.get(f"{side}_team_name"),
+    )
+    for candidate in candidates:
+        value = text(candidate)
+        if value:
+            return value
+    return ""
+
+def first(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
+    for key in keys:
+        if mapping.get(key) is not None:
+            return mapping[key]
+    return default
+
+def fmt_minute(row: dict[str, Any]) -> str:
+    minute = first(row, "minute", "min", default="?")
+    added = first(row, "added_time", "addedTime")
+    return f"{minute}+{added}'" if added else f"{minute}'"
+
+def fmt_minute_caption(row: dict[str, Any]) -> str:
+    """Minute without ASCII apostrophe for Persian RTL captions."""
+    return fmt_minute(row).removesuffix("'")
+
+def person_name(value: Any) -> str:
+    if isinstance(value, dict):
+        for key in ("name", "player_name", "full_name", "display_name", "common_name", "short_name"):
+            candidate = value.get(key)
+            if candidate not in (None, ""):
+                return str(candidate)
+        for key in ("player", "athlete", "person", "participant"):
+            nested = value.get(key)
+            if isinstance(nested, dict):
+                found = person_name(nested)
+                if found:
+                    return found
+    if isinstance(value, str):
+        return value
+    return ""
+
+def lineup_text(payload: Any, home_name: str, away_name: str, home_meta: dict[str, Any] | None = None, away_meta: dict[str, Any] | None = None) -> str:
+    root = payload if isinstance(payload, dict) else {}
+    lines: list[str] = []
+    status = root.get("lineup_status")
+    if status:
+        lines.append(f"Lineup status: {status}")
+
+    # BSD v2 stores both team sheets under the top-level "lineups" object.
+    sheets = root.get("lineups")
+    if not isinstance(sheets, dict):
+        sheets = root
+
+    for side, label, metadata in (("home", home_name, home_meta or {}), ("away", away_name, away_meta or {})):
+        team = sheets.get(side)
+        if not isinstance(team, dict):
+            team = root.get(f"{side}_lineup")
+        if not isinstance(team, dict):
+            team = {}
+        formation = first(team, "formation", "tactical_formation", default="")
+        players = first(team, "starting_xi", "starting", "lineup", "xi", "players", default=[])
+        if isinstance(players, dict):
+            players = first(players, "starting_xi", "starting", "players", "lineup", default=[])
+        if not isinstance(players, list):
+            players = []
+        starters = [person_name(p) for p in players if isinstance(p, (dict, str))]
+        starters = [p for p in starters if p]
+        bench = first(team, "bench", "substitutes", "substitute_players", default=[])
+        if isinstance(bench, dict):
+            bench = first(bench, "players", "substitutes", default=[])
+        bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
+        coach = first(team, "coach", "manager", "head_coach", "coach_name", "manager_name", "coach_data", default=None)
+        if coach in (None, ""):
+            coach = first(metadata, "coach", "manager", "head_coach", "coach_name", "manager_name", "coach_data", default="")
+        coach_name = person_name(coach) if isinstance(coach, dict) else str(coach or "").strip()
+        lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
+        lines.append(", ".join(starters) if starters else "Starting lineup unavailable.")
+        if bench_names:
+            lines.append("SUBSTITUTES: " + ", ".join(bench_names))
+        if coach_name:
+            lines.append("COACH: " + coach_name)
+    return "\n".join(lines)
+
+def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
+    rows = collection(payload, ("incidents", "events", "results", "data"))
+    goal_types = {"goal", "penalty_goal", "own_goal"}
+    goals = [r for r in rows if str(first(r, "type", "incident_type", default="")).lower() in goal_types]
+    goals.sort(key=lambda r: (float(r.get("period_second") or 0), float(r.get("minute") or r.get("min") or 0)))
+    output: list[str] = []
+    for goal in goals:
+        side = str(first(goal, "team", "side", default="")).lower()
+        is_home = goal.get("is_home")
+        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
+        player = person_name(first(goal, "player", "scorer", "player_name", default=""))
+        assist = person_name(first(goal, "related_player", "assist", "assisted_by", default=""))
+        line = f"⚽ {fmt_minute(goal)} <b>{player or 'گلزن نامشخص'}</b> — {team}"
+        if assist:
+            line += f"\nپاس گل: {assist}"
+        score = goal.get("score")
+        if isinstance(score, dict) and score.get("home") is not None and score.get("away") is not None:
+            line += f"\nنتیجه: {score['home']} - {score['away']}"
+        output.append(line)
+    return output, goals
+
+def _timeline_second(row: dict[str, Any]) -> float:
+    """Normalize BSD period_second / minute fields to match elapsed seconds."""
+    raw = row.get("period_second")
+    if raw is not None:
+        try:
+            return float(raw)
+        except (TypeError, ValueError):
+            pass
+    minute = first(row, "minute", "min", default=0)
+    added = first(row, "added_time", "addedTime", default=0)
+    try:
+        return (float(minute or 0) + float(added or 0)) * 60
+    except (TypeError, ValueError):
+        return 0.0
+
+def red_cards_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
+    rows = collection(payload, ("incidents", "events", "results", "data"))
+    found = []
+    for row in rows:
+        kind = str(first(row, "type", "incident_type", "event_type", default="")).lower().replace("-", "_").replace(" ", "_")
+        card = first(row, "card", "card_type", "colour", "color", "incident_subtype", default="")
+        if isinstance(card, dict):
+            card = first(card, "name", "type", "color", default="")
+        card = str(card).lower()
+        if not ("red" in kind or "red" in card or "second_yellow" in kind or "second_yellow" in card):
+            continue
+        found.append(row)
+    found.sort(key=lambda r: (float(r.get("period_second") or 0), float(r.get("minute") or r.get("min") or 0)))
+    output = []
+    for row in found:
+        side = str(first(row, "team", "side", default="")).lower()
+        is_home = row.get("is_home")
+        team = home_name if is_home is True or side == "home" else away_name if is_home is False or side == "away" else "تیم نامشخص"
+        player = person_name(first(row, "player", "offender", "player_name", default=""))
+        output.append(f"🟥 کارت قرمز | دقیقه {fmt_minute_caption(row)}\n{player or 'بازیکن نامشخص'} — {team}")
+    return output, found
+
+def score_text(detail: dict[str, Any], match: dict[str, Any]) -> str:
+    home = first(detail, "home_score", default=first(match, "home_score", default="?"))
+    away = first(detail, "away_score", default=first(match, "away_score", default="?"))
+    return f"{home} - {away}"
+
+def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
+    root = payload if isinstance(payload, dict) else {}
+    stats = root.get("stats") if isinstance(root.get("stats"), dict) else root
+    home = stats.get("home", {}) if isinstance(stats, dict) else {}
+    away = stats.get("away", {}) if isinstance(stats, dict) else {}
+    if not isinstance(home, dict) or not isinstance(away, dict):
+        return "Team statistics were returned in an unsupported format."
+    labels = {
+        "ball_possession": "Possession", "total_shots": "Total shots", "shots_on_target": "Shots on target",
+        "shots_off_target": "Shots off target", "corner_kicks": "Corners", "fouls": "Fouls",
+        "red_cards": "RED CARD", "offsides": "Offsides",
+        "expected_goals": "Expected goals",
+    }
+    lines = [f"<b>{'TEAM STATISTICS'}</b>", f"{'Metric':<18} | {home_name} | {away_name}"]
+    count = 0
+    for key, label in labels.items():
+        hv, av = home.get(key), away.get(key)
+        if hv is None and av is None:
+            continue
+        if isinstance(hv, dict):
+            hv = hv.get("actual", hv.get("value"))
+        if isinstance(av, dict):
+            av = av.get("actual", av.get("value"))
+        lines.append(f"{label}: {hv if hv is not None else '—'} | {av if av is not None else '—'}")
+        count += 1
+    return "\n".join(lines) if count else "No displayable team statistics were returned by the API."
+
+def top_rated_players(
+    payload: Any, home_name: str, away_name: str,
+    home_id: Any = None, away_id: Any = None,
+    player_names: dict[str, str] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
+    rows = collection(payload, ("player_stats", "players", "stats", "results", "data"))
+    player_names = player_names or {}
+    teams: dict[str, list[dict[str, Any]]] = {home_name: [], away_name: []}
+    diagnostics = {"rated_home": 0, "rated_away": 0, "missing_rating": 0}
+
+    def nested_id(value: Any) -> Any:
+        return first(value, "id", "team_id") if isinstance(value, dict) else value
+
+    for row in rows:
+        stats = first(row, "stats", "statistics", "values", default=row)
+        if not isinstance(stats, dict):
+            stats = row
+        minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes", default=0))
+        try:
+            if float(minutes or 0) <= 0:
+                continue
+        except (TypeError, ValueError):
+            continue
+
+        team_obj = first(row, "team", "club", "team_data", default={})
+        team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
+        team_id = first(row, "team_id", "club_id", default=nested_id(team_obj))
+        side = str(first(row, "side", "team_side", "_team_side", default="")).lower()
+        if isinstance(team_obj, str) and team_obj.lower() in {"home", "away"}:
+            side = team_obj.lower()
+
+        if home_id is not None and str(team_id) == str(home_id):
+            target = home_name
+        elif away_id is not None and str(team_id) == str(away_id):
+            target = away_name
+        elif norm(team_name) == norm(home_name):
+            target = home_name
+        elif norm(team_name) == norm(away_name):
+            target = away_name
+        elif side == "home" or row.get("is_home") is True:
+            target = home_name
+        elif side == "away" or row.get("is_home") is False:
+            target = away_name
+        else:
+            continue
+
+        raw_rating = first(row, "rating", "rating_score", "average_rating", "rating_value",
+                           default=first(stats, "rating", "rating_score", "average_rating", "rating_value"))
+        if isinstance(raw_rating, dict):
+            raw_rating = first(raw_rating, "actual", "value", "score")
+        try:
+            rating = float(str(raw_rating).replace(",", "."))
+        except (TypeError, ValueError):
+            diagnostics["missing_rating"] += 1
+            continue
+        if not 0 <= rating <= 10:
+            diagnostics["missing_rating"] += 1
+            continue
+
+        player_id = first(row, "player_id", default=nested_id(first(row, "player", default={})))
+        name = player_names.get(str(player_id), "")
+        if not name:
+            name = person_name(first(row, "player", "athlete", "participant", "person", default={}))
+        if not name:
+            name = person_name(first(row, "player_name", "name", "full_name", default=""))
+        if not name:
+            continue
+
+        teams[target].append({"name": name, "rating": rating})
+    diagnostics["rated_home"] = len(teams[home_name])
+    diagnostics["rated_away"] = len(teams[away_name])
+    return teams[home_name], teams[away_name], diagnostics

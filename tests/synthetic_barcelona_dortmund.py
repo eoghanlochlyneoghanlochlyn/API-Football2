@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 
-from telegram_design import goal_card, result_card
-from replay_arsenal_real_madrid import (
-    adjudicate_goals, fmt_minute, fmt_minute_caption, goals_text,
-    red_cards_text, _timeline_second,
-)
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from hooshball_telegram_design import goal_card, result_card
+from goal_adjudication import adjudicate_goals
+from match_helpers import fmt_minute, fmt_minute_caption, goals_text, red_cards_text, _timeline_second
 
 HOME = "Barcelona"
 AWAY = "Borussia Dortmund"

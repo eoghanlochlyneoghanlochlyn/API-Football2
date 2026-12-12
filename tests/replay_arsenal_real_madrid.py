@@ -12,9 +12,13 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from typing import Any
+from pathlib import Path
 
-from telegram_design import _iran_kickoff, goal_card, match_card, result_card, stats_card, top_players_card
-from name_translations import translate_team, translate_competition, translate_country
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from hooshball_telegram_design import _iran_kickoff, goal_card, match_card, result_card, stats_card, top_players_card
+from hooshball_name_translations import translate_team, translate_competition, translate_country
 from goal_adjudication import adjudicate_goals
 
 BASE = "https://sports.bzzoiro.com/api/v2"

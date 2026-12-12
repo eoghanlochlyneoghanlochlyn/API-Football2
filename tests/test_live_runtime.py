@@ -1,0 +1,246 @@
+from __future__ import annotations
+
+import os
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from bsd_client import BSDAPIError, BSDClient, parse_rate_limit
+from email.message import Message
+from io import BytesIO
+from urllib.error import HTTPError
+from unittest.mock import patch
+from state_manager import RuntimeState
+from live_bot import (
+    _is_goal_cancellation,
+    discovery_due,
+    interval_due,
+    is_disrupted,
+    is_finished,
+    is_live,
+    _card_is_rescinded,
+    _is_red_card_rescission,
+    final_score_text,
+    has_final_score,
+)
+
+
+def test_status_normalization_matches_bsd_values():
+    assert is_live({"status": "inprogress"})
+    assert is_live({"status": "in_progress"})
+    assert is_live({"status": "live"})
+    assert is_finished({"status": "finished"})
+    assert is_finished({"status": "full-time"})
+    assert is_disrupted({"status": "postponed"})
+    assert is_disrupted({"status": "cancelled"})
+    assert is_disrupted({"status": "suspended"})
+    assert not is_live({"status": "notstarted"})
+
+
+def test_poll_intervals_use_utc_timestamps():
+    now = datetime(2026, 12, 12, 7, 0, tzinfo=timezone.utc)
+    assert discovery_due(None, now)
+    assert not discovery_due({"at": (now - timedelta(minutes=59)).isoformat()}, now)
+    assert discovery_due({"at": (now - timedelta(minutes=60)).isoformat()}, now)
+    assert interval_due(None, now, 5)
+    assert not interval_due((now - timedelta(minutes=4)).isoformat(), now, 5)
+
+
+def test_goal_cancellation_requires_final_disallowance_language():
+    assert _is_goal_cancellation({"type": "var", "text": "The goal is disallowed after VAR review."})
+    assert _is_goal_cancellation({"decision": "goalNotAwarded"})
+    assert not _is_goal_cancellation({"type": "var", "text": "VAR check complete. Play on."})
+    assert not _is_goal_cancellation({"type": "var", "text": "Penalty awarded after VAR."})
+
+
+def test_rate_limit_structured_header_parser():
+    parsed = parse_rate_limit('"football";r=7213;t=52800')
+    assert parsed == {"scope": "football", "remaining": 7213, "reset_seconds": 52800}
+    assert parse_rate_limit(None) == {}
+    assert parse_rate_limit('"football";r=0;t=10')["remaining"] == 0
+
+
+def test_newline_key_list_and_account_groups():
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "token-a\n token-b \ntoken-c\n",
+        "BZZOIRO_API_KEY_GROUPS": "account-a\naccount-a\naccount-b\n",
+    }, clear=True):
+        client = BSDClient()
+    assert client.tokens == ["token-a", "token-b", "token-c"]
+    assert client.token_groups == ["account-a", "account-a", "account-b"]
+    assert client.groups == ["account-a", "account-b"]
+    assert len(client.group_keys["account-a"]) == 2
+
+
+def test_unlabelled_keys_share_one_quota_group():
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "token-a\ntoken-b\n",
+    }, clear=True):
+        client = BSDClient()
+    assert client.groups == ["default"]
+    assert client.token_groups == ["default", "default"]
+
+
+def test_account_group_line_count_must_match_key_count():
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "token-a\ntoken-b\n",
+        "BZZOIRO_API_KEY_GROUPS": "account-a\n",
+    }, clear=True):
+        try:
+            BSDClient()
+        except BSDAPIError as exc:
+            assert "one non-empty account label" in str(exc)
+        else:
+            raise AssertionError("Mismatched account groups should fail closed")
+
+
+def test_legacy_keys_remain_supported_and_grouped():
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEY": "legacy-a",
+        "BZZOIRO_API_KEY2": "legacy-b",
+        "BZZOIRO_API_ACCOUNT": "bsd-one",
+        "BZZOIRO_API_ACCOUNT2": "bsd-two",
+    }, clear=True):
+        client = BSDClient()
+    assert client.tokens == ["legacy-a", "legacy-b"]
+    assert client.token_groups == ["bsd-one", "bsd-two"]
+
+
+def test_successful_quota_counters_do_not_dirty_persistent_state():
+    quota_state = {}
+    client = BSDClient(token="only-token", quota_state=quota_state)
+    client._record_quota("default", {"RateLimit": '"football";r=7499;t=86300'})
+    assert quota_state == {}
+    assert client.quota_report()["accounts"]["default"]["remaining"] == 7499
+    client._record_quota("default", {"RateLimit": '"football";r=0;t=3600'})
+    assert quota_state["default"]["remaining"] == 0
+    assert "reset_at" in quota_state["default"]
+
+
+def test_exhausted_account_is_skipped_when_another_is_available():
+    reset_at = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+    quota_state = {"account-a": {"remaining": 0, "reset_at": reset_at}}
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "token-a\ntoken-b\n",
+        "BZZOIRO_API_KEY_GROUPS": "account-a\naccount-b\n",
+    }, clear=True):
+        client = BSDClient(quota_state=quota_state)
+    assert client._select_group() == "account-b"
+
+
+def test_state_save_skips_heartbeat_only_writes_and_tracks_api_status():
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "state.json"
+        state = RuntimeState(path)
+        assert state.save() is True
+        assert state.save() is False
+        record = state.upsert_match(
+            {
+                "id": 123, "status": "postponed", "replaced_by": 456,
+                "head_to_head": {"recent_matches": [{"id": 1}]},
+            },
+            "selected_club", "auto",
+        )
+        assert "head_to_head" not in record["event"]
+        assert record["api_status"] == "postponed"
+        assert record["status"] == "postponed"
+        assert state.save() is True
+        assert state.save() is False
+
+
+def test_extra_time_and_penalty_score_formatting():
+    assert has_final_score({"home_score": 0, "away_score": 0})
+    assert not has_final_score({"home_score": None, "away_score": None})
+    assert final_score_text({"home_score": 2, "away_score": 1}) == "2 - 1"
+    assert final_score_text({
+        "home_score": 1,
+        "away_score": 1,
+        "extra_time_score": {"home": 1, "away": 0},
+        "penalty_shootout": {"home": 5, "away": 4},
+    }) == "2 - 1 (pen. 5 - 4)"
+
+
+def test_late_red_card_rescission_is_recognized_and_matched():
+    assert _is_red_card_rescission({
+        "type": "var",
+        "text": "The red card was overturned after VAR review.",
+    })
+    assert not _is_red_card_rescission({
+        "type": "var",
+        "text": "The goal was disallowed after VAR review.",
+    })
+    red_card = {
+        "type": "red_card", "player_id": 41, "is_home": True, "minute": 72,
+    }
+    rescinded_incident = {
+        "type": "card", "card": "red", "player_id": 41,
+        "is_home": True, "minute": 72, "rescinded": True,
+    }
+    assert _card_is_rescinded(red_card, [rescinded_incident])
+    assert not _card_is_rescinded(red_card, [{
+        **rescinded_incident, "card": "yellow",
+    }])
+
+
+def test_invalid_key_retries_next_key_in_same_account_group():
+    class FakeResponse:
+        headers = {"RateLimit": '"football";r=7000;t=3600'}
+
+        def read(self):
+            return b'{"ok": true}'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+    calls = []
+
+    def fake_urlopen(request, timeout=25):
+        auth = request.get_header("Authorization")
+        calls.append(auth)
+        if auth == "Token bad-token":
+            raise HTTPError(
+                request.full_url, 401, "unauthorized", Message(),
+                BytesIO(b'{"code":"invalid_token"}'),
+            )
+        return FakeResponse()
+
+    quota_state = {}
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "bad-token\ngood-token",
+        "BZZOIRO_API_KEY_GROUPS": "same-account\nsame-account",
+    }, clear=True):
+        client = BSDClient(quota_state=quota_state)
+    with patch("bsd_client.urlopen", side_effect=fake_urlopen):
+        payload = client.get("/events/live/")
+    assert payload == {"ok": True}
+    assert calls == ["Token bad-token", "Token good-token"]
+    assert client.request_count == 2
+    assert client.success_count == 1
+    assert quota_state["same-account"]["preferred_key_index"] == 1
+
+    # The next GitHub Actions run starts with the working key, not the bad one.
+    calls.clear()
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "bad-token\ngood-token",
+        "BZZOIRO_API_KEY_GROUPS": "same-account\nsame-account",
+    }, clear=True):
+        next_run_client = BSDClient(quota_state=quota_state)
+    with patch("bsd_client.urlopen", side_effect=fake_urlopen):
+        assert next_run_client.get("/events/live/") == {"ok": True}
+    assert calls == ["Token good-token"]
+
+
+if __name__ == "__main__":
+    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
+    for case in tests:
+        case()
+    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
