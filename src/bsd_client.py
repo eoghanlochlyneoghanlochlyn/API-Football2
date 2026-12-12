@@ -91,6 +91,7 @@ class BSDClient:
         self.timeout = timeout
         self.quota_state = quota_state if quota_state is not None else {}
         self.request_count = 0
+        self.image_request_count = 0
         self.success_count = 0
         self.failed_count = 0
         self.last_rate_limit: dict[str, Any] = {}
@@ -282,17 +283,16 @@ class BSDClient:
                         },
                         method="GET",
                     )
+                    self.request_count += 1
                     try:
                         with urlopen(request, timeout=self.timeout) as response:
                             raw = response.read()
                             headers = response.headers
-                        self.request_count += 1
                         self.success_count += 1
                         self._record_quota(group, headers)
                         payload = json.loads(raw.decode("utf-8")) if raw else {}
                         return payload
                     except HTTPError as exc:
-                        self.request_count += 1
                         payload = self._error_payload(exc)
                         code = str(payload.get("code") or "").strip().lower()
                         retry_after = self._retry_after(exc.headers, 1)
@@ -419,6 +419,7 @@ class BSDClient:
             url = f"https://sports.bzzoiro.com/img/{kind}/{entity_id}/{suffix}"
             try:
                 req = Request(url, headers={"User-Agent": "Hooshball-Graphics/2.0"})
+                self.image_request_count += 1
                 with urlopen(req, timeout=12) as response:
                     raw = response.read()
                 if (
@@ -434,6 +435,7 @@ class BSDClient:
     def quota_report(self) -> dict[str, Any]:
         return {
             "requests_this_run": self.request_count,
+            "image_download_attempts": self.image_request_count,
             "successful_requests": self.success_count,
             "failed_requests": self.failed_count,
             "accounts": {
