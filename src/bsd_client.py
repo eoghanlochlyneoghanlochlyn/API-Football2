@@ -94,6 +94,7 @@ class BSDClient:
         self.success_count = 0
         self.failed_count = 0
         self.last_rate_limit: dict[str, Any] = {}
+        self._quota_snapshot: dict[str, dict[str, Any]] = {}
         self._invalid_tokens: set[str] = set()
         self._group_cursor = 0
         self._key_cursor: dict[str, int] = {}
@@ -174,11 +175,15 @@ class BSDClient:
         self.last_rate_limit = info
         if info.get("scope") != "football" or "remaining" not in info:
             return
-        row = self.quota_state.setdefault(group, {})
-        row["remaining"] = info["remaining"]
+        snapshot = {"remaining": info["remaining"]}
         if "reset_seconds" in info:
-            row["reset_at"] = (utc_now() + timedelta(seconds=info["reset_seconds"])).isoformat()
-        row.pop("blocked_until", None)
+            snapshot["reset_at"] = (utc_now() + timedelta(seconds=info["reset_seconds"])).isoformat()
+        self._quota_snapshot[group] = snapshot
+        # Persist only a real exhausted-account cooldown. Persisting the
+        # changing remaining count on every poll would create a Git commit
+        # every minute even when no match event changed.
+        if info["remaining"] <= 0:
+            self._block_group(group, info.get("reset_seconds", 60))
 
     def _block_group(self, group: str, seconds: int) -> None:
         until = utc_now() + timedelta(seconds=seconds)
@@ -409,8 +414,8 @@ class BSDClient:
             "failed_requests": self.failed_count,
             "accounts": {
                 group: {
-                    "remaining": self._group_remaining(group),
-                    "reset_at": self.quota_state.get(group, {}).get("reset_at"),
+                    "remaining": self._quota_snapshot.get(group, {}).get("remaining", self._group_remaining(group)),
+                    "reset_at": self._quota_snapshot.get(group, {}).get("reset_at", self.quota_state.get(group, {}).get("reset_at")),
                 }
                 for group in self.groups
             },
