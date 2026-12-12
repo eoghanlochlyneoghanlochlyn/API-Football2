@@ -29,6 +29,9 @@ from live_bot import (
     final_score_text,
     has_final_score,
     _match_items_snapshot,
+    lineup_is_publishable,
+    _team_stats_complete,
+    _player_stats_complete,
 )
 
 
@@ -259,3 +262,43 @@ if __name__ == "__main__":
     for case in tests:
         case()
     print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
+
+
+def _players(prefix, count):
+    return [{"name": f"{prefix} {i}"} for i in range(count)]
+
+
+def test_lineups_require_eleven_starters_for_both_teams():
+    payload = {"lineup_status": "confirmed", "lineups": {
+        "home": {"starting_xi": _players("H", 11), "bench": _players("HB", 7)},
+        "away": {"starting_xi": _players("A", 10), "bench": _players("AB", 7)},
+    }}
+    assert not lineup_is_publishable(payload)
+    payload["lineups"]["away"]["starting_xi"] = _players("A", 11)
+    assert lineup_is_publishable(payload)
+
+
+def test_lineup_bench_may_be_incomplete_only_inside_thirty_minutes():
+    payload = {"lineup_status": "confirmed", "lineups": {
+        "home": {"starting_xi": _players("H", 11), "bench": _players("HB", 7)},
+        "away": {"starting_xi": _players("A", 11)},
+    }}
+    assert not lineup_is_publishable(payload, allow_incomplete_bench=False)
+    assert lineup_is_publishable(payload, allow_incomplete_bench=True)
+
+
+def test_lineups_without_eleven_starters_never_publish_even_late():
+    payload = {"lineup_status": "confirmed", "lineups": {
+        "home": {"starting_xi": _players("H", 10), "bench": []},
+        "away": {"starting_xi": _players("A", 11), "bench": []},
+    }}
+    assert not lineup_is_publishable(payload, allow_incomplete_bench=True)
+
+
+def test_complete_stats_require_both_teams_and_three_rated_players_each():
+    assert _team_stats_complete({"stats": {
+        "home": {"possession": 55}, "away": {"possession": 45},
+    }})
+    assert not _team_stats_complete({"stats": {"home": {"possession": 55}, "away": {}}})
+    assert _player_stats_complete(_players("H", 3), _players("A", 3))
+    assert not _player_stats_complete(_players("H", 3), _players("A", 2))
