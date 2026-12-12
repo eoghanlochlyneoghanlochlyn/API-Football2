@@ -30,9 +30,9 @@ DISCOVERY_INTERVAL_MINUTES = 60
 FIXTURE_CHANGES_INTERVAL_MINUTES = 5
 STATUS_RECHECK_MINUTES = 5
 LINEUP_RECHECK_MINUTES = 5
-STATS_SETTLE_MINUTES = 120
-STATS_RECHECK_MINUTES = 60
-STATS_GIVE_UP_HOURS = 8
+STATS_SETTLE_MINUTES = 30
+STATS_RECHECK_MINUTES = 5
+STATS_DEADLINE_MINUTES = 120
 POSTPONED_RECHECK_MINUTES = 60
 POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
 POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
@@ -146,9 +146,11 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool = False) -> i
     window_hours = float(config.get("window_hours", 24))
     date_from = now.date().isoformat()
     date_to = (now + timedelta(hours=window_hours)).date().isoformat()
+    # Do not constrain this scan to "upcoming": events can cross into live
+    # status between scans and must still be discoverable by date.
     fixtures = client.all_pages(
         "/events/",
-        {"date_from": date_from, "date_to": date_to, "status": "upcoming"},
+        {"date_from": date_from, "date_to": date_to},
         page_size=200,
         keys=("results", "events", "fixtures", "matches", "data"),
     )
@@ -557,6 +559,80 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
     return sent_count
 
 
+def _lineup_sheet_data(sheet: dict[str, Any]) -> tuple[list[Any], list[Any], bool]:
+    """Return starters, substitutes and whether the substitute list was supplied."""
+    starters = first(sheet, "starting_xi", "starting", "lineup", "xi")
+    if isinstance(starters, dict):
+        starters = first(starters, "players", "items", "lineup", default=[])
+    if not isinstance(starters, list):
+        starters = []
+
+    all_players = first(sheet, "players")
+    if not starters and isinstance(all_players, list):
+        tagged_starters = [
+            row for row in all_players if isinstance(row, dict)
+            and any(row.get(flag) is True for flag in ("is_starting", "is_starter", "starting"))
+        ]
+        if tagged_starters:
+            starters = tagged_starters
+        elif len(all_players) == 11:
+            starters = all_players
+
+    bench_marker = next(
+        (key for key in ("bench", "substitutes", "substitute_players") if key in sheet),
+        None,
+    )
+    bench_known = bench_marker is not None and sheet.get(bench_marker) is not None
+    bench = sheet.get(bench_marker) if bench_known else []
+    if isinstance(bench, dict):
+        bench = first(bench, "players", "substitutes", "items", default=[])
+    if not isinstance(bench, list):
+        bench_known = False
+        bench = []
+
+    if not bench and isinstance(all_players, list):
+        tagged_bench = [
+            row for row in all_players if isinstance(row, dict)
+            and any(row.get(flag) is True for flag in ("is_substitute", "is_bench", "is_reserve"))
+        ]
+        if tagged_bench:
+            bench = tagged_bench
+            bench_known = True
+    return starters, bench, bench_known
+
+
+def lineup_is_publishable(payload: Any, allow_incomplete_bench: bool = False) -> bool:
+    root = payload if isinstance(payload, dict) else {}
+    sheets = root.get("lineups") if isinstance(root.get("lineups"), dict) else root
+    home = sheets.get("home") if isinstance(sheets.get("home"), dict) else {}
+    away = sheets.get("away") if isinstance(sheets.get("away"), dict) else {}
+    home_starters, _home_bench, home_bench_known = _lineup_sheet_data(home)
+    away_starters, _away_bench, away_bench_known = _lineup_sheet_data(away)
+    valid_home = sum(bool(person_name(row)) for row in home_starters)
+    valid_away = sum(bool(person_name(row)) for row in away_starters)
+    if valid_home < 11 or valid_away < 11:
+        return False
+    return allow_incomplete_bench or (home_bench_known and away_bench_known)
+
+
+def _team_stats_complete(payload: Any) -> bool:
+    root = payload if isinstance(payload, dict) else {}
+    stats = root.get("stats") if isinstance(root.get("stats"), dict) else root
+    home = stats.get("home") if isinstance(stats, dict) else None
+    away = stats.get("away") if isinstance(stats, dict) else None
+    if not isinstance(home, dict) or not isinstance(away, dict):
+        return False
+    return any(value is not None for value in home.values()) and any(
+        value is not None for value in away.values()
+    )
+
+
+def _player_stats_complete(home_top: list[Any], away_top: list[Any]) -> bool:
+    # The published player panel promises the three highest-rated players
+    # from each side; do not publish a one-sided or partial panel.
+    return len(home_top) >= 3 and len(away_top) >= 3
+
+
 def maybe_send_lineups(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> None:
     record = state.get(event_id)
     if not record or record.get("sent", {}).get("lineups"):
@@ -590,10 +666,13 @@ def maybe_send_lineups(client: BSDClient, state: RuntimeState, event_id: str, dr
     away_sheet = sheets.get("away", {}) if isinstance(sheets, dict) else {}
     home_players = first(home_sheet, "players", "starting_xi", default=[]) if isinstance(home_sheet, dict) else []
     away_players = first(away_sheet, "players", "starting_xi", default=[]) if isinstance(away_sheet, dict) else []
+    # Both teams must have at least eleven identifiable starters. Bench
+    # completeness is mandatory until 30 minutes before kickoff; inside that
+    # window, starters remain mandatory but a missing bench is tolerated.
+    allow_incomplete_bench = delta <= timedelta(minutes=30)
     confirmed = (
         str(lineups.get("lineup_status", lineup_status)).lower() == "confirmed"
-        and isinstance(home_players, list) and len(home_players) == 11
-        and isinstance(away_players, list) and len(away_players) == 11
+        and lineup_is_publishable(lineups, allow_incomplete_bench)
     )
     if not confirmed:
         state.save()
@@ -751,10 +830,14 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     age = now - finished_at
     if age < timedelta(minutes=STATS_SETTLE_MINUTES):
         return
-    if age > timedelta(hours=STATS_GIVE_UP_HOURS):
-        # A dry run must not permanently close production notifications.
+    if age > timedelta(minutes=STATS_DEADLINE_MINUTES):
+        # The requested publication window ends two hours after full time.
+        # If either statistics feed is still incomplete, close with an audit
+        # reason instead of publishing a partial report later.
         if not dry_run:
             record["final_stats_closed"] = True
+            record["final_stats_incomplete"] = True
+            record["final_stats_closed_at"] = utc_iso(now)
             record["status"] = "finished"
             state.save()
         return
@@ -771,32 +854,40 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
     logos: tuple[bytes | None, bytes | None, bytes | None] | None = None
 
-    if available.get("stats") is True and not record.get("sent", {}).get("team_stats"):
-        stats = client.event_resource(event_id, "stats")
-        text = team_stats_text(stats, home, away)
-        if text and not text.lower().startswith("no displayable"):
-            logos = event_images(client, detail)
-            photo = stats_card(home, away, text, logos[0], logos[1])
-            send_once(
-                state, event_id, "team_stats", "photo", photo,
-                f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}", dry_run,
-            )
+    # Fetch and validate both feeds before publishing either one. This avoids
+    # a misleading partial "complete match statistics" publication.
+    if not (available.get("stats") is True and available.get("player_stats") is True):
+        state.save()
+        return
 
-    if available.get("player_stats") is True and not record.get("sent", {}).get("top_players"):
-        player_stats = client.event_resource(event_id, "player-stats")
-        home_top, away_top, _ = top_rated_players(
-            player_stats, home, away,
-            first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
-            first(away_obj, "id", "team_id", default=first(detail, "away_team_id")),
+    stats = client.event_resource(event_id, "stats")
+    player_stats = client.event_resource(event_id, "player-stats")
+    team_text = team_stats_text(stats, home, away)
+    home_top, away_top, _ = top_rated_players(
+        player_stats, home, away,
+        first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
+        first(away_obj, "id", "team_id", default=first(detail, "away_team_id")),
+    )
+    if not _team_stats_complete(stats) or not team_text or team_text.lower().startswith("no displayable"):
+        state.save()
+        return
+    if not _player_stats_complete(home_top, away_top):
+        state.save()
+        return
+
+    logos = event_images(client, detail)
+    if not record.get("sent", {}).get("team_stats"):
+        photo = stats_card(home, away, team_text, logos[0], logos[1])
+        send_once(
+            state, event_id, "team_stats", "photo", photo,
+            f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}", dry_run,
         )
-        if home_top or away_top:
-            if logos is None:
-                logos = event_images(client, detail)
-            photo = top_players_card(home, away, home_top, away_top, logos[0], logos[1])
-            send_once(
-                state, event_id, "top_players", "photo", photo,
-                f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
-            )
+    if not record.get("sent", {}).get("top_players"):
+        photo = top_players_card(home, away, home_top, away_top, logos[0], logos[1])
+        send_once(
+            state, event_id, "top_players", "photo", photo,
+            f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
+        )
 
     if all(record.get("sent", {}).get(k) for k in ("team_stats", "top_players")) and not dry_run:
         record["final_stats_closed"] = True
@@ -933,6 +1024,29 @@ def _write_report(state: RuntimeState, client: BSDClient, dry_run: bool) -> None
         Path(summary_path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def discover_live_matches(state: RuntimeState, live_by_id: dict[str, dict[str, Any]]) -> int:
+    """Add selected matches that were already live when the hourly fixture scan ran."""
+    if not live_by_id:
+        return 0
+    config, catalog = load_selection()
+    mapping = load_bsd_mapping()
+    added = 0
+    for event_id, event in live_by_id.items():
+        if state.get(event_id) or is_disrupted(event) or is_finished(event):
+            continue
+        _, stages = competition_mapping_for_event(event, mapping)
+        reason = fixture_selection_reason(event, config, catalog, mapping, stages)
+        if not reason:
+            continue
+        state.upsert_match(event, reason, "auto")
+        added += 1
+    if added:
+        state.save()
+    if added:
+        print(f"Live discovery: added {added} previously unseen selected match(es).")
+    return added
+
+
 def _match_items_snapshot(state: RuntimeState) -> list[tuple[str, dict[str, Any]]]:
     """Return a stable match list so replacement discovery may safely add matches."""
     return list(state.matches.items())
@@ -951,9 +1065,14 @@ def main() -> int:
         discover(client, state, dry_run)
         apply_fixture_changes(client, state)
 
+        # One live-feed request per workflow run closes the gap where a match
+        # starts after the hourly fixture scan or was never in the saved queue.
+        live_by_id = _live_events_by_id(client.get("/events/live/"))
+        discover_live_matches(state, live_by_id)
+
         now = datetime.now(timezone.utc)
         candidates: list[str] = []
-        needs_live_snapshot = False
+        needs_live_snapshot = bool(live_by_id)
         for key, record in _match_items_snapshot(state):
             event = record.get("event", {})
             api_status = record.get("api_status") or first(event, "status", default="")
@@ -1000,10 +1119,7 @@ def main() -> int:
                 candidates.append(key)
                 needs_live_snapshot = True
 
-        live_by_id: dict[str, dict[str, Any]] = {}
-        if needs_live_snapshot:
-            live_by_id = _live_events_by_id(client.get("/events/live/"))
-            print(f"Live aggregate: {len(live_by_id)} live event(s) returned.")
+        print(f"Live aggregate: {len(live_by_id)} live event(s) returned.")
 
         for event_id in candidates:
             record = state.get(event_id)
@@ -1035,16 +1151,16 @@ def main() -> int:
                     state.save()
                     continue
 
+                kickoff = event_datetime(record.get("event", {}))
+                if kickoff is not None and kickoff <= now + timedelta(minutes=75):
+                    maybe_send_lineups(client, state, event_id, dry_run)
+
                 live_event = live_by_id.get(str(event_id))
                 if live_event:
                     process_live_snapshot(client, state, event_id, live_event, dry_run)
                     record.pop("last_error", None)
                     state.save()
                     continue
-
-                kickoff = event_datetime(record.get("event", {}))
-                if kickoff is not None and kickoff <= now + timedelta(minutes=75):
-                    maybe_send_lineups(client, state, event_id, dry_run)
 
                 # If the fixture should have started, or was previously live but
                 # disappeared from the aggregate endpoint, verify its real state.
