@@ -37,6 +37,37 @@ def load_rows(path: Path) -> list[dict[str, Any]]:
     return data if isinstance(data, list) else []
 
 
+def find_season(payload: Any, *, require_current: bool = False) -> dict[str, Any] | None:
+    """Find a season object across direct and wrapped BSD response shapes."""
+    if isinstance(payload, list):
+        rows = [item for item in payload if isinstance(item, dict)]
+        if require_current:
+            current = [item for item in rows if item.get("is_current") is True]
+            return current[0] if len(current) == 1 else None
+        return next((item for item in rows if item.get("id") is not None or item.get("season_id") is not None), None)
+    if not isinstance(payload, dict):
+        return None
+    if payload.get("id") is not None or payload.get("season_id") is not None:
+        if not require_current or payload.get("is_current") is True:
+            return payload
+    for key in ("season", "current_season", "seasons", "results", "data"):
+        if key in payload:
+            found = find_season(payload[key], require_current=require_current)
+            if found is not None:
+                return found
+    return None
+
+
+def current_season(client: BSDClient, league_id: int) -> dict[str, Any] | None:
+    """Prefer BSD's current-season endpoint, then verify via the seasons list."""
+    payload = client.get(f"/leagues/{league_id}/season/")
+    season = find_season(payload)
+    if season is not None:
+        return season
+    seasons_payload = client.get(f"/leagues/{league_id}/seasons/")
+    return find_season(seasons_payload, require_current=True)
+
+
 def main() -> None:
     # Triggered audit reads the complete paginated BSD reference catalogs.
     client = BSDClient()
@@ -136,13 +167,13 @@ def main() -> None:
         catalog_by_name[team_norm(row.get("name"))].append(row)
 
     for league_id, expected_name in target_leagues.items():
-        season_payload = client.get(f"/leagues/{league_id}/season/")
-        season = season_payload if isinstance(season_payload, dict) else {}
-        season_id = season.get("id")
+        season = current_season(client, league_id)
+        season_id = (season or {}).get("id") or (season or {}).get("season_id")
         if season_id is None:
             target_competitions.append({
                 "bsd_id": league_id, "expected_name": expected_name,
                 "api_name": None, "season_id": None, "status": "NO_CURRENT_SEASON",
+                "season_lookup": "current endpoint and seasons-list fallback returned no current season",
                 "teams": [],
             })
             continue
