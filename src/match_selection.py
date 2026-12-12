@@ -231,13 +231,23 @@ def fixture_selection_reason(
     names = {_team_name_key(home), _team_name_key(away)} - {""}
     ids = {home_id, away_id} - {""}
 
+    selected_source_names = _source_team_names(config, catalog)
     mapped_selected_ids = {
         _id(_mapping_entry(bsd_mapping, "teams", source_id).get("bsd_id"))
-        for source_id in _source_team_names(config, catalog)
-        if _mapping_entry(bsd_mapping, "teams", source_id).get("status", "MATCHED") == "MATCHED"
+        for source_id in selected_source_names
+        if _mapping_entry(bsd_mapping, "teams", source_id).get("status") == "MATCHED"
     } - {""}
-    if (ids & mapped_selected_ids) or (names & selected_names):
-        return "selected_club"
+
+    # Stable provider IDs take precedence over names. A name match must never
+    # select a different club that happens to share a selected club's name.
+    # Name fallback is permitted only when that side has no team ID at all.
+    for team_name, team_id in ((home, home_id), (away, away_id)):
+        if team_id:
+            if team_id in mapped_selected_ids:
+                return "selected_club"
+            continue
+        if _team_name_key(team_name) in selected_names:
+            return "selected_club"
 
     source_by_id = {_id(row.get("id")): row for row in config.get("competitions", [])}
     source_comp_id = None
