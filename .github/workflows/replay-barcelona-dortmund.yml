@@ -1,11 +1,6 @@
 name: Send Barcelona vs Dortmund synthetic test to Telegram
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - tests/replay_barcelona_dortmund.py
   workflow_dispatch:
 
 permissions:
