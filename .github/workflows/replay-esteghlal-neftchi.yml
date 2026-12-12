@@ -3,7 +3,7 @@ name: Replay Esteghlal vs Neftchi match to Telegram
 on:
   push:
     branches:
-      - design/modern-mixed-messages
+      - main
     paths:
       - tests/replay_esteghlal_neftchi.py
       - tests/replay_arsenal_real_madrid.py
@@ -55,7 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: design/modern-mixed-messages
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
