@@ -27,7 +27,6 @@ def _norm(value: Any) -> str:
 def _team_norm(value: Any) -> str:
     """Normalize common club-name prefixes/suffixes without changing identity."""
     key = _norm(value)
-    # Providers inconsistently include generic club markers (e.g. FC Augsburg).
     for marker in ("footballclub", "fussballclub", "fc", "afc"):
         if key.startswith(marker) and len(key) > len(marker) + 2:
             key = key[len(marker):]
@@ -43,8 +42,28 @@ _TEAMS = _load_json("team_translations.json")
 _COMPETITIONS = _load_json("competition_translations.json")
 _TEAM_BY_ID = {str(row.get("id")): row for row in _TEAMS if row.get("id") is not None}
 
-# BSD team IDs are a different namespace from the source IDs stored in the
-# translation catalog. Resolve BSD -> source ID before looking up translations.
+
+def _load_bsd_direct_translations() -> dict[str, str]:
+    try:
+        data = json.loads((ASSETS / "bsd_team_translations.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(key): str(value) for key, value in data.items() if value}
+
+
+_BSD_TEAM_TRANSLATIONS = _load_bsd_direct_translations()
+_BSD_COMPETITION_TRANSLATIONS = {
+    "1": "لیگ برتر انگلیس",
+    "3": "لالیگا",
+    "4": "سری آ ایتالیا",
+    "5": "بوندسلیگا",
+    "6": "لیگ ۱ فرانسه",
+    "7": "لیگ قهرمانان اروپا",
+    "8": "لیگ اروپا",
+    "83": "لیگ کنفرانس اروپا",
+}
+
+# BSD IDs and source-catalog IDs are separate namespaces.
 def _load_bsd_team_ids() -> dict[str, str]:
     try:
         path = ASSETS.parent.parent / "config" / "bsd_mapping.json"
@@ -63,7 +82,7 @@ def _load_bsd_team_ids() -> dict[str, str]:
 
 _BSD_TEAM_TO_SOURCE_ID = _load_bsd_team_ids()
 
-# A name is safe as a fallback only when it maps to one distinct Persian name.
+
 def _unique_team_names() -> dict[str, dict[str, Any]]:
     candidates: dict[str, list[dict[str, Any]]] = {}
     for row in _TEAMS:
@@ -116,11 +135,14 @@ def translate_team(value: Any, team_id: Any = None) -> str:
         name = value.get("name") or value.get("team_name") or value.get("short_name") or ""
     else:
         name = value or ""
-    row = None
     if team_id is not None:
+        direct = _BSD_TEAM_TRANSLATIONS.get(str(team_id))
+        if direct:
+            return direct
         source_id = _BSD_TEAM_TO_SOURCE_ID.get(str(team_id))
-        if source_id is not None:
-            row = _TEAM_BY_ID.get(source_id)
+        row = _TEAM_BY_ID.get(source_id) if source_id is not None else None
+    else:
+        row = None
     if row is None:
         row = _TEAM_BY_NAME.get(_team_norm(name))
     return str((row or {}).get("persian") or name or "نامشخص")
@@ -141,6 +163,10 @@ def translate_competition(value: Any, competition_id: Any = None) -> str:
         name = value.get("name") or value.get("title") or value.get("competition_name") or ""
     else:
         name = value or ""
+    if competition_id is not None:
+        direct = _BSD_COMPETITION_TRANSLATIONS.get(str(competition_id))
+        if direct:
+            return direct
     row = _COMP_BY_ID.get(str(competition_id)) if competition_id is not None else None
     if row is None:
         normalized = _norm(name)
@@ -156,7 +182,8 @@ def team_country(value: Any, team_id: Any = None) -> str:
         name = value.get("name") or value.get("team_name") or ""
     else:
         name = value or ""
-    row = _TEAM_BY_ID.get(str(team_id)) if team_id is not None else None
+    source_id = _BSD_TEAM_TO_SOURCE_ID.get(str(team_id)) if team_id is not None else None
+    row = _TEAM_BY_ID.get(source_id) if source_id is not None else None
     if row is None:
-        row = _TEAM_BY_NAME.get(_norm(name))
+        row = _TEAM_BY_NAME.get(_team_norm(name))
     return translate_country((row or {}).get("country"))
