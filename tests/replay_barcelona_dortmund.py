@@ -7,12 +7,15 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 
-from telegram_design import goal_card, match_card, result_card
+from hooshball_telegram_design import goal_card, match_card, result_card
 from replay_arsenal_real_madrid import channel_post, send_chunked, telegram_send_photo
-from name_translations import translate_team
+from hooshball_name_translations import translate_team
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
