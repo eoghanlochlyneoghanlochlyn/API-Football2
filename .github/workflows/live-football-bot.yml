@@ -41,7 +41,7 @@ jobs:
       - name: Checkout experimental branch
         uses: actions/checkout@v4
         with:
-          ref: design/modern-mixed-messages
+          ref: ${{ github.ref }}
           fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -81,4 +81,4 @@ jobs:
             exit 0
           fi
           git commit -m "Persist live match notification state"
-          git push origin HEAD:design/modern-mixed-messages
+          git push origin HEAD:${GITHUB_REF_NAME}
