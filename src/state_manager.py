@@ -15,7 +15,7 @@ MANUAL_PATH = ROOT / "data" / "manual_matches.json"
 
 TERMINAL_EVENT_STATUSES = {
     "finished", "ft", "aet", "ap", "cancelled", "postponed", "unresolved",
-    "abandoned", "walkover", "awarded",
+    "abandoned", "suspended", "walkover", "awarded",
 }
 LIVE_EVENT_STATUSES = {
     "inprogress", "in_progress", "live", "playing", "1h", "2h", "ht", "et", "pen",
