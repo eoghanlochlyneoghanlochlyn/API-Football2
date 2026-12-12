@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Offline English LTR rendering and ranking tests for Hooshball Telegram cards."""
 from io import BytesIO
+from pathlib import Path
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 from PIL import Image
 
-from telegram_design import (
+from hooshball_telegram_design import (
     _font, _rating_rows, _parse_stats, _portrait, _iran_kickoff, _team_sheet_data, BRAND_LOGO_PATH, goal_card, match_card, result_card,
     stats_card, top_players_card,
 )
-from replay_arsenal_real_madrid import channel_post, lineup_text
-from replay_arsenal_real_madrid import fmt_minute_caption
-from name_translations import translate_team, translate_competition, translate_country
+from telegram_sender import channel_post
+from match_helpers import lineup_text, fmt_minute_caption
+from hooshball_name_translations import translate_team, translate_competition, translate_country
 
 assert BRAND_LOGO_PATH.is_file(), f"Missing Hooshball logo asset: {BRAND_LOGO_PATH}"
 assert _iran_kickoff("2026-12-09T20:00:00Z").strftime("%H:%M") == "23:30"
@@ -100,7 +104,7 @@ assert "COACH: Mikel Arteta" in coach_text
 assert "COACH: Xabi Alonso" in coach_text
 assert channel_post("🏟 Arsenal vs Real Madrid").endswith("🧠⚽️ @Hooshball")
 assert channel_post("post\n\n🧠⚽️ @Hooshball").count("@Hooshball") == 1
-assert "T.me/Hooshball" in open("tests/telegram_design.py", encoding="utf-8").read()
+assert "T.me/Hooshball" in open(ROOT / "src" / "hooshball_telegram_design.py", encoding="utf-8").read()
 
 
 from goal_adjudication import adjudicate_goals, disallowed_goal_decisions
