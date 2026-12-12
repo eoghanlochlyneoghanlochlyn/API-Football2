@@ -1182,6 +1182,23 @@ def main() -> int:
                 continue
             try:
                 now = datetime.now(timezone.utc)
+
+                # Revalidate persisted selected-club fixtures on every poll.
+                # Old queue entries may have been accepted by name before
+                # stable BSD team-ID matching was enforced.
+                if record.get("selection_reason") == "selected_club":
+                    config, catalog = load_selection()
+                    mapping = load_bsd_mapping()
+                    current_reason = fixture_selection_reason(
+                        record.get("event", {}), config, catalog, mapping
+                    )
+                    if current_reason != "selected_club":
+                        record["status"] = "rejected"
+                        record["selection_rejected_reason"] = "selected_club_team_id_mismatch"
+                        state.save()
+                        print(f"Rejected stale fixture {event_id}: selected club name did not match its BSD team ID.")
+                        continue
+
                 api_status = record.get("api_status") or first(record.get("event", {}), "status", default="")
                 if is_disrupted({"status": api_status}):
                     continue
