@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Production discovery + live match notifier for the BSD Football API."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+TESTS = ROOT / "tests"
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(TESTS))
+
+from bsd_client import BSDClient
+from match_selection import fixture_selection_reason, load_selection, load_bsd_mapping
+from state_manager import RuntimeState, load_manual_matches
+from telegram_sender import send_text, send_photo
+from goal_adjudication import adjudicate_goals
+from replay_arsenal_real_madrid import (
+    first, person_name, side_name, fmt_minute_caption, _timeline_second,
+    lineup_text, goals_text, red_cards_text, score_text, team_stats_text,
+    top_rated_players,
+)
+from telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
+from name_translations import translate_team, translate_competition, translate_country
+
+IRAN_TZ = "Asia/Tehran"
+
+
+def utc_iso(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat()
+
+
+def parse_date(value: Any) -> datetime | None:
+    raw = str(value or "").strip().replace("Z", "+00:00").removesuffix(" UTC")
+    if not raw:
+        return None
+    try:
+        parsed = datetime.fromisoformat(raw)
+        return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def event_datetime(event: dict[str, Any]) -> datetime | None:
+    return parse_date(first(event, "event_date", "date", "kickoff", "start_time"))
+
+
+def event_key(row: dict[str, Any], index: int, kind: str) -> str:
+    stable = first(row, "id", "event_id", "incident_id")
+    if stable is not None:
+        return f"{kind}:{stable}"
+    player = first(row, "player_id", "player_name", default=person_name(row.get("player")))
+    return f"{kind}:{player}:{first(row, 'minute', 'min', default='?')}:{index}"
+
+
+def status_text(value: Any) -> str:
+    if isinstance(value, dict):
+        value = first(value, "name", "status", "short_name", default="")
+    return str(value or "").strip().lower().replace("_", " ").replace("-", " ")
+
+
+def is_live(event: dict[str, Any]) -> bool:
+    status = status_text(event.get("status"))
+    return any(x in status for x in ("live", "in progress", "1st half", "2nd half", "half time", "extra time", "penalty"))
+
+
+def is_finished(event: dict[str, Any]) -> bool:
+    status = status_text(event.get("status"))
+    return any(x in status for x in ("finished", "full time", "ft", "after penalties", "after extra time"))
+
+
+def competition_mapping_for_event(event: dict[str, Any], config: dict, mapping: dict) -> tuple[str | None, Any]:
+    league = event.get("league") or event.get("competition") or event.get("tournament") or {}
+    bsd_id = str((league.get("id") or league.get("league_id")) if isinstance(league, dict)
+                 else first(event, "league_id", "competition_id", default=""))
+    for source_id, row in mapping.get("competitions", {}).items():
+        if row.get("status") == "MATCHED" and str(row.get("bsd_id")) == bsd_id:
+            return source_id, row.get("stages") or []
+    return None, []
+
+
+def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
+    config, catalog = load_selection()
+    mapping = load_bsd_mapping()
+    now = datetime.now(timezone.utc)
+    date_from = now.date().isoformat()
+    date_to = (now + timedelta(hours=float(config.get("window_hours", 24)))).date().isoformat()
+    fixtures = client.all_pages(
+        "/events/",
+        {"date_from": date_from, "date_to": date_to, "status": "upcoming"},
+        page_size=200,
+    )
+    selected = 0
+    for fixture in fixtures:
+        source_comp, stages = competition_mapping_for_event(fixture, config, mapping)
+        # A selected mapped club overrides competition/stage; all other fixtures
+        # must satisfy the exact configured competition mode and verified stage.
+        reason = fixture_selection_reason(fixture, config, catalog, mapping, stages)
+        if not reason:
+            continue
+        match_id = first(fixture, "id", "event_id")
+        if match_id is None:
+            continue
+        state.upsert_match(fixture, reason, "auto")
+        selected += 1
+    for manual in load_manual_matches():
+        match_id = first(manual, "event_id", "id", "match_id")
+        if match_id is None:
+            continue
+        if str(match_id) not in state.matches:
+            state.upsert_match(manual, "manual_override", "manual")
+    state.data["last_scan"] = {
+        "at": utc_iso(now), "window_from": date_from, "window_to": date_to,
+        "fixtures_seen": len(fixtures), "eligible_added_or_refreshed": selected,
+    }
+    state.save()
+    print(f"Discovery: {len(fixtures)} fixtures scanned; {selected} eligible; manual matches retained.")
+    return selected
+
+
+def event_images(client: BSDClient, detail: dict) -> tuple[bytes | None, bytes | None, bytes | None]:
+    home = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
+    away = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
+    league = first(detail, "league", "competition", "tournament", default={})
+    league_id = league.get("id") if isinstance(league, dict) else None
+    return (
+        client.image("team", first(detail, "home_team_id", default=first(home, "id", "team_id"))),
+        client.image("team", first(detail, "away_team_id", default=first(away, "id", "team_id"))),
+        client.image("league", league_id),
+    )
+
+
+def send_once(state: RuntimeState, event_id: str, key: str, kind: str, content: Any, caption: str = "") -> bool:
+    record = state.get(event_id)
+    if not record:
+        return False
+    if key in record.setdefault("sent", {}):
+        return False
+    if kind == "photo":
+        send_photo(content, caption)
+    else:
+        send_text(str(content))
+    # Persist only after the Telegram API has acknowledged the send.
+    state.mark_sent(event_id, key)
+    state.save()
+    print(f"Sent {key} for match {event_id}")
+    return True
+
+
+def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run: bool) -> None:
+    record = state.get(event_id)
+    if not record:
+        return
+    detail = client.event(event_id)
+    incidents = client.event_resource(event_id, "incidents")
+    lineups = client.event_resource(event_id, "lineups")
+    availability = client.event_resource(event_id, "availability")
+    home = side_name(detail, "home") or side_name(record.get("event", {}), "home") or "Home"
+    away = side_name(detail, "away") or side_name(record.get("event", {}), "away") or "Away"
+    home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
+    away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
+    competition_obj = first(detail, "league", "competition", "tournament", default={})
+    competition = person_name(competition_obj) or str(competition_obj or "Football")
+    comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else None
+    home_fa = translate_team(home, first(home_obj, "id", "team_id"))
+    away_fa = translate_team(away, first(away_obj, "id", "team_id"))
+    comp_fa = translate_competition(competition_obj, comp_id)
+    kickoff = str(first(detail, "event_date", "date", "kickoff", default=""))
+    home_logo, away_logo, league_logo = event_images(client, detail)
+    status = detail.get("status") or record.get("event", {}).get("status")
+    live = is_live({"status": status})
+    finished = is_finished({"status": status})
+
+    sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
+    home_sheet = sheets.get("home", {}) if isinstance(sheets, dict) else {}
+    away_sheet = sheets.get("away", {}) if isinstance(sheets, dict) else {}
+    home_players = first(home_sheet, "players", "starting_xi", default=[]) if isinstance(home_sheet, dict) else []
+    away_players = first(away_sheet, "players", "starting_xi", default=[]) if isinstance(away_sheet, dict) else []
+    confirmed = (str(lineups.get("lineup_status", "")).lower() == "confirmed"
+                 and isinstance(home_players, list) and len(home_players) == 11
+                 and isinstance(away_players, list) and len(away_players) == 11)
+    available = availability.get("available", {}) if isinstance(availability, dict) else {}
+    if confirmed and not record.get("sent", {}).get("lineups"):
+        lineup = lineup_text(lineups, home, away, home_obj, away_obj)
+        caption = f"🏟 ترکیب رسمی مسابقه\n{home_fa} vs {away_fa}\n🏆 {comp_fa}"
+        if not dry_run:
+            send_once(state, event_id, "lineups", "photo",
+                      match_card(home, away, competition, kickoff, "VS", lineup, home_logo, away_logo, league_logo), caption)
+
+    if live and not record.get("sent", {}).get("kickoff"):
+        if not dry_run:
+            send_once(state, event_id, "kickoff", "text",
+                      f"🟢 سوت آغاز بازی!\n🏟 {home_fa} vs {away_fa}")
+
+    all_goal_text, all_goals = goals_text(incidents, home, away)
+    valid_goals, overturned = adjudicate_goals(all_goals, incidents)
+    red_messages, red_cards = red_cards_text(incidents, home_fa, away_fa)
+    valid_keys = {id(row) for row in valid_goals}
+    for index, goal in enumerate(all_goals):
+        key = event_key(goal, index, "goal")
+        if id(goal) not in valid_keys or key in record.get("sent", {}):
+            continue
+        side = "home" if goal.get("is_home") is True or str(goal.get("team", "")).lower() == "home" else "away"
+        scorer = person_name(first(goal, "player", "scorer", "player_name", default="")) or "گلزن نامشخص"
+        minute = fmt_minute_caption(goal)
+        score = goal.get("score") if isinstance(goal.get("score"), dict) else {}
+        score_text_value = f"{first(score, 'home', default=detail.get('home_score', '?'))} - {first(score, 'away', default=detail.get('away_score', '?'))}"
+        team_fa = home_fa if side == "home" else away_fa
+        caption = f"⚽️ گل برای {team_fa}\n👤 {scorer}\n⏱ دقیقه {minute}\n📊 {home_fa} {score_text_value} {away_fa}"
+        player_id = first(goal, "player_id", default=(goal.get("player") or {}).get("id") if isinstance(goal.get("player"), dict) else None)
+        portrait = client.image("player", player_id)
+        if not dry_run:
+            send_once(state, event_id, key, "photo",
+                      goal_card(home, away, team_fa, scorer, "", f"{minute}′", score_text_value, home_logo, away_logo, portrait), caption)
+
+    for index, (goal, decision) in enumerate(overturned):
+        key = event_key(decision, index, "var")
+        player = person_name(first(decision, "player", "player_name", default=first(goal, "player", "scorer", default="")))
+        minute = fmt_minute_caption(decision if first(decision, "minute", "min") is not None else goal)
+        side = "home" if decision.get("is_home") is True else "away"
+        team_fa = home_fa if side == "home" else away_fa
+        message = f"❌ گل {team_fa} مردود اعلام شد!\n👤 {player or 'بازیکن نامشخص'}\n⏱ دقیقه {minute}\n📺 تصمیم نهایی VAR: گل پذیرفته نشد."
+        if not dry_run:
+            send_once(state, event_id, key, "text", message)
+
+    for index, row in enumerate(red_cards):
+        key = event_key(row, index, "red-card")
+        if not dry_run:
+            send_once(state, event_id, key, "text", red_messages[index] if index < len(red_messages) else "🟥 کارت قرمز ثبت شد.")
+
+    if finished and not record.get("sent", {}).get("full_time"):
+        final_score = score_text(detail, record.get("event", {}))
+        if not dry_run:
+            send_once(state, event_id, "full_time", "photo",
+                      result_card(home, away, competition, final_score, home_logo, away_logo, league_logo),
+                      f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}")
+            stats = client.event_resource(event_id, "stats")
+            player_stats = client.event_resource(event_id, "player-stats")
+            home_top, away_top, _ = top_rated_players(player_stats, home, away,
+                first(home_obj, "id", "team_id"), first(away_obj, "id", "team_id"))
+            send_once(state, event_id, "team_stats", "photo",
+                      stats_card(home, away, team_stats_text(stats, home, away), home_logo, away_logo),
+                      f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}")
+            send_once(state, event_id, "top_players", "photo",
+                      top_players_card(home, away, home_top, away_top, home_logo, away_logo),
+                      f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}")
+        record["status"] = "finished"
+    elif live:
+        record["status"] = "live"
+    state.save()
+
+
+def main() -> int:
+    dry_run = os.getenv("DRY_RUN", "false").strip().lower() in {"1", "true", "yes"}
+    client = BSDClient()
+    state = RuntimeState()
+    if not dry_run and (not os.getenv("TELEGRAM_BOT_TOKEN") or not os.getenv("TELEGRAM_CHAT_ID")):
+        raise RuntimeError("Telegram secrets are required unless DRY_RUN=true")
+    discover(client, state, dry_run)
+    now = datetime.now(timezone.utc)
+    candidates = []
+    for key, record in state.matches.items():
+        event = record.get("event", {})
+        kickoff = event_datetime(event)
+        if record.get("status") == "finished":
+            continue
+        if kickoff and kickoff > now + timedelta(hours=26):
+            continue
+        candidates.append(key)
+    print(f"Monitoring {len(candidates)} eligible/manual match(es). dry_run={dry_run}")
+    for event_id in candidates:
+        try:
+            process_match(client, state, event_id, dry_run)
+        except Exception as exc:
+            # One malformed or temporarily unavailable match must not block others.
+            print(f"Match {event_id} processing failed: {type(exc).__name__}: {exc}")
+    state.save()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
