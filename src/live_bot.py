@@ -365,9 +365,14 @@ def main() -> int:
     for event_id in candidates:
         try:
             process_match(client, state, event_id, dry_run)
+            state.get(event_id).pop("last_error", None)
+            state.get(event_id)["last_checked_at"] = utc_iso(datetime.now(timezone.utc))
         except Exception as exc:
             # One malformed or temporarily unavailable match must not block others.
-            print(f"Match {event_id} processing failed: {type(exc).__name__}: {exc}")
+            safe_error = f"{type(exc).__name__}: {exc}"
+            state.get(event_id)["last_error"] = safe_error
+            state.get(event_id)["last_checked_at"] = utc_iso(datetime.now(timezone.utc))
+            print(f"Match {event_id} processing failed: {safe_error}")
     state.save()
     report = {
         "generated_at": utc_iso(datetime.now(timezone.utc)),
@@ -384,6 +389,8 @@ def main() -> int:
                 "source": row.get("source"),
                 "status": row.get("status"),
                 "notifications_sent": sorted((row.get("sent") or {}).keys()),
+                "last_checked_at": row.get("last_checked_at"),
+                "last_error": row.get("last_error"),
             }
             for key, row in sorted(state.matches.items())
         ],
@@ -400,14 +407,15 @@ def main() -> int:
             f"- Fixtures scanned: **{(state.data.get('last_scan') or {}).get('fixtures_seen', 0)}**",
             f"- Eligible queue: **{len(state.matches)}**",
             "",
-            "| Event | Match | Selection reason | Status | Sent keys |",
-            "|---|---|---|---|---|",
+            "| Event | Match | Selection reason | Status | Sent keys | Last error |",
+            "|---|---|---|---|---|---|",
         ]
         for row in report["matches"]:
             label = f"{row['home']} vs {row['away']}".replace("|", "/")
             lines.append(
                 f"| {row['event_id']} | {label} | {row['selection_reason']} | "
-                f"{row['status']} | {', '.join(row['notifications_sent'])} |"
+                f"{row['status']} | {', '.join(row['notifications_sent'])} | "
+                f"{str(row['last_error'] or '').replace('|', '/')} |"
             )
         Path(summary_path).write_text("\\n".join(lines) + "\\n", encoding="utf-8")
     return 0
