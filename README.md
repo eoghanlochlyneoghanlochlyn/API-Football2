@@ -8,7 +8,8 @@ Production-oriented live match notifier built around the BSD Football API v2.
 - A mapped selected club overrides competition stage, as in the previous selector.
 - Competition modes `all`, `from`, `final_only`, and `team_only` are retained. Unknown competitions and unresolved stages fail closed.
 - Manually pinned BSD event IDs in `data/manual_matches.json` are preserved separately from automatically discovered fixtures.
-- Tracks each match and each notification in `data/runtime_state.json`.
+- Stores discovered fixture IDs and match metadata in `data/runtime_state.json`; discovery is refreshed at most once per hour, while every minute run reuses the saved queue.
+- Tracks each notification in the same persistent state file; dry-run executions also save the fixture queue but never mark unsent notifications as sent.
 - Sends confirmed starting lineups, kickoff, each valid goal, final VAR goal cancellation, red cards, full-time result, team statistics, and top-rated players.
 - Yellow cards, substitutions, and half-time announcements are intentionally not sent.
 - Reuses the existing Hooshball image-card design and Persian team/competition translations.
@@ -96,7 +97,7 @@ Manual entries bypass automatic selection but still use BSD event IDs. Do not pu
 
 ## Persistence and delivery semantics
 
-The bot writes local state only after Telegram confirms a message. When a manual run is started with dry-run disabled, the workflow commits `data/runtime_state.json` back to `main`. Push-triggered dry runs do not send Telegram messages or persist runtime state. As with any remote messaging system, a hard runner termination between Telegram accepting a message and the next state commit can still cause a duplicate on a later run; Telegram and Git commits cannot be made one atomic transaction.
+The bot writes notification markers only after Telegram confirms a message. Successful workflow runs persist `data/runtime_state.json` back to `main`, including dry runs, so the discovered fixture queue and hourly discovery timestamp survive between executions. Dry runs never mark notifications as sent. As with any remote messaging system, a hard runner termination between Telegram accepting a message and the next state commit can still cause a duplicate on a later run; Telegram and Git commits cannot be made one atomic transaction.
 
 ## Important data coverage limits
 
