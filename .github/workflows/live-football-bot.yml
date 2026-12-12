@@ -1,0 +1,75 @@
+name: Hooshball live football bot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without sending Telegram messages"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hooshball-live-football-bot
+  cancel-in-progress: false
+
+jobs:
+  live-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+      TZ: Asia/Tehran
+    steps:
+      - name: Checkout experimental branch
+        uses: actions/checkout@v4
+        with:
+          ref: design/modern-mixed-messages
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install system font and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run offline tests
+        run: |
+          python -m compileall -q src tests
+          python tests/test_match_selection.py
+          python tests/test_telegram_design.py
+          python tests/test_runtime.py
+      - name: Validate secrets (without displaying values)
+        shell: bash
+        run: |
+          test -n "$BZZOIRO_API_KEY" || { echo "::error::Missing BZZOIRO_API_KEY"; exit 1; }
+          if [[ "$DRY_RUN" != "true" ]]; then
+            test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN"; exit 1; }
+            test -n "$TELEGRAM_CHAT_ID" || { echo "::error::Missing TELEGRAM_CHAT_ID"; exit 1; }
+          fi
+      - name: Discover eligible fixtures and monitor live matches
+        run: python src/live_bot.py
+      - name: Persist match queue and notification state
+        if: always() && github.event_name == 'schedule'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/runtime_state.json
+          if git diff --cached --quiet; then
+            echo "Runtime state unchanged."
+            exit 0
+          fi
+          git commit -m "Persist live match notification state"
+          git push origin HEAD:design/modern-mixed-messages
