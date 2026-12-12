@@ -9,10 +9,10 @@ Live football-event notifier for the BSD Football API v2, using GitHub Actions a
 - Manually pinned BSD event IDs in 'data/manual_matches.json' are kept separately from automatically discovered fixtures.
 - Near kickoff or during live play, the bot makes one aggregate request to '/events/live/' rather than fetching every selected event detail once per minute.
 - Per-match events are consumed incrementally from '/events/{id}/commentary/?since=<last-line-id>'. Stable commentary IDs and per-message delivery markers prevent normal replay duplicates.
-- The disruption feed '/fixtures/changes/' is checked every five minutes to apply postponements, cancellations, and kickoff changes. When BSD provides 'replaced_by', the replacement event is added to the queue.
+- The disruption feed '/fixtures/changes/' is checked every five minutes to apply postponements, cancellations, suspensions, and kickoff changes. A postponed match is refreshed at most hourly until BSD supplies 'replaced_by'; the replacement event is then added to the queue. Old automatic disrupted records are pruned after 48 hours once any replacement has been queued.
 - Confirmed lineups are checked every five minutes, starting 75 minutes before kickoff. Predicted lineups are not announced as official.
-- Full-time result cards are sent when a finished status is confirmed. Team and player statistics are checked after a two-hour settling period, then at most hourly for up to eight hours. Empty or unavailable data is not marked as successfully sent.
-- Rescinded red cards are filtered using the incident record. Goal-cancellation announcements require a final disallowance decision, not a generic VAR review.
+- Full-time result cards are sent when a finished status is confirmed, including extra-time and penalty-shootout scores when the API publishes them. Team and player statistics are checked after a two-hour settling period, then at most hourly for up to eight hours. Empty or unavailable data is not marked as successfully sent.
+- Rescinded red cards are filtered using the incident record. A later VAR rescission of an already-announced red card generates a correction message. Goal-cancellation announcements require a final disallowance decision, not a generic VAR review.
 - Yellow cards, substitutions, and half-time announcements are intentionally not sent.
 - The existing Hooshball image-card design and Persian team/competition translations are retained.
 
@@ -48,7 +48,7 @@ Keys with the same label are treated as keys belonging to one BSD account and sh
 
 The existing secrets 'BZZOIRO_API_KEY' through 'BZZOIRO_API_KEY20' remain supported. They are treated as one account by default. To label legacy keys from different accounts, add repository variables named 'BZZOIRO_API_ACCOUNT', 'BZZOIRO_API_ACCOUNT2', and so on, using the same account label for keys from the same account.
 
-The API client reads BSD's 'RateLimit' and 'Retry-After' headers. A daily-quota exhaustion blocks that account group until its reset time; the per-IP burst limit is handled separately. API tokens and authorization headers are never written to runtime state or logs.
+The API client reads BSD's 'RateLimit' and 'Retry-After' headers. A daily-quota exhaustion blocks that account group until its reset time; the per-IP burst limit is handled separately. Run reports count API request attempts and image download attempts separately; image downloads are not included in the API request counter. API tokens and authorization headers are never written to runtime state or logs.
 
 The BSD API uses 'Authorization: Token <key>'.
 
