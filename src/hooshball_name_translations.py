@@ -27,7 +27,42 @@ def _norm(value: Any) -> str:
 _TEAMS = _load_json("team_translations.json")
 _COMPETITIONS = _load_json("competition_translations.json")
 _TEAM_BY_ID = {str(row.get("id")): row for row in _TEAMS if row.get("id") is not None}
-_TEAM_BY_NAME = {_norm(row.get("name")): row for row in _TEAMS if row.get("name")}
+
+# BSD team IDs are a different namespace from the source IDs stored in the
+# translation catalog. Resolve BSD -> source ID before looking up translations.
+def _load_bsd_team_ids() -> dict[str, str]:
+    try:
+        path = ASSETS.parent.parent / "config" / "bsd_mapping.json"
+        mapping = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    result: dict[str, str] = {}
+    for source_id, row in (mapping.get("teams") or {}).items():
+        if not isinstance(row, dict) or row.get("status") != "MATCHED":
+            continue
+        bsd_id = row.get("bsd_id")
+        if bsd_id is not None:
+            result[str(bsd_id)] = str(source_id)
+    return result
+
+
+_BSD_TEAM_TO_SOURCE_ID = _load_bsd_team_ids()
+
+# A name is safe as a fallback only when it maps to one distinct Persian name.
+def _unique_team_names() -> dict[str, dict[str, Any]]:
+    candidates: dict[str, list[dict[str, Any]]] = {}
+    for row in _TEAMS:
+        if row.get("name"):
+            candidates.setdefault(_norm(row.get("name")), []).append(row)
+    result: dict[str, dict[str, Any]] = {}
+    for key, rows in candidates.items():
+        translations = {str(row.get("persian") or "") for row in rows}
+        if key and len(translations) == 1:
+            result[key] = rows[0]
+    return result
+
+
+_TEAM_BY_NAME = _unique_team_names()
 
 
 def _country_map() -> dict[str, str]:
@@ -66,7 +101,11 @@ def translate_team(value: Any, team_id: Any = None) -> str:
         name = value.get("name") or value.get("team_name") or value.get("short_name") or ""
     else:
         name = value or ""
-    row = _TEAM_BY_ID.get(str(team_id)) if team_id is not None else None
+    row = None
+    if team_id is not None:
+        source_id = _BSD_TEAM_TO_SOURCE_ID.get(str(team_id))
+        if source_id is not None:
+            row = _TEAM_BY_ID.get(source_id)
     if row is None:
         row = _TEAM_BY_NAME.get(_norm(name))
     return str((row or {}).get("persian") or name or "نامشخص")
