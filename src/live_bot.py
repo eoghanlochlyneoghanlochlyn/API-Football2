@@ -236,10 +236,11 @@ def send_once(
     return True
 
 
-def _team_names(record: dict[str, Any], detail: dict[str, Any] | None = None) -> tuple[str, str, str, str, str]:
+def _unpack_names(record: dict[str, Any], detail: dict[str, Any] | None = None) -> tuple[str, str, str, str, str, str]:
     event = detail or record.get("event", {})
-    home = side_name(event, "home") or side_name(record.get("event", {}), "home") or "Home"
-    away = side_name(event, "away") or side_name(record.get("event", {}), "away") or "Away"
+    saved = record.get("event", {})
+    home = side_name(event, "home") or side_name(saved, "home") or "Home"
+    away = side_name(event, "away") or side_name(saved, "away") or "Away"
     home_obj = event.get("home_team") if isinstance(event.get("home_team"), dict) else {}
     away_obj = event.get("away_team") if isinstance(event.get("away_team"), dict) else {}
     competition_obj = first(event, "league", "competition", "tournament", default={})
@@ -248,13 +249,7 @@ def _team_names(record: dict[str, Any], detail: dict[str, Any] | None = None) ->
     away_fa = translate_team(away, first(away_obj, "id", "team_id", default=first(event, "away_team_id")))
     comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else first(event, "league_id")
     competition_fa = translate_competition(competition_obj, comp_id)
-    return home, away, competition, home_fa, away_fa + "|" + competition_fa
-
-
-def _unpack_names(record: dict[str, Any], detail: dict[str, Any] | None = None) -> tuple[str, str, str, str, str, str]:
-    home, away, comp, home_fa, packed = _team_names(record, detail)
-    away_fa, comp_fa = packed.split("|", 1)
-    return home, away, comp, home_fa, away_fa, comp_fa
+    return home, away, competition, home_fa, away_fa, competition_fa
 
 
 def _line_side(row: dict[str, Any], home: str, away: str) -> str:
@@ -319,7 +314,7 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
     record = state.get(event_id)
     if not record:
         return 0
-    last_id = record.get("last_commentary_id")
+    last_id = record.get("last_dry_run_commentary_id") if dry_run else record.get("last_commentary_id")
     params = {"since": last_id} if last_id else None
     payload = client.event_resource(event_id, "commentary", params)
     rows = _commentary_rows(payload)
@@ -407,7 +402,10 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
     # already-acknowledged lines remain idempotent and the rest are retried.
     last_row_id = first(rows[-1], "id", "event_id")
     if last_row_id is not None:
-        record["last_commentary_id"] = str(last_row_id)
+        if dry_run:
+            record["last_dry_run_commentary_id"] = str(last_row_id)
+        else:
+            record["last_commentary_id"] = str(last_row_id)
     state.save()
     return sent_count
 
@@ -638,7 +636,8 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
                 f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
             )
 
-    if not dry_run and all(record.get("sent", {}).get(k) for k in ("team_stats", "top_players")):
+    if all(record.get("sent", {}).get(k) for k in ("team_stats", "top_players")) and not dry_run:
+        record["final_stats_closed"] = True
         record["status"] = "finished"
     state.save()
 
@@ -792,7 +791,9 @@ def main() -> int:
             if is_disrupted({"status": api_status}):
                 record["status"] = status_text(api_status)
                 continue
-            if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats"}:
+            if is_finished({"status": api_status}) or record.get("status") == "finished_pending_stats":
+                if record.get("final_stats_closed") or record.get("status") == "finished":
+                    continue
                 candidates.append(key)
                 continue
             kickoff = event_datetime(event)
@@ -819,17 +820,19 @@ def main() -> int:
                 if is_disrupted({"status": api_status}):
                     continue
                 if is_finished({"status": api_status}) or record.get("status") == "finished_pending_stats":
-                    if record.get("api_status") and is_finished({"status": api_status}):
-                        if not record.get("sent", {}).get("full_time"):
-                            detail = client.event(event_id)
-                            process_event_detail(client, state, event_id, detail, dry_run)
+                    if not record.get("sent", {}).get("full_time"):
+                        process_event_detail(client, state, event_id, record.get("event", {}), dry_run)
                     else:
                         maybe_send_final_stats(client, state, event_id, dry_run)
+                    record.pop("last_error", None)
+                    state.save()
                     continue
 
                 live_event = live_by_id.get(str(event_id))
                 if live_event:
                     process_live_snapshot(client, state, event_id, live_event, dry_run)
+                    record.pop("last_error", None)
+                    state.save()
                     continue
 
                 kickoff = event_datetime(record.get("event", {}))
@@ -843,8 +846,8 @@ def main() -> int:
                         record["status_checked_at"] = utc_iso(now)
                         detail = client.event(event_id)
                         process_event_detail(client, state, event_id, detail, dry_run)
-                state.save()
                 record.pop("last_error", None)
+                state.save()
             except BSDQuotaExhausted:
                 raise
             except Exception as exc:
