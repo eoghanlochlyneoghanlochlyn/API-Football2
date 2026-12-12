@@ -26,6 +26,25 @@ jobs:
     timeout-minutes: 12
     env:
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
     steps:
       - uses: actions/checkout@v4
         with:
