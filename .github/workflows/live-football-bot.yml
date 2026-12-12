@@ -10,6 +10,7 @@ on:
       - "config/auto_matches.json"
       - "config/source_catalog.json"
       - "config/bsd_mapping.json"
+      - "data/manual_matches.json"
       - "requirements.txt"
       - ".github/workflows/live-football-bot.yml"
   workflow_dispatch:
