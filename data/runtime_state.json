@@ -235,7 +235,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 72,
+    "received": 69,
     "rejected": [
       {
         "away": "Al-Hazem",
@@ -249,45 +249,23 @@
         "status": "finished"
       },
       {
+        "away": "CD Lunda Sul",
+        "away_team_id": "8753",
+        "bsd_competition_id": "98",
+        "event_id": "604269",
+        "home": "Académica Petróleos do Lobito",
+        "home_team_id": "8761",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Sagrada Esperança",
         "away_team_id": "5189",
         "bsd_competition_id": "98",
         "event_id": "604273",
         "home": "Primeiro de Agosto",
         "home_team_id": "3294",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "RB Leipzig",
-        "away_team_id": "80",
-        "bsd_competition_id": "5",
-        "event_id": "213776",
-        "home": "1. FC Köln",
-        "home_team_id": "94",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "FC Badalona Women",
-        "away_team_id": "916",
-        "bsd_competition_id": "36",
-        "event_id": "215336",
-        "home": "Madrid CFF",
-        "home_team_id": "923",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "MFK Ružomberok",
-        "away_team_id": "4027",
-        "bsd_competition_id": "109",
-        "event_id": "650059",
-        "home": "FC Spartak Trnava",
-        "home_team_id": "418",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -310,17 +288,6 @@
         "event_id": "213781",
         "home": "SC Paderborn 07",
         "home_team_id": "1293",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "CD Lunda Sul",
-        "away_team_id": "8753",
-        "bsd_competition_id": "98",
-        "event_id": "604269",
-        "home": "Académica Petróleos do Lobito",
-        "home_team_id": "8761",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -810,23 +777,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Fortuna Sittard",
-        "away_team_id": "170",
-        "bsd_competition_id": "10",
-        "event_id": "210938",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Fútbol Club Barcelona",
         "away_team_id": "917",
         "bsd_competition_id": "36",
         "event_id": "215339",
         "home": "Valencia",
         "home_team_id": "3885",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fortuna Sittard",
+        "away_team_id": "170",
+        "bsd_competition_id": "10",
+        "event_id": "210938",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -843,12 +810,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Renaissance Zemamra",
-        "away_team_id": "2072",
-        "bsd_competition_id": "53",
-        "event_id": "655579",
-        "home": "Union Sportive Amal Tiznit",
-        "home_team_id": "4771",
+        "away": "SCR Altach",
+        "away_team_id": "1407",
+        "bsd_competition_id": "96",
+        "event_id": "603834",
+        "home": "WSG Tirol",
+        "home_team_id": "1405",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -860,17 +827,6 @@
         "event_id": "216075",
         "home": "Eyüpspor",
         "home_team_id": "191",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SCR Altach",
-        "away_team_id": "1407",
-        "bsd_competition_id": "96",
-        "event_id": "603834",
-        "home": "WSG Tirol",
-        "home_team_id": "1405",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -898,6 +854,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Renaissance Zemamra",
+        "away_team_id": "2072",
+        "bsd_competition_id": "53",
+        "event_id": "655579",
+        "home": "Union Sportive Amal Tiznit",
+        "home_team_id": "4771",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Palermo",
         "away_team_id": "1393",
         "bsd_competition_id": "100",
@@ -909,34 +876,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Team Altamura",
-        "away_team_id": "3943",
-        "bsd_competition_id": "102",
-        "event_id": "606819",
-        "home": "Foggia",
-        "home_team_id": "5545",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Campobasso FC",
-        "away_team_id": "8150",
-        "bsd_competition_id": "103",
-        "event_id": "607199",
-        "home": "Ostiamare",
-        "home_team_id": "4763",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "Pro Vercelli",
-        "away_team_id": "4679",
+        "away": "Lecco",
+        "away_team_id": "4991",
         "bsd_competition_id": "101",
-        "event_id": "606435",
-        "home": "Renate",
-        "home_team_id": "6194",
+        "event_id": "606433",
+        "home": "AlbinoLeffe",
+        "home_team_id": "4807",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -953,6 +898,50 @@
         "status": "inprogress"
       },
       {
+        "away": "Asteras Aktor",
+        "away_team_id": "325",
+        "bsd_competition_id": "24",
+        "event_id": "219832",
+        "home": "APO Levadiakos",
+        "home_team_id": "334",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Campobasso FC",
+        "away_team_id": "8150",
+        "bsd_competition_id": "103",
+        "event_id": "607199",
+        "home": "Ostiamare",
+        "home_team_id": "4763",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Team Altamura",
+        "away_team_id": "3943",
+        "bsd_competition_id": "102",
+        "event_id": "606819",
+        "home": "Foggia",
+        "home_team_id": "5545",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Pro Vercelli",
+        "away_team_id": "4679",
+        "bsd_competition_id": "101",
+        "event_id": "606435",
+        "home": "Renate",
+        "home_team_id": "6194",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Giana Erminio",
         "away_team_id": "4806",
         "bsd_competition_id": "101",
@@ -964,17 +953,6 @@
         "status": "notstarted"
       },
       {
-        "away": "Lecco",
-        "away_team_id": "4991",
-        "bsd_competition_id": "101",
-        "event_id": "606433",
-        "home": "AlbinoLeffe",
-        "home_team_id": "4807",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Widzew Łódź",
         "away_team_id": "423",
         "bsd_competition_id": "25",
@@ -984,17 +962,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Asteras Aktor",
-        "away_team_id": "325",
-        "bsd_competition_id": "24",
-        "event_id": "219832",
-        "home": "APO Levadiakos",
-        "home_team_id": "334",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
       }
     ],
     "selected": []
@@ -1327,7 +1294,7 @@
         "websocket_plus": true
       },
       "event_id": "209682",
-      "last_commentary_id": "96987f64ebcc8d97",
+      "last_commentary_id": "3d7fb3ac6c8bf437",
       "last_dry_run_commentary_id": "747f74cd597601f0",
       "selection_reason": "selected_club",
       "sent": {
@@ -1418,9 +1385,12 @@
       },
       "event_id": "209683",
       "last_checked_at": "2026-12-12T07:32:44.222358+00:00",
+      "lineup_checked_at": "2026-12-12T16:35:23.517419+00:00",
       "lineup_dry_run_checked_at": "2026-12-12T16:32:19.524824+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "lineups": "2026-12-12T16:35:31.937735+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
@@ -1592,10 +1562,13 @@
       },
       "event_id": "210560",
       "last_checked_at": "2026-12-12T07:32:45.642212+00:00",
+      "last_commentary_id": "c21e8e66b4b60010",
       "last_dry_run_commentary_id": "63ccae7676b01709",
       "lineup_checked_at": "2026-12-12T15:05:27.621444+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:144c127c4d8f700c": "2026-12-12T16:35:35.073483+00:00",
+        "kickoff": "2026-12-12T16:35:32.982019+00:00",
         "lineups": "2026-12-12T15:05:30.541142+00:00"
       },
       "sent_event_ids": [],
@@ -1682,8 +1655,9 @@
         "websocket_plus": true
       },
       "event_id": "213778",
+      "finished_at": "2026-12-12T16:35:35.089083+00:00",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
-      "last_commentary_id": "d46eddffd08fdacf",
+      "last_commentary_id": "ca4c3daa465d6603",
       "last_dry_run_commentary_id": "ca4c3daa465d6603",
       "lineup_dry_run_checked_at": "2026-12-12T13:48:32.725874+00:00",
       "selection_reason": "selected_club",
@@ -1691,13 +1665,15 @@
         "commentary:054363589b8a41aa": "2026-12-12T15:41:14.834133+00:00",
         "commentary:062fd8d985138c9e": "2026-12-12T15:15:48.496127+00:00",
         "commentary:2b57460c08cbc037": "2026-12-12T14:58:27.062996+00:00",
+        "commentary:8ddc49a832f0f056": "2026-12-12T16:35:36.943329+00:00",
         "commentary:e12e3adc33a72469": "2026-12-12T15:15:50.109540+00:00",
         "commentary:ec75bef48165064d": "2026-12-12T14:58:25.408873+00:00",
+        "full_time": "2026-12-12T16:35:38.445575+00:00",
         "kickoff": "2026-12-12T14:58:23.306732+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "213783": {
       "api_status": "notstarted",
@@ -2038,9 +2014,12 @@
         "websocket_plus": true
       },
       "event_id": "215675",
+      "lineup_checked_at": "2026-12-12T16:35:38.457936+00:00",
       "lineup_dry_run_checked_at": "2026-12-12T16:32:26.820920+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "lineups": "2026-12-12T16:35:40.833466+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
@@ -2470,14 +2449,17 @@
       },
       "event_id": "656088",
       "last_checked_at": "2026-12-12T07:32:50.426587+00:00",
+      "lineup_checked_at": "2026-12-12T16:35:40.843611+00:00",
       "lineup_dry_run_checked_at": "2026-12-12T16:32:25.943947+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "lineups": "2026-12-12T16:35:46.250865+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-12T16:32:27.643868+00:00"
+  "updated_at": "2026-12-12T16:35:46.254218+00:00"
 }
