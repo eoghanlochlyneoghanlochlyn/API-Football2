@@ -2,13 +2,20 @@ name: English graphic-card rendering validation
 on:
   workflow_dispatch:
   push:
-    branches: [design/modern-mixed-messages]
+    branches: [main]
     paths:
       - "tests/assets/**"
+      - "tests/name_translations.py"
       - "tests/telegram_design.py"
+      - "tests/name_translations.py"
       - "tests/test_telegram_design.py"
       - "tests/render_design_previews.py"
       - "tests/replay_arsenal_real_madrid.py"
+      - "tests/goal_adjudication.py"
+      - "tests/synthetic_barcelona_dortmund.py"
+      - "src/**"
+      - "tests/test_match_selection.py"
+      - "tests/test_runtime.py"
       - ".github/workflows/persian-rtl-design-preview.yml"
   pull_request:
     branches: [main]
@@ -16,6 +23,7 @@ on:
       - "tests/telegram_design.py"
       - "tests/test_telegram_design.py"
       - "tests/replay_arsenal_real_madrid.py"
+      - "tests/synthetic_barcelona_dortmund.py"
       - ".github/workflows/persian-rtl-design-preview.yml"
 
 permissions:
@@ -38,14 +46,19 @@ jobs:
           python -m pip install Pillow
       - name: Compile and test English LTR rendering and rating ties
         run: |
-          python -m compileall -q tests
+          python -m compileall -q src tests
+          python tests/test_match_selection.py
+          python tests/test_runtime.py
           python tests/test_telegram_design.py
+          python tests/synthetic_barcelona_dortmund.py
           python tests/render_design_previews.py
       - name: Upload visual review images
         uses: actions/upload-artifact@v4
         with:
           name: hooshball-design-previews
-          path: reports/design-previews/*.png
+          path: |
+            reports/design-previews/*.png
+            reports/synthetic-barcelona-dortmund/*
           if-no-files-found: error
           retention-days: 7
       - name: Keep PR validation side-effect free

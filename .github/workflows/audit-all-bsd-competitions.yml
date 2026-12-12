@@ -1,0 +1,73 @@
+name: BSD full football competitions inventory
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - tests/audit_all_bsd_competitions.py
+      - .github/workflows/audit-all-bsd-competitions.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bsd-full-competition-inventory
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
+      REPORT_JSON: reports/bsd-all-competitions.json
+      REPORT_CSV: reports/bsd-all-competitions.csv
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate audit script
+        run: python -m py_compile tests/audit_all_bsd_competitions.py
+      - name: Check API secret exists
+        shell: bash
+        run: |
+          if [[ -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::BZZOIRO_API_KEY secret is missing"
+            exit 1
+          fi
+      - name: Fetch all competitions and inspect seasons and match availability
+        run: python tests/audit_all_bsd_competitions.py
+      - name: Upload full JSON and spreadsheet-friendly CSV reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsd-all-football-competitions
+          path: |
+            reports/bsd-all-competitions.json
+            reports/bsd-all-competitions.csv
+          if-no-files-found: warn
+          retention-days: 30

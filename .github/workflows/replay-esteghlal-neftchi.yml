@@ -1,0 +1,93 @@
+name: Replay Esteghlal vs Neftchi match to Telegram
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - tests/replay_esteghlal_neftchi.py
+      - tests/replay_arsenal_real_madrid.py
+      - .github/workflows/replay-esteghlal-neftchi.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esteghlal-neftchi-telegram-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      MATCH_DATE: "2026-12-07"
+      MATCH_DATE_FROM: "2026-12-06"
+      MATCH_DATE_TO: "2026-12-08"
+      MATCH_HOME: "Esteghlal"
+      MATCH_AWAY: "Neftchi"
+      MATCH_HOME_ALIASES: "Esteghlal,Esteghlal FC,Esteghlal Tehran"
+      MATCH_AWAY_ALIASES: "Neftchi,PFC Neftchi,Neftchi Fergana,Neftchi Fargona"
+      REPORT_PATH: "reports/esteghlal-neftchi-telegram-test.json"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Validate image templates and replay script
+        run: |
+          python -m compileall -q tests
+          python tests/test_telegram_design.py
+      - name: Validate required secrets without revealing values
+        shell: bash
+        run: |
+          missing=0
+          for name in BZZOIRO_API_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required Actions secret is missing: $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
+      - name: Fetch BSD match data and replay using the full Arsenal–Real Madrid pipeline
+        run: python tests/replay_esteghlal_neftchi.py
+      - name: Upload replay report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esteghlal-neftchi-telegram-replay
+          path: reports/esteghlal-neftchi-telegram-test.json
+          if-no-files-found: warn
+          retention-days: 14

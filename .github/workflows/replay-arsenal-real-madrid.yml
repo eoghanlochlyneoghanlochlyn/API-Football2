@@ -3,12 +3,6 @@ name: Replay Arsenal vs Real Madrid match to Telegram
 
 on:
   workflow_dispatch:
-    inputs:
-      source_ref:
-        description: "Code branch to replay (use the tested graphic-design branch)"
-        required: true
-        type: string
-        default: "design/modern-mixed-messages"
 
 permissions:
   contents: read
@@ -23,16 +17,29 @@ jobs:
     timeout-minutes: 8
     env:
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.source_ref || github.ref }}
-      - name: Confirm replay source
-        run: |
-          echo "Replay source ref: ${{ inputs.source_ref || github.ref }}"
-          git log -1 --format='Replay commit: %H%nCommit subject: %s'
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -43,7 +50,7 @@ jobs:
           sudo apt-get install -y fonts-dejavu-core
           python -m pip install --upgrade pip
           python -m pip install Pillow
-      - name: Validate graphic templates before sending anything
+      - name: Validate image templates
         run: |
           python -m compileall -q tests
           python tests/test_telegram_design.py

@@ -1,0 +1,72 @@
+name: BSD Esteghlal data audit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - tests/diagnose_esteghlal_bsd.py
+      - .github/workflows/diagnose-esteghlal-bsd.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bsd-esteghlal-data-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
+      REPORT_PATH: reports/esteghlal-bsd-audit.json
+      MAX_MATCH_DETAILS: "25"
+      MAX_PLAYER_DETAILS: "80"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate diagnostic script
+        run: python -m py_compile tests/diagnose_esteghlal_bsd.py
+      - name: Check API secret exists
+        shell: bash
+        run: |
+          if [[ -z "$BZZOIRO_API_KEY" ]]; then
+            echo "::error::BZZOIRO_API_KEY secret is missing"
+            exit 1
+          fi
+      - name: Query BSD team, matches, players and statistics
+        run: python tests/diagnose_esteghlal_bsd.py
+      - name: Upload complete raw data report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esteghlal-bsd-data-audit
+          path: reports/esteghlal-bsd-audit.json
+          if-no-files-found: warn
+          retention-days: 30

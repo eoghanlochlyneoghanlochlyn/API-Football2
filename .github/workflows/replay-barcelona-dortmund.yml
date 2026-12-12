@@ -1,0 +1,51 @@
+name: Send Barcelona vs Dortmund synthetic test to Telegram
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - tests/replay_barcelona_dortmund.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: barcelona-dortmund-telegram-test
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+      - name: Validate templates and required secrets
+        shell: bash
+        run: |
+          python -m compileall -q tests
+          python tests/test_telegram_design.py
+          for name in TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required Actions secret is missing: $name"
+              exit 1
+            fi
+          done
+      - name: Send synthetic match timeline to Telegram
+        run: python tests/replay_barcelona_dortmund.py

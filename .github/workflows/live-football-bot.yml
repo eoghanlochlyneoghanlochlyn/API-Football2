@@ -1,0 +1,113 @@
+name: Hooshball live football bot
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "tests/test_runtime.py"
+      - "config/auto_matches.json"
+      - "config/bsd_mapping.json"
+      - ".github/workflows/live-football-bot.yml"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without sending Telegram messages"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hooshball-live-football-bot
+  cancel-in-progress: false
+
+jobs:
+  live-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      DRY_RUN: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+      TZ: Asia/Tehran
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install system font and Python packages
+        run: |
+          if ! test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; then sudo apt-get install -y fonts-dejavu-core; fi
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run offline tests
+        run: |
+          python -m compileall -q src tests
+          python tests/test_match_selection.py
+          python tests/test_telegram_design.py
+          python tests/test_runtime.py
+      - name: Validate secrets (without displaying values)
+        shell: bash
+        run: |
+          api_key_count=0
+          for name in BZZOIRO_API_KEY{2..20}; do
+            if [[ -n "${!name}" ]]; then api_key_count=$((api_key_count + 1)); fi
+          done
+          if [[ -n "$BZZOIRO_API_KEY" ]]; then api_key_count=$((api_key_count + 1)); fi
+          test "$api_key_count" -gt 0 || { echo "::error::Configure at least one BSD API key (BZZOIRO_API_KEY through BZZOIRO_API_KEY20)"; exit 1; }
+          if [[ "$DRY_RUN" != "true" ]]; then
+            test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN"; exit 1; }
+            test -n "$TELEGRAM_CHAT_ID" || { echo "::error::Missing TELEGRAM_CHAT_ID"; exit 1; }
+          fi
+      - name: Discover eligible fixtures and monitor live matches
+        run: python src/live_bot.py
+      - name: Upload safe run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hooshball-live-bot-report
+          path: reports/live-bot-run.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Persist match queue and notification state
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run == false
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/runtime_state.json
+          if git diff --cached --quiet; then
+            echo "Runtime state unchanged."
+            exit 0
+          fi
+          git commit -m "Persist live match notification state"
+          git push origin HEAD:main
