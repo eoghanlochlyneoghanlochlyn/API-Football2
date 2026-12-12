@@ -3,6 +3,10 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
 from state_manager import RuntimeState, load_manual_matches
 
