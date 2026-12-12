@@ -3,7 +3,7 @@ name: Send Barcelona vs Dortmund synthetic test to Telegram
 on:
   push:
     branches:
-      - design/modern-mixed-messages
+      - main
     paths:
       - tests/replay_barcelona_dortmund.py
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: design/modern-mixed-messages
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
