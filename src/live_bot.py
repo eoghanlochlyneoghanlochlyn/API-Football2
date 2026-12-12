@@ -334,7 +334,7 @@ def _is_red_card_incident(row: dict[str, Any]) -> bool:
 def _is_red_card_rescission(row: dict[str, Any]) -> bool:
     if status_text(row.get("type")) != "var":
         return False
-    text = " ".join(str(first(row, key, default="")) for key in ("text", "commentary", "description", "decision")).lower()
+    text = " ".join(str(row.get(key) or "") for key in ("text", "commentary", "description", "decision")).lower()
     card_terms = ("red card", "sending off", "second yellow", "second-yellow")
     reversal_terms = ("rescinded", "overturned", "withdrawn", "annulled", "cancelled", "canceled", "reversed")
     return any(term in text for term in card_terms) and any(term in text for term in reversal_terms)
@@ -534,9 +534,10 @@ def maybe_send_lineups(client: BSDClient, state: RuntimeState, event_id: str, dr
     delta = kickoff - now
     if delta > timedelta(minutes=75) or delta < timedelta(minutes=-15):
         return
-    if not interval_due(record.get("lineup_checked_at"), now, LINEUP_RECHECK_MINUTES):
+    checked_key = "lineup_dry_run_checked_at" if dry_run else "lineup_checked_at"
+    if not interval_due(record.get(checked_key), now, LINEUP_RECHECK_MINUTES):
         return
-    record["lineup_checked_at"] = utc_iso(now)
+    record[checked_key] = utc_iso(now)
 
     availability = client.event_resource(event_id, "availability")
     if not isinstance(availability, dict):
@@ -642,6 +643,8 @@ def _handle_replacement(
     # when the source's stage metadata is incomplete for the replacement row.
     reason = reason or record.get("selection_reason") or "replaced_fixture"
     state.upsert_match(replacement, reason, record.get("source", "auto"))
+    record["replacement_event_id"] = str(replacement_id)
+    record["replacement_added_at"] = utc_iso(datetime.now(timezone.utc))
     print(f"Replacement fixture added: {event_id} -> {replacement_id}")
 
 
@@ -940,7 +943,7 @@ def main() -> int:
                 api_status = record.get("api_status") or first(record.get("event", {}), "status", default="")
                 if is_disrupted({"status": api_status}):
                     continue
-                if is_finished({"status": api_status}) or record.get("status") == "finished_pending_stats":
+                if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
                     if not record.get("sent", {}).get("full_time"):
                         process_event_detail(client, state, event_id, record.get("event", {}), dry_run)
                     else:
@@ -963,8 +966,9 @@ def main() -> int:
                 # If the fixture should have started, or was previously live but
                 # disappeared from the aggregate endpoint, verify its real state.
                 if kickoff is not None and kickoff <= now + timedelta(minutes=2):
-                    if interval_due(record.get("status_checked_at"), now, STATUS_RECHECK_MINUTES):
-                        record["status_checked_at"] = utc_iso(now)
+                    status_check_key = "status_dry_run_checked_at" if dry_run else "status_checked_at"
+                    if interval_due(record.get(status_check_key), now, STATUS_RECHECK_MINUTES):
+                        record[status_check_key] = utc_iso(now)
                         detail = client.event(event_id)
                         process_event_detail(client, state, event_id, detail, dry_run)
                 record.pop("last_error", None)
