@@ -102,4 +102,4 @@ The bot writes local state only after Telegram confirms a message. The scheduled
 
 Competition/team mappings are deliberately not guessed. The current mapping audit had 15/15 selected teams matched, but only 20/30 configured competitions matched. Unmapped competitions remain ineligible unless a selected mapped club qualifies. AFC Champions League Elite and AFC Champions League Two were not confirmed as currently synced by BSD in the earlier provider checks.
 
-The project is not yet production-active on the default branch. The current work remains on `design/modern-mixed-messages`; it does not change `main` or merge PR #2.
+The project is intended to run from `main` after promotion.
