@@ -3,7 +3,7 @@ name: BSD Esteghlal data audit
 on:
   push:
     branches:
-      - design/modern-mixed-messages
+      - main
     paths:
       - tests/diagnose_esteghlal_bsd.py
       - .github/workflows/diagnose-esteghlal-bsd.yml
@@ -47,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: design/modern-mixed-messages
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
