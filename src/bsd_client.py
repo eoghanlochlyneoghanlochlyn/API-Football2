@@ -139,6 +139,13 @@ class BSDClient:
         for value, group in zip(self.tokens, self.token_groups):
             self.group_keys.setdefault(group, []).append(value)
         self.groups = list(self.group_keys)
+        for group, keys in self.group_keys.items():
+            saved_index = self.quota_state.get(group, {}).get("preferred_key_index")
+            try:
+                if saved_index is not None:
+                    self._key_cursor[group] = int(saved_index) % len(keys)
+            except (TypeError, ValueError):
+                pass
 
         if not self.tokens:
             raise BSDAPIError(
@@ -300,6 +307,9 @@ class BSDClient:
 
                         if exc.code == 401:
                             self._invalid_tokens.add(token)
+                            # Remember the next candidate so a persistently bad
+                            # token is not retried on every one-minute workflow run.
+                            self.quota_state.setdefault(group, {})["preferred_key_index"] = self._key_cursor.get(group, 0)
                             self.failed_count += 1
                             last_error = BSDAPIError(
                                 f"BSD API rejected a configured key on {clean_path}", 401, code or None
