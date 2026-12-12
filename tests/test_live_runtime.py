@@ -12,6 +12,10 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 from bsd_client import BSDAPIError, BSDClient, parse_rate_limit
+from email.message import Message
+from io import BytesIO
+from urllib.error import HTTPError
+from unittest.mock import patch
 from state_manager import RuntimeState
 from live_bot import (
     _is_goal_cancellation,
@@ -20,6 +24,9 @@ from live_bot import (
     is_disrupted,
     is_finished,
     is_live,
+    _card_is_rescinded,
+    _is_red_card_rescission,
+    final_score_text,
 )
 
 
@@ -139,6 +146,76 @@ def test_state_save_skips_heartbeat_only_writes_and_tracks_api_status():
         assert record["status"] == "postponed"
         assert state.save() is True
         assert state.save() is False
+
+
+def test_extra_time_and_penalty_score_formatting():
+    assert final_score_text({"home_score": 2, "away_score": 1}) == "2 - 1"
+    assert final_score_text({
+        "home_score": 1,
+        "away_score": 1,
+        "extra_time_score": {"home": 1, "away": 0},
+        "penalty_shootout": {"home": 5, "away": 4},
+    }) == "2 - 1 (pen. 5 - 4)"
+
+
+def test_late_red_card_rescission_is_recognized_and_matched():
+    assert _is_red_card_rescission({
+        "type": "var",
+        "text": "The red card was overturned after VAR review.",
+    })
+    assert not _is_red_card_rescission({
+        "type": "var",
+        "text": "The goal was disallowed after VAR review.",
+    })
+    red_card = {
+        "type": "red_card", "player_id": 41, "is_home": True, "minute": 72,
+    }
+    rescinded_incident = {
+        "type": "card", "card": "red", "player_id": 41,
+        "is_home": True, "minute": 72, "rescinded": True,
+    }
+    assert _card_is_rescinded(red_card, [rescinded_incident])
+    assert not _card_is_rescinded(red_card, [{
+        **rescinded_incident, "card": "yellow",
+    }])
+
+
+def test_invalid_key_retries_next_key_in_same_account_group():
+    class FakeResponse:
+        headers = {"RateLimit": '"football";r=7000;t=3600'}
+
+        def read(self):
+            return b'{"ok": true}'
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+    calls = []
+
+    def fake_urlopen(request, timeout=25):
+        auth = request.get_header("Authorization")
+        calls.append(auth)
+        if auth == "Token bad-token":
+            raise HTTPError(
+                request.full_url, 401, "unauthorized", Message(),
+                BytesIO(b'{"code":"invalid_token"}'),
+            )
+        return FakeResponse()
+
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "bad-token\ngood-token",
+        "BZZOIRO_API_KEY_GROUPS": "same-account\nsame-account",
+    }, clear=True):
+        client = BSDClient()
+    with patch("bsd_client.urlopen", side_effect=fake_urlopen):
+        payload = client.get("/events/live/")
+    assert payload == {"ok": True}
+    assert calls == ["Token bad-token", "Token good-token"]
+    assert client.request_count == 2
+    assert client.success_count == 1
 
 
 if __name__ == "__main__":
