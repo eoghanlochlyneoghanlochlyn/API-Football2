@@ -38,3 +38,4 @@ jobs:
           python tests/test_telegram_design.py
           python tests/test_runtime.py
           python tests/test_live_runtime.py
+          python tests/test_name_translation.py
