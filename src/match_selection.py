@@ -132,14 +132,40 @@ def _id(value: Any) -> str:
     return str(value) if value is not None else ""
 
 
-def _team_parts(value: Any) -> tuple[str, str, str]:
-    if not isinstance(value, dict):
-        return str(value or ""), "", ""
-    name = value.get("name") or value.get("team_name") or value.get("short_name") or ""
-    country = value.get("country_name") or value.get("country") or value.get("country_code") or ""
+def _team_parts(value: Any, fallback_id: Any = None,
+                fallback_name: Any = None, fallback_country: Any = None) -> tuple[str, str, str]:
+    """Read a team from nested objects or BSD's flat home/away event fields."""
+    if isinstance(value, dict):
+        name = value.get("name") or value.get("team_name") or value.get("short_name") or fallback_name or ""
+        country = value.get("country_name") or value.get("country") or value.get("country_code") or fallback_country or ""
+        team_id = value.get("id") or value.get("team_id") or fallback_id
+    else:
+        name = value or fallback_name or ""
+        country = fallback_country or ""
+        team_id = fallback_id
     if isinstance(country, dict):
         country = country.get("name") or country.get("code") or ""
-    return str(name), _id(value.get("id") or value.get("team_id")), _country(country)
+    return str(name), _id(team_id), _country(country)
+
+
+def _team_name_key(value: Any) -> str:
+    """Conservative name fallback for common source/API suffix differences."""
+    parts = _norm(value).split()
+    while parts and parts[-1] in {"fc", "afc"}:
+        parts.pop()
+    if len(parts) >= 2 and parts[-2:] == ["football", "club"]:
+        parts = parts[:-2]
+    return " ".join(parts)
+
+
+def event_team_parts(event: dict[str, Any], side: str) -> tuple[str, str, str]:
+    nested = event.get(f"{side}_team") or event.get(side)
+    return _team_parts(
+        nested,
+        fallback_id=event.get(f"{side}_team_id") or event.get(f"{side}_id"),
+        fallback_name=event.get(f"{side}_team_name") or event.get(f"{side}_name"),
+        fallback_country=event.get(f"{side}_country") or event.get(f"{side}_country_name"),
+    )
 
 
 def _is_national_side(team_name: str, country_name: str) -> bool:
@@ -199,10 +225,10 @@ def fixture_selection_reason(
     if bsd_mapping is None:
         bsd_mapping = load_bsd_mapping()
 
-    selected_names = set(_source_team_names(config, catalog).values())
-    home, home_id, home_country = _team_parts(event.get("home_team") or event.get("home"))
-    away, away_id, away_country = _team_parts(event.get("away_team") or event.get("away"))
-    names = {_norm(home), _norm(away)} - {""}
+    selected_names = {_team_name_key(name) for name in _source_team_names(config, catalog).values()}
+    home, home_id, home_country = event_team_parts(event, "home")
+    away, away_id, away_country = event_team_parts(event, "away")
+    names = {_team_name_key(home), _team_name_key(away)} - {""}
     ids = {home_id, away_id} - {""}
 
     mapped_selected_ids = {
