@@ -38,6 +38,7 @@ def load_rows(path: Path) -> list[dict[str, Any]]:
 
 
 def main() -> None:
+    # Triggered audit reads the complete paginated BSD reference catalogs.
     client = BSDClient()
     teams = client.all_pages("/teams/", {"gender": "all"}, 200, ("results", "teams", "data"))
     leagues = client.all_pages("/leagues/", {"include_inactive": "true"}, 200, ("results", "leagues", "data"))
