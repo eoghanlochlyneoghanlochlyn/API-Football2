@@ -80,6 +80,31 @@ def person_name(value: Any) -> str:
         return value
     return ""
 
+def _coach_person_name(value: Any) -> str:
+    """Read coach names from the common BSD team/staff object shapes."""
+    if isinstance(value, (str, int)):
+        return str(value).strip()
+    if not isinstance(value, dict):
+        return ""
+    direct = person_name(value)
+    if direct:
+        return direct
+    for key in ("coach", "manager", "head_coach", "coach_data", "manager_data",
+                "coach_info", "manager_info", "coach_details", "manager_details",
+                "technical_staff", "staff", "team_staff"):
+        nested = value.get(key)
+        if isinstance(nested, list):
+            for item in nested:
+                found = _coach_person_name(item)
+                if found:
+                    return found
+        elif isinstance(nested, dict):
+            found = _coach_person_name(nested)
+            if found:
+                return found
+    return ""
+
+
 def lineup_text(payload: Any, home_name: str, away_name: str, home_meta: dict[str, Any] | None = None, away_meta: dict[str, Any] | None = None) -> str:
     root = payload if isinstance(payload, dict) else {}
     lines: list[str] = []
@@ -110,10 +135,17 @@ def lineup_text(payload: Any, home_name: str, away_name: str, home_meta: dict[st
         if isinstance(bench, dict):
             bench = first(bench, "players", "substitutes", default=[])
         bench_names = [person_name(p) for p in bench if isinstance(p, (dict, str))] if isinstance(bench, list) else []
-        coach = first(team, "coach", "manager", "head_coach", "coach_name", "manager_name", "coach_data", default=None)
-        if coach in (None, ""):
-            coach = first(metadata, "coach", "manager", "head_coach", "coach_name", "manager_name", "coach_data", default="")
-        coach_name = person_name(coach) if isinstance(coach, dict) else str(coach or "").strip()
+
+        # Coach data can be attached to the sheet, the event's team metadata,
+        # or a side-keyed staff collection returned alongside the lineups.
+        coach_sources = [team, metadata]
+        for container_key in ("coaches", "managers", "technical_staff", "staff", "team_staff"):
+            container = sheets.get(container_key, root.get(container_key))
+            if isinstance(container, dict) and isinstance(container.get(side), (dict, list, str)):
+                coach_sources.append(container[side])
+        coach_name = next((name for source in coach_sources
+                           if (name := _coach_person_name(source))), "")
+
         lines.append(f"\n<b>{label}</b>" + (f" — {formation}" if formation else ""))
         lines.append(", ".join(starters) if starters else "Starting lineup unavailable.")
         if bench_names:
