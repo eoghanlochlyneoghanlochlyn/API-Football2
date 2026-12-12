@@ -49,6 +49,14 @@ def event_datetime(event: dict[str, Any]) -> datetime | None:
     return parse_date(first(event, "event_date", "date", "kickoff", "start_time"))
 
 
+def in_discovery_window(event: dict[str, Any], now: datetime, hours: float) -> bool:
+    kickoff = event_datetime(event)
+    if kickoff is None:
+        return False
+    start = now.astimezone(timezone.utc)
+    return start <= kickoff <= start + timedelta(hours=hours)
+
+
 def event_key(row: dict[str, Any], index: int, kind: str) -> str:
     stable = first(row, "id", "event_id", "incident_id")
     if stable is not None:
@@ -93,8 +101,9 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
     config, catalog = load_selection()
     mapping = load_bsd_mapping()
     now = datetime.now(timezone.utc)
+    window_hours = float(config.get("window_hours", 24))
     date_from = now.date().isoformat()
-    date_to = (now + timedelta(hours=float(config.get("window_hours", 24)))).date().isoformat()
+    date_to = (now + timedelta(hours=window_hours)).date().isoformat()
     fixtures = client.all_pages(
         "/events/",
         {"date_from": date_from, "date_to": date_to, "status": "upcoming"},
@@ -102,6 +111,10 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool) -> int:
     )
     selected = 0
     for fixture in fixtures:
+        # BSD date filters are calendar-day based; enforce the exact rolling
+        # 24-hour boundary locally so tomorrow-night fixtures are not included.
+        if not in_discovery_window(fixture, now, window_hours):
+            continue
         source_comp, stages = competition_mapping_for_event(fixture, config, mapping)
         # A selected mapped club overrides competition/stage; all other fixtures
         # must satisfy the exact configured competition mode and verified stage.
