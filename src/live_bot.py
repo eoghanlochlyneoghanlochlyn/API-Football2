@@ -35,6 +35,9 @@ LINEUP_RECHECK_MINUTES = 5
 STATS_SETTLE_MINUTES = 120
 STATS_RECHECK_MINUTES = 60
 STATS_GIVE_UP_HOURS = 8
+POSTPONED_RECHECK_MINUTES = 60
+POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
+POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
 
 LIVE_STATUSES = {
     "inprogress", "in_progress", "live", "playing", "1h", "2h", "ht", "et", "pen",
@@ -185,7 +188,15 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool = False) -> i
             disrupted_at = parse_date(record.get("disrupted_at") or record.get("last_status_change_at"))
             replacement_id = first(record.get("event", {}), "replaced_by")
             replacement_missing = replacement_id is not None and str(replacement_id) not in state.matches
-            if disrupted_at and now - disrupted_at > timedelta(hours=48) and not replacement_missing:
+            age = now - disrupted_at if disrupted_at else timedelta(0)
+            if record_status == "postponed":
+                prune_postponed = (
+                    age > timedelta(days=POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS)
+                    and replacement_id is None
+                ) or (age > timedelta(hours=48) and replacement_id is not None and not replacement_missing)
+                if prune_postponed:
+                    del state.matches[key]
+            elif disrupted_at and age > timedelta(hours=48):
                 del state.matches[key]
             continue
         if record.get("status") not in {"finished", "finished_pending_stats"}:
@@ -946,24 +957,32 @@ def main() -> int:
             if is_disrupted({"status": api_status}):
                 record["status"] = status_text(api_status)
                 record["disrupted_at"] = record.get("disrupted_at") or utc_iso(now)
-                if status_text(api_status) == "postponed" and interval_due(record.get("replacement_lookup_at"), now, 60):
-                    record["replacement_lookup_at"] = utc_iso(now)
-                    replacement_id = first(event, "replaced_by")
-                    if replacement_id is None:
-                        # BSD may attach the replacement after the original
-                        # postponed row was first observed. Refresh only these
-                        # disrupted records, at most hourly, until that link appears.
-                        try:
-                            refreshed = client.event(key)
-                            record["event"] = {**event, **refreshed}
-                            record["api_status"] = status_text(refreshed.get("status") or api_status)
-                            event = record["event"]
-                            replacement_id = first(event, "replaced_by")
-                        except BSDAPIError as exc:
-                            print(f"Postponed event refresh for {key} failed: {exc}")
-                    if replacement_id is not None and str(replacement_id) not in state.matches:
-                        _handle_replacement(client, state, key, event)
-                    state.save()
+                if status_text(api_status) == "postponed":
+                    disrupted_at = parse_date(record.get("disrupted_at")) or now
+                    postponed_age = now - disrupted_at
+                    retry_minutes = (
+                        POSTPONED_RECHECK_MINUTES
+                        if postponed_age < timedelta(hours=24)
+                        else POSTPONED_RECHECK_AFTER_DAY_MINUTES
+                    )
+                    if interval_due(record.get("replacement_lookup_at"), now, retry_minutes):
+                        record["replacement_lookup_at"] = utc_iso(now)
+                        replacement_id = first(event, "replaced_by")
+                        if replacement_id is None:
+                            # BSD may attach the replacement after the original
+                            # postponed row was first observed. Refresh only these
+                            # disrupted records on a bounded backoff.
+                            try:
+                                refreshed = client.event(key)
+                                record["event"] = {**event, **refreshed}
+                                record["api_status"] = status_text(refreshed.get("status") or api_status)
+                                event = record["event"]
+                                replacement_id = first(event, "replaced_by")
+                            except BSDAPIError as exc:
+                                print(f"Postponed event refresh for {key} failed: {exc}")
+                        if replacement_id is not None and str(replacement_id) not in state.matches:
+                            _handle_replacement(client, state, key, event)
+                        state.save()
                 continue
             if is_finished({"status": api_status}) or record.get("status") in {"finished_pending_stats", "finished"}:
                 all_final_sent = all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players"))
