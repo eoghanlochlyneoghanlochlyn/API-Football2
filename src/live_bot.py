@@ -320,7 +320,9 @@ def _unpack_names(record: dict[str, Any], detail: dict[str, Any] | None = None) 
     competition = person_name(competition_obj) or str(competition_obj or "Football")
     home_fa = translate_team(home, first(home_obj, "id", "team_id", default=first(event, "home_team_id")))
     away_fa = translate_team(away, first(away_obj, "id", "team_id", default=first(event, "away_team_id")))
-    comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else first(event, "league_id")
+    comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else None
+    if comp_id is None:
+        comp_id = first(event, "league_id", "competition_id", "tournament_id")
     competition_fa = translate_competition(competition_obj, comp_id)
     return home, away, competition, home_fa, away_fa, competition_fa
 
@@ -637,6 +639,22 @@ def maybe_send_lineups(client: BSDClient, state: RuntimeState, event_id: str, dr
     record = state.get(event_id)
     if not record or record.get("sent", {}).get("lineups"):
         return
+
+    # Revalidate selected-club fixtures against stable BSD team IDs before
+    # publishing a lineup. This also protects old persisted queues created
+    # before strict ID matching was introduced.
+    if record.get("selection_reason") == "selected_club":
+        config, catalog = load_selection()
+        mapping = load_bsd_mapping()
+        current_reason = fixture_selection_reason(
+            record.get("event", {}), config, catalog, mapping
+        )
+        if current_reason != "selected_club":
+            record["selection_rejected_reason"] = "selected_club_team_id_mismatch"
+            state.save()
+            print(f"Skipped lineup for {event_id}: selected club name did not match its BSD team ID.")
+            return
+
     kickoff = event_datetime(record.get("event", {}))
     if kickoff is None:
         return
