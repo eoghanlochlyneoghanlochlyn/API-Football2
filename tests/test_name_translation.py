@@ -27,6 +27,11 @@ def test_known_source_name_translation_still_works():
     assert translate_team("Arsenal") == "آرسنال"
 
 
+def test_exact_names_disambiguate_liverpool_clubs():
+    assert translate_team("Liverpool") == "لیورپول"
+    assert translate_team("Liverpool FC") == "لیورپول اروگوئه"
+
+
 def test_missing_and_ambiguous_bsd_team_ids_have_direct_translations():
     assert translate_team("AS Roma", 65) == "آاس رم"
     assert translate_team("SSC Napoli", 62) == "ناپولی"
