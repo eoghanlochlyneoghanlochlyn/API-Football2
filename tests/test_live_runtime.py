@@ -38,6 +38,7 @@ def test_status_normalization_matches_bsd_values():
     assert is_finished({"status": "full-time"})
     assert is_disrupted({"status": "postponed"})
     assert is_disrupted({"status": "cancelled"})
+    assert is_disrupted({"status": "suspended"})
     assert not is_live({"status": "notstarted"})
 
 
