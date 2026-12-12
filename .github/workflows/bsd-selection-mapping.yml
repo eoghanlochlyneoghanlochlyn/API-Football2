@@ -3,7 +3,7 @@ name: BSD competition mapping diagnostic
 on:
   push:
     branches:
-      - design/modern-mixed-messages
+      - main
     paths:
       - "tests/bsd_selection_diagnostic.py"
       - "src/match_selection.py"
@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: design/modern-mixed-messages
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -75,4 +75,4 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh verified BSD mapping"
-          git push origin HEAD:design/modern-mixed-messages
+          git push origin HEAD:main
