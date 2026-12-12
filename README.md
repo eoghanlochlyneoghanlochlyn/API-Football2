@@ -17,19 +17,68 @@ Production-oriented live match notifier built around the BSD Football API v2.
 
 Configure these repository Actions secrets:
 
-- `BZZOIRO_API_KEY`
+- `BZZOIRO_API_KEY` (first key)
+- `BZZOIRO_API_KEY2`
+- `BZZOIRO_API_KEY3`
+- `BZZOIRO_API_KEY4`
+- `BZZOIRO_API_KEY5`
+- `BZZOIRO_API_KEY6`
+- `BZZOIRO_API_KEY7`
+- `BZZOIRO_API_KEY8`
+- `BZZOIRO_API_KEY9`
+- `BZZOIRO_API_KEY10`
+- `BZZOIRO_API_KEY11`
+- `BZZOIRO_API_KEY12`
+- `BZZOIRO_API_KEY13`
+- `BZZOIRO_API_KEY14`
+- `BZZOIRO_API_KEY15`
+- `BZZOIRO_API_KEY16`
+- `BZZOIRO_API_KEY17`
+- `BZZOIRO_API_KEY18`
+- `BZZOIRO_API_KEY19`
+- `BZZOIRO_API_KEY20`
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_CHAT_ID`
 
 The BSD API uses `Authorization: Token <key>`.
 
+## BSD API key slots
+
+Add whichever keys you have as GitHub Actions repository secrets. Use exactly these names in order:
+
+```text
+BZZOIRO_API_KEY
+BZZOIRO_API_KEY2
+BZZOIRO_API_KEY3
+BZZOIRO_API_KEY4
+BZZOIRO_API_KEY5
+BZZOIRO_API_KEY6
+BZZOIRO_API_KEY7
+BZZOIRO_API_KEY8
+BZZOIRO_API_KEY9
+BZZOIRO_API_KEY10
+BZZOIRO_API_KEY11
+BZZOIRO_API_KEY12
+BZZOIRO_API_KEY13
+BZZOIRO_API_KEY14
+BZZOIRO_API_KEY15
+BZZOIRO_API_KEY16
+BZZOIRO_API_KEY17
+BZZOIRO_API_KEY18
+BZZOIRO_API_KEY19
+BZZOIRO_API_KEY20
+```
+
+Only the first key is required; any other slots may remain empty. I cannot create repository secrets through this code change, so add the values in GitHub **Settings → Secrets and variables → Actions**.
+
 ## Running
 
 Workflow: `.github/workflows/live-football-bot.yml`
 
-- Experimental branch pushes run tests and an API-backed dry run; no Telegram messages are sent.
-- Manual workflow dispatch defaults to dry run. Turn dry run off only when deliberately testing Telegram delivery.
-- The five-minute schedule is defined in the workflow. GitHub only activates scheduled workflows from the repository's default branch. This branch's schedule will therefore not become an active production schedule until the branch is promoted to the default branch.
+- Pushes to `main` run tests and an API-backed dry run; no Telegram messages are sent.
+- Manual workflow dispatch defaults to dry run. Turn dry run off only when deliberately sending Telegram messages.
+- **No workflow in this repository has a scheduled trigger.** All runs are manual or event-triggered.
+- The API client rotates through all configured keys between requests and retries a request with the next key after HTTP 401, 403, or 429 responses. Empty key slots are ignored.
 
 ## Manual matches
 
