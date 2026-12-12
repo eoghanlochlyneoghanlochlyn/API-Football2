@@ -276,9 +276,11 @@ def _is_goal_cancellation(row: dict[str, Any]) -> bool:
         return True
     text = str(first(row, "text", "commentary", "description", default="")).lower()
     patterns = (
-        "goal disallowed", "goal not awarded", "goal overturned", "goal ruled out",
-        "goal cancelled", "goal canceled", "disallowed goal", "not awarded",
-        "overturned goal", "goal has been ruled out",
+        "goal disallowed", "goal is disallowed", "goal has been disallowed",
+        "goal not awarded", "goal is not awarded", "goal overturned", "goal is overturned",
+        "goal ruled out", "goal is ruled out", "goal has been ruled out",
+        "goal cancelled", "goal is cancelled", "goal canceled", "goal is canceled",
+        "disallowed goal", "not awarded", "overturned goal",
     )
     return any(pattern in text for pattern in patterns)
 
