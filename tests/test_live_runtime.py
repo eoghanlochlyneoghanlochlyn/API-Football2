@@ -259,11 +259,7 @@ def test_invalid_key_retries_next_key_in_same_account_group():
     assert calls == ["Token good-token"]
 
 
-if __name__ == "__main__":
-    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
-    for case in tests:
-        case()
-    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
+
 
 
 def _players(prefix, count):
@@ -349,3 +345,10 @@ def test_live_event_discovery_audits_every_event_and_adds_flat_liverpool_fixture
         assert audit["selected"][0]["home_team_id"] == "1"
         assert audit["rejected"][0]["event_id"] == "213102"
         assert audit["rejected"][0]["reason"] == "not_selected_by_team_or_competition"
+
+
+if __name__ == "__main__":
+    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
+    for case in tests:
+        case()
+    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
