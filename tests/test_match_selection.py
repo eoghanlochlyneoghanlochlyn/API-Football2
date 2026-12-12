@@ -217,3 +217,21 @@ if __name__ == "__main__":
     for test_case in tests:
         test_case()
     print(f"PASS: {len(tests)} BSD-native selection tests")
+
+
+def test_selected_club_name_cannot_override_a_conflicting_stable_bsd_team_id():
+    config, catalog, mapping, stages = sample_data()
+    # Barcelona's configured source ID maps to BSD team 9901. A different
+    # BSD entity carrying the same display name must not be selected by name.
+    event = fixture("Barcelona", "Other FC", 999, home_id=9557, away_id=9002)
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) is None
+
+
+def test_selected_club_name_fallback_is_allowed_only_when_team_id_is_missing():
+    config, catalog, mapping, stages = sample_data()
+    event = {
+        "home_team": {"name": "Barcelona"},
+        "away_team": {"id": 9002, "name": "Other FC"},
+        "league": {"id": 999, "name": "Unknown"},
+    }
+    assert fixture_selection_reason(event, config, catalog, mapping, stages) == "selected_club"
