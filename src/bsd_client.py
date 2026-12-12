@@ -20,37 +20,67 @@ class BSDAPIError(RuntimeError):
 
 class BSDClient:
     def __init__(self, token: str | None = None, timeout: int = 25):
-        self.token = (token if token is not None else os.getenv("BZZOIRO_API_KEY", "")).strip()
+        if token is not None:
+            tokens = [token.strip()] if token.strip() else []
+        else:
+            tokens = []
+            for number in range(1, 21):
+                name = "BZZOIRO_API_KEY" if number == 1 else f"BZZOIRO_API_KEY{number}"
+                value = os.getenv(name, "").strip()
+                if value:
+                    tokens.append(value)
+        self.tokens = tokens
+        self.token_index = 0
         self.timeout = timeout
-        if not self.token:
-            raise BSDAPIError("BZZOIRO_API_KEY is missing")
+        if not self.tokens:
+            raise BSDAPIError("No BSD API key configured (BZZOIRO_API_KEY through BZZOIRO_API_KEY20)")
 
     def get(self, path: str, params: dict[str, Any] | None = None) -> Any:
         query = urlencode({k: v for k, v in (params or {}).items() if v is not None})
         url = f"{BASE_URL}{path}" + (f"?{query}" if query else "")
-        headers = {
-            "Accept": "application/json",
-            "Authorization": f"Token {self.token}",
-            "User-Agent": "Hooshball-LiveBot/1.0",
-        }
-        for attempt in range(4):
-            request = Request(url, headers=headers, method="GET")
-            try:
-                with urlopen(request, timeout=self.timeout) as response:
-                    raw = response.read()
-                return json.loads(raw.decode("utf-8")) if raw else {}
-            except HTTPError as exc:
-                if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
-                    time.sleep(min(2 ** attempt, 8))
-                    continue
-                raise BSDAPIError(f"BSD API HTTP {exc.code} on {path}", exc.code) from None
-            except (URLError, TimeoutError, OSError) as exc:
-                if attempt < 3:
-                    time.sleep(min(2 ** attempt, 8))
-                    continue
-                raise BSDAPIError(f"BSD API network error ({type(exc).__name__})") from None
-            except (UnicodeDecodeError, json.JSONDecodeError):
-                raise BSDAPIError(f"BSD API returned invalid JSON on {path}") from None
+        last_error: BSDAPIError | None = None
+
+        # Rotate across configured keys to spread request volume. If a key is
+        # rejected or rate-limited, immediately retry this request with the
+        # next configured key. Credentials are never included in exceptions.
+        for key_offset in range(len(self.tokens)):
+            key_index = (self.token_index + key_offset) % len(self.tokens)
+            token = self.tokens[key_index]
+            headers = {
+                "Accept": "application/json",
+                "Authorization": f"Token {token}",
+                "User-Agent": "Hooshball-LiveBot/1.0",
+            }
+            retry_with_next_key = False
+            for attempt in range(4):
+                request = Request(url, headers=headers, method="GET")
+                try:
+                    with urlopen(request, timeout=self.timeout) as response:
+                        raw = response.read()
+                    payload = json.loads(raw.decode("utf-8")) if raw else {}
+                    self.token_index = (key_index + 1) % len(self.tokens)
+                    return payload
+                except HTTPError as exc:
+                    if exc.code in (401, 403, 429):
+                        last_error = BSDAPIError(f"BSD API HTTP {exc.code} on {path}", exc.code)
+                        retry_with_next_key = True
+                        break
+                    if exc.code in (500, 502, 503, 504) and attempt < 3:
+                        time.sleep(min(2 ** attempt, 8))
+                        continue
+                    raise BSDAPIError(f"BSD API HTTP {exc.code} on {path}", exc.code) from None
+                except (URLError, TimeoutError, OSError) as exc:
+                    if attempt < 3:
+                        time.sleep(min(2 ** attempt, 8))
+                        continue
+                    raise BSDAPIError(f"BSD API network error ({type(exc).__name__})") from None
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    raise BSDAPIError(f"BSD API returned invalid JSON on {path}") from None
+            if not retry_with_next_key:
+                break
+
+        if last_error is not None:
+            raise last_error
         raise BSDAPIError(f"BSD API request failed on {path}")
 
     @staticmethod
