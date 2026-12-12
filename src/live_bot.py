@@ -360,7 +360,7 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
             send_once(state, event_id, "top_players", "photo",
                       top_players_card(home, away, home_top, away_top, home_logo, away_logo),
                       f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}")
-        if dry_run or all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players")):
+        if all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players")):
             record["status"] = "finished"
     elif live:
         record["status"] = "live"
