@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Render visual-review PNGs without sending anything to Telegram."""
 from pathlib import Path
-from telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
+import sys
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from hooshball_telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
 
 out = Path("reports/design-previews")
 out.mkdir(parents=True, exist_ok=True)
