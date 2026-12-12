@@ -24,6 +24,21 @@ def _norm(value: Any) -> str:
     return re.sub(r"[^a-z0-9]", "", raw)
 
 
+def _team_norm(value: Any) -> str:
+    """Normalize common club-name prefixes/suffixes without changing identity."""
+    key = _norm(value)
+    # Providers inconsistently include generic club markers (e.g. FC Augsburg).
+    for marker in ("footballclub", "fussballclub", "fc", "afc"):
+        if key.startswith(marker) and len(key) > len(marker) + 2:
+            key = key[len(marker):]
+            break
+    for marker in ("footballclub", "fussballclub", "fc", "afc"):
+        if key.endswith(marker) and len(key) > len(marker) + 2:
+            key = key[:-len(marker)]
+            break
+    return key
+
+
 _TEAMS = _load_json("team_translations.json")
 _COMPETITIONS = _load_json("competition_translations.json")
 _TEAM_BY_ID = {str(row.get("id")): row for row in _TEAMS if row.get("id") is not None}
@@ -53,7 +68,7 @@ def _unique_team_names() -> dict[str, dict[str, Any]]:
     candidates: dict[str, list[dict[str, Any]]] = {}
     for row in _TEAMS:
         if row.get("name"):
-            candidates.setdefault(_norm(row.get("name")), []).append(row)
+            candidates.setdefault(_team_norm(row.get("name")), []).append(row)
     result: dict[str, dict[str, Any]] = {}
     for key, rows in candidates.items():
         translations = {str(row.get("persian") or "") for row in rows}
@@ -107,7 +122,7 @@ def translate_team(value: Any, team_id: Any = None) -> str:
         if source_id is not None:
             row = _TEAM_BY_ID.get(source_id)
     if row is None:
-        row = _TEAM_BY_NAME.get(_norm(name))
+        row = _TEAM_BY_NAME.get(_team_norm(name))
     return str((row or {}).get("persian") or name or "نامشخص")
 
 
