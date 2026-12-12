@@ -93,12 +93,13 @@ class RuntimeState:
             raise ValueError("Cannot persist a match without an event ID")
         key = str(event_id)
         existing = self.matches.get(key, {})
+        compact_event = {name: value for name, value in event.items() if name != "head_to_head"}
         record = {
             **existing,
             "event_id": key,
             "selection_reason": existing.get("selection_reason") or reason,
             "source": existing.get("source") or source,
-            "event": event if force_refresh or not existing.get("event") else existing["event"],
+            "event": compact_event if force_refresh or not existing.get("event") else existing["event"],
             "discovered_at": existing.get("discovered_at") or utc_now().isoformat(),
             "sent": existing.get("sent") or {},
             "sent_event_ids": existing.get("sent_event_ids") or [],
