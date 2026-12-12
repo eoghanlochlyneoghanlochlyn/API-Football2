@@ -1,11 +1,9 @@
 name: Hooshball live football bot
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   push:
     branches:
-      - design/modern-mixed-messages
+      - main
     paths:
       - "src/**"
       - "tests/test_runtime.py"
@@ -33,12 +31,31 @@ jobs:
     timeout-minutes: 12
     env:
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+      BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
+      BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
+      BZZOIRO_API_KEY4: ${{ secrets.BZZOIRO_API_KEY4 }}
+      BZZOIRO_API_KEY5: ${{ secrets.BZZOIRO_API_KEY5 }}
+      BZZOIRO_API_KEY6: ${{ secrets.BZZOIRO_API_KEY6 }}
+      BZZOIRO_API_KEY7: ${{ secrets.BZZOIRO_API_KEY7 }}
+      BZZOIRO_API_KEY8: ${{ secrets.BZZOIRO_API_KEY8 }}
+      BZZOIRO_API_KEY9: ${{ secrets.BZZOIRO_API_KEY9 }}
+      BZZOIRO_API_KEY10: ${{ secrets.BZZOIRO_API_KEY10 }}
+      BZZOIRO_API_KEY11: ${{ secrets.BZZOIRO_API_KEY11 }}
+      BZZOIRO_API_KEY12: ${{ secrets.BZZOIRO_API_KEY12 }}
+      BZZOIRO_API_KEY13: ${{ secrets.BZZOIRO_API_KEY13 }}
+      BZZOIRO_API_KEY14: ${{ secrets.BZZOIRO_API_KEY14 }}
+      BZZOIRO_API_KEY15: ${{ secrets.BZZOIRO_API_KEY15 }}
+      BZZOIRO_API_KEY16: ${{ secrets.BZZOIRO_API_KEY16 }}
+      BZZOIRO_API_KEY17: ${{ secrets.BZZOIRO_API_KEY17 }}
+      BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
+      BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
+      BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       DRY_RUN: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
       TZ: Asia/Tehran
     steps:
-      - name: Checkout experimental branch
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
@@ -62,7 +79,12 @@ jobs:
       - name: Validate secrets (without displaying values)
         shell: bash
         run: |
-          test -n "$BZZOIRO_API_KEY" || { echo "::error::Missing BZZOIRO_API_KEY"; exit 1; }
+          api_key_count=0
+          for name in BZZOIRO_API_KEY{2..20}; do
+            if [[ -n "${!name}" ]]; then api_key_count=$((api_key_count + 1)); fi
+          done
+          if [[ -n "$BZZOIRO_API_KEY" ]]; then api_key_count=$((api_key_count + 1)); fi
+          test "$api_key_count" -gt 0 || { echo "::error::Configure at least one BSD API key (BZZOIRO_API_KEY through BZZOIRO_API_KEY20)"; exit 1; }
           if [[ "$DRY_RUN" != "true" ]]; then
             test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN"; exit 1; }
             test -n "$TELEGRAM_CHAT_ID" || { echo "::error::Missing TELEGRAM_CHAT_ID"; exit 1; }
@@ -78,7 +100,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
       - name: Persist match queue and notification state
-        if: always() && github.event_name == 'schedule'
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.dry_run == false
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -88,4 +110,4 @@ jobs:
             exit 0
           fi
           git commit -m "Persist live match notification state"
-          git push origin HEAD:${GITHUB_REF_NAME}
+          git push origin HEAD:main
