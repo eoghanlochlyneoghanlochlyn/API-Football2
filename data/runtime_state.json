@@ -1018,7 +1018,7 @@
         "group_name": null,
         "has_xg": false,
         "head_to_head": {
-          "avg_total_goals": 3.0,
+          "avg_total_goals": 3,
           "away_goals": 25,
           "away_win_rate": 0.6363636363636364,
           "away_wins": 7,
@@ -1232,9 +1232,7 @@
       "last_commentary_id": "57eb4e63ed4c2736",
       "last_dry_run_commentary_id": "e1b7cfee5410fa66",
       "selection_reason": "selected_club",
-      "sent": {
-        "kickoff": "2026-12-12T15:38:12.823266+00:00"
-      },
+      "sent": {},
       "sent_event_ids": [],
       "source": "auto",
       "status": "live"
@@ -1323,9 +1321,7 @@
       "lineup_checked_at": "2026-12-12T16:35:23.517419+00:00",
       "lineup_dry_run_checked_at": "2026-12-12T16:32:19.524824+00:00",
       "selection_reason": "selected_club",
-      "sent": {
-        "lineups": "2026-12-12T16:35:31.937735+00:00"
-      },
+      "sent": {},
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
@@ -1501,11 +1497,7 @@
       "last_dry_run_commentary_id": "646f1b32880528eb",
       "lineup_checked_at": "2026-12-12T15:05:27.621444+00:00",
       "selection_reason": "selected_club",
-      "sent": {
-        "commentary:144c127c4d8f700c": "2026-12-12T16:35:35.073483+00:00",
-        "kickoff": "2026-12-12T16:35:32.982019+00:00",
-        "lineups": "2026-12-12T15:05:30.541142+00:00"
-      },
+      "sent": {},
       "sent_event_ids": [],
       "source": "auto",
       "status": "live"
@@ -1596,16 +1588,7 @@
       "last_dry_run_commentary_id": "ca4c3daa465d6603",
       "lineup_dry_run_checked_at": "2026-12-12T13:48:32.725874+00:00",
       "selection_reason": "selected_club",
-      "sent": {
-        "commentary:054363589b8a41aa": "2026-12-12T15:41:14.834133+00:00",
-        "commentary:062fd8d985138c9e": "2026-12-12T15:15:48.496127+00:00",
-        "commentary:2b57460c08cbc037": "2026-12-12T14:58:27.062996+00:00",
-        "commentary:8ddc49a832f0f056": "2026-12-12T16:35:36.943329+00:00",
-        "commentary:e12e3adc33a72469": "2026-12-12T15:15:50.109540+00:00",
-        "commentary:ec75bef48165064d": "2026-12-12T14:58:25.408873+00:00",
-        "full_time": "2026-12-12T16:35:38.445575+00:00",
-        "kickoff": "2026-12-12T14:58:23.306732+00:00"
-      },
+      "sent": {},
       "sent_event_ids": [],
       "source": "auto",
       "status": "finished_pending_stats"
@@ -1685,7 +1668,7 @@
           "code": 0,
           "description": "unknown",
           "temperature_c": 3,
-          "wind_speed": 4.0
+          "wind_speed": 4
         },
         "websocket_plus": true
       },
@@ -1858,7 +1841,7 @@
           "code": 0,
           "description": "unknown",
           "temperature_c": 8,
-          "wind_speed": 1.0
+          "wind_speed": 1
         },
         "websocket_plus": true
       },
@@ -1952,9 +1935,7 @@
       "lineup_checked_at": "2026-12-12T16:35:38.457936+00:00",
       "lineup_dry_run_checked_at": "2026-12-12T16:32:26.820920+00:00",
       "selection_reason": "selected_club",
-      "sent": {
-        "lineups": "2026-12-12T16:35:40.833466+00:00"
-      },
+      "sent": {},
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
@@ -2388,9 +2369,7 @@
       "lineup_dry_run_checked_at": "2026-12-12T16:32:25.943947+00:00",
       "selection_reason": "selected_club",
       "selection_rejected_reason": "selected_club_team_id_mismatch",
-      "sent": {
-        "lineups": "2026-12-12T16:35:46.250865+00:00"
-      },
+      "sent": {},
       "sent_event_ids": [],
       "source": "auto",
       "status": "rejected"
