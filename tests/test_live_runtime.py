@@ -141,9 +141,13 @@ def test_state_save_skips_heartbeat_only_writes_and_tracks_api_status():
         assert state.save() is True
         assert state.save() is False
         record = state.upsert_match(
-            {"id": 123, "status": "postponed", "replaced_by": 456},
+            {
+                "id": 123, "status": "postponed", "replaced_by": 456,
+                "head_to_head": {"recent_matches": [{"id": 1}]},
+            },
             "selected_club", "auto",
         )
+        assert "head_to_head" not in record["event"]
         assert record["api_status"] == "postponed"
         assert record["status"] == "postponed"
         assert state.save() is True
