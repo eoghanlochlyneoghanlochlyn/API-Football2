@@ -302,7 +302,13 @@ class BSDClient:
                     except HTTPError as exc:
                         payload = self._error_payload(exc)
                         code = str(payload.get("code") or "").strip().lower()
-                        retry_after = self._retry_after(exc.headers, 1)
+                        rate_info = parse_rate_limit(self._header(exc.headers, "RateLimit"))
+                        default_retry = max(1, int(rate_info.get("reset_seconds") or 1))
+                        if code == "taster_exhausted" and self._header(exc.headers, "Retry-After") is None and "reset_seconds" not in rate_info:
+                            now = utc_now()
+                            midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+                            default_retry = max(1, int((midnight - now).total_seconds()))
+                        retry_after = self._retry_after(exc.headers, default_retry)
                         self._record_quota(group, exc.headers)
 
                         if exc.code == 401:
