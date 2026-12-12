@@ -887,6 +887,7 @@ def _write_report(state: RuntimeState, client: BSDClient, dry_run: bool) -> None
             f"- Dry run: **{dry_run}**",
             f"- Queue size: **{len(state.matches)}**",
             f"- API requests this run: **{client.request_count}**",
+            f"- Image download attempts: **{client.image_request_count}**",
             f"- Successful API requests: **{client.success_count}**",
             f"- Failed API requests: **{client.failed_count}**",
             "",
