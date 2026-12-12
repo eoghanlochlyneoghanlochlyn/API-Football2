@@ -2,7 +2,7 @@ name: English graphic-card rendering validation
 on:
   workflow_dispatch:
   push:
-    branches: [design/modern-mixed-messages]
+    branches: [main]
     paths:
       - "tests/assets/**"
       - "tests/name_translations.py"
