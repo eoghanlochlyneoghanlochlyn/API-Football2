@@ -247,7 +247,21 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
         minute = fmt_minute_caption(decision if first(decision, "minute", "min") is not None else goal)
         side = "home" if decision.get("is_home") is True else "away"
         team_fa = home_fa if side == "home" else away_fa
-        message = f"❌ گل {team_fa} مردود اعلام شد!\n👤 {player or 'بازیکن نامشخص'}\n⏱ دقیقه {minute}\n📺 تصمیم نهایی VAR: گل پذیرفته نشد."
+        corrected = goal.get("score") if isinstance(goal.get("score"), dict) else {}
+        corrected_home = first(corrected, "home", "home_score", default=None)
+        corrected_away = first(corrected, "away", "away_score", default=None)
+        corrected_score = ""
+        try:
+            if corrected_home is not None and corrected_away is not None:
+                corrected_home, corrected_away = int(corrected_home), int(corrected_away)
+                if side == "home":
+                    corrected_home = max(0, corrected_home - 1)
+                else:
+                    corrected_away = max(0, corrected_away - 1)
+                corrected_score = f"\n📊 نتیجه پس از بازبینی: {corrected_home} - {corrected_away}"
+        except (TypeError, ValueError):
+            pass
+        message = f"❌ گل {team_fa} مردود اعلام شد!\n👤 {player or 'بازیکن نامشخص'}\n⏱ دقیقه {minute}\n📺 تصمیم نهایی VAR: گل پذیرفته نشد.{corrected_score}"
         if not dry_run:
             send_once(state, event_id, key, "text", message)
 
@@ -256,23 +270,26 @@ def process_match(client: BSDClient, state: RuntimeState, event_id: str, dry_run
         if not dry_run:
             send_once(state, event_id, key, "text", red_messages[index] if index < len(red_messages) else "🟥 کارت قرمز ثبت شد.")
 
-    if finished and not record.get("sent", {}).get("full_time"):
+    if finished:
         final_score = score_text(detail, record.get("event", {}))
-        if not dry_run:
+        if not dry_run and not record.get("sent", {}).get("full_time"):
             send_once(state, event_id, "full_time", "photo",
                       result_card(home, away, competition, final_score, home_logo, away_logo, league_logo),
                       f"🏁 نتیجهٔ نهایی مسابقه\n🏟 {home_fa} {final_score} {away_fa}\n🏆 {comp_fa}")
+        if not dry_run and not record.get("sent", {}).get("team_stats"):
             stats = client.event_resource(event_id, "stats")
-            player_stats = client.event_resource(event_id, "player-stats")
-            home_top, away_top, _ = top_rated_players(player_stats, home, away,
-                first(home_obj, "id", "team_id"), first(away_obj, "id", "team_id"))
             send_once(state, event_id, "team_stats", "photo",
                       stats_card(home, away, team_stats_text(stats, home, away), home_logo, away_logo),
                       f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}")
+        if not dry_run and not record.get("sent", {}).get("top_players"):
+            player_stats = client.event_resource(event_id, "player-stats")
+            home_top, away_top, _ = top_rated_players(player_stats, home, away,
+                first(home_obj, "id", "team_id"), first(away_obj, "id", "team_id"))
             send_once(state, event_id, "top_players", "photo",
                       top_players_card(home, away, home_top, away_top, home_logo, away_logo),
                       f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}")
-        record["status"] = "finished"
+        if dry_run or all(record.get("sent", {}).get(k) for k in ("full_time", "team_stats", "top_players")):
+            record["status"] = "finished"
     elif live:
         record["status"] = "live"
     state.save()
