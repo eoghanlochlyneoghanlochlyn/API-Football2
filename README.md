@@ -2,6 +2,12 @@
 
 Live football-event notifier for the BSD Football API v2, using GitHub Actions and Telegram.
 
+## Project structure
+
+- `src/` contains the live application, API client, state manager, event formatting/adjudication, translations, and image renderer.
+- `src/assets/` contains the production brand logo and translation data.
+- `tests/` contains offline tests, provider diagnostics, and manual replay/preview runners; the live bot no longer imports application code from this directory.
+
 ## Runtime architecture
 
 - Fixture discovery scans the next 24 hours at most once per hour and applies the selection rules in 'config/auto_matches.json', 'config/source_catalog.json', and the verified IDs/stages in 'config/bsd_mapping.json'.
