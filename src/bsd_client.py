@@ -258,78 +258,102 @@ class BSDClient:
         while len(groups_tried) < len(self.groups):
             group = self._select_group()
             if group in groups_tried:
-                alternatives = [x for x in self._available_groups() if x not in groups_tried]
+                alternatives = [item for item in self._available_groups() if item not in groups_tried]
                 if not alternatives:
                     break
                 group = alternatives[0]
             groups_tried.add(group)
-            token = self._next_key(group)
-            if token is None:
-                last_error = BSDAPIError(f"All configured keys for account group {group!r} were rejected", 401)
-                continue
 
-            for attempt in range(4):
-                request = Request(
-                    url,
-                    headers={
-                        "Accept": "application/json",
-                        "Authorization": f"Token {token}",
-                        "User-Agent": "Hooshball-LiveBot/2.0",
-                    },
-                    method="GET",
-                )
-                try:
-                    with urlopen(request, timeout=self.timeout) as response:
-                        raw = response.read()
-                        headers = response.headers
-                    self.request_count += 1
-                    self.success_count += 1
-                    self._record_quota(group, headers)
-                    payload = json.loads(raw.decode("utf-8")) if raw else {}
-                    return payload
-                except HTTPError as exc:
-                    self.request_count += 1
-                    payload = self._error_payload(exc)
-                    code = str(payload.get("code") or "").strip().lower()
-                    retry_after = self._retry_after(exc.headers, 1)
-                    self._record_quota(group, exc.headers)
+            # A 401 invalidates only this token, not every key attached to the
+            # same account. Try the remaining keys in this account group first.
+            while True:
+                token = self._next_key(group)
+                if token is None:
+                    break
 
-                    if exc.code == 401:
-                        self._invalid_tokens.add(token)
+                rotate_account = False
+                for attempt in range(4):
+                    request = Request(
+                        url,
+                        headers={
+                            "Accept": "application/json",
+                            "Authorization": f"Token {token}",
+                            "User-Agent": "Hooshball-LiveBot/2.0",
+                        },
+                        method="GET",
+                    )
+                    try:
+                        with urlopen(request, timeout=self.timeout) as response:
+                            raw = response.read()
+                            headers = response.headers
+                        self.request_count += 1
+                        self.success_count += 1
+                        self._record_quota(group, headers)
+                        payload = json.loads(raw.decode("utf-8")) if raw else {}
+                        return payload
+                    except HTTPError as exc:
+                        self.request_count += 1
+                        payload = self._error_payload(exc)
+                        code = str(payload.get("code") or "").strip().lower()
+                        retry_after = self._retry_after(exc.headers, 1)
+                        self._record_quota(group, exc.headers)
+
+                        if exc.code == 401:
+                            self._invalid_tokens.add(token)
+                            self.failed_count += 1
+                            last_error = BSDAPIError(
+                                f"BSD API rejected a configured key on {clean_path}", 401, code or None
+                            )
+                            rotate_account = False
+                            break
+
+                        if exc.code == 429 and code == "taster_exhausted":
+                            self.failed_count += 1
+                            self._block_group(group, retry_after)
+                            last_error = BSDAPIError(
+                                f"BSD daily quota exhausted for account group {group!r}", 429, code
+                            )
+                            rotate_account = True
+                            break
+
+                        if exc.code == 429 and attempt < 3:
+                            # This is the per-IP burst limit, not a daily quota.
+                            time.sleep(retry_after)
+                            continue
+
+                        if exc.code in (500, 502, 503, 504) and attempt < 3:
+                            time.sleep(min(2 ** attempt, 8))
+                            continue
+
                         self.failed_count += 1
-                        last_error = BSDAPIError(f"BSD API rejected a configured key on {clean_path}", 401, code or None)
-                        break
-                    if exc.code == 429 and code == "taster_exhausted":
+                        raise BSDAPIError(
+                            f"BSD API HTTP {exc.code} on {clean_path}", exc.code, code or None
+                        ) from None
+                    except (URLError, TimeoutError, OSError) as exc:
+                        if attempt < 3:
+                            time.sleep(min(2 ** attempt, 8))
+                            continue
                         self.failed_count += 1
-                        self._block_group(group, retry_after)
-                        last_error = BSDAPIError(
-                            f"BSD daily quota exhausted for account group {group!r}", 429, code
-                        )
-                        break
-                    if exc.code == 429 and attempt < 3:
-                        time.sleep(retry_after)
-                        continue
-                    if exc.code in (500, 502, 503, 504) and attempt < 3:
-                        time.sleep(min(2 ** attempt, 8))
-                        continue
-                    self.failed_count += 1
-                    raise BSDAPIError(
-                        f"BSD API HTTP {exc.code} on {clean_path}", exc.code, code or None
-                    ) from None
-                except (URLError, TimeoutError, OSError) as exc:
-                    if attempt < 3:
-                        time.sleep(min(2 ** attempt, 8))
-                        continue
-                    self.failed_count += 1
-                    raise BSDAPIError(
-                        f"BSD API network error ({type(exc).__name__}) on {clean_path}"
-                    ) from None
-                except (UnicodeDecodeError, json.JSONDecodeError):
-                    self.failed_count += 1
-                    raise BSDAPIError(f"BSD API returned invalid JSON on {clean_path}") from None
+                        raise BSDAPIError(
+                            f"BSD API network error ({type(exc).__name__}) on {clean_path}"
+                        ) from None
+                    except (UnicodeDecodeError, json.JSONDecodeError):
+                        self.failed_count += 1
+                        raise BSDAPIError(f"BSD API returned invalid JSON on {clean_path}") from None
+
+                if rotate_account:
+                    break
+                # A 401 breaks only the per-token retry loop; ask _next_key
+                # for another valid token in the same BSD account group.
 
         if all(self._group_remaining(group) == 0 for group in self.groups):
-            raise BSDQuotaExhausted(60, self.groups)
+            waits = []
+            for group in self.groups:
+                row = self.quota_state.get(group, {})
+                reset = parse_iso(row.get("reset_at") or row.get("blocked_until")) if isinstance(row, dict) else None
+                if reset:
+                    waits.append(max(1, int((reset - utc_now()).total_seconds())))
+            raise BSDQuotaExhausted(min(waits) if waits else 60, self.groups)
         if last_error is not None:
             raise last_error
         raise BSDAPIError(f"BSD API request failed on {clean_path}")
