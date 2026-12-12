@@ -12,6 +12,10 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
 from goal_adjudication import disallowed_goal_decisions
 from urllib.error import HTTPError, URLError
