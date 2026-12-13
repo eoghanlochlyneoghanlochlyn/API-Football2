@@ -628,13 +628,19 @@ def lineup_is_publishable(payload: Any, allow_incomplete_bench: bool = False) ->
     sheets = root.get("lineups") if isinstance(root.get("lineups"), dict) else root
     home = sheets.get("home") if isinstance(sheets.get("home"), dict) else {}
     away = sheets.get("away") if isinstance(sheets.get("away"), dict) else {}
-    home_starters, _home_bench, home_bench_known = _lineup_sheet_data(home)
-    away_starters, _away_bench, away_bench_known = _lineup_sheet_data(away)
+    home_starters, home_bench, home_bench_known = _lineup_sheet_data(home)
+    away_starters, away_bench, away_bench_known = _lineup_sheet_data(away)
     valid_home = sum(bool(person_name(row)) for row in home_starters)
     valid_away = sum(bool(person_name(row)) for row in away_starters)
     if valid_home < 11 or valid_away < 11:
         return False
-    return allow_incomplete_bench or (home_bench_known and away_bench_known)
+    # Before the final 30-minute window, both substitute lists must contain
+    # at least one named player. An empty-but-present array is not a confirmed bench.
+    home_subs = sum(bool(person_name(person)) for person in home_bench)
+    away_subs = sum(bool(person_name(person)) for person in away_bench)
+    return allow_incomplete_bench or (
+        home_bench_known and away_bench_known and home_subs > 0 and away_subs > 0
+    )
 
 
 def _team_stats_complete(payload: Any) -> bool:
