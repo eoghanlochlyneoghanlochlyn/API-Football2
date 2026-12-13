@@ -98,6 +98,7 @@ class BSDClient:
         self._quota_snapshot: dict[str, dict[str, Any]] = {}
         self._invalid_tokens: set[str] = set()
         self._group_cursor = 0
+        self._group_request_count: dict[str, int] = {}
         self._key_cursor: dict[str, int] = {}
 
         if token is not None:
@@ -139,6 +140,12 @@ class BSDClient:
         for value, group in zip(self.tokens, self.token_groups):
             self.group_keys.setdefault(group, []).append(value)
         self.groups = list(self.group_keys)
+        scheduler_state = self.quota_state.get("_scheduler", {})
+        if isinstance(scheduler_state, dict):
+            try:
+                self._group_cursor = int(scheduler_state.get("next_group_index", 0)) % max(1, len(self.groups))
+            except (TypeError, ValueError):
+                self._group_cursor = 0
         for group, keys in self.group_keys.items():
             saved_index = self.quota_state.get(group, {}).get("preferred_key_index")
             try:
@@ -237,12 +244,16 @@ class BSDClient:
         unknown = [group for remaining, group in known if remaining is None]
         if unknown:
             chosen = unknown[self._group_cursor % len(unknown)]
-            self._group_cursor += 1
-            return chosen
-        highest = max(int(remaining or 0) for remaining, _ in known)
-        best = [group for remaining, group in known if int(remaining or 0) == highest]
-        chosen = best[self._group_cursor % len(best)]
-        self._group_cursor += 1
+        else:
+            highest = max(int(remaining or 0) for remaining, _ in known)
+            best = [group for remaining, group in known if int(remaining or 0) == highest]
+            chosen = best[self._group_cursor % len(best)]
+
+        # Persist the next account group so each five-minute GitHub Actions
+        # process continues the rotation instead of restarting at account 1.
+        self._group_cursor = (self.groups.index(chosen) + 1) % max(1, len(self.groups))
+        if len(self.groups) > 1:
+            self.quota_state.setdefault("_scheduler", {})["next_group_index"] = self._group_cursor
         return chosen
 
     def _next_key(self, group: str) -> str | None:
@@ -291,6 +302,7 @@ class BSDClient:
                         method="GET",
                     )
                     self.request_count += 1
+                    self._group_request_count[group] = self._group_request_count.get(group, 0) + 1
                     try:
                         with urlopen(request, timeout=self.timeout) as response:
                             raw = response.read()
@@ -456,6 +468,7 @@ class BSDClient:
             "failed_requests": self.failed_count,
             "accounts": {
                 group: {
+                    "requests_this_run": self._group_request_count.get(group, 0),
                     "remaining": self._quota_snapshot.get(group, {}).get("remaining", self._group_remaining(group)),
                     "reset_at": self._quota_snapshot.get(group, {}).get("reset_at", self.quota_state.get(group, {}).get("reset_at")),
                 }
