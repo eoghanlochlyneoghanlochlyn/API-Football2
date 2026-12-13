@@ -302,23 +302,12 @@
     "received": 18,
     "rejected": [
       {
-        "away": "DAC 1904",
-        "away_team_id": "3128",
-        "bsd_competition_id": "109",
-        "event_id": "650063",
-        "home": "ŠK Slovan Bratislava",
-        "home_team_id": "374",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "4",
-        "event_id": "210204",
-        "home": "Parma",
-        "home_team_id": "74",
+        "away": "FC Slovan Liberec",
+        "away_team_id": "2312",
+        "bsd_competition_id": "99",
+        "event_id": "605341",
+        "home": "SK Slavia Praha",
+        "home_team_id": "120",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -335,45 +324,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Slovan Liberec",
-        "away_team_id": "2312",
-        "bsd_competition_id": "99",
-        "event_id": "605341",
-        "home": "SK Slavia Praha",
-        "home_team_id": "120",
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "4",
+        "event_id": "210204",
+        "home": "Parma",
+        "home_team_id": "74",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "RB Leipzig",
-        "away_team_id": "9548",
-        "bsd_competition_id": "116",
-        "event_id": "655925",
-        "home": "VfB Stuttgart",
-        "home_team_id": "9547",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royale Union Saint-Gilloise",
-        "away_team_id": "116",
-        "bsd_competition_id": "14",
-        "event_id": "212839",
-        "home": "KV Mechelen",
-        "home_team_id": "237",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "CD Castellón",
-        "away_team_id": "1398",
-        "bsd_competition_id": "38",
-        "event_id": "214956",
-        "home": "Córdoba",
-        "home_team_id": "1265",
+        "away": "DAC 1904",
+        "away_team_id": "3128",
+        "bsd_competition_id": "109",
+        "event_id": "650063",
+        "home": "ŠK Slovan Bratislava",
+        "home_team_id": "374",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -385,17 +352,6 @@
         "event_id": "214961",
         "home": "Mallorca",
         "home_team_id": "43",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Real Club Deportivo de A Coruña",
-        "away_team_id": "915",
-        "bsd_competition_id": "36",
-        "event_id": "215333",
-        "home": "Logroño United",
-        "home_team_id": "925",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -423,12 +379,45 @@
         "status": "inprogress"
       },
       {
-        "away": "Maghreb Fes",
-        "away_team_id": "2071",
-        "bsd_competition_id": "53",
-        "event_id": "655583",
-        "home": "Wydad Casablanca",
-        "home_team_id": "2064",
+        "away": "RB Leipzig",
+        "away_team_id": "9548",
+        "bsd_competition_id": "116",
+        "event_id": "655925",
+        "home": "VfB Stuttgart",
+        "home_team_id": "9547",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Royale Union Saint-Gilloise",
+        "away_team_id": "116",
+        "bsd_competition_id": "14",
+        "event_id": "212839",
+        "home": "KV Mechelen",
+        "home_team_id": "237",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Club Deportivo de A Coruña",
+        "away_team_id": "915",
+        "bsd_competition_id": "36",
+        "event_id": "215333",
+        "home": "Logroño United",
+        "home_team_id": "925",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "CD Castellón",
+        "away_team_id": "1398",
+        "bsd_competition_id": "38",
+        "event_id": "214956",
+        "home": "Córdoba",
+        "home_team_id": "1265",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -445,12 +434,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Sint-Truidense VV",
-        "away_team_id": "244",
-        "bsd_competition_id": "14",
-        "event_id": "212836",
-        "home": "KAA Gent",
-        "home_team_id": "245",
+        "away": "Maghreb Fes",
+        "away_team_id": "2071",
+        "bsd_competition_id": "53",
+        "event_id": "655583",
+        "home": "Wydad Casablanca",
+        "home_team_id": "2064",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -462,6 +451,17 @@
         "event_id": "603972",
         "home": "KSC Lokeren",
         "home_team_id": "2554",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sint-Truidense VV",
+        "away_team_id": "244",
+        "bsd_competition_id": "14",
+        "event_id": "212836",
+        "home": "KAA Gent",
+        "home_team_id": "245",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2448,5 +2448,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T18:51:54.552459+00:00"
+  "updated_at": "2026-12-13T18:52:12.009706+00:00"
 }
