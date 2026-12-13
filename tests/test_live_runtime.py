@@ -143,8 +143,8 @@ def test_exhausted_account_is_skipped_when_another_is_available():
 def test_account_rotation_persists_across_github_actions_runs():
     quota_state = {}
     env = {
-        "BZZOIRO_API_KEYS": "token-a\\ntoken-b",
-        "BZZOIRO_API_KEY_GROUPS": "account-a\\naccount-b",
+        "BZZOIRO_API_KEYS": "token-a\ntoken-b",
+        "BZZOIRO_API_KEY_GROUPS": "account-a\naccount-b",
     }
     with patch.dict(os.environ, env, clear=True):
         first_run = BSDClient(quota_state=quota_state)
