@@ -32,9 +32,22 @@ STATUS_RECHECK_MINUTES = 5
 LINEUP_RECHECK_MINUTES = 5
 STATS_SETTLE_MINUTES = 5
 STATS_RECHECK_MINUTES = 5
-# The workflow polls every five minutes. Stop normal final-stat retries
-# at 55 minutes so the last scheduled attempt can occur by the one-hour mark.
+# Target the first delivery within one hour, but do not stop retrying if
+# BSD publishes player ratings late. Back off to protect the daily API quota.
 STATS_DEADLINE_MINUTES = 55
+STATS_POST_DEADLINE_RECHECK_MINUTES = 15
+STATS_SLOW_RECHECK_MINUTES = 60
+STATS_MAX_RETRY_HOURS = 48
+
+
+def stats_recheck_interval_minutes(age: timedelta) -> int:
+    if age <= timedelta(minutes=STATS_DEADLINE_MINUTES):
+        return STATS_RECHECK_MINUTES
+    if age <= timedelta(hours=3):
+        return STATS_POST_DEADLINE_RECHECK_MINUTES
+    return STATS_SLOW_RECHECK_MINUTES
+
+
 POSTPONED_RECHECK_MINUTES = 60
 POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
 POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
@@ -880,10 +893,27 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     age = now - finished_at
     if age < timedelta(minutes=STATS_SETTLE_MINUTES):
         return
-    if age > timedelta(minutes=STATS_DEADLINE_MINUTES):
-        record["final_stats_last_deadline_check"] = utc_iso(now)
+    if age > timedelta(hours=STATS_MAX_RETRY_HOURS):
+        missing = [
+            key for key in ("team_stats", "top_players")
+            if not record.get("sent", {}).get(key)
+        ]
+        record["final_stats_closed"] = True
+        record["final_stats_closed_reason"] = "provider_stats_not_ready_within_48h"
+        record["final_stats_missing"] = missing
+        record["status"] = "finished"
         state.save()
+        print(
+            f"Final-stat retry window expired for match {event_id} after "
+            f"{STATS_MAX_RETRY_HOURS} hours; still missing: {', '.join(missing) or 'none'}."
+        )
         return
+
+    recheck_minutes = stats_recheck_interval_minutes(age)
+    print(
+        f"Final-stat check for match {event_id}: age={int(age.total_seconds() // 60)}m, "
+        f"retry_interval={recheck_minutes}m."
+    )
     # Team statistics and top-player ratings have independent retry clocks.
     # A successful team-stats post must never suppress retries for player ratings.
     checked_suffix = "_dry_run_checked_at" if dry_run else "_checked_at"
@@ -895,7 +925,7 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     team_checked_key = "team_stats" + checked_suffix
     if (
         not record.get("sent", {}).get("team_stats")
-        and interval_due(record.get(team_checked_key), now, STATS_RECHECK_MINUTES)
+        and interval_due(record.get(team_checked_key), now, recheck_minutes)
     ):
         record[team_checked_key] = utc_iso(now)
         state.save()
@@ -920,7 +950,7 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     player_checked_key = "top_players" + checked_suffix
     if (
         not record.get("sent", {}).get("top_players")
-        and interval_due(record.get(player_checked_key), now, STATS_RECHECK_MINUTES)
+        and interval_due(record.get(player_checked_key), now, recheck_minutes)
     ):
         record[player_checked_key] = utc_iso(now)
         state.save()
