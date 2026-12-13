@@ -393,13 +393,92 @@ def test_goal_fingerprint_ignores_changed_provider_id():
     assert goal_fingerprint(one, "home", "goal") != goal_fingerprint(one, "away", "goal")
 
 
-def test_final_stats_retry_policy_targets_one_hour_delivery_window():
-    from live_bot import STATS_DEADLINE_MINUTES, STATS_RECHECK_MINUTES, STATS_SETTLE_MINUTES
+def test_final_stats_retry_policy_backs_off_without_stopping_after_one_hour():
+    from live_bot import (
+        STATS_DEADLINE_MINUTES,
+        STATS_MAX_RETRY_HOURS,
+        STATS_POST_DEADLINE_RECHECK_MINUTES,
+        STATS_RECHECK_MINUTES,
+        STATS_SETTLE_MINUTES,
+        STATS_SLOW_RECHECK_MINUTES,
+        stats_recheck_interval_minutes,
+    )
     assert STATS_SETTLE_MINUTES == 5
     assert STATS_RECHECK_MINUTES == 5
     assert STATS_DEADLINE_MINUTES == 55
-    # The workflow runs every five minutes, so the final scheduled attempt
-    # around the deadline remains within one hour after the recorded finish.
+    assert STATS_POST_DEADLINE_RECHECK_MINUTES == 15
+    assert STATS_SLOW_RECHECK_MINUTES == 60
+    assert STATS_MAX_RETRY_HOURS == 48
+    assert stats_recheck_interval_minutes(timedelta(minutes=40)) == 5
+    assert stats_recheck_interval_minutes(timedelta(minutes=55)) == 5
+    assert stats_recheck_interval_minutes(timedelta(minutes=70)) == 15
+    assert stats_recheck_interval_minutes(timedelta(hours=3)) == 15
+    assert stats_recheck_interval_minutes(timedelta(hours=4)) == 60
+    assert stats_recheck_interval_minutes(timedelta(hours=47)) == 60
+
+
+def test_bsd_player_stats_root_list_is_parsed_and_unused_subs_are_ignored():
+    from match_helpers import top_rated_players
+
+    rows = []
+    names = {}
+    for team_id, prefix, first_id in ((54, "Home", 100), (47, "Away", 200)):
+        for index, rating in enumerate((8.1, 9.2, 8.7)):
+            player_id = first_id + index
+            names[str(player_id)] = f"{prefix} {index + 1}"
+            rows.append({
+                "player_id": player_id,
+                "team_id": team_id,
+                "minutes_played": 90,
+                "rating": rating,
+                "bsd_rating": rating - 0.2,
+            })
+        substitute_id = first_id + 9
+        names[str(substitute_id)] = f"{prefix} unused substitute"
+        rows.append({
+            "player_id": substitute_id,
+            "team_id": team_id,
+            "minutes_played": 0,
+            "rating": None,
+            "bsd_rating": None,
+        })
+
+    payload = {"count": len(rows), "event_id": 215670, "player_stats": rows}
+    home, away, diagnostics = top_rated_players(
+        payload, "Home Team", "Away Team", 54, 47, names
+    )
+    assert [player["rating"] for player in home] == [9.2, 8.7, 8.1]
+    assert [player["rating"] for player in away] == [9.2, 8.7, 8.1]
+    assert diagnostics["rows_received"] == 8
+    assert diagnostics["active_rows"] == 6
+    assert diagnostics["rated_home"] == diagnostics["rated_away"] == 3
+    assert diagnostics["rating_source"] == "rating"
+
+
+def test_player_ratings_fallback_to_bsd_scale_only_as_a_complete_match_set():
+    from match_helpers import top_rated_players
+
+    rows = []
+    names = {}
+    for team_id, prefix, first_id in ((18, "Home", 300), (2, "Away", 400)):
+        for index, score in enumerate((8.4, 9.1, 8.8)):
+            player_id = first_id + index
+            names[str(player_id)] = f"{prefix} {index + 1}"
+            rows.append({
+                "player_id": player_id,
+                "team_id": team_id,
+                "minutes_played": 90,
+                "rating": None,
+                "bsd_rating": score,
+            })
+
+    payload = {"count": len(rows), "event_id": 209675, "player_stats": rows}
+    home, away, diagnostics = top_rated_players(
+        payload, "Home Team", "Away Team", 18, 2, names
+    )
+    assert [player["rating"] for player in home] == [9.1, 8.8, 8.4]
+    assert [player["rating"] for player in away] == [9.1, 8.8, 8.4]
+    assert diagnostics["rating_source"] == "bsd_rating"
 
 
 
