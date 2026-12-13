@@ -467,7 +467,7 @@ def test_lineups_wait_for_nonempty_bench_until_final_30_minutes():
         },
     }
     assert not lineup_is_publishable(no_bench, allow_incomplete_bench=False)
-    assert lineup_is_publishable(no_bench, allow_incomplete_bench=True)
+    assert not lineup_is_publishable(no_bench, allow_incomplete_bench=True)
 
     with_bench = {
         "lineup_status": "confirmed",
