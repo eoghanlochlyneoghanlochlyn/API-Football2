@@ -30,9 +30,11 @@ DISCOVERY_INTERVAL_MINUTES = 60
 FIXTURE_CHANGES_INTERVAL_MINUTES = 5
 STATUS_RECHECK_MINUTES = 5
 LINEUP_RECHECK_MINUTES = 5
-STATS_SETTLE_MINUTES = 30
-STATS_RECHECK_MINUTES = 15
-STATS_DEADLINE_MINUTES = 1440
+STATS_SETTLE_MINUTES = 5
+STATS_RECHECK_MINUTES = 5
+# The workflow polls every five minutes; stopping retries at 115 minutes
+# leaves one full polling interval to deliver before the two-hour ceiling.
+STATS_DEADLINE_MINUTES = 115
 POSTPONED_RECHECK_MINUTES = 60
 POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
 POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
@@ -893,7 +895,13 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
 
     if not record.get("sent", {}).get("team_stats"):
-        stats = client.event_resource(event_id, "stats")
+        try:
+            stats = client.event_resource(event_id, "stats")
+        except BSDQuotaExhausted:
+            raise
+        except BSDAPIError as exc:
+            stats = {}
+            print(f"Team statistics request failed for match {event_id}: {exc}; will retry.")
         team_text = team_stats_text(stats, home, away)
         if _team_stats_complete(stats) and team_text and not team_text.lower().startswith("no displayable"):
             logos = event_images(client, detail)
@@ -906,7 +914,13 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
             print(f"Team statistics are incomplete for match {event_id}; will retry.")
 
     if not record.get("sent", {}).get("top_players"):
-        player_stats = client.event_resource(event_id, "player-stats")
+        try:
+            player_stats = client.event_resource(event_id, "player-stats")
+        except BSDQuotaExhausted:
+            raise
+        except BSDAPIError as exc:
+            player_stats = {}
+            print(f"Player statistics request failed for match {event_id}: {exc}; will retry.")
         # Match the proven Real Madrid-Arsenal replay path: player-stats rows
         # can expose only player_id/team_id, so resolve both through lineups.
         lineups: Any = {}
