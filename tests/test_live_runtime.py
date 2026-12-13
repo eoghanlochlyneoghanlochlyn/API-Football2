@@ -456,6 +456,49 @@ def test_top_rated_players_maps_flat_player_ids_using_lineup_index():
     assert [p["name"] for p in away] == ["A2", "A3", "A1"]
     assert diag["rated_home"] == diag["rated_away"] == 3
 
+
+def test_lineups_wait_for_nonempty_bench_until_final_30_minutes():
+    starters = [{"name": f"Player {i}"} for i in range(1, 12)]
+    no_bench = {
+        "lineup_status": "confirmed",
+        "lineups": {
+            "home": {"starting_xi": starters, "bench": []},
+            "away": {"starting_xi": starters, "substitutes": []},
+        },
+    }
+    assert not lineup_is_publishable(no_bench, allow_incomplete_bench=False)
+    assert lineup_is_publishable(no_bench, allow_incomplete_bench=True)
+
+    with_bench = {
+        "lineup_status": "confirmed",
+        "lineups": {
+            "home": {"starting_xi": starters, "bench": [{"name": "Home Sub"}]},
+            "away": {"starting_xi": starters, "substitutes": [{"name": "Away Sub"}]},
+        },
+    }
+    assert lineup_is_publishable(with_bench, allow_incomplete_bench=False)
+
+
+def test_event_level_coaches_are_forwarded_to_lineup_text():
+    from match_helpers import lineup_text
+    detail = {
+        "home_coach": {"name": "Cristian Chivu"},
+        "away_coach": {"name": "Ignazio Abate"},
+    }
+    home_meta = {"coach": detail["home_coach"]}
+    away_meta = {"coach": detail["away_coach"]}
+    payload = {
+        "lineup_status": "confirmed",
+        "lineups": {
+            "home": {"starting_xi": [{"name": "Home Player"}]},
+            "away": {"starting_xi": [{"name": "Away Player"}]},
+        },
+    }
+    rendered = lineup_text(payload, "Inter", "Torino", home_meta, away_meta)
+    assert "COACH: Cristian Chivu" in rendered
+    assert "COACH: Ignazio Abate" in rendered
+
+
 if __name__ == "__main__":
     tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
     for case in tests:
