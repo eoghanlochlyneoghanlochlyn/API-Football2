@@ -411,3 +411,54 @@ def test_top_rated_players_accepts_missing_minutes_and_returns_top_three():
     assert [p["rating"] for p in away] == [9.0, 8.6, 7.8]
     assert diagnostics["rated_home"] == 5
     assert diagnostics["rated_away"] == 4
+
+
+def test_lineup_player_index_maps_provider_ids_to_team_names():
+    from match_helpers import lineup_player_index
+    payload = {"lineups": {
+        "home": {
+            "team_id": 101,
+            "players": [
+                {"id": 11, "name": "Home Player One"},
+                {"id": 12, "name": "Home Player Two"},
+            ],
+            "substitutes": [{"id": 13, "name": "Home Substitute"}],
+        },
+        "away": {
+            "team_id": 202,
+            "players": [{"id": 21, "name": "Away Player One"}],
+        },
+    }}
+    home_id, away_id, names = lineup_player_index(payload)
+    assert (home_id, away_id) == (101, 202)
+    assert names == {
+        "11": "Home Player One",
+        "12": "Home Player Two",
+        "13": "Home Substitute",
+        "21": "Away Player One",
+    }
+
+
+def test_top_rated_players_maps_flat_player_ids_using_lineup_index():
+    from match_helpers import lineup_player_index, top_rated_players
+    lineups = {"lineups": {
+        "home": {"team_id": 101, "players": [
+            {"id": 11, "name": "H1"}, {"id": 12, "name": "H2"}, {"id": 13, "name": "H3"},
+        ]},
+        "away": {"team_id": 202, "players": [
+            {"id": 21, "name": "A1"}, {"id": 22, "name": "A2"}, {"id": 23, "name": "A3"},
+        ]},
+    }}
+    home_id, away_id, names = lineup_player_index(lineups)
+    rows = [
+        {"team_id": 101, "player_id": 11, "rating": 8.1, "minutes": 90},
+        {"team_id": 101, "player_id": 12, "rating": 9.2, "minutes": 90},
+        {"team_id": 101, "player_id": 13, "rating": 8.8, "minutes": 90},
+        {"team_id": 202, "player_id": 21, "rating": 8.5, "minutes": 90},
+        {"team_id": 202, "player_id": 22, "rating": 9.0, "minutes": 90},
+        {"team_id": 202, "player_id": 23, "rating": 8.7, "minutes": 90},
+    ]
+    home, away, diag = top_rated_players(rows, "Home", "Away", home_id, away_id, names)
+    assert [p["name"] for p in home] == ["H2", "H3", "H1"]
+    assert [p["name"] for p in away] == ["A2", "A3", "A1"]
+    assert diag["rated_home"] == diag["rated_away"] == 3
