@@ -346,12 +346,56 @@
         "status": "inprogress"
       },
       {
+        "away": "Vado",
+        "away_team_id": "5052",
+        "bsd_competition_id": "103",
+        "event_id": "607204",
+        "home": "Vis Pesaro",
+        "home_team_id": "3430",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Monopoli",
+        "away_team_id": "6195",
+        "bsd_competition_id": "102",
+        "event_id": "606821",
+        "home": "Bari",
+        "home_team_id": "1594",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Catania",
+        "away_team_id": "1274",
+        "bsd_competition_id": "102",
+        "event_id": "606822",
+        "home": "Savoia 1908",
+        "home_team_id": "7115",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Grosseto",
         "away_team_id": "4836",
         "bsd_competition_id": "103",
         "event_id": "607201",
         "home": "Ravenna",
         "home_team_id": "3886",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Wisła Kraków",
+        "away_team_id": "1772",
+        "bsd_competition_id": "25",
+        "event_id": "211987",
+        "home": "GKS Katowice",
+        "home_team_id": "427",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -379,78 +423,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Wisła Kraków",
-        "away_team_id": "1772",
-        "bsd_competition_id": "25",
-        "event_id": "211987",
-        "home": "GKS Katowice",
-        "home_team_id": "427",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Catania",
-        "away_team_id": "1274",
-        "bsd_competition_id": "102",
-        "event_id": "606822",
-        "home": "Savoia 1908",
-        "home_team_id": "7115",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Monopoli",
-        "away_team_id": "6195",
-        "bsd_competition_id": "102",
-        "event_id": "606821",
-        "home": "Bari",
-        "home_team_id": "1594",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Pescara",
         "away_team_id": "1280",
         "bsd_competition_id": "103",
         "event_id": "607202",
         "home": "Reggiana",
         "home_team_id": "1604",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Vado",
-        "away_team_id": "5052",
-        "bsd_competition_id": "103",
-        "event_id": "607204",
-        "home": "Vis Pesaro",
-        "home_team_id": "3430",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "4",
-        "event_id": "210204",
-        "home": "Parma",
-        "home_team_id": "74",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "DAC 1904",
-        "away_team_id": "3128",
-        "bsd_competition_id": "109",
-        "event_id": "650063",
-        "home": "ŠK Slovan Bratislava",
-        "home_team_id": "374",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -478,34 +456,34 @@
         "status": "inprogress"
       },
       {
+        "away": "DAC 1904",
+        "away_team_id": "3128",
+        "bsd_competition_id": "109",
+        "event_id": "650063",
+        "home": "ŠK Slovan Bratislava",
+        "home_team_id": "374",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "4",
+        "event_id": "210204",
+        "home": "Parma",
+        "home_team_id": "74",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Burgos Club de Fútbol",
         "away_team_id": "1401",
         "bsd_competition_id": "38",
         "event_id": "214961",
         "home": "Mallorca",
         "home_team_id": "43",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Panathinaikos FC",
-        "away_team_id": "149",
-        "bsd_competition_id": "24",
-        "event_id": "219834",
-        "home": "PAOK",
-        "home_team_id": "129",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "CD Castellón",
-        "away_team_id": "1398",
-        "bsd_competition_id": "38",
-        "event_id": "214956",
-        "home": "Córdoba",
-        "home_team_id": "1265",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -522,6 +500,28 @@
         "status": "inprogress"
       },
       {
+        "away": "RB Leipzig",
+        "away_team_id": "9548",
+        "bsd_competition_id": "116",
+        "event_id": "655925",
+        "home": "VfB Stuttgart",
+        "home_team_id": "9547",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Panathinaikos FC",
+        "away_team_id": "149",
+        "bsd_competition_id": "24",
+        "event_id": "219834",
+        "home": "PAOK",
+        "home_team_id": "129",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Royale Union Saint-Gilloise",
         "away_team_id": "116",
         "bsd_competition_id": "14",
@@ -533,23 +533,23 @@
         "status": "inprogress"
       },
       {
+        "away": "CD Castellón",
+        "away_team_id": "1398",
+        "bsd_competition_id": "38",
+        "event_id": "214956",
+        "home": "Córdoba",
+        "home_team_id": "1265",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Getafe",
         "away_team_id": "50",
         "bsd_competition_id": "3",
         "event_id": "215678",
         "home": "Real Sociedad",
         "home_team_id": "48",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "RB Leipzig",
-        "away_team_id": "9548",
-        "bsd_competition_id": "116",
-        "event_id": "655925",
-        "home": "VfB Stuttgart",
-        "home_team_id": "9547",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1403,7 +1403,7 @@
         "websocket_plus": true
       },
       "event_id": "210205",
-      "lineup_checked_at": "2026-12-13T18:31:27.705198+00:00",
+      "lineup_checked_at": "2026-12-13T18:38:49.709423+00:00",
       "lineup_dry_run_checked_at": "2026-12-13T18:35:05.384057+00:00",
       "selection_reason": "selected_club",
       "sent": {},
@@ -2570,5 +2570,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T18:36:22.931443+00:00"
+  "updated_at": "2026-12-13T18:38:50.991299+00:00"
 }
