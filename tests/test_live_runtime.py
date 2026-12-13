@@ -392,3 +392,22 @@ def test_player_stats_collection_supports_nested_home_away_groups():
     rows = collection(payload, ("player_stats", "players", "stats", "results", "data"))
     assert len(rows) == 2
     assert {row["_team_side"] for row in rows} == {"home", "away"}
+
+
+def test_top_rated_players_accepts_missing_minutes_and_returns_top_three():
+    from match_helpers import top_rated_players
+    payload = {
+        "home": [
+            {"team_id": 10, "player": {"name": f"Home {i}"}, "rating": rating}
+            for i, rating in enumerate([6.2, 9.1, 7.5, 8.3, 8.8])
+        ],
+        "away": [
+            {"team_id": 20, "player": {"name": f"Away {i}"}, "rating": rating}
+            for i, rating in enumerate([7.0, 8.6, 9.0, 7.8])
+        ],
+    }
+    home, away, diagnostics = top_rated_players(payload, "Home FC", "Away FC", 10, 20)
+    assert [p["rating"] for p in home] == [9.1, 8.8, 8.3]
+    assert [p["rating"] for p in away] == [9.0, 8.6, 7.8]
+    assert diagnostics["rated_home"] == 5
+    assert diagnostics["rated_away"] == 4
