@@ -1,6 +1,8 @@
 name: Hooshball live football bot
 
 on:
+  schedule:
+    - cron: "* * * * *"
   push:
     branches:
       - main
