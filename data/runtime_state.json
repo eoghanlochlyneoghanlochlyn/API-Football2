@@ -313,17 +313,6 @@
     "received": 30,
     "rejected": [
       {
-        "away": "AS Monaco",
-        "away_team_id": "101",
-        "bsd_competition_id": "6",
-        "event_id": "210562",
-        "home": "Stade Rennais",
-        "home_team_id": "97",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Empoli",
         "away_team_id": "1276",
         "bsd_competition_id": "100",
@@ -335,12 +324,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Catania",
-        "away_team_id": "1274",
+        "away": "AS Monaco",
+        "away_team_id": "101",
+        "bsd_competition_id": "6",
+        "event_id": "210562",
+        "home": "Stade Rennais",
+        "home_team_id": "97",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Monopoli",
+        "away_team_id": "6195",
         "bsd_competition_id": "102",
-        "event_id": "606822",
-        "home": "Savoia 1908",
-        "home_team_id": "7115",
+        "event_id": "606821",
+        "home": "Bari",
+        "home_team_id": "1594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -368,12 +368,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Monopoli",
-        "away_team_id": "6195",
+        "away": "Catania",
+        "away_team_id": "1274",
         "bsd_competition_id": "102",
-        "event_id": "606821",
-        "home": "Bari",
-        "home_team_id": "1594",
+        "event_id": "606822",
+        "home": "Savoia 1908",
+        "home_team_id": "7115",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -401,23 +401,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Aston Villa",
-        "away_team_id": "3",
-        "bsd_competition_id": "1",
-        "event_id": "209677",
-        "home": "Coventry City",
-        "home_team_id": "203",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Wisła Kraków",
         "away_team_id": "1772",
         "bsd_competition_id": "25",
         "event_id": "211987",
         "home": "GKS Katowice",
         "home_team_id": "427",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Aston Villa",
+        "away_team_id": "3",
+        "bsd_competition_id": "1",
+        "event_id": "209677",
+        "home": "Coventry City",
+        "home_team_id": "203",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -456,17 +456,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "4",
-        "event_id": "210204",
-        "home": "Parma",
-        "home_team_id": "74",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "DAC 1904",
         "away_team_id": "3128",
         "bsd_competition_id": "109",
@@ -478,12 +467,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Burgos Club de Fútbol",
-        "away_team_id": "1401",
-        "bsd_competition_id": "38",
-        "event_id": "214961",
-        "home": "Mallorca",
-        "home_team_id": "43",
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "4",
+        "event_id": "210204",
+        "home": "Parma",
+        "home_team_id": "74",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Club Deportivo de A Coruña",
+        "away_team_id": "915",
+        "bsd_competition_id": "36",
+        "event_id": "215333",
+        "home": "Logroño United",
+        "home_team_id": "925",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -544,12 +544,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Club Deportivo de A Coruña",
-        "away_team_id": "915",
-        "bsd_competition_id": "36",
-        "event_id": "215333",
-        "home": "Logroño United",
-        "home_team_id": "925",
+        "away": "Burgos Club de Fútbol",
+        "away_team_id": "1401",
+        "bsd_competition_id": "38",
+        "event_id": "214961",
+        "home": "Mallorca",
+        "home_team_id": "43",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2568,5 +2568,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T18:28:18.286779+00:00"
+  "updated_at": "2026-12-13T18:28:53.204197+00:00"
 }
