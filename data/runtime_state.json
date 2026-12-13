@@ -1383,10 +1383,6 @@
         "websocket_plus": true
       },
       "event_id": "213778",
-      "final_stats_checked_at": "2026-12-12T17:48:21.479250+00:00",
-      "final_stats_closed": true,
-      "final_stats_closed_at": "2026-12-13T05:27:20.816910+00:00",
-      "final_stats_incomplete": true,
       "finished_at": "2026-12-12T16:35:35.089083+00:00",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
@@ -1399,7 +1395,8 @@
       },
       "sent_event_ids": [],
       "source": "auto",
-      "status": "finished"
+      "status": "finished_pending_stats",
+      "retry_stats_reopened_at": "2026-12-13T12:24:18.651Z"
     },
     "213783": {
       "api_status": "notstarted",
@@ -1476,7 +1473,7 @@
           "code": 0,
           "description": "unknown",
           "temperature_c": 3,
-          "wind_speed": 4.0
+          "wind_speed": 4
         },
         "websocket_plus": true
       },
@@ -1650,7 +1647,7 @@
           "code": 0,
           "description": "unknown",
           "temperature_c": 8,
-          "wind_speed": 1.0
+          "wind_speed": 1
         },
         "websocket_plus": true
       },
@@ -2299,5 +2296,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T12:17:08.569353+00:00"
+  "updated_at": "2026-12-13T12:24:18.654Z"
 }
