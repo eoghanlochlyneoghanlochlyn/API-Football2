@@ -453,28 +453,6 @@
         "status": "inprogress"
       },
       {
-        "away": "RC Sporting Charleroi",
-        "away_team_id": "243",
-        "bsd_competition_id": "14",
-        "event_id": "212841",
-        "home": "RSC Anderlecht",
-        "home_team_id": "240",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "VfL Wolfsburg",
-        "away_team_id": "82",
-        "bsd_competition_id": "94",
-        "event_id": "602755",
-        "home": "SpVgg Greuther Fürth",
-        "home_team_id": "1292",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC St. Pauli",
         "away_team_id": "91",
         "bsd_competition_id": "94",
@@ -486,12 +464,34 @@
         "status": "inprogress"
       },
       {
+        "away": "RC Sporting Charleroi",
+        "away_team_id": "243",
+        "bsd_competition_id": "14",
+        "event_id": "212841",
+        "home": "RSC Anderlecht",
+        "home_team_id": "240",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "1. FC Heidenheim",
         "away_team_id": "81",
         "bsd_competition_id": "94",
         "event_id": "602756",
         "home": "VfL Bochum 1848",
         "home_team_id": "1834",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "VfL Wolfsburg",
+        "away_team_id": "82",
+        "bsd_competition_id": "94",
+        "event_id": "602755",
+        "home": "SpVgg Greuther Fürth",
+        "home_team_id": "1292",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2317,5 +2317,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T12:39:38.459659+00:00"
+  "updated_at": "2026-12-13T12:39:55.170001+00:00"
 }
