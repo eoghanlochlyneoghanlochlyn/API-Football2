@@ -295,22 +295,22 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Manchester City",
-        "away_team_id": "8630",
-        "bsd_competition_id": "115",
-        "event_id": "655740",
-        "home": "Crystal Palace",
-        "home_team_id": "9539",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Brighton",
         "away_team_id": "8635",
         "bsd_competition_id": "115",
         "event_id": "655741",
         "home": "Manchester United",
         "home_team_id": "8624",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Manchester City",
+        "away_team_id": "8630",
+        "bsd_competition_id": "115",
+        "event_id": "655740",
+        "home": "Crystal Palace",
+        "home_team_id": "9539",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       },
@@ -350,6 +350,17 @@
         "status": "finished"
       },
       {
+        "away": "Trento",
+        "away_team_id": "4712",
+        "bsd_competition_id": "101",
+        "event_id": "606436",
+        "home": "Carpi",
+        "home_team_id": "1278",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "AS Roma",
         "away_team_id": "65",
         "bsd_competition_id": "4",
@@ -372,12 +383,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Trento",
-        "away_team_id": "4712",
-        "bsd_competition_id": "101",
-        "event_id": "606436",
-        "home": "Carpi",
-        "home_team_id": "1278",
+        "away": "Imortal Deportivo Clube",
+        "away_team_id": "8290",
+        "bsd_competition_id": "95",
+        "event_id": "603238",
+        "home": "JD Lajense",
+        "home_team_id": "8326",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -389,17 +400,6 @@
         "event_id": "605340",
         "home": "SK Sigma Olomouc",
         "home_team_id": "405",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Imortal Deportivo Clube",
-        "away_team_id": "8290",
-        "bsd_competition_id": "95",
-        "event_id": "603238",
-        "home": "JD Lajense",
-        "home_team_id": "8326",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -460,28 +460,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Servette FC",
-        "away_team_id": "251",
-        "bsd_competition_id": "15",
-        "event_id": "602375",
-        "home": "FC Luzern",
-        "home_team_id": "250",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Batman Petrolspor",
-        "away_team_id": "4680",
-        "bsd_competition_id": "107",
-        "event_id": "643288",
-        "home": "Ümraniyespor",
-        "home_team_id": "4652",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "1. FSV Mainz 05",
         "away_team_id": "9552",
         "bsd_competition_id": "116",
@@ -504,6 +482,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Sporting Gijón",
+        "away_team_id": "1267",
+        "bsd_competition_id": "38",
+        "event_id": "214957",
+        "home": "Eibar",
+        "home_team_id": "1397",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Espérance Sportive De Tunis",
         "away_team_id": "591",
         "bsd_competition_id": "47",
@@ -515,12 +504,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Sporting Gijón",
-        "away_team_id": "1267",
-        "bsd_competition_id": "38",
-        "event_id": "214957",
-        "home": "Eibar",
-        "home_team_id": "1397",
+        "away": "Konyaspor",
+        "away_team_id": "192",
+        "bsd_competition_id": "11",
+        "event_id": "216078",
+        "home": "Göztepe",
+        "home_team_id": "190",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -537,12 +526,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Konyaspor",
-        "away_team_id": "192",
-        "bsd_competition_id": "11",
-        "event_id": "216078",
-        "home": "Göztepe",
-        "home_team_id": "190",
+        "away": "Batman Petrolspor",
+        "away_team_id": "4680",
+        "bsd_competition_id": "107",
+        "event_id": "643288",
+        "home": "Ümraniyespor",
+        "home_team_id": "4652",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Servette FC",
+        "away_team_id": "251",
+        "bsd_competition_id": "15",
+        "event_id": "602375",
+        "home": "FC Luzern",
+        "home_team_id": "250",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2379,5 +2379,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T13:15:52.004260+00:00"
+  "updated_at": "2026-12-13T13:17:34.746411+00:00"
 }
