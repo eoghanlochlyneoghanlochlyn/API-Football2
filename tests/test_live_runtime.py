@@ -381,3 +381,14 @@ def test_live_event_id_and_flat_team_fields_regression_contract():
     parsed = _live_events_by_id({"results": [event]})
     assert parsed["213101"]["home_team_id"] == 1
     assert parsed["213101"]["away_team_id"] == 2
+
+
+def test_player_stats_collection_supports_nested_home_away_groups():
+    from match_helpers import collection
+    payload = {
+        "home": {"players": [{"player": {"name": "Home A"}, "rating": 8.1}]},
+        "away": {"players": [{"player": {"name": "Away A"}, "rating": 7.9}]},
+    }
+    rows = collection(payload, ("player_stats", "players", "stats", "results", "data"))
+    assert len(rows) == 2
+    assert {row["_team_side"] for row in rows} == {"home", "away"}
