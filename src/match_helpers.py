@@ -133,8 +133,29 @@ def lineup_text(payload: Any, home_name: str, away_name: str, home_meta: dict[st
             players = first(players, "starting_xi", "starting", "players", "lineup", default=[])
         if not isinstance(players, list):
             players = []
-        starters = [person_name(p) for p in players if isinstance(p, (dict, str))]
-        starters = [p for p in starters if p]
+        starters = []
+        for player in players:
+            if not isinstance(player, (dict, str)):
+                continue
+            name = person_name(player)
+            if not name:
+                continue
+            if isinstance(player, dict):
+                nested_player = first(player, "player", "athlete", "person", default={})
+                shirt_number = first(
+                    player, "shirt_number", "shirtNumber", "jersey_number",
+                    "jerseyNumber", "shirt_no", "shirtNo", "number", "shirt",
+                    default=first(
+                        nested_player,
+                        "shirt_number", "shirtNumber", "jersey_number",
+                        "jerseyNumber", "shirt_no", "shirtNo", "number", "shirt",
+                    ) if isinstance(nested_player, dict) else None,
+                )
+                if isinstance(shirt_number, dict):
+                    shirt_number = first(shirt_number, "number", "value", "name")
+                if shirt_number not in (None, ""):
+                    name = f"{str(shirt_number).strip()}  {name}"
+            starters.append(name)
         bench = first(team, "bench", "substitutes", "substitute_players", default=[])
         if isinstance(bench, dict):
             bench = first(bench, "players", "substitutes", default=[])
