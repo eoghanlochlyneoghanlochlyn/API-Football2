@@ -146,8 +146,7 @@ def match_card(home,away,competition,kickoff,score,lineup,home_logo=None,away_lo
             _txt(d,(x0,top+88),"Starting lineup unavailable",21,MUTED)
         for index,name in enumerate(players):
             yy=top+88+index*41
-            _txt(d,(x0,yy),f"{index+1:>2}.",20,LIME,True)
-            _txt(d,(x0+48,yy),name,28,WHITE,True)
+            _txt(d,(x0,yy),name,27,WHITE,True)
         sub_y=top+88+11*41+12
         if sheet["subs"]:
             _txt(d,(x0,sub_y),"SUBSTITUTES",17,GOLD,True)
