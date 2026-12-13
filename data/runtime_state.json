@@ -307,30 +307,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 21,
+    "received": 19,
     "rejected": [
-      {
-        "away": "Gençlerbirliği",
-        "away_team_id": "185",
-        "bsd_competition_id": "11",
-        "event_id": "216079",
-        "home": "Kocaelispor",
-        "home_team_id": "198",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "İstanbulspor",
-        "away_team_id": "1350",
-        "bsd_competition_id": "107",
-        "event_id": "643282",
-        "home": "Boluspor",
-        "home_team_id": "3296",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Académica Coimbra",
         "away_team_id": "4028",
@@ -365,23 +343,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Club Atlético de Madrid",
-        "away_team_id": "920",
-        "bsd_competition_id": "36",
-        "event_id": "215338",
-        "home": "Real Sociedad",
-        "home_team_id": "924",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Paços de Ferreira",
         "away_team_id": "1315",
         "bsd_competition_id": "82",
         "event_id": "220930",
         "home": "Varzim SC",
         "home_team_id": "3648",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Club Atlético de Madrid",
+        "away_team_id": "920",
+        "bsd_competition_id": "36",
+        "event_id": "215338",
+        "home": "Real Sociedad",
+        "home_team_id": "924",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -398,17 +376,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Jagiellonia Białystok",
-        "away_team_id": "420",
-        "bsd_competition_id": "25",
-        "event_id": "211989",
-        "home": "MKS Korona Kielce",
-        "home_team_id": "426",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "SC Telstar",
         "away_team_id": "179",
         "bsd_competition_id": "10",
@@ -420,23 +387,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Trento",
-        "away_team_id": "4712",
-        "bsd_competition_id": "101",
-        "event_id": "606436",
-        "home": "Carpi",
-        "home_team_id": "1278",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Folgore Caratese",
-        "away_team_id": "4754",
-        "bsd_competition_id": "101",
-        "event_id": "606437",
-        "home": "Juventus Next Gen U23",
-        "home_team_id": "2801",
+        "away": "Jagiellonia Białystok",
+        "away_team_id": "420",
+        "bsd_competition_id": "25",
+        "event_id": "211989",
+        "home": "MKS Korona Kielce",
+        "home_team_id": "426",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -453,12 +409,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Imortal Deportivo Clube",
-        "away_team_id": "8290",
-        "bsd_competition_id": "95",
-        "event_id": "603238",
-        "home": "JD Lajense",
-        "home_team_id": "8326",
+        "away": "Folgore Caratese",
+        "away_team_id": "4754",
+        "bsd_competition_id": "101",
+        "event_id": "606437",
+        "home": "Juventus Next Gen U23",
+        "home_team_id": "2801",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Trento",
+        "away_team_id": "4712",
+        "bsd_competition_id": "101",
+        "event_id": "606436",
+        "home": "Carpi",
+        "home_team_id": "1278",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -475,12 +442,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC St. Pauli",
-        "away_team_id": "91",
-        "bsd_competition_id": "94",
-        "event_id": "602757",
-        "home": "VfL Osnabrück",
-        "home_team_id": "3853",
+        "away": "Imortal Deportivo Clube",
+        "away_team_id": "8290",
+        "bsd_competition_id": "95",
+        "event_id": "603238",
+        "home": "JD Lajense",
+        "home_team_id": "8326",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -503,6 +470,17 @@
         "event_id": "602755",
         "home": "SpVgg Greuther Fürth",
         "home_team_id": "1292",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC St. Pauli",
+        "away_team_id": "91",
+        "bsd_competition_id": "94",
+        "event_id": "602757",
+        "home": "VfL Osnabrück",
+        "home_team_id": "3853",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1422,7 +1400,7 @@
       },
       "event_id": "213778",
       "final_stats_checked_at": null,
-      "final_stats_dry_run_checked_at": null,
+      "final_stats_dry_run_checked_at": "2026-12-13T12:39:37.114826+00:00",
       "finished_at": "2026-12-12T16:35:35.089083+00:00",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
@@ -2339,5 +2317,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T12:36:25.597487+00:00"
+  "updated_at": "2026-12-13T12:39:38.459659+00:00"
 }
