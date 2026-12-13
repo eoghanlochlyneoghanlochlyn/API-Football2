@@ -140,6 +140,24 @@ def test_exhausted_account_is_skipped_when_another_is_available():
     assert client._select_group() == "account-b"
 
 
+def test_account_rotation_persists_across_github_actions_runs():
+    quota_state = {}
+    env = {
+        "BZZOIRO_API_KEYS": "token-a\\ntoken-b",
+        "BZZOIRO_API_KEY_GROUPS": "account-a\\naccount-b",
+    }
+    with patch.dict(os.environ, env, clear=True):
+        first_run = BSDClient(quota_state=quota_state)
+    assert first_run._select_group() == "account-a"
+    assert quota_state["_scheduler"]["next_group_index"] == 1
+
+    # A new process/client must continue with the other independent quota.
+    with patch.dict(os.environ, env, clear=True):
+        next_run = BSDClient(quota_state=quota_state)
+    assert next_run._select_group() == "account-b"
+    assert quota_state["_scheduler"]["next_group_index"] == 0
+
+
 def test_state_save_skips_heartbeat_only_writes_and_tracks_api_status():
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "state.json"
