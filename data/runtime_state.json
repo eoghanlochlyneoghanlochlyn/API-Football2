@@ -306,19 +306,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 22,
+    "received": 21,
     "rejected": [
-      {
-        "away": "Kayserispor",
-        "away_team_id": "195",
-        "bsd_competition_id": "107",
-        "event_id": "643280",
-        "home": "Bandırmaspor",
-        "home_team_id": "8128",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Gençlerbirliği",
         "away_team_id": "185",
@@ -342,23 +331,12 @@
         "status": "finished"
       },
       {
-        "away": "Académica Coimbra",
-        "away_team_id": "4028",
-        "bsd_competition_id": "88",
-        "event_id": "375431",
-        "home": "Sporting CP B U21",
-        "home_team_id": "5023",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Paços de Ferreira",
-        "away_team_id": "1315",
-        "bsd_competition_id": "82",
-        "event_id": "220930",
-        "home": "Varzim SC",
-        "home_team_id": "3648",
+        "away": "Athletic Club",
+        "away_team_id": "911",
+        "bsd_competition_id": "36",
+        "event_id": "215335",
+        "home": "Granada Club de Fútbol",
+        "home_team_id": "914",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -386,23 +364,34 @@
         "status": "inprogress"
       },
       {
-        "away": "Athletic Club",
-        "away_team_id": "911",
-        "bsd_competition_id": "36",
-        "event_id": "215335",
-        "home": "Granada Club de Fútbol",
-        "home_team_id": "914",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Club Atlético de Madrid",
         "away_team_id": "920",
         "bsd_competition_id": "36",
         "event_id": "215338",
         "home": "Real Sociedad",
         "home_team_id": "924",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Paços de Ferreira",
+        "away_team_id": "1315",
+        "bsd_competition_id": "82",
+        "event_id": "220930",
+        "home": "Varzim SC",
+        "home_team_id": "3648",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Académica Coimbra",
+        "away_team_id": "4028",
+        "bsd_competition_id": "88",
+        "event_id": "375431",
+        "home": "Sporting CP B U21",
+        "home_team_id": "5023",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -463,17 +452,6 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Slovácko",
-        "away_team_id": "4223",
-        "bsd_competition_id": "99",
-        "event_id": "605340",
-        "home": "SK Sigma Olomouc",
-        "home_team_id": "405",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Imortal Deportivo Clube",
         "away_team_id": "8290",
         "bsd_competition_id": "95",
@@ -485,15 +463,15 @@
         "status": "inprogress"
       },
       {
-        "away": "RC Sporting Charleroi",
-        "away_team_id": "243",
-        "bsd_competition_id": "14",
-        "event_id": "212841",
-        "home": "RSC Anderlecht",
-        "home_team_id": "240",
+        "away": "1. FC Slovácko",
+        "away_team_id": "4223",
+        "bsd_competition_id": "99",
+        "event_id": "605340",
+        "home": "SK Sigma Olomouc",
+        "home_team_id": "405",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "1. FC Heidenheim",
@@ -502,17 +480,6 @@
         "event_id": "602756",
         "home": "VfL Bochum 1848",
         "home_team_id": "1834",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "VfL Wolfsburg",
-        "away_team_id": "82",
-        "bsd_competition_id": "94",
-        "event_id": "602755",
-        "home": "SpVgg Greuther Fürth",
-        "home_team_id": "1292",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -526,7 +493,29 @@
         "home_team_id": "3853",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
+      },
+      {
+        "away": "RC Sporting Charleroi",
+        "away_team_id": "243",
+        "bsd_competition_id": "14",
+        "event_id": "212841",
+        "home": "RSC Anderlecht",
+        "home_team_id": "240",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "VfL Wolfsburg",
+        "away_team_id": "82",
+        "bsd_competition_id": "94",
+        "event_id": "602755",
+        "home": "SpVgg Greuther Fürth",
+        "home_team_id": "1292",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -1050,7 +1039,7 @@
       },
       "event_id": "209683",
       "final_stats_checked_at": "2026-12-13T12:16:58.450807+00:00",
-      "final_stats_dry_run_checked_at": "2026-12-13T12:13:24.776312+00:00",
+      "final_stats_dry_run_checked_at": "2026-12-13T12:34:47.224672+00:00",
       "finished_at": "2026-12-13T05:27:07.167966+00:00",
       "last_checked_at": "2026-12-12T07:32:44.222358+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
@@ -1328,7 +1317,7 @@
       },
       "event_id": "210560",
       "final_stats_checked_at": "2026-12-13T12:17:01.125308+00:00",
-      "final_stats_dry_run_checked_at": "2026-12-13T12:13:25.257002+00:00",
+      "final_stats_dry_run_checked_at": "2026-12-13T12:34:48.827459+00:00",
       "finished_at": "2026-12-13T05:27:19.152343+00:00",
       "last_checked_at": "2026-12-12T07:32:45.642212+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
@@ -1428,6 +1417,7 @@
       },
       "event_id": "213778",
       "final_stats_checked_at": "2026-12-13T12:31:02.587475+00:00",
+      "final_stats_dry_run_checked_at": "2026-12-13T12:34:49.946475+00:00",
       "finished_at": "2026-12-12T16:35:35.089083+00:00",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
@@ -1794,7 +1784,7 @@
       },
       "event_id": "215675",
       "final_stats_checked_at": "2026-12-13T12:17:06.786631+00:00",
-      "final_stats_dry_run_checked_at": "2026-12-13T12:13:26.225557+00:00",
+      "final_stats_dry_run_checked_at": "2026-12-13T12:34:51.082800+00:00",
       "finished_at": "2026-12-13T05:27:21.258315+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-12T16:50:17.737674+00:00",
@@ -2342,5 +2332,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T12:31:04.649427+00:00"
+  "updated_at": "2026-12-13T12:34:53.730415+00:00"
 }
