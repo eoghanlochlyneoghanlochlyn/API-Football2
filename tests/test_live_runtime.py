@@ -347,6 +347,20 @@ def test_live_event_discovery_audits_every_event_and_adds_flat_liverpool_fixture
         assert audit["rejected"][0]["reason"] == "not_selected_by_team_or_competition"
 
 
+def test_goal_fingerprint_ignores_changed_provider_id():
+    from live_bot import goal_fingerprint
+    one = {"id": 101, "player_id": 77, "minute": 34, "added_time": 0}
+    replay = {"id": 909, "player_id": 77, "minute": 34, "added_time": 0}
+    assert goal_fingerprint(one, "home", "goal") == goal_fingerprint(replay, "home", "goal")
+    assert goal_fingerprint(one, "home", "goal") != goal_fingerprint(one, "away", "goal")
+
+
+def test_final_stats_retry_policy_allows_eight_hours():
+    from live_bot import STATS_DEADLINE_MINUTES, STATS_RECHECK_MINUTES
+    assert STATS_DEADLINE_MINUTES == 480
+    assert STATS_RECHECK_MINUTES == 15
+
+
 if __name__ == "__main__":
     tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
     for case in tests:
