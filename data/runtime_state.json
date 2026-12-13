@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1275,7 +1275,7 @@
       },
       "event_id": "209675",
       "finished_at": "2026-12-13T16:19:24.361467+00:00",
-      "last_commentary_id": "d48cecdd027b4953",
+      "last_commentary_id": "ca4c3daa465d6603",
       "last_dry_run_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-13T13:01:06.004366+00:00",
       "selection_reason": "selected_club",
@@ -1285,6 +1285,7 @@
         "commentary:297a0c14261ab910": "2026-12-13T15:30:46.177335+00:00",
         "commentary:85f8f6d96f6788ae": "2026-12-13T15:30:50.190516+00:00",
         "commentary:c15b346ca6bf3764": "2026-12-13T15:34:43.697424+00:00",
+        "full_time": "2026-12-13T16:20:34.183475+00:00",
         "kickoff": "2026-12-13T15:30:44.062270+00:00",
         "lineups": "2026-12-13T13:01:11.583956+00:00"
       },
@@ -1839,7 +1840,7 @@
       },
       "event_id": "210200",
       "finished_at": "2026-12-13T16:19:24.768022+00:00",
-      "last_commentary_id": "d48cecdd027b4953",
+      "last_commentary_id": "ca4c3daa465d6603",
       "last_dry_run_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-13T13:01:11.591613+00:00",
       "selection_reason": "selected_club",
@@ -1849,6 +1850,7 @@
         "commentary:50efd1dcec601dde": "2026-12-13T15:30:58.239274+00:00",
         "commentary:bf603780e0f12118": "2026-12-13T15:31:03.052613+00:00",
         "commentary:faa5489ef5aaf45c": "2026-12-13T15:31:01.422450+00:00",
+        "full_time": "2026-12-13T16:20:35.920892+00:00",
         "kickoff": "2026-12-13T15:30:54.546308+00:00",
         "lineups": "2026-12-13T13:01:14.470816+00:00"
       },
@@ -3095,5 +3097,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T16:19:25.140939+00:00"
+  "updated_at": "2026-12-13T16:20:35.923752+00:00"
 }
