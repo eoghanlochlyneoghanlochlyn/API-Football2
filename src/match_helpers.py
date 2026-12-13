@@ -248,6 +248,36 @@ def team_stats_text(payload: Any, home_name: str, away_name: str) -> str:
         count += 1
     return "\n".join(lines) if count else "No displayable team statistics were returned by the API."
 
+
+def lineup_player_index(payload: Any) -> tuple[Any, Any, dict[str, str]]:
+    """Build the same team/player ID index used by the proven match replay."""
+    root = payload if isinstance(payload, dict) else {}
+    sheets = root.get("lineups") if isinstance(root.get("lineups"), dict) else root
+    team_ids: dict[str, Any] = {"home": None, "away": None}
+    names: dict[str, str] = {}
+    for side in ("home", "away"):
+        sheet = sheets.get(side) if isinstance(sheets, dict) else None
+        if not isinstance(sheet, dict):
+            continue
+        team_ids[side] = first(sheet, "team_id")
+        for key in ("players", "starting_xi", "substitutes", "bench"):
+            people = sheet.get(key)
+            if not isinstance(people, list):
+                continue
+            for person in people:
+                if not isinstance(person, dict):
+                    continue
+                player_obj = first(person, "player", "athlete", "person", default={})
+                player_id = first(
+                    person, "id", "player_id",
+                    default=first(player_obj, "id", "player_id") if isinstance(player_obj, dict) else None,
+                )
+                name = person_name(person) or person_name(player_obj)
+                if player_id is not None and name:
+                    names[str(player_id)] = name
+    return team_ids["home"], team_ids["away"], names
+
+
 def top_rated_players(
     payload: Any, home_name: str, away_name: str,
     home_id: Any = None, away_id: Any = None,
