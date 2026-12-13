@@ -19,7 +19,7 @@ from state_manager import RuntimeState, load_manual_matches
 from telegram_sender import send_text, send_photo
 from match_helpers import (
     first, person_name, side_name, fmt_minute_caption, _timeline_second,
-    lineup_text, score_text, team_stats_text, top_rated_players,
+    lineup_text, score_text, team_stats_text, top_rated_players, lineup_player_index,
 )
 from hooshball_telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
 from hooshball_name_translations import translate_team, translate_competition
@@ -897,6 +897,33 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
 
     if not record.get("sent", {}).get("top_players"):
         player_stats = client.event_resource(event_id, "player-stats")
+        # Match the proven Real Madrid-Arsenal replay path: player-stats rows
+        # can expose only player_id/team_id, so resolve both through lineups.
+        lineups: Any = {}
+        try:
+            lineups = client.event_resource(event_id, "lineups")
+        except BSDAPIError as exc:
+            print(f"Lineup lookup for player ratings failed on match {event_id}: {exc}")
+        lineup_home_id, lineup_away_id, player_names = lineup_player_index(lineups)
+        sheets = lineups.get("lineups", {}) if isinstance(lineups, dict) else {}
+        home_sheet = sheets.get("home", {}) if isinstance(sheets, dict) else {}
+        away_sheet = sheets.get("away", {}) if isinstance(sheets, dict) else {}
+        home_id = first(home_sheet, "team_id", default=first(
+            detail, "home_team_id", default=first(home_obj, "id", "team_id")
+        )) if isinstance(home_sheet, dict) else first(
+            detail, "home_team_id", default=first(home_obj, "id", "team_id")
+        )
+        away_id = first(away_sheet, "team_id", default=first(
+            detail, "away_team_id", default=first(away_obj, "id", "team_id")
+        )) if isinstance(away_sheet, dict) else first(
+            detail, "away_team_id", default=first(away_obj, "id", "team_id")
+        )
+        home_id = home_id if home_id is not None else lineup_home_id
+        away_id = away_id if away_id is not None else lineup_away_id
+        print(
+            f"Player rating identity map for match {event_id}: "
+            f"home_team_id={home_id}, away_team_id={away_id}, named_players={len(player_names)}"
+        )
         if isinstance(player_stats, dict):
             shape = {
                 "keys": sorted(str(key) for key in player_stats.keys()),
@@ -921,9 +948,7 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
         else:
             print(f"Player-stats payload for match {event_id} has type {type(player_stats).__name__}")
         home_top, away_top, diagnostics = top_rated_players(
-            player_stats, home, away,
-            first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
-            first(away_obj, "id", "team_id", default=first(detail, "away_team_id")),
+            player_stats, home, away, home_id, away_id, player_names,
         )
         if _player_stats_complete(home_top, away_top):
             logos = event_images(client, detail)
