@@ -520,16 +520,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Manchester United",
-        "away_team_id": "17",
-        "bsd_competition_id": "1",
-        "event_id": "209678",
-        "home": "Crystal Palace",
-        "home_team_id": "14",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      },
-      {
         "away": "AC Milan",
         "away_team_id": "63",
         "bsd_competition_id": "4",
@@ -550,7 +540,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 10,
+    "received": 8,
     "rejected": [
       {
         "away": "Barcelona SC Guayaquil",
@@ -559,17 +549,6 @@
         "event_id": "654834",
         "home": "Independiente del Valle",
         "home_team_id": "793",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "SC Cambuur",
-        "away_team_id": "1324",
-        "bsd_competition_id": "10",
-        "event_id": "210934",
-        "home": "AFC Ajax",
-        "home_team_id": "122",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -586,23 +565,23 @@
         "status": "inprogress"
       },
       {
-        "away": "AS FAR Rabat",
-        "away_team_id": "586",
-        "bsd_competition_id": "53",
-        "event_id": "655584",
-        "home": "Union Touarga Sport",
-        "home_team_id": "2062",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "CD Tenerife",
         "away_team_id": "1388",
         "bsd_competition_id": "38",
         "event_id": "214963",
         "home": "Real Valladolid",
         "home_team_id": "1263",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AS FAR Rabat",
+        "away_team_id": "586",
+        "bsd_competition_id": "53",
+        "event_id": "655584",
+        "home": "Union Touarga Sport",
+        "home_team_id": "2062",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -826,6 +805,7 @@
         "websocket_plus": true
       },
       "event_id": "209678",
+      "finished_at": "2026-12-13T21:05:14.492561+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-13T18:03:01.091943+00:00",
       "selection_reason": "selected_club",
@@ -833,6 +813,7 @@
         "commentary:5bc34145a2c1bca3": "2026-12-13T21:03:22.174815+00:00",
         "commentary:b27f6a4516175c9f": "2026-12-13T19:37:18.143766+00:00",
         "commentary:d8c4bdff8f27042d": "2026-12-13T21:03:20.307428+00:00",
+        "full_time": "2026-12-13T21:05:17.304048+00:00",
         "kickoff": "2026-12-13T19:05:02.272033+00:00",
         "lineups": "2026-12-13T18:03:03.824003+00:00"
       },
@@ -843,7 +824,7 @@
         "goal|away|1796|81|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "209680": {
       "discovered_at": "2026-12-12T06:21:48+00:00",
@@ -2699,5 +2680,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T21:03:28.854064+00:00"
+  "updated_at": "2026-12-13T21:05:18.719391+00:00"
 }
