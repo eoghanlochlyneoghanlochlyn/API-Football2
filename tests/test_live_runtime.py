@@ -355,10 +355,13 @@ def test_goal_fingerprint_ignores_changed_provider_id():
     assert goal_fingerprint(one, "home", "goal") != goal_fingerprint(one, "away", "goal")
 
 
-def test_final_stats_retry_policy_allows_eight_hours():
-    from live_bot import STATS_DEADLINE_MINUTES, STATS_RECHECK_MINUTES
-    assert STATS_DEADLINE_MINUTES == 1440
-    assert STATS_RECHECK_MINUTES == 15
+def test_final_stats_retry_policy_finishes_before_two_hour_ceiling():
+    from live_bot import STATS_DEADLINE_MINUTES, STATS_RECHECK_MINUTES, STATS_SETTLE_MINUTES
+    assert STATS_SETTLE_MINUTES == 5
+    assert STATS_RECHECK_MINUTES == 5
+    assert STATS_DEADLINE_MINUTES == 115
+    # The scheduled workflow polls every five minutes, so the final retry
+    # can land no later than 120 minutes after the recorded finish time.
 
 
 
