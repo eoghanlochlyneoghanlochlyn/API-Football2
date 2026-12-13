@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1274,6 +1274,7 @@
         "websocket_plus": true
       },
       "event_id": "209675",
+      "finished_at": "2026-12-13T16:19:24.361467+00:00",
       "last_commentary_id": "d48cecdd027b4953",
       "last_dry_run_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-13T13:01:06.004366+00:00",
@@ -1296,7 +1297,7 @@
         "goal|home|447|75|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "209678": {
       "api_status": "notstarted",
@@ -1837,6 +1838,7 @@
         "websocket_plus": true
       },
       "event_id": "210200",
+      "finished_at": "2026-12-13T16:19:24.768022+00:00",
       "last_commentary_id": "d48cecdd027b4953",
       "last_dry_run_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-13T13:01:11.591613+00:00",
@@ -1859,7 +1861,7 @@
         "goal|away|4080|60|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "210205": {
       "api_status": "notstarted",
@@ -3093,5 +3095,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T16:19:07.691880+00:00"
+  "updated_at": "2026-12-13T16:19:25.140939+00:00"
 }
