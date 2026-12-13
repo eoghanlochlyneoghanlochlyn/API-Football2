@@ -1014,6 +1014,10 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
         home_top, away_top, diagnostics = top_rated_players(
             player_stats, home, away, home_id, away_id, player_names,
         )
+        print(
+            f"Player rating extraction for match {event_id}: "
+            f"{json.dumps(diagnostics, ensure_ascii=False, sort_keys=True)}"
+        )
         if _player_stats_complete(home_top, away_top):
             logos = event_images(client, detail)
             player_photos: dict[str, bytes] = {}
