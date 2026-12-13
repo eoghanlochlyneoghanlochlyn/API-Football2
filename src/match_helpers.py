@@ -19,12 +19,16 @@ def collection(payload: Any, keys: tuple[str, ...]) -> list[dict[str, Any]]:
             if nested:
                 return nested
 
-    # Some endpoints group rows by side instead of returning one flat list.
+    # BSD responses may group player rows directly by side, or nest them
+    # one level deeper (for example: {"home": {"players": [...]}}).
     grouped: list[dict[str, Any]] = []
     for side in ("home", "away"):
         value = payload.get(side)
         if isinstance(value, list):
             grouped.extend({**row, "_team_side": side} for row in value if isinstance(row, dict))
+        elif isinstance(value, dict):
+            nested_rows = collection(value, keys)
+            grouped.extend({**row, "_team_side": side} for row in nested_rows)
     if grouped:
         return grouped
 
