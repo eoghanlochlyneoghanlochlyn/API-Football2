@@ -60,8 +60,9 @@ jobs:
       BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
       BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
       BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
-      BZZOIRO_API_ACCOUNT: ${{ vars.BZZOIRO_API_ACCOUNT }}
-      BZZOIRO_API_ACCOUNT2: ${{ vars.BZZOIRO_API_ACCOUNT2 }}
+      # These two configured tokens belong to separate BSD accounts and have independent daily quotas.
+      BZZOIRO_API_ACCOUNT: bzzoiro-account-1
+      BZZOIRO_API_ACCOUNT2: bzzoiro-account-2
       BZZOIRO_API_ACCOUNT3: ${{ vars.BZZOIRO_API_ACCOUNT3 }}
       BZZOIRO_API_ACCOUNT4: ${{ vars.BZZOIRO_API_ACCOUNT4 }}
       BZZOIRO_API_ACCOUNT5: ${{ vars.BZZOIRO_API_ACCOUNT5 }}
