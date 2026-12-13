@@ -1170,7 +1170,8 @@
         "goal|home|447|75|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished_pending_stats",
+      "top_players_dry_run_checked_at": "2026-12-13T17:09:09.151672+00:00"
     },
     "209678": {
       "api_status": "notstarted",
@@ -1737,7 +1738,8 @@
         "goal|away|4080|60|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished_pending_stats",
+      "top_players_dry_run_checked_at": "2026-12-13T17:09:14.665963+00:00"
     },
     "210205": {
       "api_status": "notstarted",
@@ -2115,7 +2117,8 @@
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled",
-      "status_checked_at": "2026-12-13T17:05:20.787292+00:00"
+      "status_checked_at": "2026-12-13T17:05:20.787292+00:00",
+      "status_dry_run_checked_at": "2026-12-13T17:09:16.068163+00:00"
     },
     "215334": {
       "api_status": "notstarted",
@@ -2972,5 +2975,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T17:05:21.224900+00:00"
+  "updated_at": "2026-12-13T17:09:16.621925+00:00"
 }
