@@ -1680,7 +1680,7 @@
       },
       "event_id": "210200",
       "last_commentary_id": "b2e9f66b25639e57",
-      "last_dry_run_commentary_id": "b2e9f66b25639e57",
+      "last_dry_run_commentary_id": "9bb1b90c78800cdc",
       "lineup_checked_at": "2026-12-13T13:01:11.591613+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2931,5 +2931,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T15:40:40.222813+00:00"
+  "updated_at": "2026-12-13T15:40:58.202615+00:00"
 }
