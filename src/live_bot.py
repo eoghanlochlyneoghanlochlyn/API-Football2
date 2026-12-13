@@ -890,7 +890,7 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
             send_once(
                 state, event_id, "team_stats", "photo",
                 stats_card(home, away, team_text, logos[0], logos[1]),
-                f"📊 آمار مسابقه\\n🏟 {home_fa} vs {away_fa}", dry_run,
+                f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}", dry_run,
             )
         else:
             print(f"Team statistics are incomplete for match {event_id}; will retry.")
@@ -907,7 +907,7 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
             send_once(
                 state, event_id, "top_players", "photo",
                 top_players_card(home, away, home_top, away_top, logos[0], logos[1]),
-                f"⭐️ برترین بازیکنان مسابقه\\n🏟 {home_fa} و {away_fa}", dry_run,
+                f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
             )
         else:
             print(
