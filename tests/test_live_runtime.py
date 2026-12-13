@@ -93,6 +93,26 @@ def test_unlabelled_keys_share_one_quota_group():
     assert client.token_groups == ["default", "default"]
 
 
+def test_duplicate_token_is_allowed_in_separate_logical_groups():
+    with patch.dict(os.environ, {
+        "BZZOIRO_API_KEYS": "same-token\nsame-token\nsame-token",
+        "BZZOIRO_API_KEY_GROUPS": "account-a\naccount-b\naccount-a",
+    }, clear=True):
+        client = BSDClient()
+
+    # Same credential can occupy separate scheduler groups. Repeating it
+    # inside one group is collapsed to avoid pointless identical retries.
+    assert client.tokens == ["same-token", "same-token"]
+    assert client.token_groups == ["account-a", "account-b"]
+    assert client.groups == ["account-a", "account-b"]
+    assert client.group_keys == {
+        "account-a": ["same-token"],
+        "account-b": ["same-token"],
+    }
+    assert client._select_group() == "account-a"
+    assert client._select_group() == "account-b"
+
+
 def test_account_group_line_count_must_match_key_count():
     with patch.dict(os.environ, {
         "BZZOIRO_API_KEYS": "token-a\ntoken-b\n",
