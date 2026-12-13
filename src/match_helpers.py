@@ -265,12 +265,15 @@ def top_rated_players(
         stats = first(row, "stats", "statistics", "values", default=row)
         if not isinstance(stats, dict):
             stats = row
-        minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes", default=0))
-        try:
-            if float(minutes or 0) <= 0:
+        minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes"))
+        # Some rating feeds omit minutes entirely. Exclude a player only when
+        # the provider explicitly reports zero/invalid minutes.
+        if minutes is not None:
+            try:
+                if float(minutes or 0) <= 0:
+                    continue
+            except (TypeError, ValueError):
                 continue
-        except (TypeError, ValueError):
-            continue
 
         team_obj = first(row, "team", "club", "team_data", default={})
         team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
@@ -317,6 +320,10 @@ def top_rated_players(
             continue
 
         teams[target].append({"name": name, "rating": rating})
+    # Rank by numeric rating and keep exactly the three highest-rated
+    # players from each team for the published poster.
+    for team_name in (home_name, away_name):
+        teams[team_name].sort(key=lambda player: player["rating"], reverse=True)
     diagnostics["rated_home"] = len(teams[home_name])
     diagnostics["rated_away"] = len(teams[away_name])
-    return teams[home_name], teams[away_name], diagnostics
+    return teams[home_name][:3], teams[away_name][:3], diagnostics
