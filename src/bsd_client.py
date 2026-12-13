@@ -76,9 +76,11 @@ class BSDClient:
       BZZOIRO_API_KEYS       one token per line
       BZZOIRO_API_KEY_GROUPS one account label per line, in the same order
 
-    Keys carrying the same group label share one 7,500/day account allowance.
-    Different labels must represent genuinely different BSD accounts. When
-    groups are omitted, all configured keys are conservatively one account.
+    Keys carrying the same group label are routed through one logical account
+    bucket. Different labels are kept separate even if their token strings are
+    identical; this does not create additional upstream quota when the token
+    belongs to the same BSD account. When groups are omitted, all configured
+    keys are conservatively one account.
     Legacy BZZOIRO_API_KEY through BZZOIRO_API_KEY20 remain supported.
     """
 
@@ -128,14 +130,20 @@ class BSDClient:
                     raw_tokens.append(value)
                     raw_groups.append(group)
 
-        unique: dict[str, str] = {}
+        # A token may intentionally be assigned to multiple logical groups.
+        # Keep one slot per (group, token) pair: duplicate values across
+        # different groups remain independently schedulable, while accidental
+        # duplicate lines inside the same group do not cause redundant retries.
+        self.tokens = []
+        self.token_groups = []
+        seen_group_tokens: set[tuple[str, str]] = set()
         for value, group in zip(raw_tokens, raw_groups):
-            previous = unique.get(value)
-            if previous is not None and previous != group:
-                raise BSDAPIError("The same BSD API key was assigned to multiple account groups")
-            unique[value] = group
-        self.tokens = list(unique)
-        self.token_groups = [unique[value] for value in self.tokens]
+            pair = (group, value)
+            if pair in seen_group_tokens:
+                continue
+            seen_group_tokens.add(pair)
+            self.tokens.append(value)
+            self.token_groups.append(group)
         self.group_keys: dict[str, list[str]] = {}
         for value, group in zip(self.tokens, self.token_groups):
             self.group_keys.setdefault(group, []).append(value)
