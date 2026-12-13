@@ -309,6 +309,17 @@
     "received": 22,
     "rejected": [
       {
+        "away": "Kayserispor",
+        "away_team_id": "195",
+        "bsd_competition_id": "107",
+        "event_id": "643280",
+        "home": "Bandırmaspor",
+        "home_team_id": "8128",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "İstanbulspor",
         "away_team_id": "1350",
         "bsd_competition_id": "107",
@@ -331,23 +342,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Kayserispor",
-        "away_team_id": "195",
-        "bsd_competition_id": "107",
-        "event_id": "643280",
-        "home": "Bandırmaspor",
-        "home_team_id": "8128",
+        "away": "Club Atlético de Madrid",
+        "away_team_id": "920",
+        "bsd_competition_id": "36",
+        "event_id": "215338",
+        "home": "Real Sociedad",
+        "home_team_id": "924",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
-        "away": "Amarante FC",
-        "away_team_id": "4829",
-        "bsd_competition_id": "88",
-        "event_id": "375429",
-        "home": "SC Farense",
-        "home_team_id": "1316",
+        "away": "AD Machico",
+        "away_team_id": "4922",
+        "bsd_competition_id": "95",
+        "event_id": "603221",
+        "home": "AD Castro Daire",
+        "home_team_id": "8292",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -364,28 +375,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Athletic Club",
-        "away_team_id": "911",
-        "bsd_competition_id": "36",
-        "event_id": "215335",
-        "home": "Granada Club de Fútbol",
-        "home_team_id": "914",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Club Atlético de Madrid",
-        "away_team_id": "920",
-        "bsd_competition_id": "36",
-        "event_id": "215338",
-        "home": "Real Sociedad",
-        "home_team_id": "924",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Paços de Ferreira",
         "away_team_id": "1315",
         "bsd_competition_id": "82",
@@ -397,12 +386,23 @@
         "status": "inprogress"
       },
       {
-        "away": "AD Machico",
-        "away_team_id": "4922",
-        "bsd_competition_id": "95",
-        "event_id": "603221",
-        "home": "AD Castro Daire",
-        "home_team_id": "8292",
+        "away": "Athletic Club",
+        "away_team_id": "911",
+        "bsd_competition_id": "36",
+        "event_id": "215335",
+        "home": "Granada Club de Fútbol",
+        "home_team_id": "914",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Amarante FC",
+        "away_team_id": "4829",
+        "bsd_competition_id": "88",
+        "event_id": "375429",
+        "home": "SC Farense",
+        "home_team_id": "1316",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -430,12 +430,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Trento",
-        "away_team_id": "4712",
-        "bsd_competition_id": "101",
-        "event_id": "606436",
-        "home": "Carpi",
-        "home_team_id": "1278",
+        "away": "AS Roma",
+        "away_team_id": "65",
+        "bsd_competition_id": "4",
+        "event_id": "210202",
+        "home": "Lazio",
+        "home_team_id": "70",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -452,12 +452,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AS Roma",
-        "away_team_id": "65",
-        "bsd_competition_id": "4",
-        "event_id": "210202",
-        "home": "Lazio",
-        "home_team_id": "70",
+        "away": "Trento",
+        "away_team_id": "4712",
+        "bsd_competition_id": "101",
+        "event_id": "606436",
+        "home": "Carpi",
+        "home_team_id": "1278",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2341,5 +2341,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T12:25:08.906856+00:00"
+  "updated_at": "2026-12-13T12:25:58.045240+00:00"
 }
