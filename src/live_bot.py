@@ -897,6 +897,29 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
 
     if not record.get("sent", {}).get("top_players"):
         player_stats = client.event_resource(event_id, "player-stats")
+        if isinstance(player_stats, dict):
+            shape = {
+                "keys": sorted(str(key) for key in player_stats.keys()),
+                "home": (
+                    {"type": "list", "count": len(player_stats["home"]),
+                     "row_keys": sorted(player_stats["home"][0].keys()) if player_stats["home"] and isinstance(player_stats["home"][0], dict) else []}
+                    if isinstance(player_stats.get("home"), list)
+                    else {"type": "dict", "keys": sorted(str(key) for key in player_stats["home"].keys())}
+                    if isinstance(player_stats.get("home"), dict)
+                    else {"type": type(player_stats.get("home")).__name__}
+                ),
+                "away": (
+                    {"type": "list", "count": len(player_stats["away"]),
+                     "row_keys": sorted(player_stats["away"][0].keys()) if player_stats["away"] and isinstance(player_stats["away"][0], dict) else []}
+                    if isinstance(player_stats.get("away"), list)
+                    else {"type": "dict", "keys": sorted(str(key) for key in player_stats["away"].keys())}
+                    if isinstance(player_stats.get("away"), dict)
+                    else {"type": type(player_stats.get("away")).__name__}
+                ),
+            }
+            print(f"Player-stats payload structure for match {event_id}: {json.dumps(shape, ensure_ascii=False)}")
+        else:
+            print(f"Player-stats payload for match {event_id} has type {type(player_stats).__name__}")
         home_top, away_top, diagnostics = top_rated_players(
             player_stats, home, away,
             first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
