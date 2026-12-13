@@ -357,7 +357,7 @@ def test_goal_fingerprint_ignores_changed_provider_id():
 
 def test_final_stats_retry_policy_allows_eight_hours():
     from live_bot import STATS_DEADLINE_MINUTES, STATS_RECHECK_MINUTES
-    assert STATS_DEADLINE_MINUTES == 480
+    assert STATS_DEADLINE_MINUTES == 1440
     assert STATS_RECHECK_MINUTES == 15
 
 
