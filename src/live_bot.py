@@ -884,17 +884,21 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
         record["final_stats_last_deadline_check"] = utc_iso(now)
         state.save()
         return
-    checked_key = "final_stats_dry_run_checked_at" if dry_run else "final_stats_checked_at"
-    if not interval_due(record.get(checked_key), now, STATS_RECHECK_MINUTES):
-        return
-    record[checked_key] = utc_iso(now)
-
+    # Team statistics and top-player ratings have independent retry clocks.
+    # A successful team-stats post must never suppress retries for player ratings.
+    checked_suffix = "_dry_run_checked_at" if dry_run else "_checked_at"
     home, away, _, home_fa, away_fa, _ = _unpack_names(record)
     detail = record.get("event", {})
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
 
-    if not record.get("sent", {}).get("team_stats"):
+    team_checked_key = "team_stats" + checked_suffix
+    if (
+        not record.get("sent", {}).get("team_stats")
+        and interval_due(record.get(team_checked_key), now, STATS_RECHECK_MINUTES)
+    ):
+        record[team_checked_key] = utc_iso(now)
+        state.save()
         try:
             stats = client.event_resource(event_id, "stats")
         except BSDQuotaExhausted:
@@ -913,7 +917,13 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
         else:
             print(f"Team statistics are incomplete for match {event_id}; will retry.")
 
-    if not record.get("sent", {}).get("top_players"):
+    player_checked_key = "top_players" + checked_suffix
+    if (
+        not record.get("sent", {}).get("top_players")
+        and interval_due(record.get(player_checked_key), now, STATS_RECHECK_MINUTES)
+    ):
+        record[player_checked_key] = utc_iso(now)
+        state.save()
         try:
             player_stats = client.event_resource(event_id, "player-stats")
         except BSDQuotaExhausted:
