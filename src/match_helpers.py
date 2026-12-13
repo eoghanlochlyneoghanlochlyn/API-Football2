@@ -349,7 +349,7 @@ def top_rated_players(
         if not name:
             continue
 
-        teams[target].append({"name": name, "rating": rating})
+        teams[target].append({"name": name, "rating": rating, "player_id": player_id})
     # Rank by numeric rating and keep exactly the three highest-rated
     # players from each team for the published poster.
     for team_name in (home_name, away_name):
