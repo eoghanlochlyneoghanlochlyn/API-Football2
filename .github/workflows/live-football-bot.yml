@@ -146,6 +146,19 @@ jobs:
       - name: Discover fixtures and monitor live matches
         run: python src/live_bot.py
 
+      - name: One-off Hoffenheim-Bayern raw feed diagnostic
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[diagnostic-hoffenheim]')
+        run: python tests/diagnose_hoffenheim_bayern.py
+
+      - name: Upload Hoffenheim-Bayern raw feed diagnostic
+        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[diagnostic-hoffenheim]')
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoffenheim-bayern-raw-diagnostic
+          path: reports/hoffenheim-bayern-raw-diagnostic.json
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Upload safe run report
         if: always()
         uses: actions/upload-artifact@v4
