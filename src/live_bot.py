@@ -952,9 +952,21 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
         )
         if _player_stats_complete(home_top, away_top):
             logos = event_images(client, detail)
+            player_photos: dict[str, bytes] = {}
+            for player in home_top + away_top:
+                player_id = player.get("player_id")
+                if player_id is None:
+                    continue
+                portrait = client.image("player", player_id)
+                if portrait:
+                    player_photos[player["name"]] = portrait
+            print(
+                f"Player portraits for match {event_id}: "
+                f"{len(player_photos)}/{len(home_top) + len(away_top)} downloaded"
+            )
             send_once(
                 state, event_id, "top_players", "photo",
-                top_players_card(home, away, home_top, away_top, logos[0], logos[1]),
+                top_players_card(home, away, home_top, away_top, logos[0], logos[1], player_photos),
                 f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
             )
         else:
