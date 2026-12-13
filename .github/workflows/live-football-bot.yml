@@ -146,19 +146,6 @@ jobs:
       - name: Discover fixtures and monitor live matches
         run: python src/live_bot.py
 
-      - name: One-shot raw player-stats diagnostic
-        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[player-stats-diagnostic]')
-        run: python tests/diagnose_player_stats_payloads.py
-
-      - name: Upload raw player-stats diagnostic
-        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[player-stats-diagnostic]')
-        uses: actions/upload-artifact@v4
-        with:
-          name: player-stats-raw-diagnostic
-          path: reports/player-stats-diagnostic.json
-          if-no-files-found: warn
-          retention-days: 7
-
       - name: Upload safe run report
         if: always()
         uses: actions/upload-artifact@v4
