@@ -345,41 +345,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 16,
+    "received": 15,
     "rejected": [
-      {
-        "away": "Burgos Club de Fútbol",
-        "away_team_id": "1401",
-        "bsd_competition_id": "38",
-        "event_id": "214961",
-        "home": "Mallorca",
-        "home_team_id": "43",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Getafe",
-        "away_team_id": "50",
-        "bsd_competition_id": "3",
-        "event_id": "215678",
-        "home": "Real Sociedad",
-        "home_team_id": "48",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "RB Leipzig",
-        "away_team_id": "9548",
-        "bsd_competition_id": "116",
-        "event_id": "655925",
-        "home": "VfB Stuttgart",
-        "home_team_id": "9547",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Real Club Deportivo de A Coruña",
         "away_team_id": "915",
@@ -403,6 +370,28 @@
         "status": "finished"
       },
       {
+        "away": "Burgos Club de Fútbol",
+        "away_team_id": "1401",
+        "bsd_competition_id": "38",
+        "event_id": "214961",
+        "home": "Mallorca",
+        "home_team_id": "43",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Getafe",
+        "away_team_id": "50",
+        "bsd_competition_id": "3",
+        "event_id": "215678",
+        "home": "Real Sociedad",
+        "home_team_id": "48",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "CD Castellón",
         "away_team_id": "1398",
         "bsd_competition_id": "38",
@@ -410,8 +399,8 @@
         "home": "Córdoba",
         "home_team_id": "1265",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Maghreb Fes",
@@ -458,17 +447,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Catanzaro",
-        "away_team_id": "1605",
-        "bsd_competition_id": "100",
-        "event_id": "605764",
-        "home": "Modena",
-        "home_team_id": "1597",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Bayer 04 Leverkusen",
         "away_team_id": "85",
         "bsd_competition_id": "5",
@@ -491,12 +469,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Barcelona SC Guayaquil",
-        "away_team_id": "776",
-        "bsd_competition_id": "112",
-        "event_id": "654834",
-        "home": "Independiente del Valle",
-        "home_team_id": "793",
+        "away": "Catanzaro",
+        "away_team_id": "1605",
+        "bsd_competition_id": "100",
+        "event_id": "605764",
+        "home": "Modena",
+        "home_team_id": "1597",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -508,6 +486,17 @@
         "event_id": "210934",
         "home": "AFC Ajax",
         "home_team_id": "122",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Barcelona SC Guayaquil",
+        "away_team_id": "776",
+        "bsd_competition_id": "112",
+        "event_id": "654834",
+        "home": "Independiente del Valle",
+        "home_team_id": "793",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -674,8 +663,8 @@
           ]
         },
         "home_coach_id": 5006,
-        "home_score": 0,
-        "home_score_ht": 0,
+        "home_score": 1,
+        "home_score_ht": 1,
         "home_team": "Crystal Palace",
         "home_team_id": 14,
         "id": 209678,
@@ -709,14 +698,18 @@
         "websocket_plus": true
       },
       "event_id": "209678",
-      "last_commentary_id": "bfe34fe1d184b441",
+      "last_commentary_id": "b27f6a4516175c9f",
       "lineup_checked_at": "2026-12-13T18:03:01.091943+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:b27f6a4516175c9f": "2026-12-13T19:37:18.143766+00:00",
         "kickoff": "2026-12-13T19:05:02.272033+00:00",
         "lineups": "2026-12-13T18:03:03.824003+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|home|432|35|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -2474,5 +2467,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T19:34:13.823124+00:00"
+  "updated_at": "2026-12-13T19:37:18.154337+00:00"
 }
