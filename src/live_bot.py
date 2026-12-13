@@ -719,7 +719,13 @@ def maybe_send_lineups(client: BSDClient, state: RuntimeState, event_id: str, dr
     detail = record.get("event", {})
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
-    lineup = lineup_text(lineups, home, away, home_obj, away_obj)
+    # BSD stores current coach metadata at event-level keys, not inside
+    # home_team / away_team. Merge both shapes so the renderer always receives it.
+    home_coach = first(detail, "home_coach", "home_manager", default={})
+    away_coach = first(detail, "away_coach", "away_manager", default={})
+    home_lineup_meta = {**home_obj, "coach": home_coach}
+    away_lineup_meta = {**away_obj, "coach": away_coach}
+    lineup = lineup_text(lineups, home, away, home_lineup_meta, away_lineup_meta)
     kickoff_value = str(first(detail, "event_date", "date", "kickoff", default=""))
     caption = f"🏟 ترکیب رسمی مسابقه\n{home_fa} vs {away_fa}\n🏆 {comp_fa}"
     home_logo, away_logo, league_logo = event_images(client, detail)
