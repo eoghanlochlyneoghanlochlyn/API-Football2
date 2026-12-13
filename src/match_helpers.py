@@ -282,78 +282,118 @@ def top_rated_players(
     payload: Any, home_name: str, away_name: str,
     home_id: Any = None, away_id: Any = None,
     player_names: dict[str, str] | None = None,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
     rows = collection(payload, ("player_stats", "players", "stats", "results", "data"))
     player_names = player_names or {}
-    teams: dict[str, list[dict[str, Any]]] = {home_name: [], away_name: []}
-    diagnostics = {"rated_home": 0, "rated_away": 0, "missing_rating": 0}
 
     def nested_id(value: Any) -> Any:
         return first(value, "id", "team_id") if isinstance(value, dict) else value
 
-    for row in rows:
-        stats = first(row, "stats", "statistics", "values", default=row)
-        if not isinstance(stats, dict):
-            stats = row
-        minutes = first(row, "minutes_played", "minutes", default=first(stats, "minutes_played", "minutes"))
-        # Some rating feeds omit minutes entirely. Exclude a player only when
-        # the provider explicitly reports zero/invalid minutes.
-        if minutes is not None:
-            try:
-                if float(minutes or 0) <= 0:
+    def extract(rating_keys: tuple[str, ...], source_name: str):
+        teams: dict[str, list[dict[str, Any]]] = {home_name: [], away_name: []}
+        diagnostics: dict[str, Any] = {
+            "rows_received": len(rows),
+            "active_rows": 0,
+            "rated_home": 0,
+            "rated_away": 0,
+            "missing_rating": 0,
+            "unassigned_team": 0,
+            "unassigned_player": 0,
+            "rating_source": source_name,
+        }
+
+        for row in rows:
+            stats = first(row, "stats", "statistics", "values", default=row)
+            if not isinstance(stats, dict):
+                stats = row
+
+            minutes = first(
+                row, "minutes_played", "minutes",
+                default=first(stats, "minutes_played", "minutes"),
+            )
+            # BSD's match player-stat rows include unused substitutes with
+            # zero minutes and null ratings. They must not enter the ranking.
+            if minutes is not None:
+                try:
+                    if float(minutes or 0) <= 0:
+                        continue
+                except (TypeError, ValueError):
                     continue
-            except (TypeError, ValueError):
+            diagnostics["active_rows"] += 1
+
+            team_obj = first(row, "team", "club", "team_data", default={})
+            team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
+            team_id = first(row, "team_id", "club_id", default=nested_id(team_obj))
+            side = str(first(row, "side", "team_side", "_team_side", default="")).lower()
+            if isinstance(team_obj, str) and team_obj.lower() in {"home", "away"}:
+                side = team_obj.lower()
+
+            if home_id is not None and str(team_id) == str(home_id):
+                target = home_name
+            elif away_id is not None and str(team_id) == str(away_id):
+                target = away_name
+            elif norm(team_name) == norm(home_name):
+                target = home_name
+            elif norm(team_name) == norm(away_name):
+                target = away_name
+            elif side == "home" or row.get("is_home") is True:
+                target = home_name
+            elif side == "away" or row.get("is_home") is False:
+                target = away_name
+            else:
+                diagnostics["unassigned_team"] += 1
                 continue
 
-        team_obj = first(row, "team", "club", "team_data", default={})
-        team_name = text(team_obj) or str(first(row, "team_name", "club_name", default=""))
-        team_id = first(row, "team_id", "club_id", default=nested_id(team_obj))
-        side = str(first(row, "side", "team_side", "_team_side", default="")).lower()
-        if isinstance(team_obj, str) and team_obj.lower() in {"home", "away"}:
-            side = team_obj.lower()
+            raw_rating = first(
+                row, *rating_keys,
+                default=first(stats, *rating_keys),
+            )
+            if isinstance(raw_rating, dict):
+                raw_rating = first(raw_rating, "actual", "value", "score")
+            try:
+                rating = float(str(raw_rating).replace(",", "."))
+            except (TypeError, ValueError):
+                diagnostics["missing_rating"] += 1
+                continue
+            if not 0 <= rating <= 10:
+                diagnostics["missing_rating"] += 1
+                continue
 
-        if home_id is not None and str(team_id) == str(home_id):
-            target = home_name
-        elif away_id is not None and str(team_id) == str(away_id):
-            target = away_name
-        elif norm(team_name) == norm(home_name):
-            target = home_name
-        elif norm(team_name) == norm(away_name):
-            target = away_name
-        elif side == "home" or row.get("is_home") is True:
-            target = home_name
-        elif side == "away" or row.get("is_home") is False:
-            target = away_name
-        else:
-            continue
+            player_id = first(
+                row, "player_id",
+                default=nested_id(first(row, "player", default={})),
+            )
+            name = player_names.get(str(player_id), "")
+            if not name:
+                name = person_name(first(row, "player", "athlete", "participant", "person", default={}))
+            if not name:
+                name = person_name(first(row, "player_name", "name", "full_name", default=""))
+            if not name:
+                diagnostics["unassigned_player"] += 1
+                continue
 
-        raw_rating = first(row, "rating", "rating_score", "average_rating", "rating_value",
-                           default=first(stats, "rating", "rating_score", "average_rating", "rating_value"))
-        if isinstance(raw_rating, dict):
-            raw_rating = first(raw_rating, "actual", "value", "score")
-        try:
-            rating = float(str(raw_rating).replace(",", "."))
-        except (TypeError, ValueError):
-            diagnostics["missing_rating"] += 1
-            continue
-        if not 0 <= rating <= 10:
-            diagnostics["missing_rating"] += 1
-            continue
+            teams[target].append({
+                "name": name,
+                "rating": rating,
+                "player_id": player_id,
+            })
 
-        player_id = first(row, "player_id", default=nested_id(first(row, "player", default={})))
-        name = player_names.get(str(player_id), "")
-        if not name:
-            name = person_name(first(row, "player", "athlete", "participant", "person", default={}))
-        if not name:
-            name = person_name(first(row, "player_name", "name", "full_name", default=""))
-        if not name:
-            continue
+        for team_name in (home_name, away_name):
+            teams[team_name].sort(key=lambda player: player["rating"], reverse=True)
+        diagnostics["rated_home"] = len(teams[home_name])
+        diagnostics["rated_away"] = len(teams[away_name])
+        return teams[home_name][:3], teams[away_name][:3], diagnostics
 
-        teams[target].append({"name": name, "rating": rating, "player_id": player_id})
-    # Rank by numeric rating and keep exactly the three highest-rated
-    # players from each team for the published poster.
-    for team_name in (home_name, away_name):
-        teams[team_name].sort(key=lambda player: player["rating"], reverse=True)
-    diagnostics["rated_home"] = len(teams[home_name])
-    diagnostics["rated_away"] = len(teams[away_name])
-    return teams[home_name][:3], teams[away_name][:3], diagnostics
+    home_top, away_top, diagnostics = extract(
+        ("rating", "rating_score", "average_rating", "rating_value"),
+        "rating",
+    )
+
+    # Keep one rating scale per poster. Only switch the whole match to BSD's
+    # own rating when the original source rating cannot produce 3 players per side.
+    if len(home_top) < 3 or len(away_top) < 3:
+        bsd_home, bsd_away, bsd_diagnostics = extract(("bsd_rating",), "bsd_rating")
+        if len(bsd_home) >= 3 and len(bsd_away) >= 3:
+            return bsd_home, bsd_away, bsd_diagnostics
+
+    return home_top, away_top, diagnostics
