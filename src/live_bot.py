@@ -31,8 +31,8 @@ FIXTURE_CHANGES_INTERVAL_MINUTES = 5
 STATUS_RECHECK_MINUTES = 5
 LINEUP_RECHECK_MINUTES = 5
 STATS_SETTLE_MINUTES = 30
-STATS_RECHECK_MINUTES = 5
-STATS_DEADLINE_MINUTES = 120
+STATS_RECHECK_MINUTES = 15
+STATS_DEADLINE_MINUTES = 480
 POSTPONED_RECHECK_MINUTES = 60
 POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
 POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
@@ -116,6 +116,19 @@ def event_key(row: dict[str, Any], index: int, kind: str) -> str:
         return f"{kind}:{stable}"
     player = first(row, "player_id", "player_name", default=person_name(row.get("player")))
     return f"{kind}:{player}:{first(row, 'minute', 'min', default='?')}:{index}"
+
+
+def goal_fingerprint(row: dict[str, Any], side: str, kind: str) -> str:
+    """Identify a goal by match facts, not the provider's mutable event ID."""
+    player_id = first(
+        row, "player_id",
+        default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None,
+    )
+    player = person_name(first(row, "player", "scorer", "player_name", default=""))
+    player_key = str(player_id) if player_id is not None else re.sub(r"[^a-z0-9]", "", player.casefold())
+    minute = first(row, "minute", "min", default="?")
+    added = first(row, "added_time", "addedTime", default=0)
+    return f"{kind}|{side}|{player_key}|{minute}|{added}"
 
 
 def competition_mapping_for_event(event: dict[str, Any], mapping: dict) -> tuple[str | None, Any]:
@@ -447,13 +460,18 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
         if stable_id is None:
             stable_id = event_key(row, index, "commentary")
         key = f"commentary:{stable_id}"
-        if key in record.get("sent", {}):
-            continue
-
         minute = fmt_minute_caption(row)
         side = _line_side(row, home, away)
         player = person_name(first(row, "player", "scorer", "player_name", default=""))
-        if kind in {"goal", "penalty_goal", "own_goal"}:
+        is_goal = kind in {"goal", "penalty_goal", "own_goal"}
+        fingerprint = goal_fingerprint(row, side, kind) if is_goal else None
+        if key in record.get("sent", {}):
+            continue
+        if fingerprint and fingerprint in record.get("sent_goal_fingerprints", []):
+            record.setdefault("seen_goal_commentary_ids", []).append(str(stable_id))
+            continue
+
+        if is_goal:
             score = row.get("score") if isinstance(row.get("score"), dict) else {}
             score_value = f"{first(score, 'home', default='?')} - {first(score, 'away', default='?')}"
             team = home if side == "home" else away if side == "away" else "Unknown team"
@@ -472,6 +490,8 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
                               score_value, home_logo, away_logo, portrait)
             if send_once(state, event_id, key, "photo", photo, caption, dry_run):
                 sent_count += 1
+                record.setdefault("sent_goal_fingerprints", []).append(fingerprint)
+                state.save()
 
         elif kind == "var" and _is_goal_cancellation(row):
             team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
@@ -849,63 +869,52 @@ def maybe_send_final_stats(client: BSDClient, state: RuntimeState, event_id: str
     if age < timedelta(minutes=STATS_SETTLE_MINUTES):
         return
     if age > timedelta(minutes=STATS_DEADLINE_MINUTES):
-        # The requested publication window ends two hours after full time.
-        # If either statistics feed is still incomplete, close with an audit
-        # reason instead of publishing a partial report later.
-        if not dry_run:
-            record["final_stats_closed"] = True
-            record["final_stats_incomplete"] = True
-            record["final_stats_closed_at"] = utc_iso(now)
-            record["status"] = "finished"
-            state.save()
+        record["final_stats_last_deadline_check"] = utc_iso(now)
+        state.save()
         return
     checked_key = "final_stats_dry_run_checked_at" if dry_run else "final_stats_checked_at"
     if not interval_due(record.get(checked_key), now, STATS_RECHECK_MINUTES):
         return
     record[checked_key] = utc_iso(now)
 
-    availability = client.event_resource(event_id, "availability")
-    available = availability.get("available", {}) if isinstance(availability, dict) else {}
     home, away, _, home_fa, away_fa, _ = _unpack_names(record)
     detail = record.get("event", {})
     home_obj = detail.get("home_team") if isinstance(detail.get("home_team"), dict) else {}
     away_obj = detail.get("away_team") if isinstance(detail.get("away_team"), dict) else {}
-    logos: tuple[bytes | None, bytes | None, bytes | None] | None = None
 
-    # Fetch and validate both feeds before publishing either one. This avoids
-    # a misleading partial "complete match statistics" publication.
-    if not (available.get("stats") is True and available.get("player_stats") is True):
-        state.save()
-        return
-
-    stats = client.event_resource(event_id, "stats")
-    player_stats = client.event_resource(event_id, "player-stats")
-    team_text = team_stats_text(stats, home, away)
-    home_top, away_top, _ = top_rated_players(
-        player_stats, home, away,
-        first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
-        first(away_obj, "id", "team_id", default=first(detail, "away_team_id")),
-    )
-    if not _team_stats_complete(stats) or not team_text or team_text.lower().startswith("no displayable"):
-        state.save()
-        return
-    if not _player_stats_complete(home_top, away_top):
-        state.save()
-        return
-
-    logos = event_images(client, detail)
     if not record.get("sent", {}).get("team_stats"):
-        photo = stats_card(home, away, team_text, logos[0], logos[1])
-        send_once(
-            state, event_id, "team_stats", "photo", photo,
-            f"📊 آمار مسابقه\n🏟 {home_fa} vs {away_fa}", dry_run,
-        )
+        stats = client.event_resource(event_id, "stats")
+        team_text = team_stats_text(stats, home, away)
+        if _team_stats_complete(stats) and team_text and not team_text.lower().startswith("no displayable"):
+            logos = event_images(client, detail)
+            send_once(
+                state, event_id, "team_stats", "photo",
+                stats_card(home, away, team_text, logos[0], logos[1]),
+                f"📊 آمار مسابقه\\n🏟 {home_fa} vs {away_fa}", dry_run,
+            )
+        else:
+            print(f"Team statistics are incomplete for match {event_id}; will retry.")
+
     if not record.get("sent", {}).get("top_players"):
-        photo = top_players_card(home, away, home_top, away_top, logos[0], logos[1])
-        send_once(
-            state, event_id, "top_players", "photo", photo,
-            f"⭐️ برترین بازیکنان مسابقه\n🏟 {home_fa} و {away_fa}", dry_run,
+        player_stats = client.event_resource(event_id, "player-stats")
+        home_top, away_top, diagnostics = top_rated_players(
+            player_stats, home, away,
+            first(home_obj, "id", "team_id", default=first(detail, "home_team_id")),
+            first(away_obj, "id", "team_id", default=first(detail, "away_team_id")),
         )
+        if _player_stats_complete(home_top, away_top):
+            logos = event_images(client, detail)
+            send_once(
+                state, event_id, "top_players", "photo",
+                top_players_card(home, away, home_top, away_top, logos[0], logos[1]),
+                f"⭐️ برترین بازیکنان مسابقه\\n🏟 {home_fa} و {away_fa}", dry_run,
+            )
+        else:
+            print(
+                f"Player ratings are incomplete for match {event_id}: "
+                f"home={diagnostics.get('rated_home', 0)}, "
+                f"away={diagnostics.get('rated_away', 0)}; will retry."
+            )
 
     if all(record.get("sent", {}).get(k) for k in ("team_stats", "top_players")) and not dry_run:
         record["final_stats_closed"] = True
