@@ -346,23 +346,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Pescara",
+        "away_team_id": "1280",
+        "bsd_competition_id": "103",
+        "event_id": "607202",
+        "home": "Reggiana",
+        "home_team_id": "1604",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Guidonia Montecelio 1937",
         "away_team_id": "6663",
         "bsd_competition_id": "103",
         "event_id": "607203",
         "home": "Spezia",
         "home_team_id": "1283",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Vado",
-        "away_team_id": "5052",
-        "bsd_competition_id": "103",
-        "event_id": "607204",
-        "home": "Vis Pesaro",
-        "home_team_id": "3430",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -423,12 +423,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Pescara",
-        "away_team_id": "1280",
+        "away": "Vado",
+        "away_team_id": "5052",
         "bsd_competition_id": "103",
-        "event_id": "607202",
-        "home": "Reggiana",
-        "home_team_id": "1604",
+        "event_id": "607204",
+        "home": "Vis Pesaro",
+        "home_team_id": "3430",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -478,12 +478,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Club Deportivo de A Coruña",
-        "away_team_id": "915",
-        "bsd_competition_id": "36",
-        "event_id": "215333",
-        "home": "Logroño United",
-        "home_team_id": "925",
+        "away": "Getafe",
+        "away_team_id": "50",
+        "bsd_competition_id": "3",
+        "event_id": "215678",
+        "home": "Real Sociedad",
+        "home_team_id": "48",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -500,12 +500,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Getafe",
-        "away_team_id": "50",
-        "bsd_competition_id": "3",
-        "event_id": "215678",
-        "home": "Real Sociedad",
-        "home_team_id": "48",
+        "away": "Real Club Deportivo de A Coruña",
+        "away_team_id": "915",
+        "bsd_competition_id": "36",
+        "event_id": "215333",
+        "home": "Logroño United",
+        "home_team_id": "925",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1403,6 +1403,7 @@
         "websocket_plus": true
       },
       "event_id": "210205",
+      "lineup_checked_at": "2026-12-13T18:31:27.705198+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2568,5 +2569,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T18:28:53.204197+00:00"
+  "updated_at": "2026-12-13T18:31:28.660376+00:00"
 }
