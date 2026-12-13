@@ -457,7 +457,7 @@ def test_top_rated_players_maps_flat_player_ids_using_lineup_index():
     assert diag["rated_home"] == diag["rated_away"] == 3
 
 
-def test_lineups_wait_for_nonempty_bench_until_final_30_minutes():
+def test_lineups_never_publish_without_nonempty_bench():
     starters = [{"name": f"Player {i}"} for i in range(1, 12)]
     no_bench = {
         "lineup_status": "confirmed",
