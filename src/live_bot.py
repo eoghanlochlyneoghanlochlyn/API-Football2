@@ -32,9 +32,9 @@ STATUS_RECHECK_MINUTES = 5
 LINEUP_RECHECK_MINUTES = 5
 STATS_SETTLE_MINUTES = 5
 STATS_RECHECK_MINUTES = 5
-# The workflow polls every five minutes; stopping retries at 115 minutes
-# leaves one full polling interval to deliver before the two-hour ceiling.
-STATS_DEADLINE_MINUTES = 115
+# The workflow polls every five minutes. Stop normal final-stat retries
+# at 55 minutes so the last scheduled attempt can occur by the one-hour mark.
+STATS_DEADLINE_MINUTES = 55
 POSTPONED_RECHECK_MINUTES = 60
 POSTPONED_RECHECK_AFTER_DAY_MINUTES = 360
 POSTPONED_WITHOUT_REPLACEMENT_RETENTION_DAYS = 14
