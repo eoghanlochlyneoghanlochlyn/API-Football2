@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -302,17 +302,6 @@
     "received": 18,
     "rejected": [
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "4",
-        "event_id": "210204",
-        "home": "Parma",
-        "home_team_id": "74",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "DAC 1904",
         "away_team_id": "3128",
         "bsd_competition_id": "109",
@@ -333,6 +322,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "4",
+        "event_id": "210204",
+        "home": "Parma",
+        "home_team_id": "74",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "NPS Volos",
@@ -423,17 +423,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Alverca",
-        "away_team_id": "30",
-        "bsd_competition_id": "2",
-        "event_id": "215599",
-        "home": "Vitória SC",
-        "home_team_id": "36",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Maghreb Fes",
         "away_team_id": "2071",
         "bsd_competition_id": "53",
@@ -445,12 +434,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Club NXT U23",
-        "away_team_id": "3826",
-        "bsd_competition_id": "97",
-        "event_id": "603972",
-        "home": "KSC Lokeren",
-        "home_team_id": "2554",
+        "away": "FC Alverca",
+        "away_team_id": "30",
+        "bsd_competition_id": "2",
+        "event_id": "215599",
+        "home": "Vitória SC",
+        "home_team_id": "36",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -467,6 +456,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Club NXT U23",
+        "away_team_id": "3826",
+        "bsd_competition_id": "97",
+        "event_id": "603972",
+        "home": "KSC Lokeren",
+        "home_team_id": "2554",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Catanzaro",
         "away_team_id": "1605",
         "bsd_competition_id": "100",
@@ -478,23 +478,23 @@
         "status": "inprogress"
       },
       {
-        "away": "UTA Arad",
-        "away_team_id": "358",
-        "bsd_competition_id": "23",
-        "event_id": "214672",
-        "home": "FC Rapid București",
-        "home_team_id": "357",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Bayer 04 Leverkusen",
         "away_team_id": "85",
         "bsd_competition_id": "5",
         "event_id": "213782",
         "home": "SV Werder Bremen",
         "home_team_id": "88",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "UTA Arad",
+        "away_team_id": "358",
+        "bsd_competition_id": "23",
+        "event_id": "214672",
+        "home": "FC Rapid București",
+        "home_team_id": "357",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2452,5 +2452,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-13T18:53:04.122437+00:00"
+  "updated_at": "2026-12-13T18:55:03.286816+00:00"
 }
