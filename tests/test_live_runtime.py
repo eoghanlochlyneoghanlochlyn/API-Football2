@@ -361,13 +361,6 @@ def test_final_stats_retry_policy_allows_eight_hours():
     assert STATS_RECHECK_MINUTES == 15
 
 
-if __name__ == "__main__":
-    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
-    for case in tests:
-        case()
-    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
-
-
 
 def test_live_event_id_and_flat_team_fields_regression_contract():
     event = {
@@ -462,3 +455,10 @@ def test_top_rated_players_maps_flat_player_ids_using_lineup_index():
     assert [p["name"] for p in home] == ["H2", "H3", "H1"]
     assert [p["name"] for p in away] == ["A2", "A3", "A1"]
     assert diag["rated_home"] == diag["rated_away"] == 3
+
+if __name__ == "__main__":
+    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
+    for case in tests:
+        case()
+    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
+
