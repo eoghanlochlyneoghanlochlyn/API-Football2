@@ -1421,8 +1421,8 @@
         "websocket_plus": true
       },
       "event_id": "213778",
-      "final_stats_checked_at": "2026-12-13T12:31:02.587475+00:00",
-      "final_stats_dry_run_checked_at": "2026-12-13T12:34:49.946475+00:00",
+      "final_stats_checked_at": null,
+      "final_stats_dry_run_checked_at": null,
       "finished_at": "2026-12-12T16:35:35.089083+00:00",
       "last_checked_at": "2026-12-12T07:32:47.818509+00:00",
       "last_commentary_id": "ca4c3daa465d6603",
