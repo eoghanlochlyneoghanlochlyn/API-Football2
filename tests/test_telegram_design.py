@@ -162,3 +162,26 @@ _ambiguous_var = [
 ]
 _still_valid, _unmatched_decisions = adjudicate_goals(_ambiguous_goals, _ambiguous_var)
 assert len(_still_valid) == 2 and not _unmatched_decisions
+
+
+# Starting XI rows use each player's actual shirt number; substitutes remain names only.
+_numbered_lineup = lineup_text(
+    {"lineups": {
+        "home": {
+            "starting_xi": [
+                {"name": "Goalkeeper", "shirt_number": 1},
+                {"name": "Defender", "player": {"name": "Defender"}, "number": 22},
+            ],
+            "bench": [{"name": "Substitute", "shirt_number": 99}],
+        },
+        "away": {
+            "starting_xi": [{"player": {"name": "Forward", "shirt_number": 9}}],
+            "bench": [{"name": "Away Sub", "number": 18}],
+        },
+    }},
+    "Arsenal", "Real Madrid")
+_numbered_sheets = _team_sheet_data(_numbered_lineup, "Arsenal", "Real Madrid")
+assert _numbered_sheets["Arsenal"]["starters"] == ["1  Goalkeeper", "22  Defender"]
+assert _numbered_sheets["Arsenal"]["subs"] == ["Substitute"]
+assert _numbered_sheets["Real Madrid"]["starters"] == ["9  Forward"]
+assert _numbered_sheets["Real Madrid"]["subs"] == ["Away Sub"]
