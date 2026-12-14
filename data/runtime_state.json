@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -850,8 +850,8 @@
         "home": "FC Emmen",
         "home_team_id": "1320",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "FC Eindhoven",
@@ -2898,5 +2898,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:52:24.905814+00:00"
+  "updated_at": "2026-12-14T20:53:26.834276+00:00"
 }
