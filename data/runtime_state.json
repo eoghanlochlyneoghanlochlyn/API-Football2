@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -832,23 +832,23 @@
     "received": 11,
     "rejected": [
       {
-        "away": "Helmond Sport",
-        "away_team_id": "3737",
-        "bsd_competition_id": "108",
-        "event_id": "656663",
-        "home": "FC Emmen",
-        "home_team_id": "1320",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "FC Eindhoven",
         "away_team_id": "3204",
         "bsd_competition_id": "108",
         "event_id": "656662",
         "home": "FC Volendam",
         "home_team_id": "175",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Helmond Sport",
+        "away_team_id": "3737",
+        "bsd_competition_id": "108",
+        "event_id": "656663",
+        "home": "FC Emmen",
+        "home_team_id": "1320",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2887,5 +2887,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:56:39.370955+00:00"
+  "updated_at": "2026-12-14T20:57:30.812151+00:00"
 }
