@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -811,17 +811,6 @@
     "received": 9,
     "rejected": [
       {
-        "away": "OFI Crete",
-        "away_team_id": "332",
-        "bsd_competition_id": "24",
-        "event_id": "219830",
-        "home": "AE Kifisia",
-        "home_team_id": "324",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Esenler Erokspor",
         "away_team_id": "2769",
         "bsd_competition_id": "107",
@@ -833,12 +822,12 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Köln",
-        "away_team_id": "9544",
-        "bsd_competition_id": "116",
-        "event_id": "655926",
-        "home": "Bayer Leverkusen",
-        "home_team_id": "9549",
+        "away": "OFI Crete",
+        "away_team_id": "332",
+        "bsd_competition_id": "24",
+        "event_id": "219830",
+        "home": "AE Kifisia",
+        "home_team_id": "324",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -855,12 +844,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
+        "away": "1. FC Köln",
+        "away_team_id": "9544",
+        "bsd_competition_id": "116",
+        "event_id": "655926",
+        "home": "Bayer Leverkusen",
+        "home_team_id": "9549",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -877,12 +866,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -894,6 +883,17 @@
         "event_id": "375430",
         "home": "SL Benfica B",
         "home_team_id": "2881",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1441,7 +1441,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "lineup_checked_at": "2026-12-14T18:30:45.670576+00:00",
+      "lineup_checked_at": "2026-12-14T18:36:24.559570+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2670,5 +2670,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:35:25.785977+00:00"
+  "updated_at": "2026-12-14T18:36:25.042894+00:00"
 }
