@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -811,23 +811,23 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Beşiktaş JK",
-        "away_team_id": "196",
-        "bsd_competition_id": "11",
-        "event_id": "216077",
-        "home": "Gaziantep FK",
-        "home_team_id": "183",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "OFI Crete",
         "away_team_id": "332",
         "bsd_competition_id": "24",
         "event_id": "219830",
         "home": "AE Kifisia",
         "home_team_id": "324",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Esenler Erokspor",
+        "away_team_id": "2769",
+        "bsd_competition_id": "107",
+        "event_id": "643287",
+        "home": "Vanspor FK",
+        "home_team_id": "8141",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -844,12 +844,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Esenler Erokspor",
-        "away_team_id": "2769",
-        "bsd_competition_id": "107",
-        "event_id": "643287",
-        "home": "Vanspor FK",
-        "home_team_id": "8141",
+        "away": "Beşiktaş JK",
+        "away_team_id": "196",
+        "bsd_competition_id": "11",
+        "event_id": "216077",
+        "home": "Gaziantep FK",
+        "home_team_id": "183",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -888,23 +888,23 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Vizela",
         "away_team_id": "1317",
         "bsd_competition_id": "88",
         "event_id": "375430",
         "home": "SL Benfica B",
         "home_team_id": "2881",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2670,5 +2670,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:34:25.807314+00:00"
+  "updated_at": "2026-12-14T18:35:25.785977+00:00"
 }
