@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -818,8 +818,8 @@
         "home": "Benfica",
         "home_team_id": "37",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       }
     ],
     "selected": []
@@ -2797,5 +2797,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T22:12:31.794430+00:00"
+  "updated_at": "2026-12-14T22:13:24.413528+00:00"
 }
