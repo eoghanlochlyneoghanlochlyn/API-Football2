@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -855,17 +855,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Petrolul Ploiești",
         "away_team_id": "362",
         "bsd_competition_id": "23",
@@ -877,12 +866,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -894,6 +883,17 @@
         "event_id": "375430",
         "home": "SL Benfica B",
         "home_team_id": "2881",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2322,9 +2322,11 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "lineup_checked_at": "2026-12-14T18:45:33.723208+00:00",
+      "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "lineups": "2026-12-14T18:50:50.877452+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
@@ -2682,5 +2684,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:49:21.824881+00:00"
+  "updated_at": "2026-12-14T18:50:50.879911+00:00"
 }
