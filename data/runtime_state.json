@@ -809,16 +809,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Monza",
-        "away_team_id": "1286",
-        "bsd_competition_id": "4",
-        "event_id": "210201",
-        "home": "Juventus",
-        "home_team_id": "73",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      },
-      {
         "away": "Tottenham Hotspur",
         "away_team_id": "9",
         "bsd_competition_id": "1",
@@ -829,7 +819,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 4,
+    "received": 3,
     "rejected": [
       {
         "away": "Celta Vigo",
@@ -2278,7 +2268,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "7513a7a81b4eb926",
+      "last_commentary_id": "a7eef451332f73af",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2822,5 +2812,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:48:22.847286+00:00"
+  "updated_at": "2026-12-14T21:49:21.287091+00:00"
 }
