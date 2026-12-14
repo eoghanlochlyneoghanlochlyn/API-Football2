@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1440,7 +1440,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "0185c0ecf8bd5070",
+      "last_commentary_id": "1301c738966589f6",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "seen_goal_commentary_ids": [
         "a5d3b05ee589c395"
@@ -2321,7 +2321,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "3709420cd45fc3ae",
+      "last_commentary_id": "079127a107652d3d",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2865,5 +2865,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:06:30.558362+00:00"
+  "updated_at": "2026-12-14T21:07:21.897690+00:00"
 }
