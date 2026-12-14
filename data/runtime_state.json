@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -811,23 +811,23 @@
     "received": 8,
     "rejected": [
       {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Petrolul Ploiești",
         "away_team_id": "362",
         "bsd_competition_id": "23",
         "event_id": "214677",
         "home": "SC Oțelul Galați",
         "home_team_id": "361",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -877,23 +877,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Helmond Sport",
-        "away_team_id": "3737",
-        "bsd_competition_id": "108",
-        "event_id": "656663",
-        "home": "FC Emmen",
-        "home_team_id": "1320",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Eindhoven",
         "away_team_id": "3204",
         "bsd_competition_id": "108",
         "event_id": "656662",
         "home": "FC Volendam",
         "home_team_id": "175",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Helmond Sport",
+        "away_team_id": "3737",
+        "bsd_competition_id": "108",
+        "event_id": "656663",
+        "home": "FC Emmen",
+        "home_team_id": "1320",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2664,5 +2664,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:22:39.903899+00:00"
+  "updated_at": "2026-12-14T19:23:27.647069+00:00"
 }
