@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -818,8 +818,8 @@
         "home": "Gaziantep FK",
         "home_team_id": "183",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "1. FC Köln",
@@ -1474,7 +1474,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "lineup_checked_at": "2026-12-14T18:52:26.834013+00:00",
+      "lineup_checked_at": "2026-12-14T18:57:32.473850+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2706,5 +2706,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:56:27.406736+00:00"
+  "updated_at": "2026-12-14T18:57:33.389068+00:00"
 }
