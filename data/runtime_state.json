@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -833,23 +833,23 @@
         "status": "finished"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Vizela",
         "away_team_id": "1317",
         "bsd_competition_id": "88",
         "event_id": "375430",
         "home": "SL Benfica B",
         "home_team_id": "2881",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -899,23 +899,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
         "away": "Sorrento",
         "away_team_id": "7274",
         "bsd_competition_id": "102",
         "event_id": "606823",
         "home": "Barletta",
         "home_team_id": "7280",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -2686,5 +2686,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:29:30.808770+00:00"
+  "updated_at": "2026-12-14T19:31:01.163013+00:00"
 }
