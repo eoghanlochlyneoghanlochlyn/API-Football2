@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -829,7 +829,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 11,
+    "received": 12,
     "rejected": [
       {
         "away": "Torreense",
@@ -865,17 +865,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sorrento",
         "away_team_id": "7274",
         "bsd_competition_id": "102",
@@ -887,12 +876,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Montpellier",
-        "away_team_id": "1301",
-        "bsd_competition_id": "89",
-        "event_id": "580602",
-        "home": "Sochaux",
-        "home_team_id": "1618",
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -904,6 +893,17 @@
         "event_id": "607205",
         "home": "Latina",
         "home_team_id": "6752",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Montpellier",
+        "away_team_id": "1301",
+        "bsd_competition_id": "89",
+        "event_id": "580602",
+        "home": "Sochaux",
+        "home_team_id": "1618",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -929,6 +929,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "FC Porto B",
+        "away_team_id": "3317",
+        "bsd_competition_id": "88",
+        "event_id": "375424",
+        "home": "Chaves",
+        "home_team_id": "2350",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2887,5 +2898,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:39:22.449327+00:00"
+  "updated_at": "2026-12-14T20:40:37.089232+00:00"
 }
