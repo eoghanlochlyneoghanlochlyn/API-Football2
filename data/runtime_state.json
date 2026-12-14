@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -839,8 +839,8 @@
         "home": "Barletta",
         "home_team_id": "7280",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "FC Andorra",
@@ -850,8 +850,8 @@
         "home": "CD Eldense",
         "home_team_id": "1403",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Montpellier",
@@ -2324,7 +2324,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "0e70613ad7b5de70",
+      "last_commentary_id": "bca90264c8108dca",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2868,5 +2868,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:25:32.682425+00:00"
+  "updated_at": "2026-12-14T21:26:39.233429+00:00"
 }
