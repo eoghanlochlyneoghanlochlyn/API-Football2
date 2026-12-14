@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -811,17 +811,6 @@
     "received": 10,
     "rejected": [
       {
-        "away": "Beşiktaş JK",
-        "away_team_id": "196",
-        "bsd_competition_id": "11",
-        "event_id": "216077",
-        "home": "Gaziantep FK",
-        "home_team_id": "183",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "OFI Crete",
         "away_team_id": "332",
         "bsd_competition_id": "24",
@@ -833,23 +822,34 @@
         "status": "inprogress"
       },
       {
-        "away": "Esenler Erokspor",
-        "away_team_id": "2769",
-        "bsd_competition_id": "107",
-        "event_id": "643287",
-        "home": "Vanspor FK",
-        "home_team_id": "8141",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "1. FC Köln",
         "away_team_id": "9544",
         "bsd_competition_id": "116",
         "event_id": "655926",
         "home": "Bayer Leverkusen",
         "home_team_id": "9549",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Beşiktaş JK",
+        "away_team_id": "196",
+        "bsd_competition_id": "11",
+        "event_id": "216077",
+        "home": "Gaziantep FK",
+        "home_team_id": "183",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Esenler Erokspor",
+        "away_team_id": "2769",
+        "bsd_competition_id": "107",
+        "event_id": "643287",
+        "home": "Vanspor FK",
+        "home_team_id": "8141",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2682,5 +2682,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:47:27.640138+00:00"
+  "updated_at": "2026-12-14T18:48:26.354676+00:00"
 }
