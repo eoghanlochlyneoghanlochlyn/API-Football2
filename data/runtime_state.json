@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -887,23 +887,23 @@
         "status": "inprogress"
       },
       {
-        "away": "US Livorno 1915",
-        "away_team_id": "1272",
-        "bsd_competition_id": "103",
-        "event_id": "607205",
-        "home": "Latina",
-        "home_team_id": "6752",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Montpellier",
         "away_team_id": "1301",
         "bsd_competition_id": "89",
         "event_id": "580602",
         "home": "Sochaux",
         "home_team_id": "1618",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Livorno 1915",
+        "away_team_id": "1272",
+        "bsd_competition_id": "103",
+        "event_id": "607205",
+        "home": "Latina",
+        "home_team_id": "6752",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1428,7 +1428,7 @@
         },
         "home_coach_id": 471,
         "home_score": 1,
-        "home_score_ht": 0,
+        "home_score_ht": 1,
         "home_team": "Juventus",
         "home_team_id": 73,
         "id": 210201,
@@ -2305,8 +2305,8 @@
           ]
         },
         "home_coach_id": 186,
-        "home_score": 1,
-        "home_score_ht": 1,
+        "home_score": 2,
+        "home_score_ht": 2,
         "home_team": "Hull City",
         "home_team_id": 204,
         "id": 642951,
@@ -2710,5 +2710,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:21:27.544063+00:00"
+  "updated_at": "2026-12-14T20:22:24.692325+00:00"
 }
