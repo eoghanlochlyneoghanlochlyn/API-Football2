@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -843,17 +843,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Eindhoven",
-        "away_team_id": "3204",
-        "bsd_competition_id": "108",
-        "event_id": "656662",
-        "home": "FC Volendam",
-        "home_team_id": "175",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Helmond Sport",
         "away_team_id": "3737",
         "bsd_competition_id": "108",
@@ -865,12 +854,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
+        "away": "FC Eindhoven",
+        "away_team_id": "3204",
+        "bsd_competition_id": "108",
+        "event_id": "656662",
+        "home": "FC Volendam",
+        "home_team_id": "175",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -887,12 +876,12 @@
         "status": "inprogress"
       },
       {
-        "away": "US Livorno 1915",
-        "away_team_id": "1272",
-        "bsd_competition_id": "103",
-        "event_id": "607205",
-        "home": "Latina",
-        "home_team_id": "6752",
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -904,6 +893,17 @@
         "event_id": "580602",
         "home": "Sochaux",
         "home_team_id": "1618",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Livorno 1915",
+        "away_team_id": "1272",
+        "bsd_competition_id": "103",
+        "event_id": "607205",
+        "home": "Latina",
+        "home_team_id": "6752",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1462,7 +1462,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "ab806a93b6aabaf2",
+      "last_commentary_id": "f3f26a5eb1819452",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2706,5 +2706,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:18:23.962336+00:00"
+  "updated_at": "2026-12-14T20:19:31.571707+00:00"
 }
