@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -843,23 +843,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Eindhoven",
-        "away_team_id": "3204",
-        "bsd_competition_id": "108",
-        "event_id": "656662",
-        "home": "FC Volendam",
-        "home_team_id": "175",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Helmond Sport",
         "away_team_id": "3737",
         "bsd_competition_id": "108",
         "event_id": "656663",
         "home": "FC Emmen",
         "home_team_id": "1320",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Eindhoven",
+        "away_team_id": "3204",
+        "bsd_competition_id": "108",
+        "event_id": "656662",
+        "home": "FC Volendam",
+        "home_team_id": "175",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2354,7 +2354,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "c17dea251058d6ac",
+      "last_commentary_id": "2667114df8be8682",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2898,5 +2898,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:42:27.685138+00:00"
+  "updated_at": "2026-12-14T20:43:23.097508+00:00"
 }
