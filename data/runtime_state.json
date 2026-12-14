@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -832,17 +832,6 @@
     "received": 13,
     "rejected": [
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Vizela",
         "away_team_id": "1317",
         "bsd_competition_id": "88",
@@ -865,6 +854,17 @@
         "status": "finished"
       },
       {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Torreense",
         "away_team_id": "2213",
         "bsd_competition_id": "88",
@@ -876,23 +876,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Eindhoven",
-        "away_team_id": "3204",
-        "bsd_competition_id": "108",
-        "event_id": "656662",
-        "home": "FC Volendam",
-        "home_team_id": "175",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Helmond Sport",
         "away_team_id": "3737",
         "bsd_competition_id": "108",
         "event_id": "656663",
         "home": "FC Emmen",
         "home_team_id": "1320",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Eindhoven",
+        "away_team_id": "3204",
+        "bsd_competition_id": "108",
+        "event_id": "656662",
+        "home": "FC Volendam",
+        "home_team_id": "175",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -920,23 +920,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Montpellier",
-        "away_team_id": "1301",
-        "bsd_competition_id": "89",
-        "event_id": "580602",
-        "home": "Sochaux",
-        "home_team_id": "1618",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "US Livorno 1915",
         "away_team_id": "1272",
         "bsd_competition_id": "103",
         "event_id": "607205",
         "home": "Latina",
         "home_team_id": "6752",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Montpellier",
+        "away_team_id": "1301",
+        "bsd_competition_id": "89",
+        "event_id": "580602",
+        "home": "Sochaux",
+        "home_team_id": "1618",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1484,7 +1484,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "42a916dce1bc77ae",
+      "last_commentary_id": "94f5effc889d8259",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2721,5 +2721,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:56:31.002960+00:00"
+  "updated_at": "2026-12-14T19:57:22.302886+00:00"
 }
