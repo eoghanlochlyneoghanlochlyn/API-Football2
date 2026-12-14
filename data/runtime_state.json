@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -808,19 +808,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 9,
+    "received": 8,
     "rejected": [
-      {
-        "away": "1. FC Köln",
-        "away_team_id": "9544",
-        "bsd_competition_id": "116",
-        "event_id": "655926",
-        "home": "Bayer Leverkusen",
-        "home_team_id": "9549",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "FC Petrolul Ploiești",
         "away_team_id": "362",
@@ -844,17 +833,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Vizela",
-        "away_team_id": "1317",
-        "bsd_competition_id": "88",
-        "event_id": "375430",
-        "home": "SL Benfica B",
-        "home_team_id": "2881",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AC Sparta Praha",
         "away_team_id": "1340",
         "bsd_competition_id": "99",
@@ -872,6 +850,17 @@
         "event_id": "211991",
         "home": "Piast Gliwice",
         "home_team_id": "435",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Vizela",
+        "away_team_id": "1317",
+        "bsd_competition_id": "88",
+        "event_id": "375430",
+        "home": "SL Benfica B",
+        "home_team_id": "2881",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2675,5 +2664,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:09:24.123238+00:00"
+  "updated_at": "2026-12-14T19:10:48.883523+00:00"
 }
