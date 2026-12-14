@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -832,23 +832,23 @@
     "received": 9,
     "rejected": [
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sorrento",
         "away_team_id": "7274",
         "bsd_competition_id": "102",
         "event_id": "606823",
         "home": "Barletta",
         "home_team_id": "7280",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1380,7 +1380,7 @@
           ]
         },
         "away_coach_id": 1917,
-        "away_score": 0,
+        "away_score": 1,
         "away_score_ht": 0,
         "away_team": "Monza",
         "away_team_id": 1286,
@@ -1440,7 +1440,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "a372a6f6d9b75a6a",
+      "last_commentary_id": "9e3d939e9c67bc6b",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "seen_goal_commentary_ids": [
         "a5d3b05ee589c395",
@@ -1448,13 +1448,15 @@
       ],
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:9e3d939e9c67bc6b": "2026-12-14T21:20:59.055443+00:00",
         "commentary:c9999c188fb0a51c": "2026-12-14T20:21:27.309197+00:00",
         "kickoff": "2026-12-14T19:40:36.421615+00:00",
         "lineups": "2026-12-14T19:08:25.473742+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|707|35|0"
+        "goal|home|707|35|0",
+        "goal|away|1658|77|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2322,7 +2324,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "0a4948e30016405a",
+      "last_commentary_id": "1963a659eadea9e7",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2866,5 +2868,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:19:21.869530+00:00"
+  "updated_at": "2026-12-14T21:20:59.387056+00:00"
 }
