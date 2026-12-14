@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -811,12 +811,12 @@
     "received": 10,
     "rejected": [
       {
-        "away": "Beşiktaş JK",
-        "away_team_id": "196",
-        "bsd_competition_id": "11",
-        "event_id": "216077",
-        "home": "Gaziantep FK",
-        "home_team_id": "183",
+        "away": "OFI Crete",
+        "away_team_id": "332",
+        "bsd_competition_id": "24",
+        "event_id": "219830",
+        "home": "AE Kifisia",
+        "home_team_id": "324",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -844,23 +844,12 @@
         "status": "inprogress"
       },
       {
-        "away": "OFI Crete",
-        "away_team_id": "332",
-        "bsd_competition_id": "24",
-        "event_id": "219830",
-        "home": "AE Kifisia",
-        "home_team_id": "324",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
+        "away": "Beşiktaş JK",
+        "away_team_id": "196",
+        "bsd_competition_id": "11",
+        "event_id": "216077",
+        "home": "Gaziantep FK",
+        "home_team_id": "183",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -872,6 +861,17 @@
         "event_id": "214677",
         "home": "SC Oțelul Galați",
         "home_team_id": "361",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2681,5 +2681,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:40:39.360874+00:00"
+  "updated_at": "2026-12-14T18:41:22.783057+00:00"
 }
