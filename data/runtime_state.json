@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1452,7 +1452,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "lineup_checked_at": "2026-12-14T18:36:24.559570+00:00",
+      "lineup_checked_at": "2026-12-14T18:42:24.272367+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2681,5 +2681,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:41:22.783057+00:00"
+  "updated_at": "2026-12-14T18:42:26.688381+00:00"
 }
