@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -808,8 +808,20 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 0,
-    "rejected": [],
+    "received": 1,
+    "rejected": [
+      {
+        "away": "Everton de Viña del Mar",
+        "away_team_id": "5016",
+        "bsd_competition_id": "111",
+        "event_id": "657228",
+        "home": "Universidad Católica",
+        "home_team_id": "779",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      }
+    ],
     "selected": []
   },
   "matches": {
@@ -2785,5 +2797,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T22:54:25.990176+00:00"
+  "updated_at": "2026-12-14T22:55:31.461304+00:00"
 }
