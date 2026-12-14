@@ -822,12 +822,12 @@
     "received": 11,
     "rejected": [
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -844,12 +844,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1403,7 +1403,7 @@
           ]
         },
         "away_coach_id": 1917,
-        "away_score": null,
+        "away_score": 0,
         "away_score_ht": null,
         "away_team": "Monza",
         "away_team_id": 1286,
@@ -1428,7 +1428,7 @@
           ]
         },
         "home_coach_id": 471,
-        "home_score": null,
+        "home_score": 0,
         "home_score_ht": null,
         "home_team": "Juventus",
         "home_team_id": 73,
@@ -2698,5 +2698,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:43:33.596809+00:00"
+  "updated_at": "2026-12-14T19:44:35.419584+00:00"
 }
