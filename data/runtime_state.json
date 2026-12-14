@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -865,17 +865,6 @@
         "status": "finished"
       },
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Andorra",
         "away_team_id": "1460",
         "bsd_competition_id": "38",
@@ -887,12 +876,12 @@
         "status": "inprogress"
       },
       {
-        "away": "US Livorno 1915",
-        "away_team_id": "1272",
-        "bsd_competition_id": "103",
-        "event_id": "607205",
-        "home": "Latina",
-        "home_team_id": "6752",
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -904,6 +893,17 @@
         "event_id": "580602",
         "home": "Sochaux",
         "home_team_id": "1618",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Livorno 1915",
+        "away_team_id": "1272",
+        "bsd_competition_id": "103",
+        "event_id": "607205",
+        "home": "Latina",
+        "home_team_id": "6752",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2898,5 +2898,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:53:26.834276+00:00"
+  "updated_at": "2026-12-14T20:54:26.915559+00:00"
 }
