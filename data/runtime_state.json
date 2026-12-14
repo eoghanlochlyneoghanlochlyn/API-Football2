@@ -807,8 +807,19 @@
     "window_to": "2026-12-15"
   },
   "live_discovery": {
-    "already_queued": [],
-    "received": 8,
+    "already_queued": [
+      {
+        "away": "Monza",
+        "away_team_id": "1286",
+        "bsd_competition_id": "4",
+        "event_id": "210201",
+        "home": "Juventus",
+        "home_team_id": "73",
+        "mapped_source_competition_id": null,
+        "status": "notstarted"
+      }
+    ],
+    "received": 11,
     "rejected": [
       {
         "away": "Zagłębie Lubin",
@@ -855,6 +866,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Helmond Sport",
+        "away_team_id": "3737",
+        "bsd_competition_id": "108",
+        "event_id": "656663",
+        "home": "FC Emmen",
+        "home_team_id": "1320",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Eindhoven",
         "away_team_id": "3204",
         "bsd_competition_id": "108",
@@ -866,12 +888,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Helmond Sport",
-        "away_team_id": "3737",
-        "bsd_competition_id": "108",
-        "event_id": "656663",
-        "home": "FC Emmen",
-        "home_team_id": "1320",
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -888,15 +910,26 @@
         "status": "inprogress"
       },
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
+        "away": "Montpellier",
+        "away_team_id": "1301",
+        "bsd_competition_id": "89",
+        "event_id": "580602",
+        "home": "Sochaux",
+        "home_team_id": "1618",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
+      },
+      {
+        "away": "US Livorno 1915",
+        "away_team_id": "1272",
+        "bsd_competition_id": "103",
+        "event_id": "607205",
+        "home": "Latina",
+        "home_team_id": "6752",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -1405,7 +1438,7 @@
         "league_id": 4,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "",
+        "period": null,
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1433,11 +1466,12 @@
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "kickoff": "2026-12-14T19:40:36.421615+00:00",
         "lineups": "2026-12-14T19:08:25.473742+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
-      "status": "scheduled"
+      "status": "live"
     },
     "210205": {
       "api_status": "finished",
@@ -2664,5 +2698,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:39:23.812454+00:00"
+  "updated_at": "2026-12-14T19:40:36.669791+00:00"
 }
