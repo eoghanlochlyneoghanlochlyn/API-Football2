@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -839,8 +839,8 @@
         "home": "Sochaux",
         "home_team_id": "1618",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "US Livorno 1915",
@@ -850,8 +850,8 @@
         "home": "Latina",
         "home_team_id": "6752",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Celta Vigo",
@@ -2837,5 +2837,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:36:28.159770+00:00"
+  "updated_at": "2026-12-14T21:37:24.257872+00:00"
 }
