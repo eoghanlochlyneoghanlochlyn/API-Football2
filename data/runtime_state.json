@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1380,7 +1380,7 @@
           ]
         },
         "away_coach_id": 1917,
-        "away_score": 1,
+        "away_score": 2,
         "away_score_ht": 0,
         "away_team": "Monza",
         "away_team_id": 1286,
@@ -2870,5 +2870,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:30:49.446401+00:00"
+  "updated_at": "2026-12-14T21:31:31.378779+00:00"
 }
