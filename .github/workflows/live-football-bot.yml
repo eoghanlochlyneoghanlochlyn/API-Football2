@@ -17,12 +17,6 @@ on:
       - "requirements.txt"
       - ".github/workflows/live-football-bot.yml"
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "Run without sending Telegram messages"
-        required: true
-        default: true
-        type: boolean
 
 permissions:
   contents: write
@@ -84,7 +78,7 @@ jobs:
       BZZOIRO_API_ACCOUNT20: ${{ vars.BZZOIRO_API_ACCOUNT20 }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      DRY_RUN: ${{ github.event_name == 'push' || github.ref != 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+      DRY_RUN: ${{ github.event_name == 'push' || github.ref != 'refs/heads/main' }}
       TZ: Asia/Tehran
 
     steps:
