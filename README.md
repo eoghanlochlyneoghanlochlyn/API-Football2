@@ -68,19 +68,26 @@ Main workflow: '.github/workflows/live-football-bot.yml'
 - '.github/workflows/ci.yml' runs offline tests on branch pushes and pull requests.
 - **No workflow in this repository has a scheduled trigger.** Use the external scheduler to invoke the workflow at the chosen cadence.
 
-## Manual matches
+## Manual match requests
 
-Add BSD event IDs to 'data/manual_matches.json':
+Manual requests are queued separately in 'data/manual_match_requests.json'. A request contains the home team, away team, and the match date in Gregorian format (the date as observed in Tehran):
 
 ~~~json
 {
-  "matches": [
-    { "event_id": 123456 }
+  "requests": [
+    {
+      "home": "Ajax",
+      "away": "Feyenoord",
+      "date": "2027-01-18",
+      "status": "pending"
+    }
   ]
 }
 ~~~
 
-Manual entries bypass automatic selection but still use BSD event IDs. Do not put FotMob IDs in this file.
+When a request is pushed to 'main', GitHub Actions uses the configured BSD API keys to search that date, verifies the home/away teams and Tehran-local match date, and adds the actual BSD event ID plus fixture metadata to 'data/manual_matches.json'. A unique match is pinned; no match stays pending for a retry every six hours; ambiguous results are marked 'needs_disambiguation' with candidate IDs instead of guessing. The resolver reuses the repository's account-aware API client and persisted quota state.
+
+Manual entries bypass automatic team/competition selection and are kept separate from automatic selection. If a fixture is already queued automatically, the manual pin takes priority without resetting sent-message markers. Use BSD event IDs only; do not put FotMob IDs in either file.
 
 ## Persistence and delivery semantics
 
