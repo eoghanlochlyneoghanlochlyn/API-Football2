@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -817,9 +817,19 @@
         "home_team_id": "73",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Tottenham Hotspur",
+        "away_team_id": "9",
+        "bsd_competition_id": "1",
+        "event_id": "642951",
+        "home": "Hull City",
+        "home_team_id": "204",
+        "mapped_source_competition_id": null,
+        "status": "notstarted"
       }
     ],
-    "received": 11,
+    "received": 13,
     "rejected": [
       {
         "away": "AC Sparta Praha",
@@ -851,8 +861,8 @@
         "home": "Piast Gliwice",
         "home_team_id": "435",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Torreense",
@@ -888,23 +898,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Andorra",
         "away_team_id": "1460",
         "bsd_competition_id": "38",
         "event_id": "214954",
         "home": "CD Eldense",
         "home_team_id": "1403",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -930,6 +940,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Celta Vigo",
+        "away_team_id": "49",
+        "bsd_competition_id": "3",
+        "event_id": "215673",
+        "home": "Espanyol",
+        "home_team_id": "53",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2312,7 +2333,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "",
+        "period": null,
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2340,11 +2361,12 @@
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "kickoff": "2026-12-14T19:55:43.129767+00:00",
         "lineups": "2026-12-14T18:50:50.877452+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
-      "status": "scheduled"
+      "status": "live"
     },
     "655740": {
       "api_status": "notstarted",
@@ -2699,5 +2721,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:54:40.411563+00:00"
+  "updated_at": "2026-12-14T19:55:43.773344+00:00"
 }
