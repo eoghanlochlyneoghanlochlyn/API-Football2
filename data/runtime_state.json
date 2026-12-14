@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -808,7 +808,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 10,
+    "received": 9,
     "rejected": [
       {
         "away": "1. FC Köln",
@@ -822,28 +822,6 @@
         "status": "finished"
       },
       {
-        "away": "OFI Crete",
-        "away_team_id": "332",
-        "bsd_competition_id": "24",
-        "event_id": "219830",
-        "home": "AE Kifisia",
-        "home_team_id": "324",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Petrolul Ploiești",
         "away_team_id": "362",
         "bsd_competition_id": "23",
@@ -855,12 +833,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -883,6 +861,17 @@
         "event_id": "605337",
         "home": "FK Teplice",
         "home_team_id": "3567",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2686,5 +2675,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:08:25.476079+00:00"
+  "updated_at": "2026-12-14T19:09:24.123238+00:00"
 }
