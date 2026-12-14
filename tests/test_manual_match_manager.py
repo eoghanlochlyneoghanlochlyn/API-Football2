@@ -53,6 +53,27 @@ def test_unique_manual_request_resolves_by_teams_and_tehran_date():
         assert client.calls[0][1]["date_to"] == "2027-01-19"
 
 
+def test_persian_team_names_match_verified_provider_translations():
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        requests = root / "requests.json"
+        manual = root / "manual.json"
+        requests.write_text(json.dumps({"requests": [{
+            "home": "آژاکس", "away": "فاینورد", "date": "2027-01-18"
+        }]}), encoding="utf-8")
+        manual.write_text(json.dumps({"matches": []}), encoding="utf-8")
+        client = FakeClient([{
+            "id": 1235, "home_team": "AFC Ajax", "away_team": "Feyenoord",
+            "event_date": "2027-01-18T18:00:00+00:00", "status": "notstarted",
+        }])
+        result = resolve_requests(
+            client, requests, manual,
+            now=datetime(2027, 1, 1, tzinfo=timezone.utc),
+        )
+        assert result["resolved"] == 1
+        assert json.loads(manual.read_text(encoding="utf-8"))["matches"][0]["event_id"] == "1235"
+
+
 def test_manual_request_does_not_guess_when_multiple_fixtures_match():
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
@@ -99,6 +120,7 @@ def test_not_found_request_waits_six_hours_before_retry():
 
 if __name__ == "__main__":
     test_unique_manual_request_resolves_by_teams_and_tehran_date()
+    test_persian_team_names_match_verified_provider_translations()
     test_manual_request_does_not_guess_when_multiple_fixtures_match()
     test_not_found_request_waits_six_hours_before_retry()
     print("PASS: manual match request resolution tests")
