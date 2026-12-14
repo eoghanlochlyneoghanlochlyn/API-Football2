@@ -163,8 +163,9 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool = False) -> i
     if not discovery_due(state.data.get("last_scan"), now):
         for manual in load_manual_matches():
             match_id = first(manual, "event_id", "id", "match_id")
-            if match_id is not None and str(match_id) not in state.matches:
-                state.upsert_match(manual, "manual_override", "manual")
+            if match_id is not None:
+                # A manual pin must also promote an already-queued automatic fixture.
+                state.upsert_match(manual, "manual_override", "manual", force_refresh=True)
         print(
             "Discovery skipped: cached fixture queue is fresh "
             f"({state.data.get('last_scan', {}).get('at')}); {len(state.matches)} saved match(es)."
@@ -200,8 +201,9 @@ def discover(client: BSDClient, state: RuntimeState, dry_run: bool = False) -> i
 
     for manual in load_manual_matches():
         match_id = first(manual, "event_id", "id", "match_id")
-        if match_id is not None and str(match_id) not in state.matches:
-            state.upsert_match(manual, "manual_override", "manual")
+        if match_id is not None:
+            # Refresh metadata while preserving delivery markers and manual priority.
+            state.upsert_match(manual, "manual_override", "manual", force_refresh=True)
 
     # Keep completed/disrupted records briefly for audit, then remove old
     # automatic entries. A postponed fixture with a replacement is retained
