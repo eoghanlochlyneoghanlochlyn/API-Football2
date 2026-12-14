@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -811,17 +811,6 @@
     "received": 8,
     "rejected": [
       {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Petrolul Ploiești",
         "away_team_id": "362",
         "bsd_competition_id": "23",
@@ -833,12 +822,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -850,6 +839,17 @@
         "event_id": "375430",
         "home": "SL Benfica B",
         "home_team_id": "2881",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2664,5 +2664,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:17:27.856163+00:00"
+  "updated_at": "2026-12-14T19:18:24.382208+00:00"
 }
