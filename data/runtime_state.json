@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -808,19 +808,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 2,
+    "received": 1,
     "rejected": [
-      {
-        "away": "Celta Vigo",
-        "away_team_id": "49",
-        "bsd_competition_id": "3",
-        "event_id": "215673",
-        "home": "Espanyol",
-        "home_team_id": "53",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Sporting Braga",
         "away_team_id": "31",
@@ -2808,5 +2797,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T22:09:32.817044+00:00"
+  "updated_at": "2026-12-14T22:10:37.795655+00:00"
 }
