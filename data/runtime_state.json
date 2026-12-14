@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -811,12 +811,12 @@
     "received": 12,
     "rejected": [
       {
-        "away": "Esenler Erokspor",
-        "away_team_id": "2769",
-        "bsd_competition_id": "107",
-        "event_id": "643287",
-        "home": "Vanspor FK",
-        "home_team_id": "8141",
+        "away": "OFI Crete",
+        "away_team_id": "332",
+        "bsd_competition_id": "24",
+        "event_id": "219830",
+        "home": "AE Kifisia",
+        "home_team_id": "324",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -833,17 +833,6 @@
         "status": "finished"
       },
       {
-        "away": "OFI Crete",
-        "away_team_id": "332",
-        "bsd_competition_id": "24",
-        "event_id": "219830",
-        "home": "AE Kifisia",
-        "home_team_id": "324",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "1. FC Köln",
         "away_team_id": "9544",
         "bsd_competition_id": "116",
@@ -855,15 +844,15 @@
         "status": "finished"
       },
       {
-        "away": "FC Petrolul Ploiești",
-        "away_team_id": "362",
-        "bsd_competition_id": "23",
-        "event_id": "214677",
-        "home": "SC Oțelul Galați",
-        "home_team_id": "361",
+        "away": "Esenler Erokspor",
+        "away_team_id": "2769",
+        "bsd_competition_id": "107",
+        "event_id": "643287",
+        "home": "Vanspor FK",
+        "home_team_id": "8141",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Genoa",
@@ -872,6 +861,17 @@
         "event_id": "210197",
         "home": "Atalanta",
         "home_team_id": "71",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Petrolul Ploiești",
+        "away_team_id": "362",
+        "bsd_competition_id": "23",
+        "event_id": "214677",
+        "home": "SC Oțelul Galați",
+        "home_team_id": "361",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1474,7 +1474,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "lineup_checked_at": "2026-12-14T18:57:32.473850+00:00",
+      "lineup_checked_at": "2026-12-14T19:03:21.996241+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2706,5 +2706,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:02:24.783477+00:00"
+  "updated_at": "2026-12-14T19:03:22.660380+00:00"
 }
