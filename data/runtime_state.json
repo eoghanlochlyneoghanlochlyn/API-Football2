@@ -829,8 +829,8 @@
         "home": "Espanyol",
         "home_team_id": "53",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Sporting Braga",
@@ -2268,6 +2268,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
+      "finished_at": "2026-12-14T21:59:42.423622+00:00",
       "last_commentary_id": "2bba03d189c1c71d",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
@@ -2275,6 +2276,7 @@
         "commentary:537bd44ea0a5f473": "2026-12-14T20:23:29.304822+00:00",
         "commentary:981cf6829ec85e33": "2026-12-14T20:13:24.376413+00:00",
         "commentary:fefcbd64a53fdc73": "2026-12-14T20:12:31.572447+00:00",
+        "full_time": "2026-12-14T21:59:45.854244+00:00",
         "kickoff": "2026-12-14T19:55:43.129767+00:00",
         "lineups": "2026-12-14T18:50:50.877452+00:00"
       },
@@ -2285,7 +2287,7 @@
         "penalty_goal|home|6191|21|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "649358": {
       "api_status": "notstarted",
@@ -2812,5 +2814,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:58:34.768319+00:00"
+  "updated_at": "2026-12-14T21:59:45.856762+00:00"
 }
