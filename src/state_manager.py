@@ -97,8 +97,8 @@ class RuntimeState:
         record = {
             **existing,
             "event_id": key,
-            "selection_reason": existing.get("selection_reason") or reason,
-            "source": existing.get("source") or source,
+            "selection_reason": "manual_override" if source == "manual" else (existing.get("selection_reason") or reason),
+            "source": "manual" if source == "manual" else (existing.get("source") or source),
             "event": compact_event if force_refresh or not existing.get("event") else existing["event"],
             "discovered_at": existing.get("discovered_at") or utc_now().isoformat(),
             "sent": existing.get("sent") or {},
