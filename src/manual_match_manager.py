@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from bsd_client import BSDClient
 from state_manager import RuntimeState, atomic_write
+from hooshball_name_translations import translate_team
 
 REQUESTS_PATH = ROOT / "data" / "manual_match_requests.json"
 MANUAL_PATH = ROOT / "data" / "manual_matches.json"
@@ -46,16 +47,23 @@ def _team_name(event: dict[str, Any], side: str) -> str:
 def _normalize_name(value: Any) -> str:
     raw = unicodedata.normalize("NFKD", str(value or "").casefold())
     raw = "".join(char for char in raw if not unicodedata.combining(char))
-    return re.sub(r"[^a-z0-9]", "", raw)
+    return "".join(char for char in raw if char.isalnum())
 
 
 def _name_score(requested: str, actual: str) -> int:
-    left, right = _normalize_name(requested), _normalize_name(actual)
-    if not left or not right:
+    left = _normalize_name(requested)
+    actual_names = {str(actual or "")}
+    if actual:
+        # The repository already has verified English-to-Persian team names.
+        # This lets requests written in Persian match the provider's English name.
+        actual_names.add(translate_team(actual))
+    right_names = {_normalize_name(name) for name in actual_names}
+    right_names.discard("")
+    if not left or not right_names:
         return 0
-    if left == right:
+    if left in right_names:
         return 2
-    if min(len(left), len(right)) >= 4 and (left in right or right in left):
+    if any(min(len(left), len(right)) >= 4 and (left in right or right in left) for right in right_names):
         return 1
     return 0
 
@@ -270,8 +278,11 @@ def main() -> int:
 
     state = RuntimeState()
     client = BSDClient(quota_state=state.data.setdefault("api_quota", {}))
-    counts = resolve_requests(client)
-    state.save()
+    try:
+        counts = resolve_requests(client)
+    finally:
+        # Persist account cooldowns even if the resolver exits on a quota/API error.
+        state.save()
     print(
         "Manual match resolver: "
         + json.dumps(counts, ensure_ascii=False, sort_keys=True)
