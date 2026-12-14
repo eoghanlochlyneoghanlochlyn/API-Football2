@@ -822,23 +822,23 @@
     "received": 11,
     "rejected": [
       {
-        "away": "Vizela",
-        "away_team_id": "1317",
-        "bsd_competition_id": "88",
-        "event_id": "375430",
-        "home": "SL Benfica B",
-        "home_team_id": "2881",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Zagłębie Lubin",
         "away_team_id": "424",
         "bsd_competition_id": "25",
         "event_id": "211991",
         "home": "Piast Gliwice",
         "home_team_id": "435",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Vizela",
+        "away_team_id": "1317",
+        "bsd_competition_id": "88",
+        "event_id": "375430",
+        "home": "SL Benfica B",
+        "home_team_id": "2881",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1463,7 +1463,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "275ba4d537711c8f",
+      "last_commentary_id": "ee20193f1dcc8b52",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2699,5 +2699,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:47:26.902175+00:00"
+  "updated_at": "2026-12-14T19:48:28.478281+00:00"
 }
