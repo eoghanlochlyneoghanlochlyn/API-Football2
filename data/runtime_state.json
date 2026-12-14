@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -816,7 +816,7 @@
         "home": "Juventus",
         "home_team_id": "73",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       },
       {
         "away": "Tottenham Hotspur",
@@ -1328,7 +1328,7 @@
       "top_players_dry_run_checked_at": "2026-12-13T17:31:08.312876+00:00"
     },
     "210201": {
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-13T21:03:17.387019+00:00",
       "event": {
         "attendance": null,
@@ -1382,7 +1382,7 @@
         "league_id": 4,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1395,7 +1395,7 @@
         "season_id": 1375,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": 141,
         "venue_id": 72,
         "weather": {
@@ -2293,7 +2293,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "adfed80052b275f9",
+      "last_commentary_id": "0fe433893bdda984",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2837,5 +2837,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:37:24.257872+00:00"
+  "updated_at": "2026-12-14T21:38:22.552778+00:00"
 }
