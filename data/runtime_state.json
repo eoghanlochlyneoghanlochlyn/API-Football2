@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -811,17 +811,6 @@
     "received": 10,
     "rejected": [
       {
-        "away": "Esenler Erokspor",
-        "away_team_id": "2769",
-        "bsd_competition_id": "107",
-        "event_id": "643287",
-        "home": "Vanspor FK",
-        "home_team_id": "8141",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Beşiktaş JK",
         "away_team_id": "196",
         "bsd_competition_id": "11",
@@ -839,6 +828,17 @@
         "event_id": "219830",
         "home": "AE Kifisia",
         "home_team_id": "324",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Esenler Erokspor",
+        "away_team_id": "2769",
+        "bsd_competition_id": "107",
+        "event_id": "643287",
+        "home": "Vanspor FK",
+        "home_team_id": "8141",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -918,7 +918,7 @@
         "home_team_id": "4126",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -1452,7 +1452,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "lineup_checked_at": "2026-12-14T18:42:24.272367+00:00",
+      "lineup_checked_at": "2026-12-14T18:47:24.446078+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2682,5 +2682,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:46:25.841056+00:00"
+  "updated_at": "2026-12-14T18:47:27.640138+00:00"
 }
