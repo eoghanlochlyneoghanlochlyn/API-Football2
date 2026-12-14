@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2354,7 +2354,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "2667114df8be8682",
+      "last_commentary_id": "ffddcfd30f870d8a",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2898,5 +2898,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:46:34.662157+00:00"
+  "updated_at": "2026-12-14T20:47:23.763316+00:00"
 }
