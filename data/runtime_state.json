@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -854,17 +854,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Helmond Sport",
-        "away_team_id": "3737",
-        "bsd_competition_id": "108",
-        "event_id": "656663",
-        "home": "FC Emmen",
-        "home_team_id": "1320",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Eindhoven",
         "away_team_id": "3204",
         "bsd_competition_id": "108",
@@ -876,12 +865,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
+        "away": "Helmond Sport",
+        "away_team_id": "3737",
+        "bsd_competition_id": "108",
+        "event_id": "656663",
+        "home": "FC Emmen",
+        "home_team_id": "1320",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -893,6 +882,17 @@
         "event_id": "606823",
         "home": "Barletta",
         "home_team_id": "7280",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2336,7 +2336,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "45e44fdf4602cd38",
+      "last_commentary_id": "0e60adafc19bf3b8",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2700,5 +2700,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:07:33.061934+00:00"
+  "updated_at": "2026-12-14T20:08:40.858697+00:00"
 }
