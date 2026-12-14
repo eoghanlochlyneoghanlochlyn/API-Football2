@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -808,19 +808,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 9,
+    "received": 8,
     "rejected": [
-      {
-        "away": "FC Petrolul Ploiești",
-        "away_team_id": "362",
-        "bsd_competition_id": "23",
-        "event_id": "214677",
-        "home": "SC Oțelul Galați",
-        "home_team_id": "361",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Vizela",
         "away_team_id": "1317",
@@ -833,23 +822,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AC Sparta Praha",
         "away_team_id": "1340",
         "bsd_competition_id": "99",
         "event_id": "605337",
         "home": "FK Teplice",
         "home_team_id": "3567",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -888,23 +877,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Andorra",
         "away_team_id": "1460",
         "bsd_competition_id": "38",
         "event_id": "214954",
         "home": "CD Eldense",
         "home_team_id": "1403",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2675,5 +2664,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:36:26.065652+00:00"
+  "updated_at": "2026-12-14T19:37:22.179689+00:00"
 }
