@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -866,12 +866,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -888,12 +888,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2695,5 +2695,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:04:32.607784+00:00"
+  "updated_at": "2026-12-14T19:05:36.959045+00:00"
 }
