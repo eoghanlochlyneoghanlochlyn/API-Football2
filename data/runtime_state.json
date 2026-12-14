@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -811,17 +811,6 @@
     "received": 10,
     "rejected": [
       {
-        "away": "1. FC Köln",
-        "away_team_id": "9544",
-        "bsd_competition_id": "116",
-        "event_id": "655926",
-        "home": "Bayer Leverkusen",
-        "home_team_id": "9549",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Esenler Erokspor",
         "away_team_id": "2769",
         "bsd_competition_id": "107",
@@ -829,8 +818,8 @@
         "home": "Vanspor FK",
         "home_team_id": "8141",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Beşiktaş JK",
@@ -855,12 +844,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Genoa",
-        "away_team_id": "59",
-        "bsd_competition_id": "4",
-        "event_id": "210197",
-        "home": "Atalanta",
-        "home_team_id": "71",
+        "away": "1. FC Köln",
+        "away_team_id": "9544",
+        "bsd_competition_id": "116",
+        "event_id": "655926",
+        "home": "Bayer Leverkusen",
+        "home_team_id": "9549",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -877,12 +866,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
+        "away": "Genoa",
+        "away_team_id": "59",
+        "bsd_competition_id": "4",
+        "event_id": "210197",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -894,6 +883,17 @@
         "event_id": "211991",
         "home": "Piast Gliwice",
         "home_team_id": "435",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2684,5 +2684,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:53:19.584488+00:00"
+  "updated_at": "2026-12-14T18:54:24.016291+00:00"
 }
