@@ -800,7 +800,7 @@
     "since": "2026-12-14T20:21:21.496869Z"
   },
   "last_scan": {
-    "at": "2026-12-14T19:24:24.135850+00:00",
+    "at": "2026-12-14T20:25:28.903705+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 52,
     "window_from": "2026-12-14",
@@ -2362,6 +2362,92 @@
       "source": "auto",
       "status": "live"
     },
+    "649358": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-14T20:25:31.817538+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "England",
+          "defensive_line": "mid",
+          "id": 852,
+          "name": "Michael Duff",
+          "preferred_formation": "3-4-2-1",
+          "pressing_intensity": 0.734,
+          "short_name": "M. Duff",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "gegenpressing",
+            "high_press"
+          ]
+        },
+        "away_coach_id": 852,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Bradford City",
+        "away_team_id": 1416,
+        "current_minute": null,
+        "event_date": "2026-12-15T20:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "Italy",
+          "defensive_line": "high",
+          "id": 1916,
+          "name": "Enzo Maresca",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.531,
+          "short_name": "E. Maresca",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "home_coach_id": 1916,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Manchester City",
+        "home_team_id": 12,
+        "id": 649358,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 40,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 1915,
+        "replaced_by": null,
+        "round_label": "Quarterfinals",
+        "round_name": "Quarterfinals",
+        "round_number": 27,
+        "season_id": 1092,
+        "stage": "quarterfinals",
+        "stage_name": "Quarterfinals",
+        "status": "notstarted",
+        "travel_distance_km": 46,
+        "venue_id": 12,
+        "weather": {
+          "code": 2,
+          "description": "cloudy",
+          "temperature_c": 4,
+          "wind_speed": 1.8
+        },
+        "websocket_plus": true
+      },
+      "event_id": "649358",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
+    },
     "655740": {
       "api_status": "notstarted",
       "discovered_at": "2026-12-12T12:23:46.386536+00:00",
@@ -2712,8 +2798,94 @@
       "sent_event_ids": [],
       "source": "auto",
       "status": "rejected"
+    },
+    "656648": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-14T20:25:31.817150+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Germany",
+          "defensive_line": "high",
+          "id": 320,
+          "name": "Hans-Dieter Flick",
+          "preferred_formation": "4-3-3",
+          "pressing_intensity": 0.826,
+          "short_name": "H. Flick",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "away_coach_id": 320,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "FC Barcelona",
+        "away_team_id": 44,
+        "current_minute": null,
+        "event_date": "2026-12-15T20:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "Spain",
+          "defensive_line": "",
+          "id": 1981,
+          "name": "Ibai Gómez",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": null,
+          "short_name": "I. Gómez",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "chaos_ball",
+            "chaos_football"
+          ]
+        },
+        "home_coach_id": 1981,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Real Zaragoza",
+        "home_team_id": 1262,
+        "id": 656648,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 41,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 1649,
+        "replaced_by": null,
+        "round_label": "Round of 32",
+        "round_name": "Round of 32",
+        "round_number": 6,
+        "season_id": 2052,
+        "stage": "round-of-32",
+        "stage_name": "Round of 32",
+        "status": "notstarted",
+        "travel_distance_km": 254,
+        "venue_id": 3299,
+        "weather": {
+          "code": null,
+          "description": null,
+          "temperature_c": null,
+          "wind_speed": null
+        },
+        "websocket_plus": true
+      },
+      "event_id": "656648",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:24:26.536530+00:00"
+  "updated_at": "2026-12-14T20:25:32.497015+00:00"
 }
