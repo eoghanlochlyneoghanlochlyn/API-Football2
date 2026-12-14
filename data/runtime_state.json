@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -822,17 +822,6 @@
         "status": "finished"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Vizela",
         "away_team_id": "1317",
         "bsd_competition_id": "88",
@@ -850,6 +839,17 @@
         "event_id": "211991",
         "home": "Piast Gliwice",
         "home_team_id": "435",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2675,5 +2675,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:35:39.142577+00:00"
+  "updated_at": "2026-12-14T19:36:26.065652+00:00"
 }
