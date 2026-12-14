@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -826,22 +826,11 @@
         "home": "Hull City",
         "home_team_id": "204",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "received": 13,
     "rejected": [
-      {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Zagłębie Lubin",
         "away_team_id": "424",
@@ -861,8 +850,19 @@
         "home": "SL Benfica B",
         "home_team_id": "2881",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Torreense",
@@ -898,23 +898,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sorrento",
         "away_team_id": "7274",
         "bsd_competition_id": "102",
         "event_id": "606823",
         "home": "Barletta",
         "home_team_id": "7280",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1484,7 +1484,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "c235f0e434983e09",
+      "last_commentary_id": "eec144776e682c16",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2279,7 +2279,7 @@
       "top_players_checked_at": "2026-12-14T05:18:47.821984+00:00"
     },
     "642951": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-12T12:23:47.822756+00:00",
       "event": {
         "attendance": null,
@@ -2299,7 +2299,7 @@
         },
         "away_coach_id": 563,
         "away_score": 0,
-        "away_score_ht": null,
+        "away_score_ht": 0,
         "away_team": "Tottenham Hotspur",
         "away_team_id": 9,
         "current_minute": null,
@@ -2324,7 +2324,7 @@
         },
         "home_coach_id": 186,
         "home_score": 0,
-        "home_score_ht": null,
+        "home_score_ht": 0,
         "home_team": "Hull City",
         "home_team_id": 204,
         "id": 642951,
@@ -2333,7 +2333,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2346,7 +2346,7 @@
         "season_id": 1058,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": 239,
         "venue_id": 199,
         "weather": {
@@ -2722,5 +2722,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:01:35.245223+00:00"
+  "updated_at": "2026-12-14T20:02:45.571224+00:00"
 }
