@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -832,17 +832,6 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Andorra",
         "away_team_id": "1460",
         "bsd_competition_id": "38",
@@ -854,12 +843,12 @@
         "status": "inprogress"
       },
       {
-        "away": "US Livorno 1915",
-        "away_team_id": "1272",
-        "bsd_competition_id": "103",
-        "event_id": "607205",
-        "home": "Latina",
-        "home_team_id": "6752",
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -871,6 +860,17 @@
         "event_id": "580602",
         "home": "Sochaux",
         "home_team_id": "1618",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Livorno 1915",
+        "away_team_id": "1272",
+        "bsd_competition_id": "103",
+        "event_id": "607205",
+        "home": "Latina",
+        "home_team_id": "6752",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1440,7 +1440,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "aad853d260568587",
+      "last_commentary_id": "a372a6f6d9b75a6a",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "seen_goal_commentary_ids": [
         "a5d3b05ee589c395",
@@ -2322,7 +2322,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "e8b0660c30c7c417",
+      "last_commentary_id": "0a4948e30016405a",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2866,5 +2866,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:18:25.850494+00:00"
+  "updated_at": "2026-12-14T21:19:21.869530+00:00"
 }
