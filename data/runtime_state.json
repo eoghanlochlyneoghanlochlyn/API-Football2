@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1407,6 +1407,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
+      "finished_at": "2026-12-14T21:39:19.982637+00:00",
       "last_commentary_id": "9bcc5c8bc531cff8",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "seen_goal_commentary_ids": [
@@ -1418,6 +1419,7 @@
         "commentary:5334cb2edff95ab4": "2026-12-14T21:30:48.838135+00:00",
         "commentary:9e3d939e9c67bc6b": "2026-12-14T21:20:59.055443+00:00",
         "commentary:c9999c188fb0a51c": "2026-12-14T20:21:27.309197+00:00",
+        "full_time": "2026-12-14T21:39:22.009092+00:00",
         "kickoff": "2026-12-14T19:40:36.421615+00:00",
         "lineups": "2026-12-14T19:08:25.473742+00:00"
       },
@@ -1428,7 +1430,7 @@
         "own_goal|away|2193|87|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "210205": {
       "api_status": "finished",
@@ -2293,7 +2295,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "0fe433893bdda984",
+      "last_commentary_id": "5c1e45d6c2fb9584",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2837,5 +2839,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:38:22.552778+00:00"
+  "updated_at": "2026-12-14T21:39:22.249766+00:00"
 }
