@@ -2300,7 +2300,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "215e74789c1f5426",
+      "last_commentary_id": "37920457dcee8b52",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2844,5 +2844,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:44:27.605041+00:00"
+  "updated_at": "2026-12-14T21:45:38.756823+00:00"
 }
