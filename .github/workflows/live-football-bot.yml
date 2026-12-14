@@ -13,6 +13,7 @@ on:
       - "config/source_catalog.json"
       - "config/bsd_mapping.json"
       - "data/manual_matches.json"
+      - "data/manual_match_requests.json"
       - "requirements.txt"
       - ".github/workflows/live-football-bot.yml"
   workflow_dispatch:
@@ -112,6 +113,7 @@ jobs:
           python tests/test_telegram_design.py
           python tests/test_runtime.py
           python tests/test_live_runtime.py
+          python tests/test_manual_match_manager.py
 
       - name: Validate API key configuration
         shell: bash
@@ -143,6 +145,9 @@ jobs:
             test -n "$TELEGRAM_CHAT_ID" || { echo "::error::Missing TELEGRAM_CHAT_ID"; exit 1; }
           fi
 
+      - name: Resolve queued manual match requests
+        run: python src/manual_match_manager.py
+
       - name: Discover fixtures and monitor live matches
         run: python src/live_bot.py
 
@@ -160,7 +165,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/runtime_state.json
+          git add data/runtime_state.json data/manual_matches.json data/manual_match_requests.json
           if git diff --cached --quiet; then
             echo "Runtime state unchanged."
             exit 0
