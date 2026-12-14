@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -811,12 +811,12 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Beşiktaş JK",
-        "away_team_id": "196",
-        "bsd_competition_id": "11",
-        "event_id": "216077",
-        "home": "Gaziantep FK",
-        "home_team_id": "183",
+        "away": "1. FC Köln",
+        "away_team_id": "9544",
+        "bsd_competition_id": "116",
+        "event_id": "655926",
+        "home": "Bayer Leverkusen",
+        "home_team_id": "9549",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -833,23 +833,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Beşiktaş JK",
+        "away_team_id": "196",
+        "bsd_competition_id": "11",
+        "event_id": "216077",
+        "home": "Gaziantep FK",
+        "home_team_id": "183",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "OFI Crete",
         "away_team_id": "332",
         "bsd_competition_id": "24",
         "event_id": "219830",
         "home": "AE Kifisia",
         "home_team_id": "324",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "1. FC Köln",
-        "away_team_id": "9544",
-        "bsd_competition_id": "116",
-        "event_id": "655926",
-        "home": "Bayer Leverkusen",
-        "home_team_id": "9549",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -877,17 +877,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Zagłębie Lubin",
-        "away_team_id": "424",
-        "bsd_competition_id": "25",
-        "event_id": "211991",
-        "home": "Piast Gliwice",
-        "home_team_id": "435",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Vizela",
         "away_team_id": "1317",
         "bsd_competition_id": "88",
@@ -905,6 +894,17 @@
         "event_id": "605337",
         "home": "FK Teplice",
         "home_team_id": "3567",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Zagłębie Lubin",
+        "away_team_id": "424",
+        "bsd_competition_id": "25",
+        "event_id": "211991",
+        "home": "Piast Gliwice",
+        "home_team_id": "435",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2669,5 +2669,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:27:22.228699+00:00"
+  "updated_at": "2026-12-14T18:28:25.976608+00:00"
 }
