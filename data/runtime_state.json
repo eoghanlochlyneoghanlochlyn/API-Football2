@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -843,23 +843,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Helmond Sport",
-        "away_team_id": "3737",
-        "bsd_competition_id": "108",
-        "event_id": "656663",
-        "home": "FC Emmen",
-        "home_team_id": "1320",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Eindhoven",
         "away_team_id": "3204",
         "bsd_competition_id": "108",
         "event_id": "656662",
         "home": "FC Volendam",
         "home_team_id": "175",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Helmond Sport",
+        "away_team_id": "3737",
+        "bsd_competition_id": "108",
+        "event_id": "656663",
+        "home": "FC Emmen",
+        "home_team_id": "1320",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1462,7 +1462,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "f3f26a5eb1819452",
+      "last_commentary_id": "eae7bcbd6d02254c",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2336,7 +2336,7 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "452d5f1078e1e451",
+      "last_commentary_id": "5627621df1f1757a",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2706,5 +2706,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:19:31.571707+00:00"
+  "updated_at": "2026-12-14T20:20:36.474804+00:00"
 }
