@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -833,23 +833,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Vizela",
-        "away_team_id": "1317",
-        "bsd_competition_id": "88",
-        "event_id": "375430",
-        "home": "SL Benfica B",
-        "home_team_id": "2881",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Zagłębie Lubin",
         "away_team_id": "424",
         "bsd_competition_id": "25",
         "event_id": "211991",
         "home": "Piast Gliwice",
         "home_team_id": "435",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Vizela",
+        "away_team_id": "1317",
+        "bsd_competition_id": "88",
+        "event_id": "375430",
+        "home": "SL Benfica B",
+        "home_team_id": "2881",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -877,23 +877,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Eindhoven",
-        "away_team_id": "3204",
-        "bsd_competition_id": "108",
-        "event_id": "656662",
-        "home": "FC Volendam",
-        "home_team_id": "175",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Helmond Sport",
         "away_team_id": "3737",
         "bsd_competition_id": "108",
         "event_id": "656663",
         "home": "FC Emmen",
         "home_team_id": "1320",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Eindhoven",
+        "away_team_id": "3204",
+        "bsd_competition_id": "108",
+        "event_id": "656662",
+        "home": "FC Volendam",
+        "home_team_id": "175",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2664,5 +2664,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:19:24.986614+00:00"
+  "updated_at": "2026-12-14T19:20:37.849267+00:00"
 }
