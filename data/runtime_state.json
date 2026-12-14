@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -877,17 +877,6 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Zagłębie Lubin",
         "away_team_id": "424",
         "bsd_competition_id": "25",
@@ -905,6 +894,17 @@
         "event_id": "375430",
         "home": "SL Benfica B",
         "home_team_id": "2881",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2669,5 +2669,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T18:25:29.530425+00:00"
+  "updated_at": "2026-12-14T18:26:24.744376+00:00"
 }
