@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1440,7 +1440,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "1301c738966589f6",
+      "last_commentary_id": "736a04e632c155ef",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "seen_goal_commentary_ids": [
         "a5d3b05ee589c395"
@@ -2865,5 +2865,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:09:25.850459+00:00"
+  "updated_at": "2026-12-14T21:10:40.470794+00:00"
 }
