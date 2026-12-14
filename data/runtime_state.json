@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -832,6 +832,17 @@
     "received": 13,
     "rejected": [
       {
+        "away": "AC Sparta Praha",
+        "away_team_id": "1340",
+        "bsd_competition_id": "99",
+        "event_id": "605337",
+        "home": "FK Teplice",
+        "home_team_id": "3567",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Zagłębie Lubin",
         "away_team_id": "424",
         "bsd_competition_id": "25",
@@ -854,34 +865,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Sparta Praha",
-        "away_team_id": "1340",
-        "bsd_competition_id": "99",
-        "event_id": "605337",
-        "home": "FK Teplice",
-        "home_team_id": "3567",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Torreense",
         "away_team_id": "2213",
         "bsd_competition_id": "88",
         "event_id": "375426",
         "home": "Felgueiras",
         "home_team_id": "4126",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Helmond Sport",
-        "away_team_id": "3737",
-        "bsd_competition_id": "108",
-        "event_id": "656663",
-        "home": "FC Emmen",
-        "home_team_id": "1320",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -898,12 +887,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
+        "away": "Helmond Sport",
+        "away_team_id": "3737",
+        "bsd_competition_id": "108",
+        "event_id": "656663",
+        "home": "FC Emmen",
+        "home_team_id": "1320",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -915,6 +904,17 @@
         "event_id": "214954",
         "home": "CD Eldense",
         "home_team_id": "1403",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1484,7 +1484,7 @@
         "websocket_plus": true
       },
       "event_id": "210201",
-      "last_commentary_id": "3fe48aa62e85d43f",
+      "last_commentary_id": "c235f0e434983e09",
       "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2298,7 +2298,7 @@
           ]
         },
         "away_coach_id": 563,
-        "away_score": null,
+        "away_score": 0,
         "away_score_ht": null,
         "away_team": "Tottenham Hotspur",
         "away_team_id": 9,
@@ -2323,7 +2323,7 @@
           ]
         },
         "home_coach_id": 186,
-        "home_score": null,
+        "home_score": 0,
         "home_score_ht": null,
         "home_team": "Hull City",
         "home_team_id": 204,
@@ -2721,5 +2721,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T19:59:24.356546+00:00"
+  "updated_at": "2026-12-14T20:01:00.041291+00:00"
 }
