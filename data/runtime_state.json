@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -832,17 +832,6 @@
     "received": 9,
     "rejected": [
       {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sorrento",
         "away_team_id": "7274",
         "bsd_competition_id": "102",
@@ -854,12 +843,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Montpellier",
-        "away_team_id": "1301",
-        "bsd_competition_id": "89",
-        "event_id": "580602",
-        "home": "Sochaux",
-        "home_team_id": "1618",
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -871,6 +860,17 @@
         "event_id": "607205",
         "home": "Latina",
         "home_team_id": "6752",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Montpellier",
+        "away_team_id": "1301",
+        "bsd_competition_id": "89",
+        "event_id": "580602",
+        "home": "Sochaux",
+        "home_team_id": "1618",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2865,5 +2865,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:03:25.944654+00:00"
+  "updated_at": "2026-12-14T21:04:27.027566+00:00"
 }
