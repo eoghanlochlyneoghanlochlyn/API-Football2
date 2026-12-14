@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -807,19 +807,8 @@
     "window_to": "2026-12-15"
   },
   "live_discovery": {
-    "already_queued": [
-      {
-        "away": "Tottenham Hotspur",
-        "away_team_id": "9",
-        "bsd_competition_id": "1",
-        "event_id": "642951",
-        "home": "Hull City",
-        "home_team_id": "204",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      }
-    ],
-    "received": 3,
+    "already_queued": [],
+    "received": 2,
     "rejected": [
       {
         "away": "Celta Vigo",
@@ -2819,5 +2808,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T22:06:22.347234+00:00"
+  "updated_at": "2026-12-14T22:07:36.048615+00:00"
 }
