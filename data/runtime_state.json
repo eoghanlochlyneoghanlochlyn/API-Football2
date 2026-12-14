@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -829,19 +829,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 12,
+    "received": 11,
     "rejected": [
-      {
-        "away": "Vizela",
-        "away_team_id": "1317",
-        "bsd_competition_id": "88",
-        "event_id": "375430",
-        "home": "SL Benfica B",
-        "home_team_id": "2881",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Torreense",
         "away_team_id": "2213",
@@ -876,17 +865,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Sorrento",
-        "away_team_id": "7274",
-        "bsd_competition_id": "102",
-        "event_id": "606823",
-        "home": "Barletta",
-        "home_team_id": "7280",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Andorra",
         "away_team_id": "1460",
         "bsd_competition_id": "38",
@@ -898,12 +876,12 @@
         "status": "inprogress"
       },
       {
-        "away": "US Livorno 1915",
-        "away_team_id": "1272",
-        "bsd_competition_id": "103",
-        "event_id": "607205",
-        "home": "Latina",
-        "home_team_id": "6752",
+        "away": "Sorrento",
+        "away_team_id": "7274",
+        "bsd_competition_id": "102",
+        "event_id": "606823",
+        "home": "Barletta",
+        "home_team_id": "7280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -915,6 +893,17 @@
         "event_id": "580602",
         "home": "Sochaux",
         "home_team_id": "1618",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Livorno 1915",
+        "away_team_id": "1272",
+        "bsd_competition_id": "103",
+        "event_id": "607205",
+        "home": "Latina",
+        "home_team_id": "6752",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2312,7 +2301,7 @@
           ]
         },
         "home_coach_id": 186,
-        "home_score": 0,
+        "home_score": 1,
         "home_score_ht": 0,
         "home_team": "Hull City",
         "home_team_id": 204,
@@ -2347,14 +2336,18 @@
         "websocket_plus": true
       },
       "event_id": "642951",
-      "last_commentary_id": "77bab26f46fb138a",
+      "last_commentary_id": "fefcbd64a53fdc73",
       "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:fefcbd64a53fdc73": "2026-12-14T20:12:31.572447+00:00",
         "kickoff": "2026-12-14T19:55:43.129767+00:00",
         "lineups": "2026-12-14T18:50:50.877452+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|away|734|10|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -2711,5 +2704,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T20:11:25.479864+00:00"
+  "updated_at": "2026-12-14T20:12:31.587475+00:00"
 }
