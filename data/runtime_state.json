@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -829,19 +829,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 9,
+    "received": 8,
     "rejected": [
-      {
-        "away": "FC Andorra",
-        "away_team_id": "1460",
-        "bsd_competition_id": "38",
-        "event_id": "214954",
-        "home": "CD Eldense",
-        "home_team_id": "1403",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
       {
         "away": "Sorrento",
         "away_team_id": "7274",
@@ -849,6 +838,17 @@
         "event_id": "606823",
         "home": "Barletta",
         "home_team_id": "7280",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Andorra",
+        "away_team_id": "1460",
+        "bsd_competition_id": "38",
+        "event_id": "214954",
+        "home": "CD Eldense",
+        "home_team_id": "1403",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -896,17 +896,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "FC Porto B",
-        "away_team_id": "3317",
-        "bsd_competition_id": "88",
-        "event_id": "375424",
-        "home": "Chaves",
-        "home_team_id": "2350",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2865,5 +2854,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-14T21:14:24.728743+00:00"
+  "updated_at": "2026-12-14T21:15:35.732493+00:00"
 }
