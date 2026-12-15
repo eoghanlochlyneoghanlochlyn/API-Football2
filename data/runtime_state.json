@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1718,7 +1718,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "6dca75a24fa1177a",
+      "last_commentary_id": "8f22f83fcdb42d35",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -2386,5 +2386,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:50:35.531374+00:00"
+  "updated_at": "2026-12-15T20:51:24.531277+00:00"
 }
