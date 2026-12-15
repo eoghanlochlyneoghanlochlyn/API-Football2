@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -874,33 +874,11 @@
         "home": "Manchester City",
         "home_team_id": "12",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
-    "received": 10,
+    "received": 9,
     "rejected": [
-      {
-        "away": "Málaga CF",
-        "away_team_id": "1259",
-        "bsd_competition_id": "41",
-        "event_id": "656644",
-        "home": "CE Europa",
-        "home_team_id": "1480",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
       {
         "away": "Milton Keynes Dons",
         "away_team_id": "1256",
@@ -908,17 +886,6 @@
         "event_id": "649366",
         "home": "Barnsley",
         "home_team_id": "1414",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -935,12 +902,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -952,6 +930,17 @@
         "event_id": "656646",
         "home": "FC Cartagena",
         "home_team_id": "1402",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1616,7 +1605,7 @@
       "top_players_checked_at": "2026-12-14T22:05:36.800639+00:00"
     },
     "649358": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-14T20:25:31.817538+00:00",
       "event": {
         "attendance": null,
@@ -1636,7 +1625,7 @@
         },
         "away_coach_id": 852,
         "away_score": 0,
-        "away_score_ht": null,
+        "away_score_ht": 0,
         "away_team": "Bradford City",
         "away_team_id": 1416,
         "current_minute": null,
@@ -1661,7 +1650,7 @@
         },
         "home_coach_id": 1916,
         "home_score": 0,
-        "home_score_ht": null,
+        "home_score_ht": 0,
         "home_team": "Manchester City",
         "home_team_id": 12,
         "id": 649358,
@@ -1670,7 +1659,7 @@
         "league_id": 40,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1683,7 +1672,7 @@
         "season_id": 1092,
         "stage": "quarterfinals",
         "stage_name": "Quarterfinals",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": 46,
         "venue_id": 12,
         "weather": {
@@ -2137,6 +2126,7 @@
         "websocket_plus": true
       },
       "event_id": "656648",
+      "last_commentary_id": "275ba4d537711c8f",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
       "selection_reason": "selected_club",
@@ -2150,5 +2140,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:01:28.885626+00:00"
+  "updated_at": "2026-12-15T20:02:39.907399+00:00"
 }
