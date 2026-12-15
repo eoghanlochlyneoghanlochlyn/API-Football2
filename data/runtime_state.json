@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2316,7 +2316,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "66ef39b4afcc6c6e",
+      "last_commentary_id": "1de8978b05ab21b2",
       "last_dry_run_commentary_id": "d8befda657b9d672",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
@@ -2424,5 +2424,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:27:26.579801+00:00"
+  "updated_at": "2026-12-15T21:28:33.141420+00:00"
 }
