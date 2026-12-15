@@ -1703,6 +1703,13 @@
       },
       "event_id": "649358",
       "goal_notifications": {
+        "6264|53|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 M. Gillesphey\n⏱ دقیقه 53\n📊 منچسترسیتی 5 - 0 بردفورد سیتی",
+          "fingerprint": "own_goal|home|6264|53|0",
+          "kind": "own_goal",
+          "message_id": 63,
+          "side": "home"
+        },
         "792|53|0": {
           "caption": "⚽️ گل برای منچسترسیتی\n👤 A. Semenyo\n⏱ دقیقه 53\n📊 منچسترسیتی 5 - 0 بردفورد سیتی",
           "fingerprint": "goal|home|792|53|0",
@@ -1739,7 +1746,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "21845efd5bc59538",
+      "last_commentary_id": "06dd7fd078d23cd6",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -1752,6 +1759,7 @@
         "commentary:b9803e02b57f0c61": "2026-12-15T20:04:32.633525+00:00",
         "commentary:c96c9bc9fafd6b44": "2026-12-15T21:15:59.755594+00:00",
         "commentary:e7e859d9061d6839": "2026-12-15T21:14:40.716729+00:00",
+        "commentary:eac72753e375b3ba": "2026-12-15T21:33:25.186460+00:00",
         "kickoff": "2026-12-15T19:57:24.230661+00:00",
         "lineups": "2026-12-15T20:01:05.733855+00:00"
       },
@@ -1761,7 +1769,8 @@
         "goal|home|859|33|0",
         "goal|home|861|47|0",
         "goal|home|856|51|0",
-        "goal|home|792|53|0"
+        "goal|home|792|53|0",
+        "own_goal|home|6264|53|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2316,7 +2325,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "3051cccc1e42cff1",
+      "last_commentary_id": "eec4d486d5e71eab",
       "last_dry_run_commentary_id": "d8befda657b9d672",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
@@ -2424,5 +2433,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:32:27.172860+00:00"
+  "updated_at": "2026-12-15T21:33:25.529502+00:00"
 }
