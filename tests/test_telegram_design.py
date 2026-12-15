@@ -32,7 +32,7 @@ sample_lineup = "\n".join([
     "Arsenal — 4-3-3",
     "Raya, White, Saliba, Gabriel, Timber, Rice, Odegaard, Zubimendi, Saka, Gyokeres, Martinelli",
     "SUBSTITUTES: Kepa, Mosquera, Hincapie",
-    "COACH: Mikel Arteta",
+    "سرمربی: Mikel Arteta",
     "Real Madrid — 4-3-3",
     "Courtois, Valverde, Militao, Huijsen, Carreras, Tchouameni, Bellingham, Guler, Rodrygo, Mbappe, Vinicius",
 ])
@@ -100,8 +100,8 @@ coach_payload = {
 coach_text = lineup_text(coach_payload, "Arsenal", "Real Madrid",
                          {"manager": {"name": "Mikel Arteta"}},
                          {"head_coach": {"name": "Xabi Alonso"}})
-assert "COACH: Mikel Arteta" in coach_text
-assert "COACH: Xabi Alonso" in coach_text
+assert "سرمربی: Mikel Arteta" in coach_text
+assert "سرمربی: Xabi Alonso" in coach_text
 
 # BSD may return coaching staff in a side-keyed collection rather than inside
 # each lineup sheet; nested manager metadata must also be recognized.
@@ -118,8 +118,8 @@ coach_collection_text = lineup_text(
          },
      }},
     "Arsenal", "Real Madrid")
-assert "COACH: Mikel Arteta" in coach_collection_text
-assert "COACH: Xabi Alonso" in coach_collection_text
+assert "سرمربی: Mikel Arteta" in coach_collection_text
+assert "سرمربی: Xabi Alonso" in coach_collection_text
 assert channel_post("🏟 Arsenal vs Real Madrid").endswith("🧠⚽️ @Hooshball")
 assert channel_post("post\n\n🧠⚽️ @Hooshball").count("@Hooshball") == 1
 assert "T.me/Hooshball" in open(ROOT / "src" / "hooshball_telegram_design.py", encoding="utf-8").read()
