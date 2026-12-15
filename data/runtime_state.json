@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -881,23 +881,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Notts County",
-        "away_team_id": "1437",
-        "bsd_competition_id": "86",
-        "event_id": "649888",
-        "home": "Peterborough United",
-        "home_team_id": "1254",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Oxford United",
         "away_team_id": "211",
         "bsd_competition_id": "86",
         "event_id": "604471",
         "home": "Doncaster Rovers",
         "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Notts County",
+        "away_team_id": "1437",
+        "bsd_competition_id": "86",
+        "event_id": "649888",
+        "home": "Peterborough United",
+        "home_team_id": "1254",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2101,5 +2101,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:47:00.181888+00:00"
+  "updated_at": "2026-12-15T19:48:16.724698+00:00"
 }
