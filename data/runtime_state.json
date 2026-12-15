@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -866,8 +866,8 @@
         "home": "Bologna",
         "home_team_id": "66",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Sevilla",
@@ -2276,5 +2276,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T22:04:23.814374+00:00"
+  "updated_at": "2026-12-15T22:05:38.312823+00:00"
 }
