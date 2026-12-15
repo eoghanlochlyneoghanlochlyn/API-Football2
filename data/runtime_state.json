@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -857,16 +857,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "FC Barcelona",
-        "away_team_id": "44",
-        "bsd_competition_id": "41",
-        "event_id": "656648",
-        "home": "Real Zaragoza",
-        "home_team_id": "1262",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Bradford City",
         "away_team_id": "1416",
         "bsd_competition_id": "40",
@@ -875,10 +865,42 @@
         "home_team_id": "12",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "FC Barcelona",
+        "away_team_id": "44",
+        "bsd_competition_id": "41",
+        "event_id": "656648",
+        "home": "Real Zaragoza",
+        "home_team_id": "1262",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 9,
     "rejected": [
+      {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
       {
         "away": "Milton Keynes Dons",
         "away_team_id": "1256",
@@ -902,39 +924,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sevilla",
         "away_team_id": "52",
         "bsd_competition_id": "41",
@@ -952,6 +941,17 @@
         "event_id": "656647",
         "home": "Antequera",
         "home_team_id": "1493",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1649,8 +1649,8 @@
           ]
         },
         "home_coach_id": 1916,
-        "home_score": 0,
-        "home_score_ht": 0,
+        "home_score": 1,
+        "home_score_ht": 1,
         "home_team": "Manchester City",
         "home_team_id": 12,
         "id": 649358,
@@ -1684,15 +1684,28 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "last_commentary_id": "8524009ee0933adf",
+      "goal_notifications": {
+        "847|3|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 N. O’Reilly\n⏱ دقیقه 3\n📊 منچسترسیتی 1 - 0 بردفورد سیتی",
+          "fingerprint": "goal|home|847|3|0",
+          "kind": "goal",
+          "message_id": 33,
+          "side": "home"
+        }
+      },
+      "last_commentary_id": "b9803e02b57f0c61",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:b9803e02b57f0c61": "2026-12-15T20:04:32.633525+00:00",
         "kickoff": "2026-12-15T19:57:24.230661+00:00",
         "lineups": "2026-12-15T20:01:05.733855+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|home|847|3|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -2141,5 +2154,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:03:43.835750+00:00"
+  "updated_at": "2026-12-15T20:04:33.151724+00:00"
 }
