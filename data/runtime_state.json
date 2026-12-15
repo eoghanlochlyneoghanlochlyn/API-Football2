@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2163,7 +2163,6 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
       "lineup_checked_at": "2026-12-15T19:20:39.027284+00:00",
       "selection_reason": "selected_club",
       "sent": {},
@@ -2173,5 +2172,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:20:41.123520+00:00"
+  "updated_at": "2026-12-15T19:21:21.596002+00:00"
 }
