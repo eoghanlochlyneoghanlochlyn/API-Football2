@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -857,16 +857,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Bradford City",
-        "away_team_id": "1416",
-        "bsd_competition_id": "40",
-        "event_id": "649358",
-        "home": "Manchester City",
-        "home_team_id": "12",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "FC Barcelona",
         "away_team_id": "44",
         "bsd_competition_id": "41",
@@ -875,10 +865,31 @@
         "home_team_id": "1262",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Bradford City",
+        "away_team_id": "1416",
+        "bsd_competition_id": "40",
+        "event_id": "649358",
+        "home": "Manchester City",
+        "home_team_id": "12",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 9,
     "rejected": [
+      {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
       {
         "away": "Notts County",
         "away_team_id": "1437",
@@ -897,17 +908,6 @@
         "event_id": "604471",
         "home": "Doncaster Rovers",
         "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1711,7 +1711,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "ba36c99f93d7ce0b",
+      "last_commentary_id": "958532e7aed13d2f",
       "last_dry_run_commentary_id": "5562bf3ef00aafb9",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -2190,5 +2190,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:12:24.110585+00:00"
+  "updated_at": "2026-12-15T20:13:32.986475+00:00"
 }
