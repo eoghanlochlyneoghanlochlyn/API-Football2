@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -856,18 +856,18 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 3,
+    "received": 2,
     "rejected": [
       {
-        "away": "Al-Ettifaq",
-        "away_team_id": "260",
-        "bsd_competition_id": "17",
-        "event_id": "654227",
-        "home": "Al-Ahli",
-        "home_team_id": "258",
+        "away": "Real Betis",
+        "away_team_id": "56",
+        "bsd_competition_id": "41",
+        "event_id": "656645",
+        "home": "Zamora CF",
+        "home_team_id": "5208",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Málaga CF",
@@ -876,17 +876,6 @@
         "event_id": "656644",
         "home": "CE Europa",
         "home_team_id": "1480",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Real Betis",
-        "away_team_id": "56",
-        "bsd_competition_id": "41",
-        "event_id": "656645",
-        "home": "Zamora CF",
-        "home_team_id": "5208",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2183,5 +2172,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:09:38.037813+00:00"
+  "updated_at": "2026-12-15T19:10:56.335381+00:00"
 }
