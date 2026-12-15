@@ -622,8 +622,8 @@ def test_event_level_coaches_are_forwarded_to_lineup_text():
         },
     }
     rendered = lineup_text(payload, "Inter", "Torino", home_meta, away_meta)
-    assert "COACH: Cristian Chivu" in rendered
-    assert "COACH: Ignazio Abate" in rendered
+    assert "سرمربی: Cristian Chivu" in rendered
+    assert "سرمربی: Ignazio Abate" in rendered
 
 
 
