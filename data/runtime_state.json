@@ -880,17 +880,6 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Milton Keynes Dons",
-        "away_team_id": "1256",
-        "bsd_competition_id": "86",
-        "event_id": "649366",
-        "home": "Barnsley",
-        "home_team_id": "1414",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Oxford United",
         "away_team_id": "211",
         "bsd_competition_id": "86",
@@ -913,23 +902,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Milton Keynes Dons",
+        "away_team_id": "1256",
+        "bsd_competition_id": "86",
+        "event_id": "649366",
+        "home": "Barnsley",
+        "home_team_id": "1414",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Notts County",
         "away_team_id": "1437",
         "bsd_competition_id": "86",
         "event_id": "649888",
         "home": "Peterborough United",
         "home_team_id": "1254",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "41",
-        "event_id": "656647",
-        "home": "Antequera",
-        "home_team_id": "1493",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -952,6 +941,17 @@
         "event_id": "656646",
         "home": "FC Cartagena",
         "home_team_id": "1402",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "41",
+        "event_id": "656647",
+        "home": "Antequera",
+        "home_team_id": "1493",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2204,6 +2204,16 @@
       "status": "rejected"
     },
     "656648": {
+      "announced_red_cards": {
+        "66ef39b4afcc6c6e": {
+          "commentary_id": "66ef39b4afcc6c6e",
+          "correction_sent": false,
+          "minute": 66,
+          "player": "J. Cancelo",
+          "player_id": 8331,
+          "side": "away"
+        }
+      },
       "api_status": "inprogress",
       "discovered_at": "2026-12-14T20:25:31.817150+00:00",
       "event": {
@@ -2306,7 +2316,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "81c02acd7cec26b8",
+      "last_commentary_id": "66ef39b4afcc6c6e",
       "last_dry_run_commentary_id": "d8befda657b9d672",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
@@ -2314,6 +2324,7 @@
       "sent": {
         "commentary:2641bce3a0de1b9a": "2026-12-15T20:14:29.111483+00:00",
         "commentary:4aa4582bb7e3a7c0": "2026-12-15T20:45:47.118113+00:00",
+        "commentary:66ef39b4afcc6c6e": "2026-12-15T21:25:32.787637+00:00",
         "commentary:93dd4873f4917035": "2026-12-15T20:09:40.942065+00:00",
         "commentary:9dcdd7429af67d90": "2026-12-15T20:08:31.554190+00:00",
         "kickoff": "2026-12-15T19:57:25.909901+00:00",
@@ -2413,5 +2424,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:24:26.586607+00:00"
+  "updated_at": "2026-12-15T21:25:32.799856+00:00"
 }
