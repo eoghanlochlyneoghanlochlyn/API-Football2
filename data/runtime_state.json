@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -877,8 +877,8 @@
         "home": "FC Cartagena",
         "home_team_id": "1402",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       }
     ],
     "selected": []
@@ -2265,5 +2265,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T22:45:31.616349+00:00"
+  "updated_at": "2026-12-15T22:46:25.227098+00:00"
 }
