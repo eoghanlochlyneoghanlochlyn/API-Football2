@@ -107,7 +107,7 @@ def _team_sheet_data(lineup, home, away):
             continue
         if line.upper().startswith("SUBSTITUTES:"):
             result[current]["subs"]=[x.strip() for x in line.split(":",1)[1].split(",") if x.strip()]
-        elif line.upper().startswith("COACH:"):
+        elif line.startswith("سرمربی:") or line.upper().startswith("COACH:"):
             result[current]["coach"]=line.split(":",1)[1].strip()
         elif not result[current]["starters"]:
             result[current]["starters"]=[x.strip() for x in line.split(",") if x.strip()]
