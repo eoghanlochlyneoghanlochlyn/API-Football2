@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1552,6 +1552,7 @@
         "websocket_plus": true
       },
       "event_id": "649358",
+      "final_stats_closed": true,
       "finished_at": "2026-12-15T21:53:38.793157+00:00",
       "goal_notifications": {
         "6264|53|0": {
@@ -1613,7 +1614,9 @@
         "commentary:eac72753e375b3ba": "2026-12-15T21:33:25.186460+00:00",
         "full_time": "2026-12-15T21:53:40.638309+00:00",
         "kickoff": "2026-12-15T19:57:24.230661+00:00",
-        "lineups": "2026-12-15T20:01:05.733855+00:00"
+        "lineups": "2026-12-15T20:01:05.733855+00:00",
+        "team_stats": "2026-12-15T21:59:30.942725+00:00",
+        "top_players": "2026-12-15T21:59:34.276620+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -1625,7 +1628,9 @@
         "own_goal|home|6264|53|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-15T21:59:29.132053+00:00",
+      "top_players_checked_at": "2026-12-15T21:59:29.132053+00:00"
     },
     "649359": {
       "api_status": "notstarted",
@@ -2154,6 +2159,7 @@
         "websocket_plus": true
       },
       "event_id": "656648",
+      "final_stats_closed": true,
       "finished_at": "2026-12-15T21:53:40.655409+00:00",
       "goal_notifications": {
         "2163|12|0": {
@@ -2191,7 +2197,9 @@
         "commentary:9dcdd7429af67d90": "2026-12-15T20:08:31.554190+00:00",
         "full_time": "2026-12-15T21:53:42.530478+00:00",
         "kickoff": "2026-12-15T19:57:25.909901+00:00",
-        "lineups": "2026-12-15T20:01:10.655255+00:00"
+        "lineups": "2026-12-15T20:01:10.655255+00:00",
+        "team_stats": "2026-12-15T21:59:36.011869+00:00",
+        "top_players": "2026-12-15T21:59:38.937335+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -2200,7 +2208,9 @@
         "goal|away|461|42|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-15T21:59:34.303286+00:00",
+      "top_players_checked_at": "2026-12-15T21:59:34.303286+00:00"
     },
     "656653": {
       "api_status": "notstarted",
@@ -2287,5 +2297,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:58:38.289478+00:00"
+  "updated_at": "2026-12-15T21:59:38.945592+00:00"
 }
