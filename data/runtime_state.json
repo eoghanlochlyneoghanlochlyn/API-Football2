@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -881,23 +881,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Notts County",
         "away_team_id": "1437",
         "bsd_competition_id": "86",
         "event_id": "649888",
         "home": "Peterborough United",
         "home_team_id": "1254",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1652,7 +1652,8 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "lineup_checked_at": "2026-12-15T19:36:32.545105+00:00",
+      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
+      "lineup_checked_at": "2026-12-15T19:49:39.081919+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:46:57.827292+00:00",
       "selection_reason": "selected_club",
       "sent": {},
@@ -2091,7 +2092,8 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "lineup_checked_at": "2026-12-15T19:38:23.327844+00:00",
+      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
+      "lineup_checked_at": "2026-12-15T19:49:45.144477+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:46:58.672218+00:00",
       "selection_reason": "selected_club",
       "sent": {},
@@ -2101,5 +2103,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:48:32.190250+00:00"
+  "updated_at": "2026-12-15T19:49:47.868815+00:00"
 }
