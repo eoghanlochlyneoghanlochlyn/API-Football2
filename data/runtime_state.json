@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -855,8 +855,29 @@
     "window_to": "2026-12-16"
   },
   "live_discovery": {
-    "already_queued": [],
-    "received": 6,
+    "already_queued": [
+      {
+        "away": "FC Barcelona",
+        "away_team_id": "44",
+        "bsd_competition_id": "41",
+        "event_id": "656648",
+        "home": "Real Zaragoza",
+        "home_team_id": "1262",
+        "mapped_source_competition_id": null,
+        "status": "notstarted"
+      },
+      {
+        "away": "Bradford City",
+        "away_team_id": "1416",
+        "bsd_competition_id": "40",
+        "event_id": "649358",
+        "home": "Manchester City",
+        "home_team_id": "12",
+        "mapped_source_competition_id": null,
+        "status": "notstarted"
+      }
+    ],
+    "received": 11,
     "rejected": [
       {
         "away": "Real Betis",
@@ -892,17 +913,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Milton Keynes Dons",
         "away_team_id": "1256",
         "bsd_competition_id": "86",
@@ -923,6 +933,50 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "41",
+        "event_id": "656647",
+        "home": "Antequera",
+        "home_team_id": "1493",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Sevilla",
+        "away_team_id": "52",
+        "bsd_competition_id": "41",
+        "event_id": "656646",
+        "home": "FC Cartagena",
+        "home_team_id": "1402",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -1652,7 +1706,8 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "lineup_checked_at": "2026-12-15T19:49:39.081919+00:00",
+      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
+      "lineup_checked_at": "2026-12-15T19:55:32.596739+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:46:57.827292+00:00",
       "selection_reason": "selected_club",
       "sent": {},
@@ -2091,7 +2146,8 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "lineup_checked_at": "2026-12-15T19:49:45.144477+00:00",
+      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
+      "lineup_checked_at": "2026-12-15T19:55:35.389888+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:46:58.672218+00:00",
       "selection_reason": "selected_club",
       "sent": {},
@@ -2101,5 +2157,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:54:23.843686+00:00"
+  "updated_at": "2026-12-15T19:55:39.780410+00:00"
 }
