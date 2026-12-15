@@ -848,7 +848,7 @@
     "since": "2026-12-15T21:43:22.491535Z"
   },
   "last_scan": {
-    "at": "2026-12-15T20:47:31.333374+00:00",
+    "at": "2026-12-15T21:47:34.653665+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 53,
     "window_from": "2026-12-15",
@@ -877,19 +877,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 9,
+    "received": 8,
     "rejected": [
-      {
-        "away": "Milton Keynes Dons",
-        "away_team_id": "1256",
-        "bsd_competition_id": "86",
-        "event_id": "649366",
-        "home": "Barnsley",
-        "home_team_id": "1414",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Oxford United",
         "away_team_id": "211",
@@ -960,112 +949,6 @@
     "selected": []
   },
   "matches": {
-    "209678": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-13T05:27:06.599837+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Argentina",
-          "defensive_line": "mid",
-          "id": 122,
-          "name": "Mauricio Pochettino",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.559,
-          "short_name": "M. Pochettino",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "chaos_ball",
-            "inverted_fb"
-          ]
-        },
-        "away_coach_id": 122,
-        "away_score": 1,
-        "away_score_ht": 0,
-        "away_team": "Manchester United",
-        "away_team_id": 17,
-        "current_minute": null,
-        "event_date": "2026-12-13T19:00:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": false,
-        "highlights": [],
-        "home_coach": {
-          "country": "Denmark",
-          "defensive_line": "high",
-          "id": 5006,
-          "name": "Thomas Frank",
-          "preferred_formation": "3-4-2-1",
-          "pressing_intensity": 0.616,
-          "short_name": "T. Frank",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "ball_dominant",
-            "chaos_ball"
-          ]
-        },
-        "home_coach_id": 5006,
-        "home_score": 2,
-        "home_score_ht": 1,
-        "home_team": "Crystal Palace",
-        "home_team_id": 14,
-        "id": 209678,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 1,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": null,
-        "replaced_by": null,
-        "round_label": "Regular season · Matchday 15",
-        "round_name": "",
-        "round_number": 15,
-        "season_id": 1058,
-        "stage": "regular-season",
-        "stage_name": "Regular season",
-        "status": "finished",
-        "travel_distance_km": 275,
-        "venue_id": 14,
-        "weather": {
-          "code": 0,
-          "description": "unknown",
-          "temperature_c": 1,
-          "wind_speed": 12.3
-        },
-        "websocket_plus": true
-      },
-      "event_id": "209678",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-13T21:05:14.492561+00:00",
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-13T18:03:01.091943+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:5bc34145a2c1bca3": "2026-12-13T21:03:22.174815+00:00",
-        "commentary:b27f6a4516175c9f": "2026-12-13T19:37:18.143766+00:00",
-        "commentary:d8c4bdff8f27042d": "2026-12-13T21:03:20.307428+00:00",
-        "full_time": "2026-12-13T21:05:17.304048+00:00",
-        "kickoff": "2026-12-13T19:05:02.272033+00:00",
-        "lineups": "2026-12-13T18:03:03.824003+00:00",
-        "team_stats": "2026-12-14T03:46:44.145287+00:00",
-        "top_players": "2026-12-14T03:46:48.682133+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|home|432|35|0",
-        "goal|home|432|59|0",
-        "goal|away|1796|81|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "team_stats_checked_at": "2026-12-14T03:46:41.691347+00:00",
-      "top_players_checked_at": "2026-12-14T03:46:41.691347+00:00"
-    },
     "210201": {
       "api_status": "finished",
       "discovered_at": "2026-12-13T21:03:17.387019+00:00",
@@ -1746,7 +1629,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "b3bf2aa492030ae8",
+      "last_commentary_id": "6be3e8cb285c0976",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -2433,5 +2316,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:46:27.316761+00:00"
+  "updated_at": "2026-12-15T21:47:39.025055+00:00"
 }
