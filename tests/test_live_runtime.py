@@ -622,11 +622,6 @@ def test_event_level_coaches_are_forwarded_to_lineup_text():
     assert "COACH: Ignazio Abate" in rendered
 
 
-if __name__ == "__main__":
-    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
-    for case in tests:
-        case()
-    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
 
 
 
@@ -680,3 +675,10 @@ def test_goal_correction_falls_back_to_new_message_only_after_telegram_rejects_e
         assert send.call_count == 2
         edit.assert_called_once()
         assert state.get("642951")["goal_notifications"]["734|10|0"]["message_id"] == 777
+
+
+if __name__ == "__main__":
+    tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
+    for case in tests:
+        case()
+    print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
