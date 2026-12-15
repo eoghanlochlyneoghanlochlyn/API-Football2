@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -859,6 +859,17 @@
     "received": 3,
     "rejected": [
       {
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Sevilla",
         "away_team_id": "52",
         "bsd_competition_id": "41",
@@ -879,17 +890,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
       }
     ],
     "selected": []
@@ -2276,5 +2276,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T22:07:21.815880+00:00"
+  "updated_at": "2026-12-15T22:08:21.984233+00:00"
 }
