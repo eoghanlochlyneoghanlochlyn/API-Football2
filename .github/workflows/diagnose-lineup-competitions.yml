@@ -1,6 +1,11 @@
 name: Diagnose lineup competition metadata
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/diagnose-lineup-competitions.yml"
+      - "tests/diagnose_lineup_competitions.py"
   workflow_dispatch:
 
 permissions:
