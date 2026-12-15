@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -880,12 +880,12 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
+        "away": "Milton Keynes Dons",
+        "away_team_id": "1256",
+        "bsd_competition_id": "86",
+        "event_id": "649366",
+        "home": "Barnsley",
+        "home_team_id": "1414",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -902,6 +902,17 @@
         "status": "finished"
       },
       {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Notts County",
         "away_team_id": "1437",
         "bsd_competition_id": "86",
@@ -913,15 +924,15 @@
         "status": "finished"
       },
       {
-        "away": "Milton Keynes Dons",
-        "away_team_id": "1256",
-        "bsd_competition_id": "86",
-        "event_id": "649366",
-        "home": "Barnsley",
-        "home_team_id": "1414",
+        "away": "Sevilla",
+        "away_team_id": "52",
+        "bsd_competition_id": "41",
+        "event_id": "656646",
+        "home": "FC Cartagena",
+        "home_team_id": "1402",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Villarreal",
@@ -941,17 +952,6 @@
         "event_id": "604410",
         "home": "Bologna",
         "home_team_id": "66",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Sevilla",
-        "away_team_id": "52",
-        "bsd_competition_id": "41",
-        "event_id": "656646",
-        "home": "FC Cartagena",
-        "home_team_id": "1402",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1746,7 +1746,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "94be493f3e4446c7",
+      "last_commentary_id": "8d2ae1ea9ea70e87",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -2325,7 +2325,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "79838a6698eaefb1",
+      "last_commentary_id": "010d118f78ce08f3",
       "last_dry_run_commentary_id": "d8befda657b9d672",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
@@ -2433,5 +2433,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:41:26.627937+00:00"
+  "updated_at": "2026-12-15T21:42:29.362184+00:00"
 }
