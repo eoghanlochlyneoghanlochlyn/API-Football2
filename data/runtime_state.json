@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -880,12 +880,12 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
+        "away": "Notts County",
+        "away_team_id": "1437",
         "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
+        "event_id": "649888",
+        "home": "Peterborough United",
+        "home_team_id": "1254",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -902,23 +902,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Milton Keynes Dons",
         "away_team_id": "1256",
         "bsd_competition_id": "86",
         "event_id": "649366",
         "home": "Barnsley",
         "home_team_id": "1414",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Notts County",
-        "away_team_id": "1437",
-        "bsd_competition_id": "86",
-        "event_id": "649888",
-        "home": "Peterborough United",
-        "home_team_id": "1254",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2386,5 +2386,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:56:23.214964+00:00"
+  "updated_at": "2026-12-15T20:57:24.406887+00:00"
 }
