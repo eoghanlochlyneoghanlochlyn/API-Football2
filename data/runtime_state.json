@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1736,7 +1736,8 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "lineup_checked_at": "2026-12-15T19:02:25.773978+00:00",
+      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
+      "lineup_checked_at": "2026-12-15T19:07:26.099844+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2183,5 +2184,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:06:43.295091+00:00"
+  "updated_at": "2026-12-15T19:07:28.291434+00:00"
 }
