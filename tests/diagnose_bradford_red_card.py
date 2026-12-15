@@ -53,7 +53,7 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str) + "\\n", encoding="utf-8")
 
-    print(f"Event: {event.get('home_team', {}).get('name')} vs {event.get('away_team', {}).get('name')}")
+    print(f"Event: {event.get('home_team')} vs {event.get('away_team')}")
     print(f"Commentary rows fetched: {len(commentary_rows)}")
     print(f"Target rows found: {len(matches)}")
     for row in matches:
