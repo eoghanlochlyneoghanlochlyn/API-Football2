@@ -97,9 +97,47 @@ def send_photo(photo: bytes, caption: str = "") -> None:
         b"Content-Type: image/png\r\n\r\n", photo, b"\r\n",
         f"--{boundary}--\r\n".encode(),
     ])
-    _request(
+    response = _request(
         f"https://api.telegram.org/bot{token}/sendPhoto",
         b"".join(chunks),
         {"Content-Type": f"multipart/form-data; boundary={boundary}"},
     )
     time.sleep(0.7)
+    result = response.get("result") if isinstance(response, dict) else None
+    return result.get("message_id") if isinstance(result, dict) else None
+
+
+def edit_photo(message_id: int, photo: bytes, caption: str = "") -> int | None:
+    """Replace the media and caption of an existing Telegram photo message."""
+    token, chat_id = _credentials()
+    boundary = f"----HooshballEdit{time.time_ns()}"
+    chunks: list[bytes] = []
+
+    def field(name: str, value: str) -> None:
+        chunks.extend([
+            f"--{boundary}\\r\\n".encode(),
+            f'Content-Disposition: form-data; name="{name}"\\r\\n\\r\\n'.encode(),
+            value.encode("utf-8"), b"\\r\\n",
+        ])
+
+    field("chat_id", chat_id)
+    field("message_id", str(message_id))
+    media = {
+        "type": "photo",
+        "media": "attach://photo",
+        "caption": channel_post(caption)[:900],
+    }
+    field("media", json.dumps(media, ensure_ascii=False))
+    chunks.extend([
+        f"--{boundary}\\r\\n".encode(),
+        b'Content-Disposition: form-data; name="photo"; filename="hooshball.png"\\r\\n',
+        b"Content-Type: image/png\\r\\n\\r\\n", photo, b"\\r\\n",
+        f"--{boundary}--\\r\\n".encode(),
+    ])
+    response = _request(
+        f"https://api.telegram.org/bot{token}/editMessageMedia",
+        b"".join(chunks),
+        {"Content-Type": f"multipart/form-data; boundary={boundary}"},
+    )
+    result = response.get("result") if isinstance(response, dict) else None
+    return result.get("message_id") if isinstance(result, dict) else message_id
