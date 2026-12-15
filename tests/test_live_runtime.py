@@ -317,13 +317,17 @@ def test_lineups_require_eleven_starters_for_both_teams():
     assert lineup_is_publishable(payload)
 
 
-def test_lineup_bench_is_required_even_inside_thirty_minutes():
+def test_lineup_bench_is_optional_inside_thirty_minutes():
     payload = {"lineup_status": "confirmed", "lineups": {
         "home": {"starting_xi": _players("H", 11), "bench": _players("HB", 7)},
         "away": {"starting_xi": _players("A", 11)},
     }}
     assert not lineup_is_publishable(payload, allow_incomplete_bench=False)
-    assert not lineup_is_publishable(payload, allow_incomplete_bench=True)
+    assert lineup_is_publishable(payload, allow_incomplete_bench=True)
+
+    # In the final 30 minutes, neither team needs a populated bench.
+    payload["lineups"]["home"]["bench"] = []
+    assert lineup_is_publishable(payload, allow_incomplete_bench=True)
 
 
 def test_lineups_without_eleven_starters_never_publish_even_late():
