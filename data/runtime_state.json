@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -891,6 +891,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Milton Keynes Dons",
+        "away_team_id": "1256",
+        "bsd_competition_id": "86",
+        "event_id": "649366",
+        "home": "Barnsley",
+        "home_team_id": "1414",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Notts County",
         "away_team_id": "1437",
         "bsd_competition_id": "86",
@@ -908,17 +919,6 @@
         "event_id": "604471",
         "home": "Doncaster Rovers",
         "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Milton Keynes Dons",
-        "away_team_id": "1256",
-        "bsd_competition_id": "86",
-        "event_id": "649366",
-        "home": "Barnsley",
-        "home_team_id": "1414",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2177,7 +2177,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "2641bce3a0de1b9a",
+      "last_commentary_id": "a6de1bcc867d1637",
       "last_dry_run_commentary_id": "93dd4873f4917035",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
@@ -2199,5 +2199,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:14:29.117975+00:00"
+  "updated_at": "2026-12-15T20:15:40.242910+00:00"
 }
