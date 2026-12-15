@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -924,6 +924,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Sevilla",
+        "away_team_id": "52",
+        "bsd_competition_id": "41",
+        "event_id": "656646",
+        "home": "FC Cartagena",
+        "home_team_id": "1402",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Villarreal",
         "away_team_id": "41",
         "bsd_competition_id": "41",
@@ -941,17 +952,6 @@
         "event_id": "604410",
         "home": "Bologna",
         "home_team_id": "66",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Sevilla",
-        "away_team_id": "52",
-        "bsd_competition_id": "41",
-        "event_id": "656646",
-        "home": "FC Cartagena",
-        "home_team_id": "1402",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1667,7 +1667,7 @@
           ]
         },
         "home_coach_id": 1916,
-        "home_score": 4,
+        "home_score": 5,
         "home_score_ht": 2,
         "home_team": "Manchester City",
         "home_team_id": 12,
@@ -1710,6 +1710,13 @@
           "message_id": 33,
           "side": "home"
         },
+        "856|51|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 R. Cherki\n⏱ دقیقه 51\n📊 منچسترسیتی 4 - 0 بردفورد سیتی",
+          "fingerprint": "goal|home|856|51|0",
+          "kind": "goal",
+          "message_id": 56,
+          "side": "home"
+        },
         "859|33|0": {
           "caption": "⚽️ گل برای منچسترسیتی\n👤 R. Lewis\n⏱ دقیقه 33\n📊 منچسترسیتی 2 - 0 بردفورد سیتی",
           "fingerprint": "goal|home|859|33|0",
@@ -1725,7 +1732,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "8440024528734525",
+      "last_commentary_id": "e7e859d9061d6839",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -1736,6 +1743,7 @@
         "commentary:8440024528734525": "2026-12-15T21:08:36.590826+00:00",
         "commentary:929cc25c195f25f4": "2026-12-15T20:08:25.131686+00:00",
         "commentary:b9803e02b57f0c61": "2026-12-15T20:04:32.633525+00:00",
+        "commentary:e7e859d9061d6839": "2026-12-15T21:14:40.716729+00:00",
         "kickoff": "2026-12-15T19:57:24.230661+00:00",
         "lineups": "2026-12-15T20:01:05.733855+00:00"
       },
@@ -1743,7 +1751,8 @@
       "sent_goal_fingerprints": [
         "goal|home|847|3|0",
         "goal|home|859|33|0",
-        "goal|home|861|47|0"
+        "goal|home|861|47|0",
+        "goal|home|856|51|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2395,5 +2404,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:13:28.113853+00:00"
+  "updated_at": "2026-12-15T21:14:41.364082+00:00"
 }
