@@ -115,9 +115,9 @@ def edit_photo(message_id: int, photo: bytes, caption: str = "") -> int | None:
 
     def field(name: str, value: str) -> None:
         chunks.extend([
-            f"--{boundary}\\r\\n".encode(),
-            f'Content-Disposition: form-data; name="{name}"\\r\\n\\r\\n'.encode(),
-            value.encode("utf-8"), b"\\r\\n",
+            f"--{boundary}\r\n".encode(),
+            f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode(),
+            value.encode("utf-8"), b"\r\n",
         ])
 
     field("chat_id", chat_id)
@@ -129,10 +129,10 @@ def edit_photo(message_id: int, photo: bytes, caption: str = "") -> int | None:
     }
     field("media", json.dumps(media, ensure_ascii=False))
     chunks.extend([
-        f"--{boundary}\\r\\n".encode(),
-        b'Content-Disposition: form-data; name="photo"; filename="hooshball.png"\\r\\n',
-        b"Content-Type: image/png\\r\\n\\r\\n", photo, b"\\r\\n",
-        f"--{boundary}--\\r\\n".encode(),
+        f"--{boundary}\r\n".encode(),
+        b'Content-Disposition: form-data; name="photo"; filename="hooshball.png"\r\n',
+        b"Content-Type: image/png\r\n\r\n", photo, b"\r\n",
+        f"--{boundary}--\r\n".encode(),
     ])
     response = _request(
         f"https://api.telegram.org/bot{token}/editMessageMedia",
