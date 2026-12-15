@@ -1704,7 +1704,7 @@
         }
       },
       "last_commentary_id": "929cc25c195f25f4",
-      "last_dry_run_commentary_id": "929cc25c195f25f4",
+      "last_dry_run_commentary_id": "5562bf3ef00aafb9",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
       "selection_reason": "selected_club",
@@ -2180,5 +2180,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:08:55.904041+00:00"
+  "updated_at": "2026-12-15T20:09:17.176290+00:00"
 }
