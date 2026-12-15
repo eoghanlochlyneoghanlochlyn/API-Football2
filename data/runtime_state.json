@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -864,7 +864,7 @@
         "home": "Real Zaragoza",
         "home_team_id": "1262",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Bradford City",
@@ -877,19 +877,8 @@
         "status": "notstarted"
       }
     ],
-    "received": 11,
+    "received": 10,
     "rejected": [
-      {
-        "away": "Real Betis",
-        "away_team_id": "56",
-        "bsd_competition_id": "41",
-        "event_id": "656645",
-        "home": "Zamora CF",
-        "home_team_id": "5208",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Málaga CF",
         "away_team_id": "1259",
@@ -900,17 +889,6 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Port Vale",
@@ -935,6 +913,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Notts County",
         "away_team_id": "1437",
         "bsd_competition_id": "86",
@@ -954,18 +943,7 @@
         "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "41",
-        "event_id": "656647",
-        "home": "Antequera",
-        "home_team_id": "1493",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Sevilla",
@@ -976,7 +954,18 @@
         "home_team_id": "1402",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "41",
+        "event_id": "656647",
+        "home": "Antequera",
+        "home_team_id": "1493",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -2069,7 +2058,7 @@
       "status": "rejected"
     },
     "656648": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-14T20:25:31.817150+00:00",
       "event": {
         "attendance": null,
@@ -2088,8 +2077,8 @@
           ]
         },
         "away_coach_id": 320,
-        "away_score": null,
-        "away_score_ht": null,
+        "away_score": 0,
+        "away_score_ht": 0,
         "away_team": "FC Barcelona",
         "away_team_id": 44,
         "current_minute": null,
@@ -2113,8 +2102,8 @@
           ]
         },
         "home_coach_id": 1981,
-        "home_score": null,
-        "home_score_ht": null,
+        "home_score": 0,
+        "home_score_ht": 0,
         "home_team": "Real Zaragoza",
         "home_team_id": 1262,
         "id": 656648,
@@ -2123,7 +2112,7 @@
         "league_id": 41,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2136,7 +2125,7 @@
         "season_id": 2052,
         "stage": "round-of-32",
         "stage_name": "Round of 32",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": 254,
         "venue_id": 3299,
         "weather": {
@@ -2161,5 +2150,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:01:10.888205+00:00"
+  "updated_at": "2026-12-15T20:01:28.885626+00:00"
 }
