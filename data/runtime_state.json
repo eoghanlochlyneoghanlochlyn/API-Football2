@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -909,8 +909,8 @@
         "home": "Barnsley",
         "home_team_id": "1414",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Notts County",
@@ -919,17 +919,6 @@
         "event_id": "649888",
         "home": "Peterborough United",
         "home_team_id": "1254",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -952,6 +941,17 @@
         "event_id": "656647",
         "home": "Antequera",
         "home_team_id": "1493",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2433,5 +2433,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:37:34.675882+00:00"
+  "updated_at": "2026-12-15T21:38:26.113059+00:00"
 }
