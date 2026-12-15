@@ -800,11 +800,11 @@
     "since": "2026-12-15T00:22:37.517841Z"
   },
   "last_scan": {
-    "at": "2026-12-14T23:27:24.031913+00:00",
+    "at": "2026-12-15T00:27:33.622876+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 52,
-    "window_from": "2026-12-14",
-    "window_to": "2026-12-15"
+    "window_from": "2026-12-15",
+    "window_to": "2026-12-16"
   },
   "live_discovery": {
     "already_queued": [],
@@ -2283,7 +2283,7 @@
           "id": 852,
           "name": "Michael Duff",
           "preferred_formation": "3-4-2-1",
-          "pressing_intensity": 0.734,
+          "pressing_intensity": 0.66,
           "short_name": "M. Duff",
           "tactical_profile": "balanced",
           "top_styles": [
@@ -2304,16 +2304,16 @@
         "highlights": [],
         "home_coach": {
           "country": "Italy",
-          "defensive_line": "high",
+          "defensive_line": "mid",
           "id": 1916,
           "name": "Enzo Maresca",
           "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.531,
+          "pressing_intensity": 0.463,
           "short_name": "E. Maresca",
           "tactical_profile": "attacking",
           "top_styles": [
             "tiki_taka",
-            "ball_dominant"
+            "false_9"
           ]
         },
         "home_coach_id": 1916,
@@ -2720,7 +2720,7 @@
           "id": 320,
           "name": "Hans-Dieter Flick",
           "preferred_formation": "4-3-3",
-          "pressing_intensity": 0.826,
+          "pressing_intensity": 0.774,
           "short_name": "H. Flick",
           "tactical_profile": "attacking",
           "top_styles": [
@@ -2741,16 +2741,16 @@
         "highlights": [],
         "home_coach": {
           "country": "Spain",
-          "defensive_line": "",
+          "defensive_line": "mid",
           "id": 1981,
           "name": "Ibai Gómez",
           "preferred_formation": "4-2-3-1",
-          "pressing_intensity": null,
+          "pressing_intensity": 0.638,
           "short_name": "I. Gómez",
           "tactical_profile": "attacking",
           "top_styles": [
-            "chaos_ball",
-            "chaos_football"
+            "cross_pray",
+            "wing_play"
           ]
         },
         "home_coach_id": 1981,
@@ -2797,5 +2797,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T00:26:34.739438+00:00"
+  "updated_at": "2026-12-15T00:27:34.198931+00:00"
 }
