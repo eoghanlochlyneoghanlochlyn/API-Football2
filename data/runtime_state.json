@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -924,6 +924,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "41",
+        "event_id": "656647",
+        "home": "Antequera",
+        "home_team_id": "1493",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Palermo",
         "away_team_id": "1393",
         "bsd_competition_id": "42",
@@ -941,17 +952,6 @@
         "event_id": "656646",
         "home": "FC Cartagena",
         "home_team_id": "1402",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "41",
-        "event_id": "656647",
-        "home": "Antequera",
-        "home_team_id": "1493",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2110,8 +2110,8 @@
           ]
         },
         "away_coach_id": 320,
-        "away_score": 2,
-        "away_score_ht": 2,
+        "away_score": 3,
+        "away_score_ht": 3,
         "away_team": "FC Barcelona",
         "away_team_id": 44,
         "current_minute": null,
@@ -2178,6 +2178,13 @@
           "message_id": 38,
           "side": "away"
         },
+        "461|42|0": {
+          "caption": "⚽️ گل برای بارسلونا\n👤 G. Jesus\n⏱ دقیقه 42\n📊 رئال ساراگوسا 0 - 3 بارسلونا",
+          "fingerprint": "goal|away|461|42|0",
+          "kind": "goal",
+          "message_id": 48,
+          "side": "away"
+        },
         "461|7|0": {
           "caption": "⚽️ گل برای بارسلونا\n👤 G. Jesus\n⏱ دقیقه 7\n📊 رئال ساراگوسا 0 - 1 بارسلونا",
           "fingerprint": "goal|away|461|7|0",
@@ -2186,13 +2193,14 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "c126235e87fad43f",
+      "last_commentary_id": "dc7d280a479ce6c9",
       "last_dry_run_commentary_id": "d8befda657b9d672",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:2641bce3a0de1b9a": "2026-12-15T20:14:29.111483+00:00",
+        "commentary:4aa4582bb7e3a7c0": "2026-12-15T20:45:47.118113+00:00",
         "commentary:93dd4873f4917035": "2026-12-15T20:09:40.942065+00:00",
         "commentary:9dcdd7429af67d90": "2026-12-15T20:08:31.554190+00:00",
         "kickoff": "2026-12-15T19:57:25.909901+00:00",
@@ -2201,12 +2209,13 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|away|461|7|0",
-        "goal|away|2163|12|0"
+        "goal|away|2163|12|0",
+        "goal|away|461|42|0"
       ],
       "source": "auto",
       "status": "live"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:44:24.110313+00:00"
+  "updated_at": "2026-12-15T20:45:47.123410+00:00"
 }
