@@ -758,8 +758,13 @@ def lineup_is_publishable(payload: Any, allow_incomplete_bench: bool = False) ->
     valid_away = sum(bool(person_name(row)) for row in away_starters)
     if valid_home < 11 or valid_away < 11:
         return False
-    # Never publish a lineup without actual substitutes for both teams.
-    # An empty-but-present array is not a confirmed bench, even close to kickoff.
+    # Inside the final 30 minutes, confirmed starting XIs are sufficient.
+    # Bench data may be absent or empty and must not block publication.
+    if allow_incomplete_bench:
+        return True
+
+    # Earlier than 30 minutes before kickoff, require actual substitutes
+    # for both teams and a supplied bench list.
     home_subs = sum(bool(person_name(person)) for person in home_bench)
     away_subs = sum(bool(person_name(person)) for person in away_bench)
     return home_bench_known and away_bench_known and home_subs > 0 and away_subs > 0
