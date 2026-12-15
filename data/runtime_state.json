@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1667,7 +1667,7 @@
           ]
         },
         "home_coach_id": 1916,
-        "home_score": 2,
+        "home_score": 3,
         "home_score_ht": 2,
         "home_team": "Manchester City",
         "home_team_id": 12,
@@ -1716,9 +1716,16 @@
           "kind": "goal",
           "message_id": 41,
           "side": "home"
+        },
+        "861|47|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 R. Aït-Nouri\n⏱ دقیقه 47\n📊 منچسترسیتی 3 - 0 بردفورد سیتی",
+          "fingerprint": "goal|home|861|47|0",
+          "kind": "goal",
+          "message_id": 54,
+          "side": "home"
         }
       },
-      "last_commentary_id": "86bc318723088d8b",
+      "last_commentary_id": "8440024528734525",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -1726,6 +1733,7 @@
       "sent": {
         "commentary:180107b081a8b1d3": "2026-12-15T20:35:33.481573+00:00",
         "commentary:5562bf3ef00aafb9": "2026-12-15T20:09:39.516147+00:00",
+        "commentary:8440024528734525": "2026-12-15T21:08:36.590826+00:00",
         "commentary:929cc25c195f25f4": "2026-12-15T20:08:25.131686+00:00",
         "commentary:b9803e02b57f0c61": "2026-12-15T20:04:32.633525+00:00",
         "kickoff": "2026-12-15T19:57:24.230661+00:00",
@@ -1734,7 +1742,8 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|home|847|3|0",
-        "goal|home|859|33|0"
+        "goal|home|859|33|0",
+        "goal|home|861|47|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2386,5 +2395,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:07:28.409767+00:00"
+  "updated_at": "2026-12-15T21:08:37.142757+00:00"
 }
