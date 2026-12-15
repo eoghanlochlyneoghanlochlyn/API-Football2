@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -924,23 +924,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Notts County",
         "away_team_id": "1437",
         "bsd_competition_id": "86",
         "event_id": "649888",
         "home": "Peterborough United",
         "home_team_id": "1254",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1706,11 +1706,12 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
       "lineup_checked_at": "2026-12-15T19:55:32.596739+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:46:57.827292+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "kickoff": "2026-12-15T19:57:24.230661+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "live"
@@ -2146,16 +2147,17 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
       "lineup_checked_at": "2026-12-15T19:55:35.389888+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:46:58.672218+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "kickoff": "2026-12-15T19:57:25.909901+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "live"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:56:25.493447+00:00"
+  "updated_at": "2026-12-15T19:57:26.237051+00:00"
 }
