@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -924,23 +924,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sevilla",
         "away_team_id": "52",
         "bsd_competition_id": "41",
         "event_id": "656646",
         "home": "FC Cartagena",
         "home_team_id": "1402",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2208,5 +2208,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:36:28.520203+00:00"
+  "updated_at": "2026-12-15T20:37:23.610672+00:00"
 }
