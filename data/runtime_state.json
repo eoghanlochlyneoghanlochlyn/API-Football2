@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -902,23 +902,23 @@
         "status": "finished"
       },
       {
-        "away": "Notts County",
-        "away_team_id": "1437",
-        "bsd_competition_id": "86",
-        "event_id": "649888",
-        "home": "Peterborough United",
-        "home_team_id": "1254",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Milton Keynes Dons",
         "away_team_id": "1256",
         "bsd_competition_id": "86",
         "event_id": "649366",
         "home": "Barnsley",
         "home_team_id": "1414",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -935,12 +935,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
+        "away": "Notts County",
+        "away_team_id": "1437",
+        "bsd_competition_id": "86",
+        "event_id": "649888",
+        "home": "Peterborough United",
+        "home_team_id": "1254",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1681,7 +1681,7 @@
         "league_id": 40,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "",
+        "period": null,
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1713,7 +1713,7 @@
       "sent": {},
       "sent_event_ids": [],
       "source": "auto",
-      "status": "scheduled"
+      "status": "live"
     },
     "655740": {
       "api_status": "notstarted",
@@ -2121,7 +2121,7 @@
         "league_id": 41,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "",
+        "period": null,
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2153,9 +2153,9 @@
       "sent": {},
       "sent_event_ids": [],
       "source": "auto",
-      "status": "scheduled"
+      "status": "live"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:55:39.780410+00:00"
+  "updated_at": "2026-12-15T19:56:25.493447+00:00"
 }
