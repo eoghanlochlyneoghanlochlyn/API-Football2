@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -856,19 +856,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 3,
+    "received": 2,
     "rejected": [
-      {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Sevilla",
         "away_team_id": "52",
@@ -2276,5 +2265,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T22:14:39.106972+00:00"
+  "updated_at": "2026-12-15T22:15:33.946318+00:00"
 }
