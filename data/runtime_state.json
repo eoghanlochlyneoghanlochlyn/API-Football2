@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -820,8 +820,8 @@
         "home": "Universidad Católica",
         "home_team_id": "779",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Pumas UNAM",
@@ -2810,5 +2810,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T00:57:25.544502+00:00"
+  "updated_at": "2026-12-15T00:58:35.841024+00:00"
 }
