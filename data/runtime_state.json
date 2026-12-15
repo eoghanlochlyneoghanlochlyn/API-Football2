@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -892,17 +892,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Port Vale",
         "away_team_id": "1417",
         "bsd_competition_id": "87",
@@ -920,6 +909,17 @@
         "event_id": "649366",
         "home": "Barnsley",
         "home_team_id": "1414",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2101,5 +2101,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:53:20.509086+00:00"
+  "updated_at": "2026-12-15T19:54:23.843686+00:00"
 }
