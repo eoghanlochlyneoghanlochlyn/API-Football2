@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from bsd_client import BSDAPIError, BSDClient, BSDQuotaExhausted
 from match_selection import fixture_selection_reason, load_selection, load_bsd_mapping, event_team_parts
 from state_manager import RuntimeState, load_manual_matches
-from telegram_sender import send_text, send_photo
+from telegram_sender import send_text, send_photo, edit_photo, TelegramError
 from match_helpers import (
     first, person_name, side_name, fmt_minute_caption, _timeline_second,
     lineup_text, score_text, team_stats_text, top_rated_players, lineup_player_index,
@@ -144,6 +144,39 @@ def goal_fingerprint(row: dict[str, Any], side: str, kind: str) -> str:
     minute = first(row, "minute", "min", default="?")
     added = first(row, "added_time", "addedTime", default=0)
     return f"{kind}|{side}|{player_key}|{minute}|{added}"
+
+def goal_identity(row: dict[str, Any]) -> str | None:
+    """Stable identity shared by conflicting goal/own-goal records for one incident."""
+    player_id = first(
+        row, "player_id",
+        default=(row.get("player") or {}).get("id") if isinstance(row.get("player"), dict) else None,
+    )
+    player = person_name(first(row, "player", "scorer", "player_name", default=""))
+    player_key = str(player_id) if player_id is not None else re.sub(r"[^a-z0-9]", "", player.casefold())
+    if not player_key:
+        return None
+    minute = first(row, "minute", "min", default="?")
+    added = first(row, "added_time", "addedTime", default=0)
+    return f"{player_key}|{minute}|{added}"
+
+
+def preferred_goal_duplicate_indices(rows: list[dict[str, Any]]) -> set[int]:
+    """Suppress duplicate goal rows, preferring explicit own-goal classification."""
+    groups: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    priority = {"goal": 0, "penalty_goal": 1, "own_goal": 2}
+    for index, row in enumerate(rows):
+        if status_text(row.get("type")) not in priority:
+            continue
+        identity = goal_identity(row)
+        if identity:
+            groups.setdefault(identity, []).append((index, row))
+    duplicates: set[int] = set()
+    for entries in groups.values():
+        if len(entries) < 2:
+            continue
+        winner = max(entries, key=lambda item: priority.get(status_text(item[1].get("type")), 0))[0]
+        duplicates.update(index for index, _row in entries if index != winner)
+    return duplicates
 
 
 def competition_mapping_for_event(event: dict[str, Any], mapping: dict) -> tuple[str | None, Any]:
@@ -288,6 +321,70 @@ def send_once(
     state.save()
     print(f"Sent {key} for match {event_id}")
     return True
+
+def deliver_goal_notification(
+    state: RuntimeState,
+    event_id: str,
+    key: str,
+    identity: str,
+    fingerprint: str,
+    kind: str,
+    side: str,
+    photo: bytes,
+    caption: str,
+    dry_run: bool = False,
+) -> bool:
+    """Send a goal once, or edit its existing Telegram photo when its attribution changes."""
+    record = state.get(event_id)
+    if not record:
+        return False
+    existing = record.setdefault("goal_notifications", {}).get(identity)
+    if dry_run:
+        action = "edit" if existing and existing.get("message_id") else "send"
+        print(f"DRY RUN: would {action} goal {identity} for match {event_id}")
+        return False
+
+    if existing and existing.get("fingerprint") == fingerprint:
+        state.mark_sent(event_id, key)
+        state.save()
+        return False
+
+    message_id = existing.get("message_id") if existing else None
+    if message_id:
+        try:
+            edit_photo(int(message_id), photo, caption)
+            action = "edited"
+            print(f"Edited goal message {message_id} for match {event_id}")
+        except TelegramError as exc:
+            detail = str(exc).lower()
+            if "message is not modified" in detail:
+                action = "already_current"
+            elif detail.startswith("telegram http "):
+                # Telegram explicitly rejected the edit (e.g. deleted/inaccessible message).
+                # Network errors remain retryable and must not trigger a duplicate send.
+                message_id = send_photo(photo, caption)
+                action = "replacement_sent"
+                print(f"Could not edit old goal message; sent replacement for match {event_id}")
+            else:
+                raise
+    else:
+        message_id = send_photo(photo, caption)
+        action = "sent"
+        print(f"Sent goal {key} for match {event_id}")
+
+    state.mark_sent(event_id, key)
+    record["goal_notifications"][identity] = {
+        "message_id": message_id or (existing or {}).get("message_id"),
+        "fingerprint": fingerprint,
+        "kind": kind,
+        "side": side,
+        "caption": caption,
+    }
+    fingerprints = record.setdefault("sent_goal_fingerprints", [])
+    if fingerprint not in fingerprints:
+        fingerprints.append(fingerprint)
+    state.save()
+    return action in {"sent", "edited", "replacement_sent"}
 
 
 def has_final_score(detail: dict[str, Any], fallback: dict[str, Any] | None = None) -> bool:
@@ -470,6 +567,7 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
     red_card_reversals = [row for row in rows if _is_red_card_rescission(row)]
     incidents = client.event_resource(event_id, "incidents") if (new_cards or red_card_reversals) else []
     sent_count = 0
+    duplicate_goal_indices = preferred_goal_duplicate_indices(rows)
 
     for index, row in enumerate(rows):
         kind = status_text(row.get("type"))
@@ -484,7 +582,14 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
         fingerprint = goal_fingerprint(row, side, kind) if is_goal else None
         if key in record.get("sent", {}):
             continue
-        if fingerprint and fingerprint in record.get("sent_goal_fingerprints", []):
+        if is_goal and index in duplicate_goal_indices:
+            # One provider snapshot can contain both a goal and own_goal row
+            # for the same player/minute. Keep the explicit own-goal row only.
+            state.mark_sent(event_id, key)
+            record.setdefault("seen_goal_commentary_ids", []).append(str(stable_id))
+            state.save()
+            continue
+        if fingerprint and fingerprint in record.get("sent_goal_fingerprints", []) and not record.get("goal_notifications", {}).get(goal_identity(row) or ""):
             record.setdefault("seen_goal_commentary_ids", []).append(str(stable_id))
             continue
 
@@ -505,10 +610,12 @@ def process_commentary(client: BSDClient, state: RuntimeState, event_id: str, dr
             home_logo, away_logo, _ = assets()
             photo = goal_card(home, away, team, player or "Unknown player", assist, f"{minute}′",
                               score_value, home_logo, away_logo, portrait)
-            if send_once(state, event_id, key, "photo", photo, caption, dry_run):
+            identity = goal_identity(row) or fingerprint
+            if deliver_goal_notification(
+                state, event_id, key, identity, fingerprint, kind, side,
+                photo, caption, dry_run,
+            ):
                 sent_count += 1
-                record.setdefault("sent_goal_fingerprints", []).append(fingerprint)
-                state.save()
 
         elif kind == "var" and _is_goal_cancellation(row):
             team_fa = home_fa if side == "home" else away_fa if side == "away" else "تیم نامشخص"
