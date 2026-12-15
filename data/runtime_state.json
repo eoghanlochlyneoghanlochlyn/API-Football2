@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -880,23 +880,23 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
-        "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Port Vale",
         "away_team_id": "1417",
         "bsd_competition_id": "87",
         "event_id": "606188",
         "home": "Colchester United",
         "home_team_id": "1438",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Oxford United",
+        "away_team_id": "211",
+        "bsd_competition_id": "86",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -924,6 +924,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "41",
+        "event_id": "656647",
+        "home": "Antequera",
+        "home_team_id": "1493",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Palermo",
         "away_team_id": "1393",
         "bsd_competition_id": "42",
@@ -941,17 +952,6 @@
         "event_id": "656646",
         "home": "FC Cartagena",
         "home_team_id": "1402",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "41",
-        "event_id": "656647",
-        "home": "Antequera",
-        "home_team_id": "1493",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1667,7 +1667,7 @@
           ]
         },
         "home_coach_id": 1916,
-        "home_score": 1,
+        "home_score": 2,
         "home_score_ht": 1,
         "home_team": "Manchester City",
         "home_team_id": 12,
@@ -2199,5 +2199,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:33:25.805921+00:00"
+  "updated_at": "2026-12-15T20:34:24.007352+00:00"
 }
