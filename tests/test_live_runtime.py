@@ -34,6 +34,9 @@ from live_bot import (
     _player_stats_complete,
     _live_events_by_id,
     discover_live_matches,
+    goal_identity,
+    preferred_goal_duplicate_indices,
+    deliver_goal_notification,
 )
 
 
@@ -619,9 +622,63 @@ def test_event_level_coaches_are_forwarded_to_lineup_text():
     assert "COACH: Ignazio Abate" in rendered
 
 
+
+
+
+
+def test_goal_and_own_goal_rows_for_same_player_minute_are_one_incident():
+    goal = {"id": 101, "type": "goal", "player_id": 734, "minute": 10, "added_time": 0, "is_home": False}
+    own_goal = {"id": 102, "type": "own_goal", "player_id": 734, "minute": 10, "added_time": 0, "is_home": True}
+    assert goal_identity(goal) == goal_identity(own_goal)
+    assert preferred_goal_duplicate_indices([goal, own_goal]) == {0}
+
+
+def test_goal_attribution_correction_edits_original_telegram_photo():
+    with tempfile.TemporaryDirectory() as folder:
+        state = RuntimeState(Path(folder) / "state.json")
+        state.upsert_match({"id": 642951, "status": "live"}, "selected_club")
+        with patch("live_bot.send_photo", return_value=555) as send, \
+             patch("live_bot.edit_photo", return_value=555) as edit:
+            assert deliver_goal_notification(
+                state, "642951", "commentary:goal-1", "734|10|0",
+                "goal|away|734|10|0", "goal", "away", b"first-photo",
+                "⚽️ گل برای تاتنهام",
+            )
+            assert deliver_goal_notification(
+                state, "642951", "commentary:own-goal-1", "734|10|0",
+                "own_goal|home|734|10|0", "own_goal", "home", b"corrected-photo",
+                "⚽️ گل برای هال سیتی",
+            )
+        send.assert_called_once()
+        edit.assert_called_once_with(555, b"corrected-photo", "⚽️ گل برای هال سیتی")
+        saved = state.get("642951")["goal_notifications"]["734|10|0"]
+        assert saved["message_id"] == 555
+        assert saved["kind"] == "own_goal"
+        assert saved["side"] == "home"
+
+
+def test_goal_correction_falls_back_to_new_message_only_after_telegram_rejects_edit():
+    from telegram_sender import TelegramError
+    with tempfile.TemporaryDirectory() as folder:
+        state = RuntimeState(Path(folder) / "state.json")
+        state.upsert_match({"id": 642951, "status": "live"}, "selected_club")
+        with patch("live_bot.send_photo", side_effect=[555, 777]) as send, \
+             patch("live_bot.edit_photo", side_effect=TelegramError("Telegram HTTP 400: message to edit not found")) as edit:
+            deliver_goal_notification(
+                state, "642951", "commentary:goal-1", "734|10|0",
+                "goal|away|734|10|0", "goal", "away", b"first-photo", "first",
+            )
+            deliver_goal_notification(
+                state, "642951", "commentary:own-goal-1", "734|10|0",
+                "own_goal|home|734|10|0", "own_goal", "home", b"corrected-photo", "corrected",
+            )
+        assert send.call_count == 2
+        edit.assert_called_once()
+        assert state.get("642951")["goal_notifications"]["734|10|0"]["message_id"] == 777
+
+
 if __name__ == "__main__":
     tests = [value for name, value in globals().items() if name.startswith("test_") and callable(value)]
     for case in tests:
         case()
     print(f"PASS: {len(tests)} live-state, BSD quota and event-status tests")
-
