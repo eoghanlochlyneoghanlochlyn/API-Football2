@@ -22,7 +22,7 @@ from match_helpers import (
     lineup_text, score_text, team_stats_text, top_rated_players, lineup_player_index,
 )
 from hooshball_telegram_design import match_card, goal_card, result_card, stats_card, top_players_card
-from hooshball_name_translations import translate_team, translate_competition
+from hooshball_name_translations import translate_team, translate_competition, competition_name
 
 
 IRAN_TZ = "Asia/Tehran"
@@ -444,12 +444,14 @@ def _unpack_names(record: dict[str, Any], detail: dict[str, Any] | None = None) 
     home_obj = event.get("home_team") if isinstance(event.get("home_team"), dict) else {}
     away_obj = event.get("away_team") if isinstance(event.get("away_team"), dict) else {}
     competition_obj = first(event, "league", "competition", "tournament", default={})
-    competition = person_name(competition_obj) or str(competition_obj or "Football")
-    home_fa = translate_team(home, first(home_obj, "id", "team_id", default=first(event, "home_team_id")))
-    away_fa = translate_team(away, first(away_obj, "id", "team_id", default=first(event, "away_team_id")))
-    comp_id = first(competition_obj, "id", "league_id") if isinstance(competition_obj, dict) else None
+    comp_id = first(competition_obj, "id", "league_id", "competition_id") if isinstance(competition_obj, dict) else None
     if comp_id is None:
         comp_id = first(event, "league_id", "competition_id", "tournament_id")
+    # BSD often supplies only league_id. Resolve that ID to the verified
+    # English name first, then translate using the corresponding source ID.
+    competition = competition_name(competition_obj, comp_id)
+    home_fa = translate_team(home, first(home_obj, "id", "team_id", default=first(event, "home_team_id")))
+    away_fa = translate_team(away, first(away_obj, "id", "team_id", default=first(event, "away_team_id")))
     competition_fa = translate_competition(competition_obj, comp_id)
     return home, away, competition, home_fa, away_fa, competition_fa
 
