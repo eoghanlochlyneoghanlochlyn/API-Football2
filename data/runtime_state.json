@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -864,7 +864,7 @@
         "home": "Manchester City",
         "home_team_id": "12",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       },
       {
         "away": "FC Barcelona",
@@ -874,7 +874,7 @@
         "home": "Real Zaragoza",
         "home_team_id": "1262",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       }
     ],
     "received": 5,
@@ -1473,7 +1473,7 @@
           "side": "away"
         }
       },
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-14T20:25:31.817538+00:00",
       "event": {
         "attendance": null,
@@ -1527,7 +1527,7 @@
         "league_id": 40,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1540,7 +1540,7 @@
         "season_id": 1092,
         "stage": "quarterfinals",
         "stage_name": "Quarterfinals",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": 46,
         "venue_id": 12,
         "weather": {
@@ -1596,7 +1596,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "8da3ef45a2be0997",
+      "last_commentary_id": "ca4c3daa465d6603",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
@@ -2073,7 +2073,7 @@
           "side": "away"
         }
       },
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-14T20:25:31.817150+00:00",
       "event": {
         "attendance": null,
@@ -2127,7 +2127,7 @@
         "league_id": 41,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2140,7 +2140,7 @@
         "season_id": 2052,
         "stage": "round-of-32",
         "stage_name": "Round of 32",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": 254,
         "venue_id": 3299,
         "weather": {
@@ -2283,5 +2283,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:51:25.282335+00:00"
+  "updated_at": "2026-12-15T21:52:26.082622+00:00"
 }
