@@ -63,6 +63,29 @@ _BSD_COMPETITION_TRANSLATIONS = {
     "83": "لیگ کنفرانس اروپا",
 }
 
+def _load_bsd_competitions() -> dict[str, dict[str, str]]:
+    """Index verified BSD competition IDs back to source-catalog IDs/names."""
+    try:
+        path = ASSETS.parent.parent / "config" / "bsd_mapping.json"
+        mapping = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    result: dict[str, dict[str, str]] = {}
+    for source_id, row in (mapping.get("competitions") or {}).items():
+        if not isinstance(row, dict) or row.get("status") != "MATCHED":
+            continue
+        bsd_id = row.get("bsd_id")
+        if bsd_id is None:
+            continue
+        result[str(bsd_id)] = {
+            "source_id": str(source_id),
+            "name": str(row.get("bsd_name") or ""),
+        }
+    return result
+
+
+_BSD_COMPETITION_BY_ID = _load_bsd_competitions()
+
 # BSD IDs and source-catalog IDs are separate namespaces.
 def _load_bsd_team_ids() -> dict[str, str]:
     try:
@@ -175,22 +198,52 @@ def translate_country(value: Any) -> str:
     return _COUNTRIES.get(_norm(name), name)
 
 
-def translate_competition(value: Any, competition_id: Any = None) -> str:
+def competition_name(value: Any, competition_id: Any = None) -> str:
+    """Return the canonical English competition name for a BSD event."""
     if isinstance(value, dict):
         competition_id = competition_id or value.get("id") or value.get("competition_id") or value.get("league_id")
         name = value.get("name") or value.get("title") or value.get("competition_name") or ""
     else:
         name = value or ""
     if competition_id is not None:
-        direct = _BSD_COMPETITION_TRANSLATIONS.get(str(competition_id))
+        mapped = _BSD_COMPETITION_BY_ID.get(str(competition_id))
+        if mapped and mapped.get("name"):
+            return mapped["name"]
+    return str(name or "Football")
+
+
+def translate_competition(value: Any, competition_id: Any = None) -> str:
+    if isinstance(value, dict):
+        competition_id = competition_id or value.get("id") or value.get("competition_id") or value.get("league_id")
+        name = value.get("name") or value.get("title") or value.get("competition_name") or ""
+    else:
+        name = value or ""
+
+    if competition_id is not None:
+        bsd_id = str(competition_id)
+        direct = _BSD_COMPETITION_TRANSLATIONS.get(bsd_id)
         if direct:
             return direct
-    row = _COMP_BY_ID.get(str(competition_id)) if competition_id is not None else None
-    if row is None:
-        normalized = _norm(name)
-        row = _COMP_BY_NAME.get(normalized)
-        if row is None and normalized:
-            row = next((item for key, item in _COMP_BY_NAME.items() if key and (normalized.endswith(key) or key.endswith(normalized))), None)
+
+        # BSD IDs are not source-catalog IDs. Resolve through the verified
+        # reverse mapping before looking up the Persian translation.
+        mapped = _BSD_COMPETITION_BY_ID.get(bsd_id)
+        if mapped:
+            row = _COMP_BY_ID.get(mapped.get("source_id", ""))
+            if row and row.get("persian"):
+                return str(row["persian"])
+            name = mapped.get("name") or name
+
+        # Keep legacy/source-ID support for callers that still pass source IDs.
+        row = _COMP_BY_ID.get(bsd_id)
+        if row and row.get("persian"):
+            return str(row["persian"])
+
+    normalized = _norm(name)
+    row = _COMP_BY_NAME.get(normalized)
+    if row is None and normalized:
+        row = next((item for key, item in _COMP_BY_NAME.items()
+                    if key and (normalized.endswith(key) or key.endswith(normalized))), None)
     return str((row or {}).get("persian") or name or "رقابت نامشخص")
 
 
