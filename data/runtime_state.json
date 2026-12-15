@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -902,12 +902,12 @@
         "status": "finished"
       },
       {
-        "away": "Milton Keynes Dons",
-        "away_team_id": "1256",
+        "away": "Oxford United",
+        "away_team_id": "211",
         "bsd_competition_id": "86",
-        "event_id": "649366",
-        "home": "Barnsley",
-        "home_team_id": "1414",
+        "event_id": "604471",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -924,12 +924,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Oxford United",
-        "away_team_id": "211",
+        "away": "Milton Keynes Dons",
+        "away_team_id": "1256",
         "bsd_competition_id": "86",
-        "event_id": "604471",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
+        "event_id": "649366",
+        "home": "Barnsley",
+        "home_team_id": "1414",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1646,7 +1646,7 @@
           ]
         },
         "away_coach_id": 852,
-        "away_score": null,
+        "away_score": 0,
         "away_score_ht": null,
         "away_team": "Bradford City",
         "away_team_id": 1416,
@@ -1671,7 +1671,7 @@
           ]
         },
         "home_coach_id": 1916,
-        "home_score": null,
+        "home_score": 0,
         "home_score_ht": null,
         "home_team": "Manchester City",
         "home_team_id": 12,
@@ -1706,11 +1706,12 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "lineup_checked_at": "2026-12-15T19:55:32.596739+00:00",
+      "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
       "selection_reason": "selected_club",
       "sent": {
-        "kickoff": "2026-12-15T19:57:24.230661+00:00"
+        "kickoff": "2026-12-15T19:57:24.230661+00:00",
+        "lineups": "2026-12-15T20:01:05.733855+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
@@ -2147,11 +2148,12 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "lineup_checked_at": "2026-12-15T19:55:35.389888+00:00",
+      "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
       "selection_reason": "selected_club",
       "sent": {
-        "kickoff": "2026-12-15T19:57:25.909901+00:00"
+        "kickoff": "2026-12-15T19:57:25.909901+00:00",
+        "lineups": "2026-12-15T20:01:10.655255+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
@@ -2159,5 +2161,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:59:56.872118+00:00"
+  "updated_at": "2026-12-15T20:01:10.888205+00:00"
 }
