@@ -76,7 +76,7 @@ def send_text(message: str) -> None:
         time.sleep(0.7)
 
 
-def send_photo(photo: bytes, caption: str = "") -> None:
+def send_photo(photo: bytes, caption: str = "") -> int | None:
     token, chat_id = _credentials()
     boundary = f"----Hooshball{time.time_ns()}"
     chunks: list[bytes] = []
