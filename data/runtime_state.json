@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -880,23 +880,23 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Oxford United",
         "away_team_id": "211",
         "bsd_competition_id": "86",
         "event_id": "604471",
         "home": "Doncaster Rovers",
         "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -924,17 +924,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "41",
-        "event_id": "656647",
-        "home": "Antequera",
-        "home_team_id": "1493",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Palermo",
         "away_team_id": "1393",
         "bsd_competition_id": "42",
@@ -952,6 +941,17 @@
         "event_id": "656646",
         "home": "FC Cartagena",
         "home_team_id": "1402",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "41",
+        "event_id": "656647",
+        "home": "Antequera",
+        "home_team_id": "1493",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1668,7 +1668,7 @@
         },
         "home_coach_id": 1916,
         "home_score": 2,
-        "home_score_ht": 1,
+        "home_score_ht": 2,
         "home_team": "Manchester City",
         "home_team_id": 12,
         "id": 649358,
@@ -1709,14 +1709,22 @@
           "kind": "goal",
           "message_id": 33,
           "side": "home"
+        },
+        "859|33|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 R. Lewis\n⏱ دقیقه 33\n📊 منچسترسیتی 2 - 0 بردفورد سیتی",
+          "fingerprint": "goal|home|859|33|0",
+          "kind": "goal",
+          "message_id": 41,
+          "side": "home"
         }
       },
-      "last_commentary_id": "96313f43fdb61744",
+      "last_commentary_id": "180107b081a8b1d3",
       "last_dry_run_commentary_id": "1024e8a9b58021ed",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:180107b081a8b1d3": "2026-12-15T20:35:33.481573+00:00",
         "commentary:5562bf3ef00aafb9": "2026-12-15T20:09:39.516147+00:00",
         "commentary:929cc25c195f25f4": "2026-12-15T20:08:25.131686+00:00",
         "commentary:b9803e02b57f0c61": "2026-12-15T20:04:32.633525+00:00",
@@ -1725,7 +1733,8 @@
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|847|3|0"
+        "goal|home|847|3|0",
+        "goal|home|859|33|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2177,7 +2186,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "cfca78c3bba1527f",
+      "last_commentary_id": "a78fdab0f561acce",
       "last_dry_run_commentary_id": "d8befda657b9d672",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
@@ -2199,5 +2208,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:34:24.007352+00:00"
+  "updated_at": "2026-12-15T20:35:34.041736+00:00"
 }
