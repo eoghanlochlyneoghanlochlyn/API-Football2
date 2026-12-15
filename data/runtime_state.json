@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -891,6 +891,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Notts County",
+        "away_team_id": "1437",
+        "bsd_competition_id": "86",
+        "event_id": "649888",
+        "home": "Peterborough United",
+        "home_team_id": "1254",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Oxford United",
         "away_team_id": "211",
         "bsd_competition_id": "86",
@@ -913,12 +924,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Notts County",
-        "away_team_id": "1437",
-        "bsd_competition_id": "86",
-        "event_id": "649888",
-        "home": "Peterborough United",
-        "home_team_id": "1254",
+        "away": "Palermo",
+        "away_team_id": "1393",
+        "bsd_competition_id": "42",
+        "event_id": "604410",
+        "home": "Bologna",
+        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -941,17 +952,6 @@
         "event_id": "656647",
         "home": "Antequera",
         "home_team_id": "1493",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Palermo",
-        "away_team_id": "1393",
-        "bsd_competition_id": "42",
-        "event_id": "604410",
-        "home": "Bologna",
-        "home_team_id": "66",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1694,6 +1694,7 @@
         }
       },
       "last_commentary_id": "b9803e02b57f0c61",
+      "last_dry_run_commentary_id": "b9803e02b57f0c61",
       "lineup_checked_at": "2026-12-15T20:01:01.890382+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:53.766170+00:00",
       "selection_reason": "selected_club",
@@ -2141,6 +2142,7 @@
       },
       "event_id": "656648",
       "last_commentary_id": "275ba4d537711c8f",
+      "last_dry_run_commentary_id": "25c1309f58051574",
       "lineup_checked_at": "2026-12-15T20:01:06.000045+00:00",
       "lineup_dry_run_checked_at": "2026-12-15T19:59:55.534729+00:00",
       "selection_reason": "selected_club",
@@ -2154,5 +2156,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T20:04:33.151724+00:00"
+  "updated_at": "2026-12-15T20:06:33.711790+00:00"
 }
