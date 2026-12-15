@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -859,23 +859,23 @@
     "received": 2,
     "rejected": [
       {
-        "away": "Real Betis",
-        "away_team_id": "56",
-        "bsd_competition_id": "41",
-        "event_id": "656645",
-        "home": "Zamora CF",
-        "home_team_id": "5208",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Málaga CF",
         "away_team_id": "1259",
         "bsd_competition_id": "41",
         "event_id": "656644",
         "home": "CE Europa",
         "home_team_id": "1480",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Betis",
+        "away_team_id": "56",
+        "bsd_competition_id": "41",
+        "event_id": "656645",
+        "home": "Zamora CF",
+        "home_team_id": "5208",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2163,7 +2163,8 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "lineup_checked_at": "2026-12-15T19:26:22.766399+00:00",
+      "last_error": "TelegramError: Telegram HTTP 400: Bad Request: need administrator rights in the channel chat",
+      "lineup_checked_at": "2026-12-15T19:32:28.534876+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2172,5 +2173,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T19:31:22.364307+00:00"
+  "updated_at": "2026-12-15T19:32:31.240826+00:00"
 }
