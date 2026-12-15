@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -870,23 +870,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Betis",
-        "away_team_id": "56",
-        "bsd_competition_id": "41",
-        "event_id": "656645",
-        "home": "Zamora CF",
-        "home_team_id": "5208",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Málaga CF",
         "away_team_id": "1259",
         "bsd_competition_id": "41",
         "event_id": "656644",
         "home": "CE Europa",
         "home_team_id": "1480",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Betis",
+        "away_team_id": "56",
+        "bsd_competition_id": "41",
+        "event_id": "656645",
+        "home": "Zamora CF",
+        "home_team_id": "5208",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1736,7 +1736,7 @@
         "websocket_plus": true
       },
       "event_id": "649358",
-      "lineup_checked_at": "2026-12-15T18:45:36.027221+00:00",
+      "lineup_checked_at": "2026-12-15T18:50:36.195638+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2174,7 +2174,7 @@
         "websocket_plus": true
       },
       "event_id": "656648",
-      "lineup_checked_at": "2026-12-15T18:45:36.810124+00:00",
+      "lineup_checked_at": "2026-12-15T18:50:36.950756+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2183,5 +2183,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T18:49:20.409739+00:00"
+  "updated_at": "2026-12-15T18:50:41.877270+00:00"
 }
