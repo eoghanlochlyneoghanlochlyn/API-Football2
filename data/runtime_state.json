@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -880,12 +880,12 @@
     "received": 9,
     "rejected": [
       {
-        "away": "Milton Keynes Dons",
-        "away_team_id": "1256",
-        "bsd_competition_id": "86",
-        "event_id": "649366",
-        "home": "Barnsley",
-        "home_team_id": "1414",
+        "away": "Port Vale",
+        "away_team_id": "1417",
+        "bsd_competition_id": "87",
+        "event_id": "606188",
+        "home": "Colchester United",
+        "home_team_id": "1438",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -898,17 +898,6 @@
         "home": "Doncaster Rovers",
         "home_team_id": "1253",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "606188",
-        "home": "Colchester United",
-        "home_team_id": "1438",
-        "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
       },
@@ -920,8 +909,19 @@
         "home": "Peterborough United",
         "home_team_id": "1254",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Milton Keynes Dons",
+        "away_team_id": "1256",
+        "bsd_competition_id": "86",
+        "event_id": "649366",
+        "home": "Barnsley",
+        "home_team_id": "1414",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Villarreal",
@@ -2433,5 +2433,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-15T21:40:41.019605+00:00"
+  "updated_at": "2026-12-15T21:41:26.627937+00:00"
 }
