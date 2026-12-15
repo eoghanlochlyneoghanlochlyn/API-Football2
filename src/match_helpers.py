@@ -176,7 +176,7 @@ def lineup_text(payload: Any, home_name: str, away_name: str, home_meta: dict[st
         if bench_names:
             lines.append("SUBSTITUTES: " + ", ".join(bench_names))
         if coach_name:
-            lines.append("سرمربی: " + coach_name)
+            lines.append("COACH: " + coach_name)
     return "\n".join(lines)
 
 def goals_text(payload: Any, home_name: str, away_name: str) -> tuple[list[str], list[dict[str, Any]]]:
