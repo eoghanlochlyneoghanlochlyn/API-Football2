@@ -584,7 +584,7 @@ def test_top_rated_players_maps_flat_player_ids_using_lineup_index():
     assert diag["rated_home"] == diag["rated_away"] == 3
 
 
-def test_lineups_never_publish_without_nonempty_bench():
+def test_lineups_with_empty_benches_publish_only_inside_thirty_minutes():
     starters = [{"name": f"Player {i}"} for i in range(1, 12)]
     no_bench = {
         "lineup_status": "confirmed",
@@ -594,7 +594,7 @@ def test_lineups_never_publish_without_nonempty_bench():
         },
     }
     assert not lineup_is_publishable(no_bench, allow_incomplete_bench=False)
-    assert not lineup_is_publishable(no_bench, allow_incomplete_bench=True)
+    assert lineup_is_publishable(no_bench, allow_incomplete_bench=True)
 
     with_bench = {
         "lineup_status": "confirmed",
