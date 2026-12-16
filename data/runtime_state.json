@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -997,23 +997,23 @@
         "status": "inprogress"
       },
       {
+        "away": "BK Häcken FF",
+        "away_team_id": "8988",
+        "bsd_competition_id": "120",
+        "event_id": "656428",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Juventus",
         "away_team_id": "9592",
         "bsd_competition_id": "120",
         "event_id": "656430",
         "home": "Paris Saint-Germain",
         "home_team_id": "9561",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Chelsea FC",
-        "away_team_id": "8627",
-        "bsd_competition_id": "120",
-        "event_id": "656429",
-        "home": "Oud-Heverlee Leuven",
-        "home_team_id": "9594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1063,12 +1063,12 @@
         "status": "inprogress"
       },
       {
-        "away": "BK Häcken FF",
-        "away_team_id": "8988",
+        "away": "Chelsea FC",
+        "away_team_id": "8627",
         "bsd_competition_id": "120",
-        "event_id": "656428",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
+        "event_id": "656429",
+        "home": "Oud-Heverlee Leuven",
+        "home_team_id": "9594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1661,7 +1661,7 @@
         "websocket_plus": true
       },
       "event_id": "649359",
-      "last_commentary_id": "0b23a1b8efe79192",
+      "last_commentary_id": "35a56b9b60d186dc",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2355,5 +2355,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:16:26.858673+00:00"
+  "updated_at": "2026-12-16T20:17:31.580656+00:00"
 }
