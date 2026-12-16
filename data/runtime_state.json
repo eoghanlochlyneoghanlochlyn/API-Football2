@@ -877,7 +877,7 @@
     "since": "2026-12-16T18:45:41.982821Z"
   },
   "last_scan": {
-    "at": "2026-12-16T18:37:26.139557+00:00",
+    "at": "2026-12-16T18:48:42.272795+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -894,6 +894,17 @@
         "event_id": "649916",
         "home": "APS Atromitos Athinon",
         "home_team_id": "330",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Deportivo Alavés",
+        "away_team_id": "45",
+        "bsd_competition_id": "41",
+        "event_id": "656652",
+        "home": "Girona FC",
+        "home_team_id": "39",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -927,17 +938,6 @@
         "event_id": "656651",
         "home": "Reus FC Reddis",
         "home_team_id": "1464",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Deportivo Alavés",
-        "away_team_id": "45",
-        "bsd_competition_id": "41",
-        "event_id": "656652",
-        "home": "Girona FC",
-        "home_team_id": "39",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2095,5 +2095,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T18:47:25.652170+00:00"
+  "updated_at": "2026-12-16T18:48:43.092281+00:00"
 }
