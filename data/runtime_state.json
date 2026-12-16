@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -910,6 +910,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Deportivo Alavés",
+        "away_team_id": "45",
+        "bsd_competition_id": "41",
+        "event_id": "656652",
+        "home": "Girona FC",
+        "home_team_id": "39",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Albacete Balompié",
         "away_team_id": "1395",
         "bsd_competition_id": "41",
@@ -927,17 +938,6 @@
         "event_id": "656651",
         "home": "Reus FC Reddis",
         "home_team_id": "1464",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Deportivo Alavés",
-        "away_team_id": "45",
-        "bsd_competition_id": "41",
-        "event_id": "656652",
-        "home": "Girona FC",
-        "home_team_id": "39",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2093,5 +2093,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T18:11:26.775331+00:00"
+  "updated_at": "2026-12-16T18:12:25.481815+00:00"
 }
