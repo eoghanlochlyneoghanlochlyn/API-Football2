@@ -257,6 +257,26 @@ def fixture_selection_reason(
         if mapped.get("status") == "MATCHED" and _id(mapped.get("bsd_id")) == bsd_comp_id:
             source_comp_id = source_id
             break
+
+    # Some BSD competitions may not have a verified numeric mapping yet.
+    # Permit a fallback only for one exact normalized competition-name match
+    # against the source catalog; never use fuzzy or partial-name matching.
+    if source_comp_id is None:
+        league = event.get("league") or event.get("competition") or event.get("tournament") or {}
+        event_comp_name = ""
+        if isinstance(league, dict):
+            event_comp_name = _norm(league.get("name") or league.get("competition_name") or league.get("title"))
+        elif league:
+            event_comp_name = _norm(league)
+        if event_comp_name:
+            catalog_by_id = {_id(row.get("id")): row for row in catalog.get("competitions", [])}
+            name_matches = [
+                source_id for source_id in source_by_id
+                if _norm(catalog_by_id.get(source_id, {}).get("source_name")
+                         or catalog_by_id.get(source_id, {}).get("name")) == event_comp_name
+            ]
+            if len(name_matches) == 1:
+                source_comp_id = name_matches[0]
     if source_comp_id is None:
         return None
 
