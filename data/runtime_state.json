@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -894,41 +894,20 @@
         "home_team_id": "1",
         "mapped_source_competition_id": null,
         "status": "finished"
-      },
-      {
-        "away": "Atlético Madrid",
-        "away_team_id": "54",
-        "bsd_competition_id": "41",
-        "event_id": "656653",
-        "home": "Arosa SC",
-        "home_team_id": "5004",
-        "mapped_source_competition_id": null,
-        "status": "finished"
       }
     ],
-    "received": 16,
+    "received": 15,
     "rejected": [
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
+        "away": "Deportivo de A Coruña",
+        "away_team_id": "1260",
+        "bsd_competition_id": "41",
+        "event_id": "656654",
+        "home": "Mirandés",
+        "home_team_id": "1396",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Real Madrid",
-        "away_team_id": "926",
-        "bsd_competition_id": "120",
-        "event_id": "656423",
-        "home": "AS Roma",
-        "home_team_id": "9595",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
       },
       {
         "away": "Paris FC",
@@ -1041,12 +1020,23 @@
         "status": "finished"
       },
       {
-        "away": "Deportivo de A Coruña",
-        "away_team_id": "1260",
-        "bsd_competition_id": "41",
-        "event_id": "656654",
-        "home": "Mirandés",
-        "home_team_id": "1396",
+        "away": "Real Madrid",
+        "away_team_id": "926",
+        "bsd_competition_id": "120",
+        "event_id": "656423",
+        "home": "AS Roma",
+        "home_team_id": "9595",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2316,5 +2306,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:58:38.884002+00:00"
+  "updated_at": "2026-12-16T21:59:21.698107+00:00"
 }
