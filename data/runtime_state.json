@@ -877,7 +877,7 @@
     "since": "2026-12-16T19:48:46.181448Z"
   },
   "last_scan": {
-    "at": "2026-12-16T19:41:24.267080+00:00",
+    "at": "2026-12-16T19:52:24.001839+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -906,8 +906,8 @@
         "home": "CS Marítimo",
         "home_team_id": "1311",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Albacete Balompié",
@@ -2132,5 +2132,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:51:23.382815+00:00"
+  "updated_at": "2026-12-16T19:52:25.197770+00:00"
 }
