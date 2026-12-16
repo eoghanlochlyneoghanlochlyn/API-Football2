@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -899,28 +899,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Lusitânia Lourosa",
-        "away_team_id": "2910",
-        "bsd_competition_id": "92",
-        "event_id": "655519",
-        "home": "CS Marítimo",
-        "home_team_id": "1311",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Albacete Balompié",
-        "away_team_id": "1395",
-        "bsd_competition_id": "41",
-        "event_id": "656650",
-        "home": "CD Castellón",
-        "home_team_id": "1398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "41",
@@ -938,6 +916,28 @@
         "event_id": "656652",
         "home": "Girona FC",
         "home_team_id": "39",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Albacete Balompié",
+        "away_team_id": "1395",
+        "bsd_competition_id": "41",
+        "event_id": "656650",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lusitânia Lourosa",
+        "away_team_id": "2910",
+        "bsd_competition_id": "92",
+        "event_id": "655519",
+        "home": "CS Marítimo",
+        "home_team_id": "1311",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2093,5 +2093,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T18:19:38.991112+00:00"
+  "updated_at": "2026-12-16T18:20:39.987841+00:00"
 }
