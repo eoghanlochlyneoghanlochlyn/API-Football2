@@ -906,8 +906,8 @@
         "home": "Mirandés",
         "home_team_id": "1396",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Paris FC",
@@ -1508,6 +1508,7 @@
         "websocket_plus": true
       },
       "event_id": "649359",
+      "final_stats_closed": true,
       "finished_at": "2026-12-16T21:55:37.818839+00:00",
       "goal_notifications": {
         "2668|40|0": {
@@ -1566,7 +1567,9 @@
         "commentary:fea1840650ea6870": "2026-12-16T21:22:42.709716+00:00",
         "full_time": "2026-12-16T21:55:39.730582+00:00",
         "kickoff": "2026-12-16T19:55:41.530793+00:00",
-        "lineups": "2026-12-16T18:51:37.299019+00:00"
+        "lineups": "2026-12-16T18:51:37.299019+00:00",
+        "team_stats": "2026-12-16T22:00:59.909535+00:00",
+        "top_players": "2026-12-16T22:01:03.688214+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -1578,7 +1581,9 @@
         "goal|away|790|73|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-16T22:00:57.643210+00:00",
+      "top_players_checked_at": "2026-12-16T22:00:57.643210+00:00"
     },
     "655740": {
       "api_status": "notstarted",
@@ -2306,5 +2311,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:59:21.698107+00:00"
+  "updated_at": "2026-12-16T22:01:03.694656+00:00"
 }
