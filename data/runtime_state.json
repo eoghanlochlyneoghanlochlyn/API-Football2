@@ -877,7 +877,7 @@
     "since": "2026-12-16T21:40:35.442649Z"
   },
   "last_scan": {
-    "at": "2026-12-16T21:34:26.291124+00:00",
+    "at": "2026-12-16T21:44:35.869951+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -942,6 +942,17 @@
         "status": "inprogress"
       },
       {
+        "away": "BK Häcken FF",
+        "away_team_id": "8988",
+        "bsd_competition_id": "120",
+        "event_id": "656428",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FK Austria Wien",
         "away_team_id": "9597",
         "bsd_competition_id": "120",
@@ -992,17 +1003,6 @@
         "event_id": "656426",
         "home": "Inter",
         "home_team_id": "9590",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "BK Häcken FF",
-        "away_team_id": "8988",
-        "bsd_competition_id": "120",
-        "event_id": "656428",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1066,116 +1066,6 @@
     "selected": []
   },
   "matches": {
-    "210201": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-13T21:03:17.387019+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Croatia",
-          "defensive_line": "mid",
-          "id": 1917,
-          "name": "Ivan Jurić",
-          "preferred_formation": "3-4-2-1",
-          "pressing_intensity": 0.497,
-          "short_name": "I. Jurić",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "wing_play",
-            "cross_pray"
-          ]
-        },
-        "away_coach_id": 1917,
-        "away_score": 2,
-        "away_score_ht": 0,
-        "away_team": "Monza",
-        "away_team_id": 1286,
-        "current_minute": null,
-        "event_date": "2026-12-14T19:45:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": false,
-        "highlights": [],
-        "home_coach": {
-          "country": "Italy",
-          "defensive_line": "low",
-          "id": 471,
-          "name": "Luciano Spalletti",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.474,
-          "short_name": "L. Spalletti",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "tiki_taka",
-            "false_9"
-          ]
-        },
-        "home_coach_id": 471,
-        "home_score": 1,
-        "home_score_ht": 1,
-        "home_team": "Juventus",
-        "home_team_id": 73,
-        "id": 210201,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 4,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 2384,
-        "replaced_by": null,
-        "round_label": "Regular season · Matchday 15",
-        "round_name": "",
-        "round_number": 15,
-        "season_id": 1375,
-        "stage": "regular-season",
-        "stage_name": "Regular season",
-        "status": "finished",
-        "travel_distance_km": 141,
-        "venue_id": 72,
-        "weather": {
-          "code": 1,
-          "description": "clear",
-          "temperature_c": 4,
-          "wind_speed": 4.0
-        },
-        "websocket_plus": true
-      },
-      "event_id": "210201",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-14T21:39:19.982637+00:00",
-      "last_commentary_id": "9bcc5c8bc531cff8",
-      "lineup_checked_at": "2026-12-14T19:08:22.387526+00:00",
-      "seen_goal_commentary_ids": [
-        "a5d3b05ee589c395",
-        "a5d3b05ee589c395"
-      ],
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:5334cb2edff95ab4": "2026-12-14T21:30:48.838135+00:00",
-        "commentary:9e3d939e9c67bc6b": "2026-12-14T21:20:59.055443+00:00",
-        "commentary:c9999c188fb0a51c": "2026-12-14T20:21:27.309197+00:00",
-        "full_time": "2026-12-14T21:39:22.009092+00:00",
-        "kickoff": "2026-12-14T19:40:36.421615+00:00",
-        "lineups": "2026-12-14T19:08:25.473742+00:00",
-        "team_stats": "2026-12-14T21:44:24.648456+00:00",
-        "top_players": "2026-12-14T21:44:27.413829+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|home|707|35|0",
-        "goal|away|1658|77|0",
-        "own_goal|away|2193|87|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "team_stats_checked_at": "2026-12-14T21:44:22.799808+00:00",
-      "top_players_checked_at": "2026-12-14T21:44:22.799808+00:00"
-    },
     "215334": {
       "api_status": "notstarted",
       "discovered_at": "2026-12-12T06:21:48+00:00",
@@ -2306,7 +2196,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "d715bb08eb8edfb8",
+      "last_commentary_id": "9c7fe64ebe2cdada",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2417,5 +2307,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:43:22.101042+00:00"
+  "updated_at": "2026-12-16T21:44:46.305667+00:00"
 }
