@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -920,6 +920,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Chelsea FC",
+        "away_team_id": "8627",
+        "bsd_competition_id": "120",
+        "event_id": "656429",
+        "home": "Oud-Heverlee Leuven",
+        "home_team_id": "9594",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Fiorentina",
         "away_team_id": "68",
         "bsd_competition_id": "42",
@@ -964,12 +975,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Arsenal",
-        "away_team_id": "9536",
+        "away": "BK Häcken FF",
+        "away_team_id": "8988",
         "bsd_competition_id": "120",
-        "event_id": "656426",
-        "home": "Inter",
-        "home_team_id": "9590",
+        "event_id": "656428",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -981,17 +992,6 @@
         "event_id": "656427",
         "home": "Manchester City",
         "home_team_id": "8630",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Chelsea FC",
-        "away_team_id": "8627",
-        "bsd_competition_id": "120",
-        "event_id": "656429",
-        "home": "Oud-Heverlee Leuven",
-        "home_team_id": "9594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1052,12 +1052,12 @@
         "status": "inprogress"
       },
       {
-        "away": "BK Häcken FF",
-        "away_team_id": "8988",
+        "away": "Arsenal",
+        "away_team_id": "9536",
         "bsd_competition_id": "120",
-        "event_id": "656428",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
+        "event_id": "656426",
+        "home": "Inter",
+        "home_team_id": "9590",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1662,7 +1662,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "1a5709aa90b8f447",
+      "last_commentary_id": "1950a4713efff2f6",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2262,7 +2262,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "91d6efc5e13acb64",
+      "last_commentary_id": "6018afe7d901c2f4",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2365,5 +2365,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:10:39.714241+00:00"
+  "updated_at": "2026-12-16T21:11:22.186246+00:00"
 }
