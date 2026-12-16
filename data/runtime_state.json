@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -885,20 +885,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 1,
-    "rejected": [
-      {
-        "away": "Atletico CP",
-        "away_team_id": "4124",
-        "bsd_competition_id": "92",
-        "event_id": "655520",
-        "home": "Sporting CP",
-        "home_team_id": "22",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      }
-    ],
+    "received": 0,
+    "rejected": [],
     "selected": []
   },
   "matches": {
@@ -2051,5 +2039,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T22:52:26.345670+00:00"
+  "updated_at": "2026-12-16T22:53:28.290950+00:00"
 }
