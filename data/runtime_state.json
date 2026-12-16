@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -895,8 +895,8 @@
         "home": "Sporting CP",
         "home_team_id": "22",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       }
     ],
     "selected": []
@@ -2051,5 +2051,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T22:41:30.169230+00:00"
+  "updated_at": "2026-12-16T22:42:27.622895+00:00"
 }
