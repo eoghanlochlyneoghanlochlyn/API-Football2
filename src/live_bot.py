@@ -26,7 +26,7 @@ from hooshball_name_translations import translate_team, translate_competition, c
 
 
 IRAN_TZ = "Asia/Tehran"
-DISCOVERY_INTERVAL_MINUTES = 60
+DISCOVERY_INTERVAL_MINUTES = 10
 FIXTURE_CHANGES_INTERVAL_MINUTES = 5
 STATUS_RECHECK_MINUTES = 5
 LINEUP_RECHECK_MINUTES = 5
