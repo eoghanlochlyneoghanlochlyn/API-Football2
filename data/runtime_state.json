@@ -858,7 +858,7 @@
     "since": "2026-12-16T03:49:21.850508Z"
   },
   "last_scan": {
-    "at": "2026-12-16T02:50:47.710378+00:00",
+    "at": "2026-12-16T03:51:23.364062+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -981,120 +981,6 @@
       "team_stats_checked_at": "2026-12-14T21:44:22.799808+00:00",
       "top_players_checked_at": "2026-12-14T21:44:22.799808+00:00"
     },
-    "210205": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-13T05:27:06.599255+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Portugal",
-          "defensive_line": "mid",
-          "id": 1813,
-          "name": "Rúben Amorim",
-          "preferred_formation": "3-4-2-1",
-          "pressing_intensity": 0.506,
-          "short_name": "R. Amorim",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "tiki_taka",
-            "inverted_fb"
-          ]
-        },
-        "away_coach_id": 1813,
-        "away_score": 1,
-        "away_score_ht": 0,
-        "away_team": "AC Milan",
-        "away_team_id": 63,
-        "current_minute": 93,
-        "event_date": "2026-12-13T19:45:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": true,
-        "highlights": [
-          {
-            "kind": "full",
-            "published_at": "2026-12-13T22:31:15+00:00",
-            "thumbnail": "https://i.ytimg.com/vi/mXslB7tABoE/maxresdefault.jpg",
-            "title": "Napoli 1 - 1 Milan — Full Highlights",
-            "url": "https://www.youtube.com/watch?v=mXslB7tABoE"
-          }
-        ],
-        "home_coach": {
-          "country": "Italy",
-          "defensive_line": "mid",
-          "id": 483,
-          "name": "Massimiliano Allegri",
-          "preferred_formation": "4-3-3",
-          "pressing_intensity": 0.343,
-          "short_name": "M. Allegri",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "tiki_taka",
-            "false_9"
-          ]
-        },
-        "home_coach_id": 483,
-        "home_score": 1,
-        "home_score_ht": 0,
-        "home_team": "SSC Napoli",
-        "home_team_id": 62,
-        "id": 210205,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 4,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": "2026-12-13T20:48:39Z",
-        "pitch_condition": 1,
-        "previous_leg_event_id": null,
-        "realtime_odds": false,
-        "referee_id": 2378,
-        "replaced_by": null,
-        "round_label": "Regular season · Matchday 15",
-        "round_name": "",
-        "round_number": 15,
-        "season_id": 1375,
-        "stage": "regular-season",
-        "stage_name": "Regular season",
-        "status": "finished",
-        "travel_distance_km": 662,
-        "venue_id": 62,
-        "weather": {
-          "code": 2,
-          "description": "cloudy",
-          "temperature_c": 12,
-          "wind_speed": 7.9
-        },
-        "websocket_plus": true
-      },
-      "event_id": "210205",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-14T03:46:49.232604+00:00",
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-13T18:52:57.893735+00:00",
-      "lineup_dry_run_checked_at": "2026-12-13T18:51:52.865205+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:e023f71f9ef837d6": "2026-12-13T21:03:26.531969+00:00",
-        "commentary:f300a1e4d910f6a4": "2026-12-13T21:03:24.451631+00:00",
-        "full_time": "2026-12-14T03:46:51.236441+00:00",
-        "kickoff": "2026-12-13T20:07:23.566811+00:00",
-        "lineups": "2026-12-13T18:53:01.112733+00:00",
-        "team_stats": "2026-12-14T05:18:44.693471+00:00",
-        "top_players": "2026-12-14T05:18:47.804509+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|away|3820|46|0",
-        "goal|home|1088|52|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "status_checked_at": "2026-12-14T03:46:48.693461+00:00",
-      "team_stats_checked_at": "2026-12-14T05:18:42.624654+00:00",
-      "top_players_checked_at": "2026-12-14T05:18:42.624654+00:00"
-    },
     "215334": {
       "api_status": "notstarted",
       "discovered_at": "2026-12-12T06:21:48+00:00",
@@ -1182,126 +1068,6 @@
       "sent_event_ids": [],
       "source": "auto",
       "status": "rejected"
-    },
-    "215677": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-13T05:27:06.598658+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Spain",
-          "defensive_line": "mid",
-          "id": 4279,
-          "name": "Jagoba Arrasate",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.449,
-          "short_name": "J. Arrasate",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "anti_football",
-            "wing_play"
-          ]
-        },
-        "away_coach_id": 4279,
-        "away_score": 0,
-        "away_score_ht": 0,
-        "away_team": "Osasuna",
-        "away_team_id": 58,
-        "current_minute": 93,
-        "event_date": "2026-12-13T20:00:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": true,
-        "highlights": [
-          {
-            "kind": "full",
-            "published_at": "2026-12-13T22:12:17+00:00",
-            "thumbnail": "https://i.ytimg.com/vi/TmGONcyqqrc/maxresdefault.jpg",
-            "title": "Real Madrid 5 - 0 Osasuna — Full Highlights",
-            "url": "https://www.youtube.com/watch?v=TmGONcyqqrc"
-          }
-        ],
-        "home_coach": {
-          "country": "Portugal",
-          "defensive_line": "mid",
-          "id": 17,
-          "name": "José Mourinho",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.591,
-          "short_name": "J. Mourinho",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "ball_dominant",
-            "tiki_taka"
-          ]
-        },
-        "home_coach_id": 17,
-        "home_score": 5,
-        "home_score_ht": 1,
-        "home_team": "Real Madrid",
-        "home_team_id": 57,
-        "id": 215677,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 3,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": "2026-12-13T21:05:50Z",
-        "pitch_condition": 1,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 1649,
-        "replaced_by": null,
-        "round_label": "Regular season · Matchday 16",
-        "round_name": "",
-        "round_number": 16,
-        "season_id": 1307,
-        "stage": "regular-season",
-        "stage_name": "Regular season",
-        "status": "finished",
-        "travel_distance_km": 312,
-        "venue_id": 57,
-        "weather": {
-          "code": 2,
-          "description": "cloudy",
-          "temperature_c": 10,
-          "wind_speed": 5.4
-        },
-        "websocket_plus": true
-      },
-      "event_id": "215677",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-14T03:46:51.471366+00:00",
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-13T19:05:11.047026+00:00",
-      "lineup_dry_run_checked_at": "2026-12-13T18:51:54.028139+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:4260a8e7326aa55d": "2026-12-14T03:46:57.613793+00:00",
-        "commentary:657f21fe8263debf": "2026-12-13T21:03:28.843191+00:00",
-        "commentary:95998c2564ef2006": "2026-12-14T03:46:59.525149+00:00",
-        "commentary:a34c40f0ef536c04": "2026-12-14T03:46:53.714985+00:00",
-        "commentary:e6f79560800fd695": "2026-12-14T03:46:55.676149+00:00",
-        "full_time": "2026-12-14T03:47:01.314259+00:00",
-        "kickoff": "2026-12-13T20:07:24.974864+00:00",
-        "lineups": "2026-12-13T19:05:17.255745+00:00",
-        "team_stats": "2026-12-14T05:18:50.055687+00:00",
-        "top_players": "2026-12-14T05:19:05.422768+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "penalty_goal|home|594|23|0",
-        "goal|home|848|51|0",
-        "goal|home|597|69|0",
-        "goal|home|595|77|0",
-        "goal|home|4280|87|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "status_checked_at": "2026-12-14T03:46:51.248413+00:00",
-      "team_stats_checked_at": "2026-12-14T05:18:47.821984+00:00",
-      "top_players_checked_at": "2026-12-14T05:18:47.821984+00:00"
     },
     "642951": {
       "api_status": "finished",
@@ -2252,5 +2018,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T03:50:37.331725+00:00"
+  "updated_at": "2026-12-16T03:51:24.509247+00:00"
 }
