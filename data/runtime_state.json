@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -906,8 +906,8 @@
         "home": "Al-Fayha",
         "home_team_id": "269",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "AEK Athens",
@@ -932,12 +932,12 @@
         "status": "notstarted"
       },
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "41",
-        "event_id": "656651",
-        "home": "Reus FC Reddis",
-        "home_team_id": "1464",
+        "away": "Lusitânia Lourosa",
+        "away_team_id": "2910",
+        "bsd_competition_id": "92",
+        "event_id": "655519",
+        "home": "CS Marítimo",
+        "home_team_id": "1311",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -954,12 +954,12 @@
         "status": "notstarted"
       },
       {
-        "away": "Lusitânia Lourosa",
-        "away_team_id": "2910",
-        "bsd_competition_id": "92",
-        "event_id": "655519",
-        "home": "CS Marítimo",
-        "home_team_id": "1311",
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "41",
+        "event_id": "656651",
+        "home": "Reus FC Reddis",
+        "home_team_id": "1464",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -2115,5 +2115,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T17:56:26.162872+00:00"
+  "updated_at": "2026-12-16T17:57:25.712697+00:00"
 }
