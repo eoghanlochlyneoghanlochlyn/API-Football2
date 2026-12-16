@@ -877,7 +877,7 @@
     "since": "2026-12-16T22:02:23.266732Z"
   },
   "last_scan": {
-    "at": "2026-12-16T21:55:28.389852+00:00",
+    "at": "2026-12-16T22:05:31.623829+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -888,12 +888,12 @@
     "received": 7,
     "rejected": [
       {
-        "away": "Fútbol Club Barcelona",
-        "away_team_id": "917",
-        "bsd_competition_id": "120",
-        "event_id": "656424",
-        "home": "FC Bayern München",
-        "home_team_id": "9543",
+        "away": "Deportivo de A Coruña",
+        "away_team_id": "1260",
+        "bsd_competition_id": "41",
+        "event_id": "656654",
+        "home": "Mirandés",
+        "home_team_id": "1396",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -921,12 +921,12 @@
         "status": "finished"
       },
       {
-        "away": "Deportivo de A Coruña",
-        "away_team_id": "1260",
-        "bsd_competition_id": "41",
-        "event_id": "656654",
-        "home": "Mirandés",
-        "home_team_id": "1396",
+        "away": "Fútbol Club Barcelona",
+        "away_team_id": "917",
+        "bsd_competition_id": "120",
+        "event_id": "656424",
+        "home": "FC Bayern München",
+        "home_team_id": "9543",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1055,112 +1055,6 @@
       "sent_event_ids": [],
       "source": "auto",
       "status": "rejected"
-    },
-    "642951": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-12T12:23:47.822756+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Italy",
-          "defensive_line": "high",
-          "id": 563,
-          "name": "Roberto De Zerbi",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.632,
-          "short_name": "R. D. Zerbi",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "ball_dominant",
-            "tiki_taka"
-          ]
-        },
-        "away_coach_id": 563,
-        "away_score": 0,
-        "away_score_ht": 0,
-        "away_team": "Tottenham Hotspur",
-        "away_team_id": 9,
-        "current_minute": null,
-        "event_date": "2026-12-14T20:00:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": true,
-        "highlights": [],
-        "home_coach": {
-          "country": "Croatia",
-          "defensive_line": "mid",
-          "id": 186,
-          "name": "Sergej Jakirović",
-          "preferred_formation": "5-4-1",
-          "pressing_intensity": 0.509,
-          "short_name": "S. Jakirović",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "terrorist_fb",
-            "no_midfield"
-          ]
-        },
-        "home_coach_id": 186,
-        "home_score": 2,
-        "home_score_ht": 2,
-        "home_team": "Hull City",
-        "home_team_id": 204,
-        "id": 642951,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 1,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 2461,
-        "replaced_by": null,
-        "round_label": "Regular season · Matchday 15",
-        "round_name": "",
-        "round_number": 15,
-        "season_id": 1058,
-        "stage": "regular-season",
-        "stage_name": "Regular season",
-        "status": "finished",
-        "travel_distance_km": 239,
-        "venue_id": 199,
-        "weather": {
-          "code": 3,
-          "description": "rain",
-          "temperature_c": 6,
-          "wind_speed": 16.8
-        },
-        "websocket_plus": true
-      },
-      "event_id": "642951",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-14T21:59:42.423622+00:00",
-      "last_commentary_id": "2bba03d189c1c71d",
-      "lineup_checked_at": "2026-12-14T18:50:47.517778+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:537bd44ea0a5f473": "2026-12-14T20:23:29.304822+00:00",
-        "commentary:981cf6829ec85e33": "2026-12-14T20:13:24.376413+00:00",
-        "commentary:fefcbd64a53fdc73": "2026-12-14T20:12:31.572447+00:00",
-        "full_time": "2026-12-14T21:59:45.854244+00:00",
-        "kickoff": "2026-12-14T19:55:43.129767+00:00",
-        "lineups": "2026-12-14T18:50:50.877452+00:00",
-        "team_stats": "2026-12-14T22:05:39.019308+00:00",
-        "top_players": "2026-12-14T22:05:46.456297+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|away|734|10|0",
-        "own_goal|home|734|10|0",
-        "penalty_goal|home|6191|21|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "team_stats_checked_at": "2026-12-14T22:05:36.800639+00:00",
-      "top_players_checked_at": "2026-12-14T22:05:36.800639+00:00"
     },
     "649358": {
       "announced_red_cards": {
@@ -2223,5 +2117,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T22:04:44.781062+00:00"
+  "updated_at": "2026-12-16T22:05:32.713959+00:00"
 }
