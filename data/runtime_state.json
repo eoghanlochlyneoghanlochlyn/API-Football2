@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1625,7 +1625,7 @@
         "league_id": 40,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "halftime",
+        "period": "2nd_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2367,5 +2367,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:04:23.854504+00:00"
+  "updated_at": "2026-12-16T21:05:34.377996+00:00"
 }
