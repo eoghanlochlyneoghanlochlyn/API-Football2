@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2249,5 +2249,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T02:41:23.951941+00:00"
+  "updated_at": "2026-12-16T02:42:38.257292+00:00"
 }
