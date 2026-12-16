@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -909,15 +909,15 @@
     "received": 16,
     "rejected": [
       {
-        "away": "Deportivo de A Coruña",
-        "away_team_id": "1260",
-        "bsd_competition_id": "41",
-        "event_id": "656654",
-        "home": "Mirandés",
-        "home_team_id": "1396",
+        "away": "Paris FC",
+        "away_team_id": "9564",
+        "bsd_competition_id": "120",
+        "event_id": "656431",
+        "home": "Servette FC Chênois Féminin",
+        "home_team_id": "9596",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Chelsea FC",
@@ -926,28 +926,6 @@
         "event_id": "656429",
         "home": "Oud-Heverlee Leuven",
         "home_team_id": "9594",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Real Madrid",
-        "away_team_id": "926",
-        "bsd_competition_id": "120",
-        "event_id": "656423",
-        "home": "AS Roma",
-        "home_team_id": "9595",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Paris FC",
-        "away_team_id": "9564",
-        "bsd_competition_id": "120",
-        "event_id": "656431",
-        "home": "Servette FC Chênois Féminin",
-        "home_team_id": "9596",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1008,28 +986,6 @@
         "status": "finished"
       },
       {
-        "away": "Valencia",
-        "away_team_id": "47",
-        "bsd_competition_id": "41",
-        "event_id": "656656",
-        "home": "UE Sant Andreu",
-        "home_team_id": "1470",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Fútbol Club Barcelona",
         "away_team_id": "917",
         "bsd_competition_id": "120",
@@ -1050,6 +1006,50 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Deportivo de A Coruña",
+        "away_team_id": "1260",
+        "bsd_competition_id": "41",
+        "event_id": "656654",
+        "home": "Mirandés",
+        "home_team_id": "1396",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Valencia",
+        "away_team_id": "47",
+        "bsd_competition_id": "41",
+        "event_id": "656656",
+        "home": "UE Sant Andreu",
+        "home_team_id": "1470",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Madrid",
+        "away_team_id": "926",
+        "bsd_competition_id": "120",
+        "event_id": "656423",
+        "home": "AS Roma",
+        "home_team_id": "9595",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Atletico CP",
@@ -2316,5 +2316,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:55:45.266060+00:00"
+  "updated_at": "2026-12-16T21:56:27.382367+00:00"
 }
