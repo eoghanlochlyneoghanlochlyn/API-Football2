@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -909,17 +909,6 @@
     "received": 23,
     "rejected": [
       {
-        "away": "Albacete Balompié",
-        "away_team_id": "1395",
-        "bsd_competition_id": "41",
-        "event_id": "656650",
-        "home": "CD Castellón",
-        "home_team_id": "1398",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "41",
@@ -927,8 +916,8 @@
         "home": "Reus FC Reddis",
         "home_team_id": "1464",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Lusitânia Lourosa",
@@ -948,6 +937,17 @@
         "event_id": "656652",
         "home": "Girona FC",
         "home_team_id": "39",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Albacete Balompié",
+        "away_team_id": "1395",
+        "bsd_competition_id": "41",
+        "event_id": "656650",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2298,5 +2298,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:56:24.957894+00:00"
+  "updated_at": "2026-12-16T19:57:23.973391+00:00"
 }
