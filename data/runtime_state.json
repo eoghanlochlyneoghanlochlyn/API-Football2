@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -885,7 +885,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 5,
+    "received": 4,
     "rejected": [
       {
         "away": "CD Mafra",
@@ -897,17 +897,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Al-Kholood",
-        "away_team_id": "261",
-        "bsd_competition_id": "17",
-        "event_id": "654348",
-        "home": "Al-Fateh",
-        "home_team_id": "268",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
       },
       {
         "away": "Neom SC",
@@ -2093,5 +2082,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T16:38:23.248986+00:00"
+  "updated_at": "2026-12-16T16:39:21.423672+00:00"
 }
