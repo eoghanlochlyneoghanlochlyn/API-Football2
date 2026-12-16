@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1008,12 +1008,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
+        "away": "Real Madrid",
+        "away_team_id": "926",
+        "bsd_competition_id": "120",
+        "event_id": "656423",
+        "home": "AS Roma",
+        "home_team_id": "9595",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1074,12 +1074,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Madrid",
-        "away_team_id": "926",
-        "bsd_competition_id": "120",
-        "event_id": "656423",
-        "home": "AS Roma",
-        "home_team_id": "9595",
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1661,7 +1661,7 @@
         "websocket_plus": true
       },
       "event_id": "649359",
-      "last_commentary_id": "f0a9b13728c1a440",
+      "last_commentary_id": "40e0e6e91cd1279e",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2252,7 +2252,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "67109c8f3df578c3",
+      "last_commentary_id": "2a5636bbd6f2d0d0",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2355,5 +2355,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:34:27.684849+00:00"
+  "updated_at": "2026-12-16T20:35:34.890367+00:00"
 }
