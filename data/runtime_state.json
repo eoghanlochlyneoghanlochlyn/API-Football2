@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -896,7 +896,7 @@
         "status": "finished"
       }
     ],
-    "received": 15,
+    "received": 14,
     "rejected": [
       {
         "away": "Deportivo de A Coruña",
@@ -965,17 +965,6 @@
         "status": "finished"
       },
       {
-        "away": "Chelsea FC",
-        "away_team_id": "8627",
-        "bsd_competition_id": "120",
-        "event_id": "656429",
-        "home": "Oud-Heverlee Leuven",
-        "home_team_id": "9594",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "BK Häcken FF",
         "away_team_id": "8988",
         "bsd_competition_id": "120",
@@ -998,23 +987,23 @@
         "status": "finished"
       },
       {
-        "away": "Valencia",
-        "away_team_id": "47",
-        "bsd_competition_id": "41",
-        "event_id": "656656",
-        "home": "UE Sant Andreu",
-        "home_team_id": "1470",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Juventus",
         "away_team_id": "9592",
         "bsd_competition_id": "120",
         "event_id": "656430",
         "home": "Paris Saint-Germain",
         "home_team_id": "9561",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Valencia",
+        "away_team_id": "47",
+        "bsd_competition_id": "41",
+        "event_id": "656656",
+        "home": "UE Sant Andreu",
+        "home_team_id": "1470",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2311,5 +2300,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T22:01:03.694656+00:00"
+  "updated_at": "2026-12-16T22:01:24.627910+00:00"
 }
