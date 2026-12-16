@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -909,12 +909,12 @@
     "received": 20,
     "rejected": [
       {
-        "away": "Pogoń Szczecin",
-        "away_team_id": "434",
-        "bsd_competition_id": "25",
-        "event_id": "656669",
-        "home": "Jagiellonia Białystok",
-        "home_team_id": "420",
+        "away": "Club NXT U23",
+        "away_team_id": "3826",
+        "bsd_competition_id": "97",
+        "event_id": "655509",
+        "home": "K. Beerschot V.A.",
+        "home_team_id": "1826",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -931,12 +931,12 @@
         "status": "finished"
       },
       {
-        "away": "Club NXT U23",
-        "away_team_id": "3826",
-        "bsd_competition_id": "97",
-        "event_id": "655509",
-        "home": "K. Beerschot V.A.",
-        "home_team_id": "1826",
+        "away": "Pogoń Szczecin",
+        "away_team_id": "434",
+        "bsd_competition_id": "25",
+        "event_id": "656669",
+        "home": "Jagiellonia Białystok",
+        "home_team_id": "420",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -948,6 +948,17 @@
         "event_id": "649360",
         "home": "Crystal Palace",
         "home_team_id": "14",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FK Austria Wien",
+        "away_team_id": "9597",
+        "bsd_competition_id": "120",
+        "event_id": "656427",
+        "home": "Manchester City",
+        "home_team_id": "8630",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1003,17 +1014,6 @@
         "event_id": "656426",
         "home": "Inter",
         "home_team_id": "9590",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FK Austria Wien",
-        "away_team_id": "9597",
-        "bsd_competition_id": "120",
-        "event_id": "656427",
-        "home": "Manchester City",
-        "home_team_id": "8630",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2286,7 +2286,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "8f22f83fcdb42d35",
+      "last_commentary_id": "70909b7cbfc5e5b0",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2389,5 +2389,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:01:26.712117+00:00"
+  "updated_at": "2026-12-16T21:02:27.432377+00:00"
 }
