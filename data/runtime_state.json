@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -885,7 +885,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 3,
+    "received": 7,
     "rejected": [
       {
         "away": "Interclube Luanda",
@@ -895,8 +895,8 @@
         "home": "Wiliete SC",
         "home_team_id": "619",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Al-Nassr",
@@ -919,6 +919,50 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Albacete Balompié",
+        "away_team_id": "1395",
+        "bsd_competition_id": "41",
+        "event_id": "656650",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "41",
+        "event_id": "656651",
+        "home": "Reus FC Reddis",
+        "home_team_id": "1464",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Deportivo Alavés",
+        "away_team_id": "45",
+        "bsd_competition_id": "41",
+        "event_id": "656652",
+        "home": "Girona FC",
+        "home_team_id": "39",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Lusitânia Lourosa",
+        "away_team_id": "2910",
+        "bsd_competition_id": "92",
+        "event_id": "655519",
+        "home": "CS Marítimo",
+        "home_team_id": "1311",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2071,5 +2115,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T17:54:32.787651+00:00"
+  "updated_at": "2026-12-16T17:55:32.466930+00:00"
 }
