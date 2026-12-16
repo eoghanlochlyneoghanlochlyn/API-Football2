@@ -40,11 +40,12 @@ def test_manual_match_file_accepts_object_or_list():
         assert load_manual_matches(path) == [{"id": 8}]
 
 
-def test_discovery_due_respects_one_hour_interval():
+def test_discovery_due_respects_ten_minute_interval():
     now = datetime(2026, 12, 12, 7, 0, tzinfo=timezone.utc)
     assert discovery_due(None, now)
-    assert not discovery_due({"at": (now - timedelta(minutes=59)).isoformat()}, now)
-    assert discovery_due({"at": (now - timedelta(minutes=60)).isoformat()}, now)
+    assert not discovery_due({"at": (now - timedelta(minutes=9)).isoformat()}, now)
+    assert discovery_due({"at": (now - timedelta(minutes=10)).isoformat()}, now)
+    assert not discovery_due({"at": (now - timedelta(minutes=5)).isoformat()}, now)
     assert discovery_due({"at": "invalid"}, now)
 
 
@@ -78,6 +79,6 @@ if __name__ == "__main__":
     test_state_preserves_sent_markers_and_manual_source()
     test_manual_match_file_accepts_object_or_list()
     test_discovery_window_is_exactly_rolling_24_hours()
-    test_discovery_due_respects_one_hour_interval()
+    test_discovery_due_respects_ten_minute_interval()
     test_client_loads_up_to_twenty_api_keys()
     print("Runtime persistence, exact-window and 20-key configuration tests passed.")
