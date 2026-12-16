@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -885,19 +885,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "Fútbol Club Barcelona",
-        "away_team_id": "917",
-        "bsd_competition_id": "120",
-        "event_id": "656424",
-        "home": "FC Bayern München",
-        "home_team_id": "9543",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Deportivo de A Coruña",
         "away_team_id": "1260",
@@ -2084,5 +2073,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T22:08:22.723877+00:00"
+  "updated_at": "2026-12-16T22:09:23.704829+00:00"
 }
