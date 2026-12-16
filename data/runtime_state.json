@@ -877,7 +877,7 @@
     "since": "2026-12-16T20:20:42.664041Z"
   },
   "last_scan": {
-    "at": "2026-12-16T20:12:25.334041+00:00",
+    "at": "2026-12-16T20:22:25.652741+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -909,23 +909,23 @@
     "received": 19,
     "rejected": [
       {
-        "away": "Deportivo Alavés",
-        "away_team_id": "3884",
-        "bsd_competition_id": "36",
-        "event_id": "655461",
-        "home": "Costa Adeje Tenerife",
-        "home_team_id": "912",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Club NXT U23",
         "away_team_id": "3826",
         "bsd_competition_id": "97",
         "event_id": "655509",
         "home": "K. Beerschot V.A.",
         "home_team_id": "1826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Deportivo Alavés",
+        "away_team_id": "3884",
+        "bsd_competition_id": "36",
+        "event_id": "655461",
+        "home": "Costa Adeje Tenerife",
+        "home_team_id": "912",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -986,12 +986,12 @@
         "status": "inprogress"
       },
       {
-        "away": "BK Häcken FF",
-        "away_team_id": "8988",
-        "bsd_competition_id": "120",
-        "event_id": "656428",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1008,12 +1008,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
+        "away": "Juventus",
+        "away_team_id": "9592",
+        "bsd_competition_id": "120",
+        "event_id": "656430",
+        "home": "Paris Saint-Germain",
+        "home_team_id": "9561",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1063,12 +1063,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Juventus",
-        "away_team_id": "9592",
+        "away": "BK Häcken FF",
+        "away_team_id": "8988",
         "bsd_competition_id": "120",
-        "event_id": "656430",
-        "home": "Paris Saint-Germain",
-        "home_team_id": "9561",
+        "event_id": "656428",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1661,7 +1661,7 @@
         "websocket_plus": true
       },
       "event_id": "649359",
-      "last_commentary_id": "35a56b9b60d186dc",
+      "last_commentary_id": "51facd75953663b8",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2252,7 +2252,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "fe0af9cc226c5baa",
+      "last_commentary_id": "db42e714b3fbd99c",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2355,5 +2355,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:21:25.364105+00:00"
+  "updated_at": "2026-12-16T20:22:30.005964+00:00"
 }
