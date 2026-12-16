@@ -877,7 +877,7 @@
     "since": "2026-12-16T21:00:56.465593Z"
   },
   "last_scan": {
-    "at": "2026-12-16T20:53:22.822177+00:00",
+    "at": "2026-12-16T21:03:23.534494+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -885,16 +885,6 @@
   },
   "live_discovery": {
     "already_queued": [
-      {
-        "away": "Bournemouth",
-        "away_team_id": "2",
-        "bsd_competition_id": "40",
-        "event_id": "649359",
-        "home": "Liverpool FC",
-        "home_team_id": "1",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
       {
         "away": "Atlético Madrid",
         "away_team_id": "54",
@@ -904,9 +894,19 @@
         "home_team_id": "5004",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Bournemouth",
+        "away_team_id": "2",
+        "bsd_competition_id": "40",
+        "event_id": "649359",
+        "home": "Liverpool FC",
+        "home_team_id": "1",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
-    "received": 20,
+    "received": 19,
     "rejected": [
       {
         "away": "Club NXT U23",
@@ -915,17 +915,6 @@
         "event_id": "655509",
         "home": "K. Beerschot V.A.",
         "home_team_id": "1826",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Deportivo Alavés",
-        "away_team_id": "3884",
-        "bsd_competition_id": "36",
-        "event_id": "655461",
-        "home": "Costa Adeje Tenerife",
-        "home_team_id": "912",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -953,28 +942,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FK Austria Wien",
-        "away_team_id": "9597",
-        "bsd_competition_id": "120",
-        "event_id": "656427",
-        "home": "Manchester City",
-        "home_team_id": "8630",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Madrid",
         "away_team_id": "926",
         "bsd_competition_id": "120",
@@ -997,23 +964,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Benfica",
-        "away_team_id": "9593",
-        "bsd_competition_id": "120",
-        "event_id": "656425",
-        "home": "HB Køge",
-        "home_team_id": "9591",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Arsenal",
         "away_team_id": "9536",
         "bsd_competition_id": "120",
         "event_id": "656426",
         "home": "Inter",
         "home_team_id": "9590",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Benfica",
+        "away_team_id": "9593",
+        "bsd_competition_id": "120",
+        "event_id": "656425",
+        "home": "HB Køge",
+        "home_team_id": "9591",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1091,6 +1058,28 @@
         "event_id": "656656",
         "home": "UE Sant Andreu",
         "home_team_id": "1470",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FK Austria Wien",
+        "away_team_id": "9597",
+        "bsd_competition_id": "120",
+        "event_id": "656427",
+        "home": "Manchester City",
+        "home_team_id": "8630",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1688,7 +1677,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "8f22f83fcdb42d35",
+      "last_commentary_id": "017d5c90372d7cd8",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2252,7 +2241,7 @@
         "league_id": 41,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "halftime",
+        "period": "2nd_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2389,5 +2378,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:02:27.432377+00:00"
+  "updated_at": "2026-12-16T21:03:32.424062+00:00"
 }
