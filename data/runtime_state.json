@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -932,23 +932,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Deportivo Alavés",
-        "away_team_id": "3884",
-        "bsd_competition_id": "36",
-        "event_id": "655461",
-        "home": "Costa Adeje Tenerife",
-        "home_team_id": "912",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Club NXT U23",
         "away_team_id": "3826",
         "bsd_competition_id": "97",
         "event_id": "655509",
         "home": "K. Beerschot V.A.",
         "home_team_id": "1826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Deportivo Alavés",
+        "away_team_id": "3884",
+        "bsd_competition_id": "36",
+        "event_id": "655461",
+        "home": "Costa Adeje Tenerife",
+        "home_team_id": "912",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2132,5 +2132,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:25:37.706629+00:00"
+  "updated_at": "2026-12-16T19:26:27.875641+00:00"
 }
