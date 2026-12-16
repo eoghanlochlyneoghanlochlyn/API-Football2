@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -895,8 +895,8 @@
         "home": "SSC Napoli",
         "home_team_id": "62",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Atletico CP",
@@ -2062,5 +2062,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T22:12:29.994049+00:00"
+  "updated_at": "2026-12-16T22:13:50.868844+00:00"
 }
