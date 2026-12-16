@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -931,6 +931,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Arsenal",
+        "away_team_id": "9536",
+        "bsd_competition_id": "120",
+        "event_id": "656426",
+        "home": "Inter",
+        "home_team_id": "9590",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Fiorentina",
         "away_team_id": "68",
         "bsd_competition_id": "42",
@@ -970,17 +981,6 @@
         "event_id": "656425",
         "home": "HB Køge",
         "home_team_id": "9591",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Arsenal",
-        "away_team_id": "9536",
-        "bsd_competition_id": "120",
-        "event_id": "656426",
-        "home": "Inter",
-        "home_team_id": "9590",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1666,7 +1666,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "017d5c90372d7cd8",
+      "last_commentary_id": "c3ebf8d484620513",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2367,5 +2367,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:07:22.745229+00:00"
+  "updated_at": "2026-12-16T21:08:41.341969+00:00"
 }
