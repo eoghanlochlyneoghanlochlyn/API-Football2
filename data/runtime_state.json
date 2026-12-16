@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -862,20 +862,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 1,
-    "rejected": [
-      {
-        "away": "Once Caldas",
-        "away_team_id": "3891",
-        "bsd_competition_id": "81",
-        "event_id": "657148",
-        "home": "América de Cali",
-        "home_team_id": "753",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      }
-    ],
+    "received": 0,
+    "rejected": [],
     "selected": []
   },
   "matches": {
@@ -2260,5 +2248,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T02:32:23.852527+00:00"
+  "updated_at": "2026-12-16T02:33:23.038432+00:00"
 }
