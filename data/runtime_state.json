@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -932,6 +932,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Club NXT U23",
+        "away_team_id": "3826",
+        "bsd_competition_id": "97",
+        "event_id": "655509",
+        "home": "K. Beerschot V.A.",
+        "home_team_id": "1826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Pogoń Szczecin",
         "away_team_id": "434",
         "bsd_competition_id": "25",
@@ -949,17 +960,6 @@
         "event_id": "655461",
         "home": "Costa Adeje Tenerife",
         "home_team_id": "912",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Club NXT U23",
-        "away_team_id": "3826",
-        "bsd_competition_id": "97",
-        "event_id": "655509",
-        "home": "K. Beerschot V.A.",
-        "home_team_id": "1826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2119,5 +2119,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:04:28.755829+00:00"
+  "updated_at": "2026-12-16T19:05:41.601049+00:00"
 }
