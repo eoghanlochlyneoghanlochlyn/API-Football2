@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -886,22 +886,22 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Atlético Madrid",
-        "away_team_id": "54",
-        "bsd_competition_id": "41",
-        "event_id": "656653",
-        "home": "Arosa SC",
-        "home_team_id": "5004",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Bournemouth",
         "away_team_id": "2",
         "bsd_competition_id": "40",
         "event_id": "649359",
         "home": "Liverpool FC",
         "home_team_id": "1",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Atlético Madrid",
+        "away_team_id": "54",
+        "bsd_competition_id": "41",
+        "event_id": "656653",
+        "home": "Arosa SC",
+        "home_team_id": "5004",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -942,6 +942,28 @@
         "status": "inprogress"
       },
       {
+        "away": "Deportivo de A Coruña",
+        "away_team_id": "1260",
+        "bsd_competition_id": "41",
+        "event_id": "656654",
+        "home": "Mirandés",
+        "home_team_id": "1396",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Real Madrid",
         "away_team_id": "926",
         "bsd_competition_id": "120",
@@ -953,12 +975,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Arsenal",
-        "away_team_id": "9536",
+        "away": "Fútbol Club Barcelona",
+        "away_team_id": "917",
         "bsd_competition_id": "120",
-        "event_id": "656426",
-        "home": "Inter",
-        "home_team_id": "9590",
+        "event_id": "656424",
+        "home": "FC Bayern München",
+        "home_team_id": "9543",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1008,17 +1030,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Deportivo de A Coruña",
-        "away_team_id": "1260",
-        "bsd_competition_id": "41",
-        "event_id": "656654",
-        "home": "Mirandés",
-        "home_team_id": "1396",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Osasuna",
         "away_team_id": "58",
         "bsd_competition_id": "41",
@@ -1041,23 +1052,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Fútbol Club Barcelona",
-        "away_team_id": "917",
+        "away": "Arsenal",
+        "away_team_id": "9536",
         "bsd_competition_id": "120",
-        "event_id": "656424",
-        "home": "FC Bayern München",
-        "home_team_id": "9543",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
+        "event_id": "656426",
+        "home": "Inter",
+        "home_team_id": "9590",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1654,6 +1654,13 @@
           "message_id": 304,
           "side": "home"
         },
+        "340|58|0": {
+          "caption": "⚽️ گل برای لیورپول\n👤 T. Nyoni\n⏱ دقیقه 58\n📊 لیورپول 4 - 0 بورنموث",
+          "fingerprint": "goal|home|340|58|0",
+          "kind": "goal",
+          "message_id": 306,
+          "side": "home"
+        },
         "3786|36|0": {
           "caption": "⚽️ گل برای لیورپول\n👤 J. McConnell\n⏱ دقیقه 36\n📊 لیورپول 1 - 0 بورنموث",
           "fingerprint": "goal|home|3786|36|0",
@@ -1662,13 +1669,14 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "5cd8dc5c7e5e0fc0",
+      "last_commentary_id": "5fb5f018721551fa",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:1a5709aa90b8f447": "2026-12-16T21:10:39.448546+00:00",
         "commentary:25deb2c3ed318eb6": "2026-12-16T20:42:24.919202+00:00",
         "commentary:5c7aa7321b79cfdb": "2026-12-16T20:38:28.637248+00:00",
+        "commentary:5fb5f018721551fa": "2026-12-16T21:18:24.120448+00:00",
         "commentary:da1ab003ad98cb9e": "2026-12-16T20:36:34.615220+00:00",
         "kickoff": "2026-12-16T19:55:41.530793+00:00",
         "lineups": "2026-12-16T18:51:37.299019+00:00"
@@ -1677,7 +1685,8 @@
       "sent_goal_fingerprints": [
         "goal|home|3786|36|0",
         "goal|home|2668|40|0",
-        "goal|home|2668|50|0"
+        "goal|home|2668|50|0",
+        "goal|home|340|58|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2196,7 +2205,7 @@
           ]
         },
         "away_coach_id": 319,
-        "away_score": 2,
+        "away_score": 3,
         "away_score_ht": 1,
         "away_team": "Atlético Madrid",
         "away_team_id": 54,
@@ -2261,6 +2270,13 @@
           "message_id": 305,
           "side": "away"
         },
+        "29438|60|0": {
+          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 60\n📊 Arosa SC 0 - 3 اتلتیکو مادرید",
+          "fingerprint": "goal|away|29438|60|0",
+          "kind": "goal",
+          "message_id": 307,
+          "side": "away"
+        },
         "720|11|0": {
           "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 C. Romero\n⏱ دقیقه 11\n📊 Arosa SC 0 - 1 اتلتیکو مادرید",
           "fingerprint": "goal|away|720|11|0",
@@ -2269,11 +2285,12 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "b45501638b8a2266",
+      "last_commentary_id": "d4088adbc2d21980",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:c90ab1e3a8ba3443": "2026-12-16T21:14:25.660290+00:00",
+        "commentary:d4088adbc2d21980": "2026-12-16T21:18:26.426064+00:00",
         "commentary:f4f13ddea8b471d8": "2026-12-16T20:11:27.691776+00:00",
         "kickoff": "2026-12-16T19:55:43.067148+00:00",
         "lineups": "2026-12-16T19:14:30.726809+00:00"
@@ -2281,7 +2298,8 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|away|720|11|0",
-        "goal|away|29438|56|0"
+        "goal|away|29438|56|0",
+        "goal|away|29438|60|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2374,5 +2392,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:17:25.270413+00:00"
+  "updated_at": "2026-12-16T21:18:26.431054+00:00"
 }
