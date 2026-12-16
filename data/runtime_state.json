@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1672,7 +1672,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "c1f5b8d56fb4f24b",
+      "last_commentary_id": "20c5b9a367d7016d",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2212,7 +2212,7 @@
           ]
         },
         "away_coach_id": 319,
-        "away_score": 4,
+        "away_score": 5,
         "away_score_ht": 1,
         "away_team": "Atlético Madrid",
         "away_team_id": 54,
@@ -2291,6 +2291,13 @@
           "message_id": 312,
           "side": "away"
         },
+        "29438|80|0": {
+          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 80\n📊 Arosa SC 0 - 5 اتلتیکو مادرید",
+          "fingerprint": "goal|away|29438|80|0",
+          "kind": "goal",
+          "message_id": 314,
+          "side": "away"
+        },
         "720|11|0": {
           "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 C. Romero\n⏱ دقیقه 11\n📊 Arosa SC 0 - 1 اتلتیکو مادرید",
           "fingerprint": "goal|away|720|11|0",
@@ -2299,10 +2306,11 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "252d6a7c65450c25",
+      "last_commentary_id": "d715bb08eb8edfb8",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:18a417026446564d": "2026-12-16T21:38:34.638654+00:00",
         "commentary:c90ab1e3a8ba3443": "2026-12-16T21:14:25.660290+00:00",
         "commentary:d4088adbc2d21980": "2026-12-16T21:18:26.426064+00:00",
         "commentary:f4f13ddea8b471d8": "2026-12-16T20:11:27.691776+00:00",
@@ -2315,7 +2323,8 @@
         "goal|away|720|11|0",
         "goal|away|29438|56|0",
         "goal|away|29438|60|0",
-        "goal|away|29438|74|0"
+        "goal|away|29438|74|0",
+        "goal|away|29438|80|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2408,5 +2417,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:37:22.046501+00:00"
+  "updated_at": "2026-12-16T21:38:34.647552+00:00"
 }
