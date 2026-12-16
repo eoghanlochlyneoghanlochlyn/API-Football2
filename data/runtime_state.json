@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -906,8 +906,19 @@
         "status": "inprogress"
       }
     ],
-    "received": 19,
+    "received": 20,
     "rejected": [
+      {
+        "away": "Pogoń Szczecin",
+        "away_team_id": "434",
+        "bsd_competition_id": "25",
+        "event_id": "656669",
+        "home": "Jagiellonia Białystok",
+        "home_team_id": "420",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
       {
         "away": "Deportivo Alavés",
         "away_team_id": "3884",
@@ -931,23 +942,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Pogoń Szczecin",
-        "away_team_id": "434",
-        "bsd_competition_id": "25",
-        "event_id": "656669",
-        "home": "Jagiellonia Białystok",
-        "home_team_id": "420",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sunderland",
         "away_team_id": "7",
         "bsd_competition_id": "40",
         "event_id": "649360",
         "home": "Crystal Palace",
         "home_team_id": "14",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fútbol Club Barcelona",
+        "away_team_id": "917",
+        "bsd_competition_id": "120",
+        "event_id": "656424",
+        "home": "FC Bayern München",
+        "home_team_id": "9543",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1008,17 +1019,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Paris FC",
         "away_team_id": "9564",
         "bsd_competition_id": "120",
@@ -1074,6 +1074,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Real Madrid",
         "away_team_id": "926",
         "bsd_competition_id": "120",
@@ -1085,15 +1096,15 @@
         "status": "inprogress"
       },
       {
-        "away": "Fútbol Club Barcelona",
-        "away_team_id": "917",
-        "bsd_competition_id": "120",
-        "event_id": "656424",
-        "home": "FC Bayern München",
-        "home_team_id": "9543",
+        "away": "Atletico CP",
+        "away_team_id": "4124",
+        "bsd_competition_id": "92",
+        "event_id": "655520",
+        "home": "Sporting CP",
+        "home_team_id": "22",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -1626,7 +1637,7 @@
           ]
         },
         "home_coach_id": 547,
-        "home_score": 1,
+        "home_score": 2,
         "home_score_ht": 1,
         "home_team": "Liverpool FC",
         "home_team_id": 1,
@@ -2369,5 +2380,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:39:24.581991+00:00"
+  "updated_at": "2026-12-16T20:40:52.837937+00:00"
 }
