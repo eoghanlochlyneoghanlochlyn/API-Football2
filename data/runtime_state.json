@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -885,19 +885,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 6,
+    "received": 5,
     "rejected": [
-      {
-        "away": "Al-Nassr",
-        "away_team_id": "267",
-        "bsd_competition_id": "17",
-        "event_id": "654229",
-        "home": "Al-Fayha",
-        "home_team_id": "269",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "AEK Athens",
         "away_team_id": "329",
@@ -2104,5 +2093,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T18:06:25.854657+00:00"
+  "updated_at": "2026-12-16T18:07:25.503954+00:00"
 }
