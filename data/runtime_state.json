@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -886,16 +886,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Atlético Madrid",
-        "away_team_id": "54",
-        "bsd_competition_id": "41",
-        "event_id": "656653",
-        "home": "Arosa SC",
-        "home_team_id": "5004",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Bournemouth",
         "away_team_id": "2",
         "bsd_competition_id": "40",
@@ -904,17 +894,27 @@
         "home_team_id": "1",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Atlético Madrid",
+        "away_team_id": "54",
+        "bsd_competition_id": "41",
+        "event_id": "656653",
+        "home": "Arosa SC",
+        "home_team_id": "5004",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 20,
     "rejected": [
       {
-        "away": "Pogoń Szczecin",
-        "away_team_id": "434",
-        "bsd_competition_id": "25",
-        "event_id": "656669",
-        "home": "Jagiellonia Białystok",
-        "home_team_id": "420",
+        "away": "Club NXT U23",
+        "away_team_id": "3826",
+        "bsd_competition_id": "97",
+        "event_id": "655509",
+        "home": "K. Beerschot V.A.",
+        "home_team_id": "1826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -931,12 +931,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Club NXT U23",
-        "away_team_id": "3826",
-        "bsd_competition_id": "97",
-        "event_id": "655509",
-        "home": "K. Beerschot V.A.",
-        "home_team_id": "1826",
+        "away": "Pogoń Szczecin",
+        "away_team_id": "434",
+        "bsd_competition_id": "25",
+        "event_id": "656669",
+        "home": "Jagiellonia Białystok",
+        "home_team_id": "420",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -953,17 +953,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Fútbol Club Barcelona",
-        "away_team_id": "917",
-        "bsd_competition_id": "120",
-        "event_id": "656424",
-        "home": "FC Bayern München",
-        "home_team_id": "9543",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Benfica",
         "away_team_id": "9593",
         "bsd_competition_id": "120",
@@ -975,12 +964,45 @@
         "status": "inprogress"
       },
       {
-        "away": "Arsenal",
-        "away_team_id": "9536",
+        "away": "BK Häcken FF",
+        "away_team_id": "8988",
         "bsd_competition_id": "120",
-        "event_id": "656426",
-        "home": "Inter",
-        "home_team_id": "9590",
+        "event_id": "656428",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Juventus",
+        "away_team_id": "9592",
+        "bsd_competition_id": "120",
+        "event_id": "656430",
+        "home": "Paris Saint-Germain",
+        "home_team_id": "9561",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Deportivo de A Coruña",
+        "away_team_id": "1260",
+        "bsd_competition_id": "41",
+        "event_id": "656654",
+        "home": "Mirandés",
+        "home_team_id": "1396",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Madrid",
+        "away_team_id": "926",
+        "bsd_competition_id": "120",
+        "event_id": "656423",
+        "home": "AS Roma",
+        "home_team_id": "9595",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -992,17 +1014,6 @@
         "event_id": "656427",
         "home": "Manchester City",
         "home_team_id": "8630",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "BK Häcken FF",
-        "away_team_id": "8988",
-        "bsd_competition_id": "120",
-        "event_id": "656428",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1030,17 +1041,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Deportivo de A Coruña",
-        "away_team_id": "1260",
-        "bsd_competition_id": "41",
-        "event_id": "656654",
-        "home": "Mirandés",
-        "home_team_id": "1396",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Osasuna",
         "away_team_id": "58",
         "bsd_competition_id": "41",
@@ -1063,17 +1063,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Juventus",
-        "away_team_id": "9592",
-        "bsd_competition_id": "120",
-        "event_id": "656430",
-        "home": "Paris Saint-Germain",
-        "home_team_id": "9561",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Fiorentina",
         "away_team_id": "68",
         "bsd_competition_id": "42",
@@ -1085,12 +1074,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Madrid",
-        "away_team_id": "926",
+        "away": "Arsenal",
+        "away_team_id": "9536",
         "bsd_competition_id": "120",
-        "event_id": "656423",
-        "home": "AS Roma",
-        "home_team_id": "9595",
+        "event_id": "656426",
+        "home": "Inter",
+        "home_team_id": "9590",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fútbol Club Barcelona",
+        "away_team_id": "917",
+        "bsd_competition_id": "120",
+        "event_id": "656424",
+        "home": "FC Bayern München",
+        "home_team_id": "9543",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1638,7 +1638,7 @@
         },
         "home_coach_id": 547,
         "home_score": 2,
-        "home_score_ht": 1,
+        "home_score_ht": 2,
         "home_team": "Liverpool FC",
         "home_team_id": 1,
         "id": 649359,
@@ -1673,6 +1673,13 @@
       },
       "event_id": "649359",
       "goal_notifications": {
+        "2668|40|0": {
+          "caption": "⚽️ گل برای لیورپول\n👤 V. Muñoz\n⏱ دقیقه 40\n📊 لیورپول 2 - 0 بورنموث",
+          "fingerprint": "goal|home|2668|40|0",
+          "kind": "goal",
+          "message_id": 297,
+          "side": "home"
+        },
         "3786|36|0": {
           "caption": "⚽️ گل برای لیورپول\n👤 J. McConnell\n⏱ دقیقه 36\n📊 لیورپول 1 - 0 بورنموث",
           "fingerprint": "goal|home|3786|36|0",
@@ -1681,10 +1688,11 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "5c7aa7321b79cfdb",
+      "last_commentary_id": "25deb2c3ed318eb6",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:25deb2c3ed318eb6": "2026-12-16T20:42:24.919202+00:00",
         "commentary:5c7aa7321b79cfdb": "2026-12-16T20:38:28.637248+00:00",
         "commentary:da1ab003ad98cb9e": "2026-12-16T20:36:34.615220+00:00",
         "kickoff": "2026-12-16T19:55:41.530793+00:00",
@@ -1692,7 +1700,8 @@
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|3786|36|0"
+        "goal|home|3786|36|0",
+        "goal|home|2668|40|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2277,7 +2286,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "0dceb748d3e6797b",
+      "last_commentary_id": "0cbf18254962a7a0",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2380,5 +2389,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T20:41:23.522713+00:00"
+  "updated_at": "2026-12-16T20:42:25.198806+00:00"
 }
