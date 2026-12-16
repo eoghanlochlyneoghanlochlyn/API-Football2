@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2159,6 +2159,7 @@
         "websocket_plus": true
       },
       "event_id": "656653",
+      "finished_at": "2026-12-16T21:50:37.063307+00:00",
       "goal_notifications": {
         "29438|56|0": {
           "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 56\n📊 Arosa SC 0 - 2 اتلتیکو مادرید",
@@ -2205,6 +2206,7 @@
         "commentary:d4088adbc2d21980": "2026-12-16T21:18:26.426064+00:00",
         "commentary:f4f13ddea8b471d8": "2026-12-16T20:11:27.691776+00:00",
         "commentary:f916ed589282e250": "2026-12-16T21:31:25.894764+00:00",
+        "full_time": "2026-12-16T21:50:39.121051+00:00",
         "kickoff": "2026-12-16T19:55:43.067148+00:00",
         "lineups": "2026-12-16T19:14:30.726809+00:00"
       },
@@ -2217,7 +2219,7 @@
         "goal|away|29438|80|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "656659": {
       "api_status": "notstarted",
@@ -2307,5 +2309,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:49:43.335758+00:00"
+  "updated_at": "2026-12-16T21:50:39.123837+00:00"
 }
