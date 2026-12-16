@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -899,6 +899,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Albacete Balompié",
+        "away_team_id": "1395",
+        "bsd_competition_id": "41",
+        "event_id": "656650",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "41",
@@ -916,17 +927,6 @@
         "event_id": "656652",
         "home": "Girona FC",
         "home_team_id": "39",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Albacete Balompié",
-        "away_team_id": "1395",
-        "bsd_competition_id": "41",
-        "event_id": "656650",
-        "home": "CD Castellón",
-        "home_team_id": "1398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2119,5 +2119,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:03:28.881625+00:00"
+  "updated_at": "2026-12-16T19:04:28.755829+00:00"
 }
