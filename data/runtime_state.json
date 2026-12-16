@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -888,23 +888,23 @@
     "received": 7,
     "rejected": [
       {
+        "away": "Lusitânia Lourosa",
+        "away_team_id": "2910",
+        "bsd_competition_id": "92",
+        "event_id": "655519",
+        "home": "CS Marítimo",
+        "home_team_id": "1311",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Albacete Balompié",
         "away_team_id": "1395",
         "bsd_competition_id": "41",
         "event_id": "656650",
         "home": "CD Castellón",
         "home_team_id": "1398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Deportivo Alavés",
-        "away_team_id": "45",
-        "bsd_competition_id": "41",
-        "event_id": "656652",
-        "home": "Girona FC",
-        "home_team_id": "39",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -921,12 +921,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Lusitânia Lourosa",
-        "away_team_id": "2910",
-        "bsd_competition_id": "92",
-        "event_id": "655519",
-        "home": "CS Marítimo",
-        "home_team_id": "1311",
+        "away": "Deportivo Alavés",
+        "away_team_id": "45",
+        "bsd_competition_id": "41",
+        "event_id": "656652",
+        "home": "Girona FC",
+        "home_team_id": "39",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Club NXT U23",
+        "away_team_id": "3826",
+        "bsd_competition_id": "97",
+        "event_id": "655509",
+        "home": "K. Beerschot V.A.",
+        "home_team_id": "1826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -949,17 +960,6 @@
         "event_id": "655461",
         "home": "Costa Adeje Tenerife",
         "home_team_id": "912",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Club NXT U23",
-        "away_team_id": "3826",
-        "bsd_competition_id": "97",
-        "event_id": "655509",
-        "home": "K. Beerschot V.A.",
-        "home_team_id": "1826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2121,5 +2121,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T19:22:27.604209+00:00"
+  "updated_at": "2026-12-16T19:23:25.884692+00:00"
 }
