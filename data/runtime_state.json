@@ -877,7 +877,7 @@
     "since": "2026-12-16T16:48:33.212887Z"
   },
   "last_scan": {
-    "at": "2026-12-16T16:42:51.710801+00:00",
+    "at": "2026-12-16T16:53:21.605080+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 67,
     "window_from": "2026-12-16",
@@ -885,7 +885,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 4,
+    "received": 3,
     "rejected": [
       {
         "away": "CD Mafra",
@@ -894,17 +894,6 @@
         "event_id": "655521",
         "home": "SC Vianense",
         "home_team_id": "4830",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Neom SC",
-        "away_team_id": "259",
-        "bsd_competition_id": "17",
-        "event_id": "654228",
-        "home": "Al-Shabab",
-        "home_team_id": "264",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2082,5 +2071,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T16:52:28.220685+00:00"
+  "updated_at": "2026-12-16T16:53:22.828913+00:00"
 }
