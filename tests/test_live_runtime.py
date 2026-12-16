@@ -55,8 +55,9 @@ def test_status_normalization_matches_bsd_values():
 def test_poll_intervals_use_utc_timestamps():
     now = datetime(2026, 12, 12, 7, 0, tzinfo=timezone.utc)
     assert discovery_due(None, now)
-    assert not discovery_due({"at": (now - timedelta(minutes=59)).isoformat()}, now)
-    assert discovery_due({"at": (now - timedelta(minutes=60)).isoformat()}, now)
+    assert not discovery_due({"at": (now - timedelta(minutes=9)).isoformat()}, now)
+    assert discovery_due({"at": (now - timedelta(minutes=10)).isoformat()}, now)
+    assert not discovery_due({"at": (now - timedelta(minutes=5)).isoformat()}, now)
     assert interval_due(None, now, 5)
     assert not interval_due((now - timedelta(minutes=4)).isoformat(), now, 5)
 
@@ -390,6 +391,29 @@ def test_live_event_discovery_audits_every_event_and_adds_flat_liverpool_fixture
         assert audit["selected"][0]["home_team_id"] == "1"
         assert audit["rejected"][0]["event_id"] == "213102"
         assert audit["rejected"][0]["reason"] == "not_selected_by_team_or_competition"
+
+
+def test_unmapped_competition_can_be_selected_by_exact_name():
+    from match_selection import fixture_selection_reason
+
+    config = {
+        "team_ids": [],
+        "competitions": [{"id": 10703, "mode": "all", "source_name": "FIFA Intercontinental Cup"}],
+    }
+    catalog = {
+        "teams": [],
+        "competitions": [{"id": 10703, "source_name": "FIFA Intercontinental Cup"}],
+    }
+    mapping = {"teams": {}, "competitions": {"10703": {"status": "NOT_FOUND"}}}
+    event = {
+        "id": 777001,
+        "home": "Paris Saint-Germain",
+        "away": "Opponent FC",
+        "home_team_id": 114,
+        "away_team_id": 999,
+        "competition": {"name": "FIFA Intercontinental Cup", "id": 55555},
+    }
+    assert fixture_selection_reason(event, config, catalog, mapping, []) == "competition:10703:all"
 
 
 def test_goal_fingerprint_ignores_changed_provider_id():
