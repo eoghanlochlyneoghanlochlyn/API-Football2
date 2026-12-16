@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -953,23 +953,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Fiorentina",
-        "away_team_id": "68",
-        "bsd_competition_id": "42",
-        "event_id": "604421",
-        "home": "SSC Napoli",
-        "home_team_id": "62",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Madrid",
         "away_team_id": "926",
         "bsd_competition_id": "120",
         "event_id": "656423",
         "home": "AS Roma",
         "home_team_id": "9595",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Fiorentina",
+        "away_team_id": "68",
+        "bsd_competition_id": "42",
+        "event_id": "604421",
+        "home": "SSC Napoli",
+        "home_team_id": "62",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1669,7 +1669,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "5fb5f018721551fa",
+      "last_commentary_id": "e10cd7e2fa29c777",
       "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2285,7 +2285,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "d4088adbc2d21980",
+      "last_commentary_id": "ffc60925c6b6a2b5",
       "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2392,5 +2392,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T21:18:26.431054+00:00"
+  "updated_at": "2026-12-16T21:19:38.436755+00:00"
 }
