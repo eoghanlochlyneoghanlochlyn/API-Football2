@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -885,7 +885,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 5,
+    "received": 8,
     "rejected": [
       {
         "away": "AEK Athens",
@@ -897,6 +897,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "Deportivo Alavés",
+        "away_team_id": "45",
+        "bsd_competition_id": "41",
+        "event_id": "656652",
+        "home": "Girona FC",
+        "home_team_id": "39",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Lusitânia Lourosa",
@@ -933,14 +944,36 @@
       },
       {
         "away": "Deportivo Alavés",
-        "away_team_id": "45",
-        "bsd_competition_id": "41",
-        "event_id": "656652",
-        "home": "Girona FC",
-        "home_team_id": "39",
+        "away_team_id": "3884",
+        "bsd_competition_id": "36",
+        "event_id": "655461",
+        "home": "Costa Adeje Tenerife",
+        "home_team_id": "912",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
+      },
+      {
+        "away": "Club NXT U23",
+        "away_team_id": "3826",
+        "bsd_competition_id": "97",
+        "event_id": "655509",
+        "home": "K. Beerschot V.A.",
+        "home_team_id": "1826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Pogoń Szczecin",
+        "away_team_id": "434",
+        "bsd_competition_id": "25",
+        "event_id": "656669",
+        "home": "Jagiellonia Białystok",
+        "home_team_id": "420",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2097,5 +2130,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T18:54:23.994925+00:00"
+  "updated_at": "2026-12-16T18:55:39.565745+00:00"
 }
