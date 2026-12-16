@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -921,23 +921,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Al-Nassr",
-        "away_team_id": "267",
-        "bsd_competition_id": "17",
-        "event_id": "654229",
-        "home": "Al-Fayha",
-        "home_team_id": "269",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Interclube Luanda",
         "away_team_id": "8758",
         "bsd_competition_id": "98",
         "event_id": "604283",
         "home": "Wiliete SC",
         "home_team_id": "619",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Al-Nassr",
+        "away_team_id": "267",
+        "bsd_competition_id": "17",
+        "event_id": "654229",
+        "home": "Al-Fayha",
+        "home_team_id": "269",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2093,5 +2093,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T16:26:23.761820+00:00"
+  "updated_at": "2026-12-16T16:27:23.924637+00:00"
 }
