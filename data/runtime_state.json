@@ -956,23 +956,23 @@
     "received": 26,
     "rejected": [
       {
-        "away": "Sporting Gijón",
-        "away_team_id": "1267",
-        "bsd_competition_id": "41",
-        "event_id": "656657",
-        "home": "Cádiz",
-        "home_team_id": "1270",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "CD Tenerife",
         "away_team_id": "1388",
         "bsd_competition_id": "41",
         "event_id": "656649",
         "home": "FC Andorra",
         "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sporting Gijón",
+        "away_team_id": "1267",
+        "bsd_competition_id": "41",
+        "event_id": "656657",
+        "home": "Cádiz",
+        "home_team_id": "1270",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -998,17 +998,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
       },
       {
         "away": "Heart of Midlothian",
@@ -1077,12 +1066,12 @@
         "status": "notstarted"
       },
       {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
+        "away": "Kuopion Palloseura",
+        "away_team_id": "377",
         "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
+        "event_id": "601351",
+        "home": "FC Nordsjælland",
+        "home_team_id": "1332",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -1127,17 +1116,6 @@
         "event_id": "601345",
         "home": "FC Lugano",
         "home_team_id": "254",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "Kuopion Palloseura",
-        "away_team_id": "377",
-        "bsd_competition_id": "83",
-        "event_id": "601351",
-        "home": "FC Nordsjælland",
-        "home_team_id": "1332",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -1220,12 +1198,34 @@
         "status": "notstarted"
       },
       {
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
+        "bsd_competition_id": "83",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
         "away": "Salford City",
         "away_team_id": "1436",
         "bsd_competition_id": "87",
         "event_id": "224775",
         "home": "Crewe Alexandra",
         "home_team_id": "1448",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -2487,7 +2487,7 @@
           ]
         },
         "away_coach_id": 17,
-        "away_score": null,
+        "away_score": 0,
         "away_score_ht": null,
         "away_team": "Real Madrid",
         "away_team_id": 57,
@@ -2512,7 +2512,7 @@
           ]
         },
         "home_coach_id": 956,
-        "home_score": null,
+        "home_score": 0,
         "home_score_ht": null,
         "home_team": "Real Ávila CF",
         "home_team_id": 1468,
@@ -2559,5 +2559,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:57:23.933079+00:00"
+  "updated_at": "2026-12-17T19:58:36.813890+00:00"
 }
