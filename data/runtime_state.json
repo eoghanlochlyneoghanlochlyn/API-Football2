@@ -1000,6 +1000,28 @@
         "status": "inprogress"
       },
       {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Heart of Midlothian",
+        "away_team_id": "231",
+        "bsd_competition_id": "83",
+        "event_id": "601396",
+        "home": "Pafos FC",
+        "home_team_id": "119",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
         "away": "KF Egnatia",
         "away_team_id": "401",
         "bsd_competition_id": "83",
@@ -1132,17 +1154,6 @@
         "status": "notstarted"
       },
       {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
         "away": "Trabzonspor",
         "away_team_id": "197",
         "bsd_competition_id": "83",
@@ -1215,17 +1226,6 @@
         "event_id": "224775",
         "home": "Crewe Alexandra",
         "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "Heart of Midlothian",
-        "away_team_id": "231",
-        "bsd_competition_id": "83",
-        "event_id": "601396",
-        "home": "Pafos FC",
-        "home_team_id": "119",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -2559,5 +2559,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:55:43.309857+00:00"
+  "updated_at": "2026-12-17T19:56:32.252330+00:00"
 }
