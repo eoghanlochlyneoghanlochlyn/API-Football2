@@ -934,7 +934,7 @@
     "since": "2026-12-17T18:56:28.774253Z"
   },
   "last_scan": {
-    "at": "2026-12-17T18:51:02.669827+00:00",
+    "at": "2026-12-17T19:01:02.798034+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
@@ -956,23 +956,23 @@
         "status": "finished"
       },
       {
-        "away": "Sporting Gijón",
-        "away_team_id": "1267",
-        "bsd_competition_id": "41",
-        "event_id": "656657",
-        "home": "Cádiz",
-        "home_team_id": "1270",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "CD Tenerife",
         "away_team_id": "1388",
         "bsd_competition_id": "41",
         "event_id": "656649",
         "home": "FC Andorra",
         "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sporting Gijón",
+        "away_team_id": "1267",
+        "bsd_competition_id": "41",
+        "event_id": "656657",
+        "home": "Cádiz",
+        "home_team_id": "1270",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2153,5 +2153,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T18:59:24.977654+00:00"
+  "updated_at": "2026-12-17T19:01:11.730429+00:00"
 }
