@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -975,7 +975,7 @@
         "home_team_id": "3516",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Lech Poznań",
@@ -2142,5 +2142,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:03:23.825584+00:00"
+  "updated_at": "2026-12-17T19:04:34.946995+00:00"
 }
