@@ -877,11 +877,11 @@
     "since": "2026-12-16T23:59:26.449669Z"
   },
   "last_scan": {
-    "at": "2026-12-16T23:50:35.360001+00:00",
+    "at": "2026-12-17T00:01:08.236861+00:00",
     "eligible_added_or_refreshed": 1,
-    "fixtures_seen": 67,
-    "window_from": "2026-12-16",
-    "window_to": "2026-12-17"
+    "fixtures_seen": 81,
+    "window_from": "2026-12-17",
+    "window_to": "2026-12-18"
   },
   "live_discovery": {
     "already_queued": [],
@@ -2039,5 +2039,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-16T23:59:26.743773+00:00"
+  "updated_at": "2026-12-17T00:01:09.099925+00:00"
 }
