@@ -953,19 +953,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 26,
+    "received": 25,
     "rejected": [
-      {
-        "away": "CD Tenerife",
-        "away_team_id": "1388",
-        "bsd_competition_id": "41",
-        "event_id": "656649",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Lech Poznań",
         "away_team_id": "375",
@@ -987,28 +976,6 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "FC København",
-        "away_team_id": "124",
-        "bsd_competition_id": "83",
-        "event_id": "601419",
-        "home": "Universitatea Craiova",
-        "home_team_id": "359",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Getafe",
@@ -1198,6 +1165,17 @@
         "status": "inprogress"
       },
       {
+        "away": "FC København",
+        "away_team_id": "124",
+        "bsd_competition_id": "83",
+        "event_id": "601419",
+        "home": "Universitatea Craiova",
+        "home_team_id": "359",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Everton",
         "away_team_id": "20",
         "bsd_competition_id": "40",
@@ -1215,6 +1193,17 @@
         "event_id": "656658",
         "home": "Granada",
         "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2573,5 +2562,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:56:34.394905+00:00"
+  "updated_at": "2026-12-17T20:57:53.844818+00:00"
 }
