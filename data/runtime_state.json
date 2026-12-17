@@ -978,6 +978,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Lech Poznań",
+        "away_team_id": "375",
+        "bsd_competition_id": "25",
+        "event_id": "656670",
+        "home": "Wisła Płock",
+        "home_team_id": "425",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Porto",
         "away_team_id": "35",
         "bsd_competition_id": "92",
@@ -989,12 +1000,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Lech Poznań",
-        "away_team_id": "375",
-        "bsd_competition_id": "25",
-        "event_id": "656670",
-        "home": "Wisła Płock",
-        "home_team_id": "425",
+        "away": "Mjällby AIF",
+        "away_team_id": "441",
+        "bsd_competition_id": "83",
+        "event_id": "601328",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1176,23 +1187,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Everton",
         "away_team_id": "20",
         "bsd_competition_id": "40",
         "event_id": "649768",
         "home": "Fleetwood Town",
         "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1215,17 +1226,6 @@
         "event_id": "601324",
         "home": "AS Monaco",
         "home_team_id": "101",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Mjällby AIF",
-        "away_team_id": "441",
-        "bsd_competition_id": "83",
-        "event_id": "601328",
-        "home": "Atalanta",
-        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2573,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:17:34.614985+00:00"
+  "updated_at": "2026-12-17T20:18:33.324662+00:00"
 }
