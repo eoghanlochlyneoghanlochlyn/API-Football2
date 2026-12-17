@@ -978,23 +978,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Lech Poznań",
-        "away_team_id": "375",
-        "bsd_competition_id": "25",
-        "event_id": "656670",
-        "home": "Wisła Płock",
-        "home_team_id": "425",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Porto",
         "away_team_id": "35",
         "bsd_competition_id": "92",
         "event_id": "655586",
         "home": "União de Leiria",
         "home_team_id": "3516",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lech Poznań",
+        "away_team_id": "375",
+        "bsd_competition_id": "25",
+        "event_id": "656670",
+        "home": "Wisła Płock",
+        "home_team_id": "425",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2556,7 +2556,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "f7f38cccef1b60f7",
+      "last_commentary_id": "741953e74bcb4999",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2573,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:11:25.180330+00:00"
+  "updated_at": "2026-12-17T20:12:44.006653+00:00"
 }
