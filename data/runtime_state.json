@@ -953,7 +953,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 27,
+    "received": 26,
     "rejected": [
       {
         "away": "CD Tenerife",
@@ -963,30 +963,8 @@
         "home": "FC Andorra",
         "home_team_id": "1460",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Sporting Gijón",
-        "away_team_id": "1267",
-        "bsd_competition_id": "41",
-        "event_id": "656657",
-        "home": "Cádiz",
-        "home_team_id": "1270",
-        "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Lech Poznań",
-        "away_team_id": "375",
-        "bsd_competition_id": "25",
-        "event_id": "656670",
-        "home": "Wisła Płock",
-        "home_team_id": "425",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "FC Porto",
@@ -1000,67 +978,12 @@
         "status": "inprogress"
       },
       {
-        "away": "KF Egnatia",
-        "away_team_id": "401",
-        "bsd_competition_id": "83",
-        "event_id": "601415",
-        "home": "Sporting Braga",
-        "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC København",
-        "away_team_id": "124",
-        "bsd_competition_id": "83",
-        "event_id": "601419",
-        "home": "Universitatea Craiova",
-        "home_team_id": "359",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Everton",
-        "away_team_id": "20",
-        "bsd_competition_id": "40",
-        "event_id": "649768",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "HNK Hajduk Split",
-        "away_team_id": "2343",
-        "bsd_competition_id": "83",
-        "event_id": "601348",
-        "home": "FC Midtjylland",
-        "home_team_id": "127",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
+        "away": "Lech Poznań",
+        "away_team_id": "375",
+        "bsd_competition_id": "25",
+        "event_id": "656670",
+        "home": "Wisła Płock",
+        "home_team_id": "425",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1116,6 +1039,17 @@
         "event_id": "601345",
         "home": "FC Lugano",
         "home_team_id": "254",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "HNK Hajduk Split",
+        "away_team_id": "2343",
+        "bsd_competition_id": "83",
+        "event_id": "601348",
+        "home": "FC Midtjylland",
+        "home_team_id": "127",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1231,6 +1165,61 @@
         "status": "inprogress"
       },
       {
+        "away": "Everton",
+        "away_team_id": "20",
+        "bsd_competition_id": "40",
+        "event_id": "649768",
+        "home": "Fleetwood Town",
+        "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "KF Egnatia",
+        "away_team_id": "401",
+        "bsd_competition_id": "83",
+        "event_id": "601415",
+        "home": "Sporting Braga",
+        "home_team_id": "31",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC København",
+        "away_team_id": "124",
+        "bsd_competition_id": "83",
+        "event_id": "601419",
+        "home": "Universitatea Craiova",
+        "home_team_id": "359",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Tondela",
         "away_team_id": "32",
         "bsd_competition_id": "92",
@@ -1239,7 +1228,7 @@
         "home_team_id": "37",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -2584,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:46:25.463252+00:00"
+  "updated_at": "2026-12-17T20:47:26.208901+00:00"
 }
