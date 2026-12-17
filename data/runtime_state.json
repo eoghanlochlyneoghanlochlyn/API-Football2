@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -963,8 +963,8 @@
         "home": "KAA Gent",
         "home_team_id": "245",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "FC Kairat Almaty",
@@ -1143,6 +1143,17 @@
         "status": "finished"
       },
       {
+        "away": "FC Iberia 1999",
+        "away_team_id": "395",
+        "bsd_competition_id": "83",
+        "event_id": "601367",
+        "home": "FK Jablonec",
+        "home_team_id": "4078",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Everton",
         "away_team_id": "20",
         "bsd_competition_id": "40",
@@ -1160,17 +1171,6 @@
         "event_id": "224775",
         "home": "Crewe Alexandra",
         "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Iberia 1999",
-        "away_team_id": "395",
-        "bsd_competition_id": "83",
-        "event_id": "601367",
-        "home": "FK Jablonec",
-        "home_team_id": "4078",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2583,5 +2583,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:58:41.772357+00:00"
+  "updated_at": "2026-12-17T21:59:23.712227+00:00"
 }
