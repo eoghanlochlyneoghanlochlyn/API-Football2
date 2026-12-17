@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -942,19 +942,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 5,
+    "received": 4,
     "rejected": [
-      {
-        "away": "HamKam",
-        "away_team_id": "2075",
-        "bsd_competition_id": "54",
-        "event_id": "657414",
-        "home": "Kongsvinger",
-        "home_team_id": "2720",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "CD Tenerife",
         "away_team_id": "1388",
@@ -2153,5 +2142,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:02:26.136361+00:00"
+  "updated_at": "2026-12-17T19:03:23.825584+00:00"
 }
