@@ -978,17 +978,6 @@
         "status": "finished"
       },
       {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Kairat Almaty",
         "away_team_id": "126",
         "bsd_competition_id": "83",
@@ -1000,34 +989,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Mjällby AIF",
-        "away_team_id": "441",
-        "bsd_competition_id": "83",
-        "event_id": "601328",
-        "home": "Atalanta",
-        "home_team_id": "71",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Athletic Club",
         "away_team_id": "51",
         "bsd_competition_id": "41",
         "event_id": "656658",
         "home": "Granada",
         "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1050,6 +1028,17 @@
         "event_id": "601324",
         "home": "AS Monaco",
         "home_team_id": "101",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Mjällby AIF",
+        "away_team_id": "441",
+        "bsd_competition_id": "83",
+        "event_id": "601328",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1138,6 +1127,17 @@
         "event_id": "601368",
         "home": "FK Kauno Žalgiris",
         "home_team_id": "3575",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AGF",
+        "away_team_id": "2372",
+        "bsd_competition_id": "83",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2542,12 +2542,20 @@
           "kind": "goal",
           "message_id": 586,
           "side": "away"
+        },
+        "601|90|1": {
+          "caption": "⚽️ گل برای Real Ávila CF\n👤 A. Lunin\n⏱ دقیقه 90+1\n📊 Real Ávila CF 1 - 3 رئال مادرید",
+          "fingerprint": "own_goal|home|601|90|1",
+          "kind": "own_goal",
+          "message_id": 589,
+          "side": "home"
         }
       },
-      "last_commentary_id": "dccf0a3f04fe08c8",
+      "last_commentary_id": "0c144c5f08e116df",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:0c144c5f08e116df": "2026-12-17T21:50:50.293583+00:00",
         "commentary:479787e9cf04ce19": "2026-12-17T21:22:30.841584+00:00",
         "commentary:b5ef1e236a0e89ac": "2026-12-17T20:07:30.667453+00:00",
         "commentary:dccf0a3f04fe08c8": "2026-12-17T21:49:55.448137+00:00",
@@ -2560,12 +2568,13 @@
         "goal|away|3981|5|0",
         "goal|away|4280|63|0",
         "goal|away|595|74|0",
-        "penalty_goal|home|35537|90|1"
+        "penalty_goal|home|35537|90|1",
+        "own_goal|home|601|90|1"
       ],
       "source": "auto",
       "status": "live"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:49:55.454510+00:00"
+  "updated_at": "2026-12-17T21:50:50.301009+00:00"
 }
