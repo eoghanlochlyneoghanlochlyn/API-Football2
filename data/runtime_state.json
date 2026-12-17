@@ -950,22 +950,11 @@
         "home": "Real Ávila CF",
         "home_team_id": "1468",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       }
     ],
     "received": 23,
     "rejected": [
-      {
-        "away": "KF Egnatia",
-        "away_team_id": "401",
-        "bsd_competition_id": "83",
-        "event_id": "601415",
-        "home": "Sporting Braga",
-        "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
       {
         "away": "Everton",
         "away_team_id": "20",
@@ -976,28 +965,6 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "FC Kairat Almaty",
-        "away_team_id": "126",
-        "bsd_competition_id": "83",
-        "event_id": "601357",
-        "home": "FC Twente",
-        "home_team_id": "178",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Salford City",
@@ -1029,8 +996,8 @@
         "home": "AS Monaco",
         "home_team_id": "101",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Mjällby AIF",
@@ -1083,6 +1050,17 @@
         "event_id": "601351",
         "home": "FC Nordsjælland",
         "home_team_id": "1332",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Kairat Almaty",
+        "away_team_id": "126",
+        "bsd_competition_id": "83",
+        "event_id": "601357",
+        "home": "FC Twente",
+        "home_team_id": "178",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1176,12 +1154,34 @@
         "status": "inprogress"
       },
       {
+        "away": "KF Egnatia",
+        "away_team_id": "401",
+        "bsd_competition_id": "83",
+        "event_id": "601415",
+        "home": "Sporting Braga",
+        "home_team_id": "31",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "FC København",
         "away_team_id": "124",
         "bsd_competition_id": "83",
         "event_id": "601419",
         "home": "Universitatea Craiova",
         "home_team_id": "359",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2435,7 +2435,7 @@
       "top_players_checked_at": "2026-12-16T21:55:39.760728+00:00"
     },
     "656659": {
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-16T20:02:25.079632+00:00",
       "event": {
         "attendance": null,
@@ -2489,7 +2489,7 @@
         "league_id": 41,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2502,7 +2502,7 @@
         "season_id": 2052,
         "stage": "round-of-32",
         "stage_name": "Round of 32",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": null,
         "venue_id": 918,
         "weather": {
@@ -2576,5 +2576,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:51:31.808716+00:00"
+  "updated_at": "2026-12-17T21:52:39.204089+00:00"
 }
