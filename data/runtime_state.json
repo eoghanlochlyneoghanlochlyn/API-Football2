@@ -934,7 +934,7 @@
     "since": "2026-12-17T19:18:29.860913Z"
   },
   "last_scan": {
-    "at": "2026-12-17T19:11:23.570703+00:00",
+    "at": "2026-12-17T19:21:39.115842+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
@@ -944,17 +944,6 @@
     "already_queued": [],
     "received": 4,
     "rejected": [
-      {
-        "away": "Sporting Gijón",
-        "away_team_id": "1267",
-        "bsd_competition_id": "41",
-        "event_id": "656657",
-        "home": "Cádiz",
-        "home_team_id": "1270",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
       {
         "away": "CD Tenerife",
         "away_team_id": "1388",
@@ -967,12 +956,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Lech Poznań",
-        "away_team_id": "375",
-        "bsd_competition_id": "25",
-        "event_id": "656670",
-        "home": "Wisła Płock",
-        "home_team_id": "425",
+        "away": "Sporting Gijón",
+        "away_team_id": "1267",
+        "bsd_competition_id": "41",
+        "event_id": "656657",
+        "home": "Cádiz",
+        "home_team_id": "1270",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -984,6 +973,17 @@
         "event_id": "655586",
         "home": "União de Leiria",
         "home_team_id": "3516",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lech Poznań",
+        "away_team_id": "375",
+        "bsd_competition_id": "25",
+        "event_id": "656670",
+        "home": "Wisła Płock",
+        "home_team_id": "425",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2085,19 +2085,19 @@
         "highlights": [],
         "home_coach": {
           "country": "Spain",
-          "defensive_line": "mid",
-          "id": 5059,
-          "name": "Jose Manuel Menendez Erimia",
+          "defensive_line": "",
+          "id": 956,
+          "name": "Manel Menéndez",
           "preferred_formation": "4-4-2",
-          "pressing_intensity": 0.657,
-          "short_name": "J. M. M. Erimia",
+          "pressing_intensity": null,
+          "short_name": "M. Menéndez",
           "tactical_profile": "defensive",
           "top_styles": [
-            "anti_football",
-            "terrorist_fb"
+            "chaos_ball",
+            "chaos_football"
           ]
         },
-        "home_coach_id": 5059,
+        "home_coach_id": 956,
         "home_score": null,
         "home_score_ht": null,
         "home_team": "Real Ávila CF",
@@ -2144,5 +2144,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:20:41.096669+00:00"
+  "updated_at": "2026-12-17T19:21:49.144679+00:00"
 }
