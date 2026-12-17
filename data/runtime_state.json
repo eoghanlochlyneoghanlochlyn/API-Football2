@@ -956,17 +956,6 @@
     "received": 27,
     "rejected": [
       {
-        "away": "CD Tenerife",
-        "away_team_id": "1388",
-        "bsd_competition_id": "41",
-        "event_id": "656649",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sporting Gijón",
         "away_team_id": "1267",
         "bsd_competition_id": "41",
@@ -976,6 +965,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "CD Tenerife",
+        "away_team_id": "1388",
+        "bsd_competition_id": "41",
+        "event_id": "656649",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "FC Porto",
@@ -995,6 +995,28 @@
         "event_id": "656670",
         "home": "Wisła Płock",
         "home_team_id": "425",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
+        "bsd_competition_id": "83",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Mjällby AIF",
+        "away_team_id": "441",
+        "bsd_competition_id": "83",
+        "event_id": "601328",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1055,17 +1077,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Riga FC",
-        "away_team_id": "2838",
-        "bsd_competition_id": "83",
-        "event_id": "601361",
-        "home": "FK Borac Banja Luka",
-        "home_team_id": "2313",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Trabzonspor",
         "away_team_id": "197",
         "bsd_competition_id": "83",
@@ -1083,17 +1094,6 @@
         "event_id": "601367",
         "home": "FK Jablonec",
         "home_team_id": "4078",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SC Freiburg",
-        "away_team_id": "89",
-        "bsd_competition_id": "83",
-        "event_id": "601368",
-        "home": "FK Kauno Žalgiris",
-        "home_team_id": "3575",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1187,6 +1187,28 @@
         "status": "inprogress"
       },
       {
+        "away": "SC Freiburg",
+        "away_team_id": "89",
+        "bsd_competition_id": "83",
+        "event_id": "601368",
+        "home": "FK Kauno Žalgiris",
+        "home_team_id": "3575",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Riga FC",
+        "away_team_id": "2838",
+        "bsd_competition_id": "83",
+        "event_id": "601361",
+        "home": "FK Borac Banja Luka",
+        "home_team_id": "2313",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Salford City",
         "away_team_id": "1436",
         "bsd_competition_id": "87",
@@ -1204,28 +1226,6 @@
         "event_id": "601318",
         "home": "AFC Ajax",
         "home_team_id": "122",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
-        "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Mjällby AIF",
-        "away_team_id": "441",
-        "bsd_competition_id": "83",
-        "event_id": "601328",
-        "home": "Atalanta",
-        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2567,7 +2567,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "a7ccc202776d29be",
+      "last_commentary_id": "c126235e87fad43f",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2584,5 +2584,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:41:27.447093+00:00"
+  "updated_at": "2026-12-17T20:42:30.066978+00:00"
 }
