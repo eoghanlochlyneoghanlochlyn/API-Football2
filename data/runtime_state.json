@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -885,8 +885,20 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 0,
-    "rejected": [],
+    "received": 1,
+    "rejected": [
+      {
+        "away": "Independiente Santa Fe",
+        "away_team_id": "797",
+        "bsd_competition_id": "80",
+        "event_id": "657147",
+        "home": "Atlético Bucaramanga",
+        "home_team_id": "771",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      }
+    ],
     "selected": []
   },
   "matches": {
@@ -2039,5 +2051,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T00:24:26.344825+00:00"
+  "updated_at": "2026-12-17T00:25:36.034836+00:00"
 }
