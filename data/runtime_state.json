@@ -967,28 +967,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Trabzonspor",
-        "away_team_id": "197",
-        "bsd_competition_id": "83",
-        "event_id": "601363",
-        "home": "FK Crvena zvezda",
-        "home_team_id": "131",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SC Freiburg",
-        "away_team_id": "89",
-        "bsd_competition_id": "83",
-        "event_id": "601368",
-        "home": "FK Kauno Žalgiris",
-        "home_team_id": "3575",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KF Egnatia",
         "away_team_id": "401",
         "bsd_competition_id": "83",
@@ -1110,12 +1088,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Trabzonspor",
+        "away_team_id": "197",
+        "bsd_competition_id": "83",
+        "event_id": "601363",
+        "home": "FK Crvena zvezda",
+        "home_team_id": "131",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Iberia 1999",
         "away_team_id": "395",
         "bsd_competition_id": "83",
         "event_id": "601367",
         "home": "FK Jablonec",
         "home_team_id": "4078",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "SC Freiburg",
+        "away_team_id": "89",
+        "bsd_competition_id": "83",
+        "event_id": "601368",
+        "home": "FK Kauno Žalgiris",
+        "home_team_id": "3575",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2549,5 +2549,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:22:30.849242+00:00"
+  "updated_at": "2026-12-17T21:23:27.859507+00:00"
 }
