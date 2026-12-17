@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -945,17 +945,6 @@
     "received": 4,
     "rejected": [
       {
-        "away": "CD Tenerife",
-        "away_team_id": "1388",
-        "bsd_competition_id": "41",
-        "event_id": "656649",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sporting Gijón",
         "away_team_id": "1267",
         "bsd_competition_id": "41",
@@ -967,12 +956,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Lech Poznań",
-        "away_team_id": "375",
-        "bsd_competition_id": "25",
-        "event_id": "656670",
-        "home": "Wisła Płock",
-        "home_team_id": "425",
+        "away": "CD Tenerife",
+        "away_team_id": "1388",
+        "bsd_competition_id": "41",
+        "event_id": "656649",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -984,6 +973,17 @@
         "event_id": "655586",
         "home": "União de Leiria",
         "home_team_id": "3516",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lech Poznań",
+        "away_team_id": "375",
+        "bsd_competition_id": "25",
+        "event_id": "656670",
+        "home": "Wisła Płock",
+        "home_team_id": "425",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2230,5 +2230,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:46:26.729531+00:00"
+  "updated_at": "2026-12-17T19:47:24.577929+00:00"
 }
