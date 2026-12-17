@@ -978,67 +978,12 @@
         "status": "finished"
       },
       {
-        "away": "SK Brann",
-        "away_team_id": "141",
+        "away": "Brighton & Hove Albion",
+        "away_team_id": "5",
         "bsd_competition_id": "83",
-        "event_id": "601384",
-        "home": "KAA Gent",
-        "home_team_id": "245",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Kairat Almaty",
-        "away_team_id": "126",
-        "bsd_competition_id": "83",
-        "event_id": "601357",
-        "home": "FC Twente",
-        "home_team_id": "178",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KF Egnatia",
-        "away_team_id": "401",
-        "bsd_competition_id": "83",
-        "event_id": "601415",
-        "home": "Sporting Braga",
-        "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Getafe",
-        "away_team_id": "50",
-        "bsd_competition_id": "83",
-        "event_id": "601318",
-        "home": "AFC Ajax",
-        "home_team_id": "122",
+        "event_id": "601398",
+        "home": "Panathinaikos FC",
+        "home_team_id": "149",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1055,12 +1000,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Mjällby AIF",
-        "away_team_id": "441",
+        "away": "Getafe",
+        "away_team_id": "50",
         "bsd_competition_id": "83",
-        "event_id": "601328",
-        "home": "Atalanta",
-        "home_team_id": "71",
+        "event_id": "601318",
+        "home": "AFC Ajax",
+        "home_team_id": "122",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1077,23 +1022,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Mjällby AIF",
+        "away_team_id": "441",
+        "bsd_competition_id": "83",
+        "event_id": "601328",
+        "home": "Atalanta",
+        "home_team_id": "71",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Thun",
+        "away_team_id": "255",
+        "bsd_competition_id": "83",
+        "event_id": "601334",
+        "home": "CSKA Sofia",
+        "home_team_id": "345",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Sint-Truidense VV",
         "away_team_id": "244",
         "bsd_competition_id": "83",
         "event_id": "601345",
         "home": "FC Lugano",
         "home_team_id": "254",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Kuopion Palloseura",
-        "away_team_id": "377",
-        "bsd_competition_id": "83",
-        "event_id": "601351",
-        "home": "FC Nordsjælland",
-        "home_team_id": "1332",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1110,23 +1066,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Iberia 1999",
-        "away_team_id": "395",
+        "away": "Kuopion Palloseura",
+        "away_team_id": "377",
         "bsd_competition_id": "83",
-        "event_id": "601367",
-        "home": "FK Jablonec",
-        "home_team_id": "4078",
+        "event_id": "601351",
+        "home": "FC Nordsjælland",
+        "home_team_id": "1332",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "FC Thun",
-        "away_team_id": "255",
+        "away": "FC Kairat Almaty",
+        "away_team_id": "126",
         "bsd_competition_id": "83",
-        "event_id": "601334",
-        "home": "CSKA Sofia",
-        "home_team_id": "345",
+        "event_id": "601357",
+        "home": "FC Twente",
+        "home_team_id": "178",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1154,6 +1110,17 @@
         "status": "inprogress"
       },
       {
+        "away": "FC Iberia 1999",
+        "away_team_id": "395",
+        "bsd_competition_id": "83",
+        "event_id": "601367",
+        "home": "FK Jablonec",
+        "home_team_id": "4078",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "SC Freiburg",
         "away_team_id": "89",
         "bsd_competition_id": "83",
@@ -1165,12 +1132,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Brighton & Hove Albion",
-        "away_team_id": "5",
+        "away": "AGF",
+        "away_team_id": "2372",
         "bsd_competition_id": "83",
-        "event_id": "601398",
-        "home": "Panathinaikos FC",
-        "home_team_id": "149",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1187,12 +1154,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Everton",
-        "away_team_id": "20",
-        "bsd_competition_id": "40",
-        "event_id": "649768",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
+        "away": "KF Egnatia",
+        "away_team_id": "401",
+        "bsd_competition_id": "83",
+        "event_id": "601415",
+        "home": "Sporting Braga",
+        "home_team_id": "31",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1204,6 +1171,39 @@
         "event_id": "601419",
         "home": "Universitatea Craiova",
         "home_team_id": "359",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Everton",
+        "away_team_id": "20",
+        "bsd_competition_id": "40",
+        "event_id": "649768",
+        "home": "Fleetwood Town",
+        "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "SK Brann",
+        "away_team_id": "141",
+        "bsd_competition_id": "83",
+        "event_id": "601384",
+        "home": "KAA Gent",
+        "home_team_id": "245",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2562,5 +2562,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:02:33.006585+00:00"
+  "updated_at": "2026-12-17T21:03:31.243694+00:00"
 }
