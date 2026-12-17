@@ -1000,6 +1000,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Getafe",
+        "away_team_id": "50",
+        "bsd_competition_id": "83",
+        "event_id": "601318",
+        "home": "AFC Ajax",
+        "home_team_id": "122",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Lincoln Red Imps",
         "away_team_id": "382",
         "bsd_competition_id": "83",
@@ -1204,17 +1215,6 @@
         "event_id": "656658",
         "home": "Granada",
         "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Getafe",
-        "away_team_id": "50",
-        "bsd_competition_id": "83",
-        "event_id": "601318",
-        "home": "AFC Ajax",
-        "home_team_id": "122",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2573,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:52:26.183975+00:00"
+  "updated_at": "2026-12-17T20:53:26.347374+00:00"
 }
