@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -934,7 +934,7 @@
     "since": "2026-12-17T20:10:43.568718Z"
   },
   "last_scan": {
-    "at": "2026-12-17T20:03:55.512459+00:00",
+    "at": "2026-12-17T20:14:28.998240+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
@@ -956,23 +956,23 @@
     "received": 26,
     "rejected": [
       {
-        "away": "CD Tenerife",
-        "away_team_id": "1388",
-        "bsd_competition_id": "41",
-        "event_id": "656649",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sporting Gijón",
         "away_team_id": "1267",
         "bsd_competition_id": "41",
         "event_id": "656657",
         "home": "Cádiz",
         "home_team_id": "1270",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "CD Tenerife",
+        "away_team_id": "1388",
+        "bsd_competition_id": "41",
+        "event_id": "656649",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1121,6 +1121,17 @@
         "status": "inprogress"
       },
       {
+        "away": "KF Egnatia",
+        "away_team_id": "401",
+        "bsd_competition_id": "83",
+        "event_id": "601415",
+        "home": "Sporting Braga",
+        "home_team_id": "31",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC København",
         "away_team_id": "124",
         "bsd_competition_id": "83",
@@ -1138,17 +1149,6 @@
         "event_id": "656658",
         "home": "Granada",
         "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KF Egnatia",
-        "away_team_id": "401",
-        "bsd_competition_id": "83",
-        "event_id": "601415",
-        "home": "Sporting Braga",
-        "home_team_id": "31",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2573,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:13:28.326340+00:00"
+  "updated_at": "2026-12-17T20:14:31.720198+00:00"
 }
