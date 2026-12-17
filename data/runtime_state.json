@@ -1044,12 +1044,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Riga FC",
+        "away_team_id": "2838",
+        "bsd_competition_id": "83",
+        "event_id": "601361",
+        "home": "FK Borac Banja Luka",
+        "home_team_id": "2313",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Trabzonspor",
         "away_team_id": "197",
         "bsd_competition_id": "83",
         "event_id": "601363",
         "home": "FK Crvena zvezda",
         "home_team_id": "131",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AGF",
+        "away_team_id": "2372",
+        "bsd_competition_id": "83",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1077,56 +1099,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "KF Egnatia",
         "away_team_id": "401",
         "bsd_competition_id": "83",
         "event_id": "601415",
         "home": "Sporting Braga",
         "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Brighton & Hove Albion",
-        "away_team_id": "5",
-        "bsd_competition_id": "83",
-        "event_id": "601398",
-        "home": "Panathinaikos FC",
-        "home_team_id": "149",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Iberia 1999",
-        "away_team_id": "395",
-        "bsd_competition_id": "83",
-        "event_id": "601367",
-        "home": "FK Jablonec",
-        "home_team_id": "4078",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Riga FC",
-        "away_team_id": "2838",
-        "bsd_competition_id": "83",
-        "event_id": "601361",
-        "home": "FK Borac Banja Luka",
-        "home_team_id": "2313",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1165,12 +1154,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
+        "away": "FC Iberia 1999",
+        "away_team_id": "395",
         "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
+        "event_id": "601367",
+        "home": "FK Jablonec",
+        "home_team_id": "4078",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1187,34 +1176,45 @@
         "status": "inprogress"
       },
       {
-        "away": "Mjällby AIF",
-        "away_team_id": "441",
-        "bsd_competition_id": "83",
-        "event_id": "601328",
-        "home": "Atalanta",
-        "home_team_id": "71",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC København",
         "away_team_id": "124",
         "bsd_competition_id": "83",
         "event_id": "601419",
         "home": "Universitatea Craiova",
         "home_team_id": "359",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Brighton & Hove Albion",
+        "away_team_id": "5",
+        "bsd_competition_id": "83",
+        "event_id": "601398",
+        "home": "Panathinaikos FC",
+        "home_team_id": "149",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
+        "bsd_competition_id": "83",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Mjällby AIF",
+        "away_team_id": "441",
+        "bsd_competition_id": "83",
+        "event_id": "601328",
+        "home": "Atalanta",
+        "home_team_id": "71",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2573,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:07:30.717166+00:00"
+  "updated_at": "2026-12-17T20:08:33.733662+00:00"
 }
