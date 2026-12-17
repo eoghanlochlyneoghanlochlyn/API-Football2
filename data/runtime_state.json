@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -942,41 +942,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 14,
+    "received": 11,
     "rejected": [
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Trabzonspor",
-        "away_team_id": "197",
-        "bsd_competition_id": "83",
-        "event_id": "601363",
-        "home": "FK Crvena zvezda",
-        "home_team_id": "131",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Sint-Truidense VV",
         "away_team_id": "244",
@@ -2163,5 +2130,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T22:04:25.337634+00:00"
+  "updated_at": "2026-12-17T22:05:41.690863+00:00"
 }
