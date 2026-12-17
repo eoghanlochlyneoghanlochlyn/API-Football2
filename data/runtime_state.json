@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -941,20 +941,75 @@
     "window_to": "2026-12-18"
   },
   "live_discovery": {
-    "already_queued": [
-      {
-        "away": "Real Madrid",
-        "away_team_id": "57",
-        "bsd_competition_id": "41",
-        "event_id": "656659",
-        "home": "Real Ávila CF",
-        "home_team_id": "1468",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      }
-    ],
-    "received": 22,
+    "already_queued": [],
+    "received": 19,
     "rejected": [
+      {
+        "away": "AGF",
+        "away_team_id": "2372",
+        "bsd_competition_id": "83",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Trabzonspor",
+        "away_team_id": "197",
+        "bsd_competition_id": "83",
+        "event_id": "601363",
+        "home": "FK Crvena zvezda",
+        "home_team_id": "131",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC Kairat Almaty",
+        "away_team_id": "126",
+        "bsd_competition_id": "83",
+        "event_id": "601357",
+        "home": "FC Twente",
+        "home_team_id": "178",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Sint-Truidense VV",
+        "away_team_id": "244",
+        "bsd_competition_id": "83",
+        "event_id": "601345",
+        "home": "FC Lugano",
+        "home_team_id": "254",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC Thun",
+        "away_team_id": "255",
+        "bsd_competition_id": "83",
+        "event_id": "601334",
+        "home": "CSKA Sofia",
+        "home_team_id": "345",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
       {
         "away": "Riga FC",
         "away_team_id": "2838",
@@ -978,67 +1033,12 @@
         "status": "finished"
       },
       {
-        "away": "FC Thun",
-        "away_team_id": "255",
-        "bsd_competition_id": "83",
-        "event_id": "601334",
-        "home": "CSKA Sofia",
-        "home_team_id": "345",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Sint-Truidense VV",
-        "away_team_id": "244",
-        "bsd_competition_id": "83",
-        "event_id": "601345",
-        "home": "FC Lugano",
-        "home_team_id": "254",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "HNK Hajduk Split",
         "away_team_id": "2343",
         "bsd_competition_id": "83",
         "event_id": "601348",
         "home": "FC Midtjylland",
         "home_team_id": "127",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "KF Egnatia",
-        "away_team_id": "401",
-        "bsd_competition_id": "83",
-        "event_id": "601415",
-        "home": "Sporting Braga",
-        "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
-        "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Heart of Midlothian",
-        "away_team_id": "231",
-        "bsd_competition_id": "83",
-        "event_id": "601396",
-        "home": "Pafos FC",
-        "home_team_id": "119",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1055,23 +1055,23 @@
         "status": "finished"
       },
       {
+        "away": "Heart of Midlothian",
+        "away_team_id": "231",
+        "bsd_competition_id": "83",
+        "event_id": "601396",
+        "home": "Pafos FC",
+        "home_team_id": "119",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "FC København",
         "away_team_id": "124",
         "bsd_competition_id": "83",
         "event_id": "601419",
         "home": "Universitatea Craiova",
         "home_team_id": "359",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "FC Kairat Almaty",
-        "away_team_id": "126",
-        "bsd_competition_id": "83",
-        "event_id": "601357",
-        "home": "FC Twente",
-        "home_team_id": "178",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1138,39 +1138,6 @@
         "event_id": "601367",
         "home": "FK Jablonec",
         "home_team_id": "4078",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Trabzonspor",
-        "away_team_id": "197",
-        "bsd_competition_id": "83",
-        "event_id": "601363",
-        "home": "FK Crvena zvezda",
-        "home_team_id": "131",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2251,5 +2218,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T22:02:35.341774+00:00"
+  "updated_at": "2026-12-17T22:03:34.132986+00:00"
 }
