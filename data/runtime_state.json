@@ -978,45 +978,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Kairat Almaty",
-        "away_team_id": "126",
-        "bsd_competition_id": "83",
-        "event_id": "601357",
-        "home": "FC Twente",
-        "home_team_id": "178",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Salford City",
         "away_team_id": "1436",
         "bsd_competition_id": "87",
         "event_id": "224775",
         "home": "Crewe Alexandra",
         "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
-        "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1033,12 +1000,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Thun",
-        "away_team_id": "255",
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
         "bsd_competition_id": "83",
-        "event_id": "601334",
-        "home": "CSKA Sofia",
-        "home_team_id": "345",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1050,6 +1017,17 @@
         "event_id": "601328",
         "home": "Atalanta",
         "home_team_id": "71",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Thun",
+        "away_team_id": "255",
+        "bsd_competition_id": "83",
+        "event_id": "601334",
+        "home": "CSKA Sofia",
+        "home_team_id": "345",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1077,6 +1055,28 @@
         "status": "inprogress"
       },
       {
+        "away": "Kuopion Palloseura",
+        "away_team_id": "377",
+        "bsd_competition_id": "83",
+        "event_id": "601351",
+        "home": "FC Nordsjælland",
+        "home_team_id": "1332",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Kairat Almaty",
+        "away_team_id": "126",
+        "bsd_competition_id": "83",
+        "event_id": "601357",
+        "home": "FC Twente",
+        "home_team_id": "178",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Riga FC",
         "away_team_id": "2838",
         "bsd_competition_id": "83",
@@ -1099,12 +1099,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Kuopion Palloseura",
-        "away_team_id": "377",
+        "away": "FC Iberia 1999",
+        "away_team_id": "395",
         "bsd_competition_id": "83",
-        "event_id": "601351",
-        "home": "FC Nordsjælland",
-        "home_team_id": "1332",
+        "event_id": "601367",
+        "home": "FK Jablonec",
+        "home_team_id": "4078",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1116,6 +1116,17 @@
         "event_id": "601368",
         "home": "FK Kauno Žalgiris",
         "home_team_id": "3575",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AGF",
+        "away_team_id": "2372",
+        "bsd_competition_id": "83",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1138,17 +1149,6 @@
         "event_id": "601396",
         "home": "Pafos FC",
         "home_team_id": "119",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Iberia 1999",
-        "away_team_id": "395",
-        "bsd_competition_id": "83",
-        "event_id": "601367",
-        "home": "FK Jablonec",
-        "home_team_id": "4078",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2558,5 +2558,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:34:39.869998+00:00"
+  "updated_at": "2026-12-17T21:35:34.730950+00:00"
 }
