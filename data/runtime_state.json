@@ -1000,17 +1000,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
-        "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Mjällby AIF",
         "away_team_id": "441",
         "bsd_competition_id": "83",
@@ -1050,6 +1039,17 @@
         "event_id": "601348",
         "home": "FC Midtjylland",
         "home_team_id": "127",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Kuopion Palloseura",
+        "away_team_id": "377",
+        "bsd_competition_id": "83",
+        "event_id": "601351",
+        "home": "FC Nordsjælland",
+        "home_team_id": "1332",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1198,6 +1198,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Getafe",
         "away_team_id": "50",
         "bsd_competition_id": "83",
@@ -1209,23 +1220,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Kuopion Palloseura",
-        "away_team_id": "377",
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
         "bsd_competition_id": "83",
-        "event_id": "601351",
-        "home": "FC Nordsjælland",
-        "home_team_id": "1332",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2567,7 +2567,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "9ca0d536bafaf2a6",
+      "last_commentary_id": "207f68a49c96e037",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2584,5 +2584,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:43:34.118812+00:00"
+  "updated_at": "2026-12-17T20:44:37.352553+00:00"
 }
