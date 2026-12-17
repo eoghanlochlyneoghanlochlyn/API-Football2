@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -934,7 +934,7 @@
     "since": "2026-12-17T20:21:25.069792Z"
   },
   "last_scan": {
-    "at": "2026-12-17T20:14:28.998240+00:00",
+    "at": "2026-12-17T20:24:35.824124+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
@@ -1088,12 +1088,23 @@
         "status": "inprogress"
       },
       {
-        "away": "AGF",
-        "away_team_id": "2372",
+        "away": "SC Freiburg",
+        "away_team_id": "89",
         "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
+        "event_id": "601368",
+        "home": "FK Kauno Žalgiris",
+        "home_team_id": "3575",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Salford City",
+        "away_team_id": "1436",
+        "bsd_competition_id": "87",
+        "event_id": "224775",
+        "home": "Crewe Alexandra",
+        "home_team_id": "1448",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1154,6 +1165,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Everton",
+        "away_team_id": "20",
+        "bsd_competition_id": "40",
+        "event_id": "649768",
+        "home": "Fleetwood Town",
+        "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Athletic Club",
         "away_team_id": "51",
         "bsd_competition_id": "41",
@@ -1165,34 +1187,12 @@
         "status": "inprogress"
       },
       {
-        "away": "SC Freiburg",
-        "away_team_id": "89",
+        "away": "AGF",
+        "away_team_id": "2372",
         "bsd_competition_id": "83",
-        "event_id": "601368",
-        "home": "FK Kauno Žalgiris",
-        "home_team_id": "3575",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Salford City",
-        "away_team_id": "1436",
-        "bsd_competition_id": "87",
-        "event_id": "224775",
-        "home": "Crewe Alexandra",
-        "home_team_id": "1448",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Everton",
-        "away_team_id": "20",
-        "bsd_competition_id": "40",
-        "event_id": "649768",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2573,5 +2573,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T20:23:28.134975+00:00"
+  "updated_at": "2026-12-17T20:24:38.642693+00:00"
 }
