@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -934,7 +934,7 @@
     "since": "2026-12-17T21:28:32.126729Z"
   },
   "last_scan": {
-    "at": "2026-12-17T21:18:32.716660+00:00",
+    "at": "2026-12-17T21:29:23.695145+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
@@ -967,28 +967,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Getafe",
-        "away_team_id": "50",
-        "bsd_competition_id": "83",
-        "event_id": "601318",
-        "home": "AFC Ajax",
-        "home_team_id": "122",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
-        "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KF Egnatia",
         "away_team_id": "401",
         "bsd_competition_id": "83",
@@ -1006,6 +984,28 @@
         "event_id": "224775",
         "home": "Crewe Alexandra",
         "home_team_id": "1448",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Getafe",
+        "away_team_id": "50",
+        "bsd_competition_id": "83",
+        "event_id": "601318",
+        "home": "AFC Ajax",
+        "home_team_id": "122",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
+        "bsd_competition_id": "83",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2530,7 +2530,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "12a3b34de69f3574",
+      "last_commentary_id": "5219dc4c3c5fdd11",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2549,5 +2549,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:28:38.366750+00:00"
+  "updated_at": "2026-12-17T21:29:24.572708+00:00"
 }
