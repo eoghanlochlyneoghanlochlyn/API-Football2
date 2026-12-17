@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -956,6 +956,105 @@
     "received": 23,
     "rejected": [
       {
+        "away": "Athletic Club",
+        "away_team_id": "51",
+        "bsd_competition_id": "41",
+        "event_id": "656658",
+        "home": "Granada",
+        "home_team_id": "1261",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "KF Egnatia",
+        "away_team_id": "401",
+        "bsd_competition_id": "83",
+        "event_id": "601415",
+        "home": "Sporting Braga",
+        "home_team_id": "31",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Lincoln Red Imps",
+        "away_team_id": "382",
+        "bsd_competition_id": "83",
+        "event_id": "601324",
+        "home": "AS Monaco",
+        "home_team_id": "101",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC Kairat Almaty",
+        "away_team_id": "126",
+        "bsd_competition_id": "83",
+        "event_id": "601357",
+        "home": "FC Twente",
+        "home_team_id": "178",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC Iberia 1999",
+        "away_team_id": "395",
+        "bsd_competition_id": "83",
+        "event_id": "601367",
+        "home": "FK Jablonec",
+        "home_team_id": "4078",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Riga FC",
+        "away_team_id": "2838",
+        "bsd_competition_id": "83",
+        "event_id": "601361",
+        "home": "FK Borac Banja Luka",
+        "home_team_id": "2313",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Heart of Midlothian",
+        "away_team_id": "231",
+        "bsd_competition_id": "83",
+        "event_id": "601396",
+        "home": "Pafos FC",
+        "home_team_id": "119",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Kuopion Palloseura",
+        "away_team_id": "377",
+        "bsd_competition_id": "83",
+        "event_id": "601351",
+        "home": "FC Nordsjælland",
+        "home_team_id": "1332",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC København",
+        "away_team_id": "124",
+        "bsd_competition_id": "83",
+        "event_id": "601419",
+        "home": "Universitatea Craiova",
+        "home_team_id": "359",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Everton",
         "away_team_id": "20",
         "bsd_competition_id": "40",
@@ -987,17 +1086,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Lincoln Red Imps",
-        "away_team_id": "382",
-        "bsd_competition_id": "83",
-        "event_id": "601324",
-        "home": "AS Monaco",
-        "home_team_id": "101",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
       },
       {
         "away": "Mjällby AIF",
@@ -1044,39 +1132,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Kuopion Palloseura",
-        "away_team_id": "377",
-        "bsd_competition_id": "83",
-        "event_id": "601351",
-        "home": "FC Nordsjælland",
-        "home_team_id": "1332",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Kairat Almaty",
-        "away_team_id": "126",
-        "bsd_competition_id": "83",
-        "event_id": "601357",
-        "home": "FC Twente",
-        "home_team_id": "178",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Riga FC",
-        "away_team_id": "2838",
-        "bsd_competition_id": "83",
-        "event_id": "601361",
-        "home": "FK Borac Banja Luka",
-        "home_team_id": "2313",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Trabzonspor",
         "away_team_id": "197",
         "bsd_competition_id": "83",
@@ -1084,19 +1139,8 @@
         "home": "FK Crvena zvezda",
         "home_team_id": "131",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Iberia 1999",
-        "away_team_id": "395",
-        "bsd_competition_id": "83",
-        "event_id": "601367",
-        "home": "FK Jablonec",
-        "home_team_id": "4078",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "SC Freiburg",
@@ -1117,8 +1161,8 @@
         "home": "Inter Club d'Escaldes",
         "home_team_id": "398",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "SK Brann",
@@ -1132,56 +1176,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Heart of Midlothian",
-        "away_team_id": "231",
-        "bsd_competition_id": "83",
-        "event_id": "601396",
-        "home": "Pafos FC",
-        "home_team_id": "119",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Brighton & Hove Albion",
         "away_team_id": "5",
         "bsd_competition_id": "83",
         "event_id": "601398",
         "home": "Panathinaikos FC",
         "home_team_id": "149",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KF Egnatia",
-        "away_team_id": "401",
-        "bsd_competition_id": "83",
-        "event_id": "601415",
-        "home": "Sporting Braga",
-        "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "FC København",
-        "away_team_id": "124",
-        "bsd_competition_id": "83",
-        "event_id": "601419",
-        "home": "Universitatea Craiova",
-        "home_team_id": "359",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Athletic Club",
-        "away_team_id": "51",
-        "bsd_competition_id": "41",
-        "event_id": "656658",
-        "home": "Granada",
-        "home_team_id": "1261",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2578,5 +2578,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:53:25.534966+00:00"
+  "updated_at": "2026-12-17T21:54:48.985106+00:00"
 }
