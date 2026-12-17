@@ -967,6 +967,17 @@
         "status": "inprogress"
       },
       {
+        "away": "AGF",
+        "away_team_id": "2372",
+        "bsd_competition_id": "83",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "KF Egnatia",
         "away_team_id": "401",
         "bsd_competition_id": "83",
@@ -1116,17 +1127,6 @@
         "event_id": "601368",
         "home": "FK Kauno Žalgiris",
         "home_team_id": "3575",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2549,5 +2549,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:23:27.859507+00:00"
+  "updated_at": "2026-12-17T21:24:59.354351+00:00"
 }
