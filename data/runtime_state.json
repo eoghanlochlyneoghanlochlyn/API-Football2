@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -934,7 +934,7 @@
     "since": "2026-12-17T21:16:33.763636Z"
   },
   "last_scan": {
-    "at": "2026-12-17T21:07:26.899293+00:00",
+    "at": "2026-12-17T21:18:32.716660+00:00",
     "eligible_added_or_refreshed": 2,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
@@ -962,39 +962,6 @@
         "event_id": "601415",
         "home": "Sporting Braga",
         "home_team_id": "31",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Trabzonspor",
-        "away_team_id": "197",
-        "bsd_competition_id": "83",
-        "event_id": "601363",
-        "home": "FK Crvena zvezda",
-        "home_team_id": "131",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AGF",
-        "away_team_id": "2372",
-        "bsd_competition_id": "83",
-        "event_id": "601382",
-        "home": "Inter Club d'Escaldes",
-        "home_team_id": "398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "HNK Hajduk Split",
-        "away_team_id": "2343",
-        "bsd_competition_id": "83",
-        "event_id": "601348",
-        "home": "FC Midtjylland",
-        "home_team_id": "127",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1077,6 +1044,17 @@
         "status": "inprogress"
       },
       {
+        "away": "HNK Hajduk Split",
+        "away_team_id": "2343",
+        "bsd_competition_id": "83",
+        "event_id": "601348",
+        "home": "FC Midtjylland",
+        "home_team_id": "127",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Kuopion Palloseura",
         "away_team_id": "377",
         "bsd_competition_id": "83",
@@ -1110,6 +1088,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Trabzonspor",
+        "away_team_id": "197",
+        "bsd_competition_id": "83",
+        "event_id": "601363",
+        "home": "FK Crvena zvezda",
+        "home_team_id": "131",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Iberia 1999",
         "away_team_id": "395",
         "bsd_competition_id": "83",
@@ -1127,6 +1116,17 @@
         "event_id": "601368",
         "home": "FK Kauno Žalgiris",
         "home_team_id": "3575",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AGF",
+        "away_team_id": "2372",
+        "bsd_competition_id": "83",
+        "event_id": "601382",
+        "home": "Inter Club d'Escaldes",
+        "home_team_id": "398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2523,7 +2523,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "d2a88837c26000a2",
+      "last_commentary_id": "854d16ee61cdfde1",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2540,5 +2540,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:17:27.103498+00:00"
+  "updated_at": "2026-12-17T21:18:33.668034+00:00"
 }
