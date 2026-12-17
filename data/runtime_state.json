@@ -2514,6 +2514,7 @@
         "websocket_plus": true
       },
       "event_id": "656659",
+      "finished_at": "2026-12-17T21:53:23.763209+00:00",
       "goal_notifications": {
         "35537|90|1": {
           "caption": "⚽️ گل برای Real Ávila CF\n👤 D. Fustos\n⏱ دقیقه 90+1\n📊 Real Ávila CF 1 - 3 رئال مادرید",
@@ -2551,7 +2552,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "0860490413f1d072",
+      "last_commentary_id": "ca4c3daa465d6603",
       "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2560,6 +2561,7 @@
         "commentary:b5ef1e236a0e89ac": "2026-12-17T20:07:30.667453+00:00",
         "commentary:dccf0a3f04fe08c8": "2026-12-17T21:49:55.448137+00:00",
         "commentary:ff142e6551de0fa2": "2026-12-17T21:34:39.861809+00:00",
+        "full_time": "2026-12-17T21:53:25.532129+00:00",
         "kickoff": "2026-12-17T19:55:38.876525+00:00",
         "lineups": "2026-12-17T19:18:37.222377+00:00"
       },
@@ -2572,9 +2574,9 @@
         "own_goal|home|601|90|1"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T21:52:39.204089+00:00"
+  "updated_at": "2026-12-17T21:53:25.534966+00:00"
 }
