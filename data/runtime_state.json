@@ -934,8 +934,8 @@
     "since": "2026-12-17T19:30:47.339527Z"
   },
   "last_scan": {
-    "at": "2026-12-17T19:21:39.115842+00:00",
-    "eligible_added_or_refreshed": 1,
+    "at": "2026-12-17T19:32:26.136476+00:00",
+    "eligible_added_or_refreshed": 2,
     "fixtures_seen": 81,
     "window_from": "2026-12-17",
     "window_to": "2026-12-18"
@@ -967,17 +967,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Porto",
-        "away_team_id": "35",
-        "bsd_competition_id": "92",
-        "event_id": "655586",
-        "home": "União de Leiria",
-        "home_team_id": "3516",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Lech Poznań",
         "away_team_id": "375",
         "bsd_competition_id": "25",
@@ -987,11 +976,108 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "FC Porto",
+        "away_team_id": "35",
+        "bsd_competition_id": "92",
+        "event_id": "655586",
+        "home": "União de Leiria",
+        "home_team_id": "3516",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       }
     ],
     "selected": []
   },
   "matches": {
+    "213789": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-17T19:32:26.857171+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Germany",
+          "defensive_line": "high",
+          "id": 241,
+          "name": "Daniel Thioune",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.474,
+          "short_name": "D. Thioune",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "chaos_ball",
+            "ball_dominant"
+          ]
+        },
+        "away_coach_id": 241,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "SV Werder Bremen",
+        "away_team_id": 88,
+        "current_minute": null,
+        "event_date": "2026-12-18T19:30:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "Belgium",
+          "defensive_line": "mid",
+          "id": 246,
+          "name": "Vincent Kompany",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.603,
+          "short_name": "V. Kompany",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "positional"
+          ]
+        },
+        "home_coach_id": 246,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "FC Bayern München",
+        "home_team_id": 79,
+        "id": 213789,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 5,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 2310,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 14",
+        "round_name": "",
+        "round_number": 14,
+        "season_id": 1091,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": 586,
+        "venue_id": 77,
+        "weather": {
+          "code": 2,
+          "description": "cloudy",
+          "temperature_c": 1,
+          "wind_speed": 8.0
+        },
+        "websocket_plus": true
+      },
+      "event_id": "213789",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
+    },
     "215334": {
       "api_status": "notstarted",
       "discovered_at": "2026-12-12T06:21:48+00:00",
@@ -2144,5 +2230,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-17T19:31:23.989503+00:00"
+  "updated_at": "2026-12-17T19:32:27.194990+00:00"
 }
