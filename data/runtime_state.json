@@ -944,7 +944,7 @@
     "since": "2026-12-18T21:34:39.971415Z"
   },
   "last_scan": {
-    "at": "2026-12-18T21:28:28.418341+00:00",
+    "at": "2026-12-18T21:38:31.129276+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 223,
     "window_from": "2026-12-18",
@@ -963,7 +963,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 19,
+    "received": 18,
     "rejected": [
       {
         "away": "AZ Picerno",
@@ -988,17 +988,6 @@
         "status": "finished"
       },
       {
-        "away": "AS Ostiamare Lido Calcio",
-        "away_team_id": "4763",
-        "bsd_competition_id": "103",
-        "event_id": "607207",
-        "home": "US Sambenedettese",
-        "home_team_id": "4742",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "US Savoia 1908",
         "away_team_id": "7115",
         "bsd_competition_id": "102",
@@ -1010,12 +999,12 @@
         "status": "finished"
       },
       {
-        "away": "Forlì FC",
-        "away_team_id": "4968",
+        "away": "AS Ostiamare Lido Calcio",
+        "away_team_id": "4763",
         "bsd_competition_id": "103",
-        "event_id": "607206",
-        "home": "US Grosseto 1912",
-        "home_team_id": "4836",
+        "event_id": "607207",
+        "home": "US Sambenedettese",
+        "home_team_id": "4742",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1050,8 +1039,8 @@
         "home": "Cambridge United",
         "home_team_id": "1413",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Southend United",
@@ -1061,8 +1050,8 @@
         "home": "AFC Fylde",
         "home_team_id": "4103",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Nantes",
@@ -1635,7 +1624,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "d48cecdd027b4953",
+      "last_commentary_id": "0860490413f1d072",
       "lineup_checked_at": "2026-12-18T19:27:39.053484+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2924,5 +2913,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:37:29.595686+00:00"
+  "updated_at": "2026-12-18T21:38:35.922033+00:00"
 }
