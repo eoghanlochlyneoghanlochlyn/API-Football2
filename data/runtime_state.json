@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -944,7 +944,7 @@
     "since": "2026-12-18T22:08:47.133947Z"
   },
   "last_scan": {
-    "at": "2026-12-18T21:59:27.291304+00:00",
+    "at": "2026-12-18T22:09:31.412257+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 223,
     "window_from": "2026-12-18",
@@ -952,19 +952,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 2,
+    "received": 1,
     "rejected": [
-      {
-        "away": "Difaâ Hassani El-Jadidi",
-        "away_team_id": "2069",
-        "bsd_competition_id": "53",
-        "event_id": "657390",
-        "home": "Fath Union Sport",
-        "home_team_id": "2066",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "AVS - Futebol SAD",
         "away_team_id": "26",
@@ -2443,5 +2432,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T22:08:47.586001+00:00"
+  "updated_at": "2026-12-18T22:09:33.586747+00:00"
 }
