@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -944,7 +944,7 @@
     "since": "2026-12-18T21:57:30.358014Z"
   },
   "last_scan": {
-    "at": "2026-12-18T21:48:35.590751+00:00",
+    "at": "2026-12-18T21:59:27.291304+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 223,
     "window_from": "2026-12-18",
@@ -995,8 +995,8 @@
         "home": "Fath Union Sport",
         "home_team_id": "2066",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "AVS - Futebol SAD",
@@ -1893,163 +1893,6 @@
       "source": "auto",
       "status": "scheduled"
     },
-    "649359": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-15T20:47:36.241736+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Germany",
-          "defensive_line": "mid",
-          "id": 1820,
-          "name": "Marco Rose",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.557,
-          "short_name": "M. Rose",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "wing_play",
-            "cross_pray"
-          ]
-        },
-        "away_coach_id": 1820,
-        "away_score": 2,
-        "away_score_ht": 0,
-        "away_team": "Bournemouth",
-        "away_team_id": 2,
-        "current_minute": null,
-        "event_date": "2026-12-16T20:00:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": false,
-        "highlights": [],
-        "home_coach": {
-          "country": "Spain",
-          "defensive_line": "mid",
-          "id": 547,
-          "name": "Andoni Iraola",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.598,
-          "short_name": "A. Iraola",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "tiki_taka",
-            "false_9"
-          ]
-        },
-        "home_coach_id": 547,
-        "home_score": 4,
-        "home_score_ht": 2,
-        "home_team": "Liverpool FC",
-        "home_team_id": 1,
-        "id": 649359,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 40,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 1907,
-        "replaced_by": null,
-        "round_label": "Quarterfinals",
-        "round_name": "Quarterfinals",
-        "round_number": 27,
-        "season_id": 1092,
-        "stage": "quarterfinals",
-        "stage_name": "Quarterfinals",
-        "status": "finished",
-        "travel_distance_km": 310,
-        "venue_id": 1,
-        "weather": {
-          "code": 51,
-          "description": null,
-          "temperature_c": 7,
-          "wind_speed": 14.7
-        },
-        "websocket_plus": true
-      },
-      "event_id": "649359",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-16T21:55:37.818839+00:00",
-      "goal_notifications": {
-        "2668|40|0": {
-          "caption": "⚽️ گل برای لیورپول\n👤 V. Muñoz\n⏱ دقیقه 40\n📊 لیورپول 2 - 0 بورنموث",
-          "fingerprint": "goal|home|2668|40|0",
-          "kind": "goal",
-          "message_id": 297,
-          "side": "home"
-        },
-        "2668|50|0": {
-          "caption": "⚽️ گل برای لیورپول\n👤 V. Muñoz\n⏱ دقیقه 50\n📊 لیورپول 3 - 0 بورنموث",
-          "fingerprint": "goal|home|2668|50|0",
-          "kind": "goal",
-          "message_id": 304,
-          "side": "home"
-        },
-        "340|58|0": {
-          "caption": "⚽️ گل برای لیورپول\n👤 T. Nyoni\n⏱ دقیقه 58\n📊 لیورپول 4 - 0 بورنموث",
-          "fingerprint": "goal|home|340|58|0",
-          "kind": "goal",
-          "message_id": 306,
-          "side": "home"
-        },
-        "3786|36|0": {
-          "caption": "⚽️ گل برای لیورپول\n👤 J. McConnell\n⏱ دقیقه 36\n📊 لیورپول 1 - 0 بورنموث",
-          "fingerprint": "goal|home|3786|36|0",
-          "kind": "goal",
-          "message_id": 295,
-          "side": "home"
-        },
-        "786|62|0": {
-          "caption": "⚽️ گل برای بورنموث\n👤 B. Diakité\n⏱ دقیقه 62\n📊 لیورپول 4 - 1 بورنموث",
-          "fingerprint": "goal|away|786|62|0",
-          "kind": "goal",
-          "message_id": 309,
-          "side": "away"
-        },
-        "790|73|0": {
-          "caption": "⚽️ گل برای بورنموث\n👤 A. Adli\n⏱ دقیقه 73\n📊 لیورپول 4 - 2 بورنموث",
-          "fingerprint": "goal|away|790|73|0",
-          "kind": "goal",
-          "message_id": 313,
-          "side": "away"
-        }
-      },
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-16T18:51:34.021924+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:1a5709aa90b8f447": "2026-12-16T21:10:39.448546+00:00",
-        "commentary:25deb2c3ed318eb6": "2026-12-16T20:42:24.919202+00:00",
-        "commentary:3f38a441ca285467": "2026-12-16T21:32:31.973955+00:00",
-        "commentary:5c7aa7321b79cfdb": "2026-12-16T20:38:28.637248+00:00",
-        "commentary:5fb5f018721551fa": "2026-12-16T21:18:24.120448+00:00",
-        "commentary:da1ab003ad98cb9e": "2026-12-16T20:36:34.615220+00:00",
-        "commentary:fea1840650ea6870": "2026-12-16T21:22:42.709716+00:00",
-        "full_time": "2026-12-16T21:55:39.730582+00:00",
-        "kickoff": "2026-12-16T19:55:41.530793+00:00",
-        "lineups": "2026-12-16T18:51:37.299019+00:00",
-        "team_stats": "2026-12-16T22:00:59.909535+00:00",
-        "top_players": "2026-12-16T22:01:03.688214+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|home|3786|36|0",
-        "goal|home|2668|40|0",
-        "goal|home|2668|50|0",
-        "goal|home|340|58|0",
-        "goal|away|786|62|0",
-        "goal|away|790|73|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "team_stats_checked_at": "2026-12-16T22:00:57.643210+00:00",
-      "top_players_checked_at": "2026-12-16T22:00:57.643210+00:00"
-    },
     "655740": {
       "api_status": "notstarted",
       "discovered_at": "2026-12-12T12:23:46.386536+00:00",
@@ -2484,150 +2327,6 @@
       "source": "auto",
       "status": "scheduled"
     },
-    "656653": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-15T20:47:36.240529+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Argentina",
-          "defensive_line": "mid",
-          "id": 319,
-          "name": "Diego Simeone",
-          "preferred_formation": "4-4-2",
-          "pressing_intensity": 0.453,
-          "short_name": "D. Simeone",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "tiki_taka",
-            "false_9"
-          ]
-        },
-        "away_coach_id": 319,
-        "away_score": 5,
-        "away_score_ht": 1,
-        "away_team": "Atlético Madrid",
-        "away_team_id": 54,
-        "current_minute": null,
-        "event_date": "2026-12-16T20:00:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": false,
-        "highlights": [],
-        "home_coach": {
-          "country": "Spain",
-          "defensive_line": "",
-          "id": 4201,
-          "name": "Gonzalo Fernández",
-          "preferred_formation": "4-4-2",
-          "pressing_intensity": null,
-          "short_name": "G. Fernández",
-          "tactical_profile": "attacking",
-          "top_styles": []
-        },
-        "home_coach_id": 4201,
-        "home_score": 0,
-        "home_score_ht": 0,
-        "home_team": "Arosa SC",
-        "home_team_id": 5004,
-        "id": 656653,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 41,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 1809,
-        "replaced_by": null,
-        "round_label": "Round of 32",
-        "round_name": "Round of 32",
-        "round_number": 6,
-        "season_id": 2052,
-        "stage": "round-of-32",
-        "stage_name": "Round of 32",
-        "status": "finished",
-        "travel_distance_km": null,
-        "venue_id": 1719,
-        "weather": {
-          "code": 3,
-          "description": "rain",
-          "temperature_c": 9,
-          "wind_speed": 2.9
-        },
-        "websocket_plus": true
-      },
-      "event_id": "656653",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-16T21:50:37.063307+00:00",
-      "goal_notifications": {
-        "29438|56|0": {
-          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 56\n📊 Arosa SC 0 - 2 اتلتیکو مادرید",
-          "fingerprint": "goal|away|29438|56|0",
-          "kind": "goal",
-          "message_id": 305,
-          "side": "away"
-        },
-        "29438|60|0": {
-          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 60\n📊 Arosa SC 0 - 3 اتلتیکو مادرید",
-          "fingerprint": "goal|away|29438|60|0",
-          "kind": "goal",
-          "message_id": 307,
-          "side": "away"
-        },
-        "29438|74|0": {
-          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 74\n📊 Arosa SC 0 - 4 اتلتیکو مادرید",
-          "fingerprint": "goal|away|29438|74|0",
-          "kind": "goal",
-          "message_id": 312,
-          "side": "away"
-        },
-        "29438|80|0": {
-          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 A. Ortiz\n⏱ دقیقه 80\n📊 Arosa SC 0 - 5 اتلتیکو مادرید",
-          "fingerprint": "goal|away|29438|80|0",
-          "kind": "goal",
-          "message_id": 314,
-          "side": "away"
-        },
-        "720|11|0": {
-          "caption": "⚽️ گل برای اتلتیکو مادرید\n👤 C. Romero\n⏱ دقیقه 11\n📊 Arosa SC 0 - 1 اتلتیکو مادرید",
-          "fingerprint": "goal|away|720|11|0",
-          "kind": "goal",
-          "message_id": 293,
-          "side": "away"
-        }
-      },
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-16T19:14:26.184985+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:18a417026446564d": "2026-12-16T21:38:34.638654+00:00",
-        "commentary:c90ab1e3a8ba3443": "2026-12-16T21:14:25.660290+00:00",
-        "commentary:d4088adbc2d21980": "2026-12-16T21:18:26.426064+00:00",
-        "commentary:f4f13ddea8b471d8": "2026-12-16T20:11:27.691776+00:00",
-        "commentary:f916ed589282e250": "2026-12-16T21:31:25.894764+00:00",
-        "full_time": "2026-12-16T21:50:39.121051+00:00",
-        "kickoff": "2026-12-16T19:55:43.067148+00:00",
-        "lineups": "2026-12-16T19:14:30.726809+00:00",
-        "team_stats": "2026-12-16T21:55:41.728708+00:00",
-        "top_players": "2026-12-16T21:55:45.258810+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|away|720|11|0",
-        "goal|away|29438|56|0",
-        "goal|away|29438|60|0",
-        "goal|away|29438|74|0",
-        "goal|away|29438|80|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "team_stats_checked_at": "2026-12-16T21:55:39.760728+00:00",
-      "top_players_checked_at": "2026-12-16T21:55:39.760728+00:00"
-    },
     "656659": {
       "api_status": "finished",
       "discovered_at": "2026-12-16T20:02:25.079632+00:00",
@@ -2777,5 +2476,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:58:28.737300+00:00"
+  "updated_at": "2026-12-18T21:59:32.743814+00:00"
 }
