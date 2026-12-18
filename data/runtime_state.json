@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -955,23 +955,23 @@
     "received": 5,
     "rejected": [
       {
-        "away": "Sheffield United",
-        "away_team_id": "219",
-        "bsd_competition_id": "12",
-        "event_id": "214236",
-        "home": "West Bromwich Albion",
-        "home_team_id": "217",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Montpellier FC",
         "away_team_id": "9556",
         "bsd_competition_id": "117",
         "event_id": "656095",
         "home": "Olympique de Marseille",
         "home_team_id": "9562",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Sheffield United",
+        "away_team_id": "219",
+        "bsd_competition_id": "12",
+        "event_id": "214236",
+        "home": "West Bromwich Albion",
+        "home_team_id": "217",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2777,5 +2777,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:53:29.031111+00:00"
+  "updated_at": "2026-12-18T21:54:30.709983+00:00"
 }
