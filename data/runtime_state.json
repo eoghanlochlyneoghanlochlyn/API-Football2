@@ -1547,6 +1547,7 @@
         "websocket_plus": true
       },
       "event_id": "210213",
+      "finished_at": "2026-12-18T21:41:31.315333+00:00",
       "goal_notifications": {
         "1683|17|0": {
           "caption": "⚽️ گل برای اینتر\n👤 N. Barella\n⏱ دقیقه 17\n📊 لچه 0 - 2 اینتر",
@@ -1601,6 +1602,7 @@
         "commentary:849182bcc4ffec57": "2026-12-18T20:04:37.548960+00:00",
         "commentary:ecb0bb97115f48e7": "2026-12-18T21:10:58.677884+00:00",
         "commentary:ffa62e7b7bcd66ab": "2026-12-18T21:03:35.430797+00:00",
+        "full_time": "2026-12-18T21:41:38.684323+00:00",
         "kickoff": "2026-12-18T19:40:43.096725+00:00",
         "lineups": "2026-12-18T19:27:41.773280+00:00"
       },
@@ -1614,7 +1616,7 @@
         "goal|away|1688|64|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "213789": {
       "api_status": "finished",
@@ -2880,5 +2882,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:40:43.814006+00:00"
+  "updated_at": "2026-12-18T21:41:38.687645+00:00"
 }
