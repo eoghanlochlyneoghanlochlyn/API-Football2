@@ -999,17 +999,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Royal Excelsior Virton",
-        "away_team_id": "4038",
-        "bsd_competition_id": "97",
-        "event_id": "603973",
-        "home": "Patro Eisden Maasmechelen",
-        "home_team_id": "1825",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Heracles Almelo",
         "away_team_id": "182",
         "bsd_competition_id": "108",
@@ -1054,34 +1043,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Atlético Petróleos de Luanda",
-        "away_team_id": "597",
-        "bsd_competition_id": "29",
-        "event_id": "649341",
-        "home": "Espérance Sportive De Tunis",
-        "home_team_id": "591",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Willem II Tilburg",
         "away_team_id": "2053",
         "bsd_competition_id": "10",
         "event_id": "210951",
         "home": "SC Telstar",
         "home_team_id": "179",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "RFC Seraing",
-        "away_team_id": "4662",
-        "bsd_competition_id": "97",
-        "event_id": "603974",
-        "home": "RSCA Futures U23",
-        "home_team_id": "3503",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1109,12 +1076,67 @@
         "status": "inprogress"
       },
       {
+        "away": "Royal Excelsior Virton",
+        "away_team_id": "4038",
+        "bsd_competition_id": "97",
+        "event_id": "603973",
+        "home": "Patro Eisden Maasmechelen",
+        "home_team_id": "1825",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "RFC Seraing",
+        "away_team_id": "4662",
+        "bsd_competition_id": "97",
+        "event_id": "603974",
+        "home": "RSCA Futures U23",
+        "home_team_id": "3503",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Atlético Petróleos de Luanda",
+        "away_team_id": "597",
+        "bsd_competition_id": "29",
+        "event_id": "649341",
+        "home": "Espérance Sportive De Tunis",
+        "home_team_id": "591",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AZ Picerno",
+        "away_team_id": "6517",
+        "bsd_competition_id": "102",
+        "event_id": "606824",
+        "home": "SS Monopoli 1966",
+        "home_team_id": "6195",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "US Salernitana 1919",
         "away_team_id": "1284",
         "bsd_competition_id": "102",
         "event_id": "606826",
         "home": "Altamura S.S.",
         "home_team_id": "3943",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Savoia 1908",
+        "away_team_id": "7115",
+        "bsd_competition_id": "102",
+        "event_id": "606825",
+        "home": "Scafatese Calcio 1922",
+        "home_team_id": "4805",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1148,28 +1170,6 @@
         "event_id": "605775",
         "home": "Hellas Verona",
         "home_team_id": "76",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AZ Picerno",
-        "away_team_id": "6517",
-        "bsd_competition_id": "102",
-        "event_id": "606824",
-        "home": "SS Monopoli 1966",
-        "home_team_id": "6195",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "US Savoia 1908",
-        "away_team_id": "7115",
-        "bsd_competition_id": "102",
-        "event_id": "606825",
-        "home": "Scafatese Calcio 1922",
-        "home_team_id": "4805",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2591,5 +2591,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T19:39:24.650421+00:00"
+  "updated_at": "2026-12-18T19:39:50.097704+00:00"
 }
