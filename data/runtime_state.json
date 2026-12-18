@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -952,7 +952,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 5,
+    "received": 4,
     "rejected": [
       {
         "away": "Sheffield United",
@@ -972,17 +972,6 @@
         "event_id": "656588",
         "home": "CA Pontarlier",
         "home_team_id": "1786",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Montpellier FC",
-        "away_team_id": "9556",
-        "bsd_competition_id": "117",
-        "event_id": "656095",
-        "home": "Olympique de Marseille",
-        "home_team_id": "9562",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2476,5 +2465,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T22:02:36.397367+00:00"
+  "updated_at": "2026-12-18T22:03:36.514915+00:00"
 }
