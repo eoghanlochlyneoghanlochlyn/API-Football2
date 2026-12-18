@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -966,12 +966,12 @@
     "received": 13,
     "rejected": [
       {
-        "away": "Stevenage",
-        "away_team_id": "1435",
-        "bsd_competition_id": "86",
-        "event_id": "224274",
-        "home": "Cambridge United",
-        "home_team_id": "1413",
+        "away": "Angers",
+        "away_team_id": "107",
+        "bsd_competition_id": "44",
+        "event_id": "656593",
+        "home": "Aviron Bayonnais FC",
+        "home_team_id": "1765",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1021,17 +1021,6 @@
         "status": "finished"
       },
       {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Oud-Heverlee Leuven",
         "away_team_id": "242",
         "bsd_competition_id": "14",
@@ -1043,26 +1032,15 @@
         "status": "finished"
       },
       {
-        "away": "Sheffield United",
-        "away_team_id": "219",
-        "bsd_competition_id": "12",
-        "event_id": "214236",
-        "home": "West Bromwich Albion",
-        "home_team_id": "217",
+        "away": "Stevenage",
+        "away_team_id": "1435",
+        "bsd_competition_id": "86",
+        "event_id": "224274",
+        "home": "Cambridge United",
+        "home_team_id": "1413",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Montpellier FC",
-        "away_team_id": "9556",
-        "bsd_competition_id": "117",
-        "event_id": "656095",
-        "home": "Olympique de Marseille",
-        "home_team_id": "9562",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Saint-Étienne",
@@ -1082,6 +1060,28 @@
         "event_id": "657390",
         "home": "Fath Union Sport",
         "home_team_id": "2066",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sheffield United",
+        "away_team_id": "219",
+        "bsd_competition_id": "12",
+        "event_id": "214236",
+        "home": "West Bromwich Albion",
+        "home_team_id": "217",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Montpellier FC",
+        "away_team_id": "9556",
+        "bsd_competition_id": "117",
+        "event_id": "656095",
+        "home": "Olympique de Marseille",
+        "home_team_id": "9562",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2860,5 +2860,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:45:42.841308+00:00"
+  "updated_at": "2026-12-18T21:46:30.707120+00:00"
 }
