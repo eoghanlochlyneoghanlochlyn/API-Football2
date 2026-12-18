@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -951,53 +951,9 @@
     "window_to": "2026-12-19"
   },
   "live_discovery": {
-    "already_queued": [
-      {
-        "away": "Inter",
-        "away_team_id": "77",
-        "bsd_competition_id": "4",
-        "event_id": "210213",
-        "home": "Lecce",
-        "home_team_id": "60",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      }
-    ],
-    "received": 11,
+    "already_queued": [],
+    "received": 7,
     "rejected": [
-      {
-        "away": "Lorient",
-        "away_team_id": "110",
-        "bsd_competition_id": "44",
-        "event_id": "656592",
-        "home": "Stade Bordelais",
-        "home_team_id": "5796",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Red Star FC",
-        "away_team_id": "1686",
-        "bsd_competition_id": "44",
-        "event_id": "656594",
-        "home": "Clermont Foot",
-        "home_team_id": "1309",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Nantes",
-        "away_team_id": "113",
-        "bsd_competition_id": "44",
-        "event_id": "656591",
-        "home": "FC Versailles 78",
-        "home_team_id": "4089",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Oud-Heverlee Leuven",
         "away_team_id": "242",
@@ -1032,6 +988,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Difaâ Hassani El-Jadidi",
+        "away_team_id": "2069",
+        "bsd_competition_id": "53",
+        "event_id": "657390",
+        "home": "Fath Union Sport",
+        "home_team_id": "2066",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Montpellier FC",
         "away_team_id": "9556",
         "bsd_competition_id": "117",
@@ -1049,17 +1016,6 @@
         "event_id": "656588",
         "home": "CA Pontarlier",
         "home_team_id": "1786",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Difaâ Hassani El-Jadidi",
-        "away_team_id": "2069",
-        "bsd_competition_id": "53",
-        "event_id": "657390",
-        "home": "Fath Union Sport",
-        "home_team_id": "2066",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2843,5 +2799,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:48:39.979370+00:00"
+  "updated_at": "2026-12-18T21:49:26.013059+00:00"
 }
