@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -944,7 +944,7 @@
     "since": "2026-12-18T21:45:42.113995Z"
   },
   "last_scan": {
-    "at": "2026-12-18T21:38:31.129276+00:00",
+    "at": "2026-12-18T21:48:35.590751+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 223,
     "window_from": "2026-12-18",
@@ -963,19 +963,8 @@
         "status": "finished"
       }
     ],
-    "received": 13,
+    "received": 11,
     "rejected": [
-      {
-        "away": "Stevenage",
-        "away_team_id": "1435",
-        "bsd_competition_id": "86",
-        "event_id": "224274",
-        "home": "Cambridge United",
-        "home_team_id": "1413",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Lorient",
         "away_team_id": "110",
@@ -1005,17 +994,6 @@
         "event_id": "656591",
         "home": "FC Versailles 78",
         "home_team_id": "4089",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Southend United",
-        "away_team_id": "1885",
-        "bsd_competition_id": "91",
-        "event_id": "588364",
-        "home": "AFC Fylde",
-        "home_team_id": "4103",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2865,5 +2843,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:47:43.158313+00:00"
+  "updated_at": "2026-12-18T21:48:39.979370+00:00"
 }
