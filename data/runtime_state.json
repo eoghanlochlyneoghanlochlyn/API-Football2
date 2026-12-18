@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1009,12 +1009,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Jong Ajax",
-        "away_team_id": "8001",
+        "away": "Roda JC Kerkrade",
+        "away_team_id": "2051",
         "bsd_competition_id": "108",
-        "event_id": "649566",
-        "home": "RKC Waalwijk",
-        "home_team_id": "1323",
+        "event_id": "649565",
+        "home": "NAC Breda",
+        "home_team_id": "173",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1053,12 +1053,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Roda JC Kerkrade",
-        "away_team_id": "2051",
+        "away": "Jong Ajax",
+        "away_team_id": "8001",
         "bsd_competition_id": "108",
-        "event_id": "649565",
-        "home": "NAC Breda",
-        "home_team_id": "173",
+        "event_id": "649566",
+        "home": "RKC Waalwijk",
+        "home_team_id": "1323",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1841,7 +1841,7 @@
         "league_id": 5,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "halftime",
+        "period": "2nd_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -3034,5 +3034,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T20:35:35.290867+00:00"
+  "updated_at": "2026-12-18T20:36:39.775705+00:00"
 }
