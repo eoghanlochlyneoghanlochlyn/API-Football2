@@ -966,12 +966,12 @@
     "received": 13,
     "rejected": [
       {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
+        "away": "Stevenage",
+        "away_team_id": "1435",
+        "bsd_competition_id": "86",
+        "event_id": "224274",
+        "home": "Cambridge United",
+        "home_team_id": "1413",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1032,37 +1032,15 @@
         "status": "finished"
       },
       {
-        "away": "Stevenage",
-        "away_team_id": "1435",
-        "bsd_competition_id": "86",
-        "event_id": "224274",
-        "home": "Cambridge United",
-        "home_team_id": "1413",
+        "away": "Angers",
+        "away_team_id": "107",
+        "bsd_competition_id": "44",
+        "event_id": "656593",
+        "home": "Aviron Bayonnais FC",
+        "home_team_id": "1765",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Saint-Étienne",
-        "away_team_id": "1300",
-        "bsd_competition_id": "44",
-        "event_id": "656588",
-        "home": "CA Pontarlier",
-        "home_team_id": "1786",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Difaâ Hassani El-Jadidi",
-        "away_team_id": "2069",
-        "bsd_competition_id": "53",
-        "event_id": "657390",
-        "home": "Fath Union Sport",
-        "home_team_id": "2066",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Sheffield United",
@@ -1082,6 +1060,28 @@
         "event_id": "656095",
         "home": "Olympique de Marseille",
         "home_team_id": "9562",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Saint-Étienne",
+        "away_team_id": "1300",
+        "bsd_competition_id": "44",
+        "event_id": "656588",
+        "home": "CA Pontarlier",
+        "home_team_id": "1786",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Difaâ Hassani El-Jadidi",
+        "away_team_id": "2069",
+        "bsd_competition_id": "53",
+        "event_id": "657390",
+        "home": "Fath Union Sport",
+        "home_team_id": "2066",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1525,6 +1525,7 @@
         "websocket_plus": true
       },
       "event_id": "210213",
+      "final_stats_closed": true,
       "finished_at": "2026-12-18T21:41:31.315333+00:00",
       "goal_notifications": {
         "1683|17|0": {
@@ -1582,7 +1583,9 @@
         "commentary:ffa62e7b7bcd66ab": "2026-12-18T21:03:35.430797+00:00",
         "full_time": "2026-12-18T21:41:38.684323+00:00",
         "kickoff": "2026-12-18T19:40:43.096725+00:00",
-        "lineups": "2026-12-18T19:27:41.773280+00:00"
+        "lineups": "2026-12-18T19:27:41.773280+00:00",
+        "team_stats": "2026-12-18T21:47:31.686607+00:00",
+        "top_players": "2026-12-18T21:47:43.147659+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -1594,7 +1597,9 @@
         "goal|away|1688|64|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-18T21:47:28.291834+00:00",
+      "top_players_checked_at": "2026-12-18T21:47:28.291834+00:00"
     },
     "213789": {
       "api_status": "finished",
@@ -2860,5 +2865,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:46:30.707120+00:00"
+  "updated_at": "2026-12-18T21:47:43.158313+00:00"
 }
