@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -952,19 +952,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "Sheffield United",
-        "away_team_id": "219",
-        "bsd_competition_id": "12",
-        "event_id": "214236",
-        "home": "West Bromwich Albion",
-        "home_team_id": "217",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Saint-Étienne",
         "away_team_id": "1300",
@@ -2465,5 +2454,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T22:03:36.514915+00:00"
+  "updated_at": "2026-12-18T22:04:38.261249+00:00"
 }
