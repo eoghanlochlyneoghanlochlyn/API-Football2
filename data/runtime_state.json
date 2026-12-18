@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -998,6 +998,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Atlético Petróleos de Luanda",
+        "away_team_id": "597",
+        "bsd_competition_id": "29",
+        "event_id": "649341",
+        "home": "Espérance Sportive De Tunis",
+        "home_team_id": "591",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Den Bosch",
         "away_team_id": "2052",
         "bsd_competition_id": "108",
@@ -1097,28 +1108,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Atlético Petróleos de Luanda",
-        "away_team_id": "597",
-        "bsd_competition_id": "29",
-        "event_id": "649341",
-        "home": "Espérance Sportive De Tunis",
-        "home_team_id": "591",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "US Salernitana 1919",
-        "away_team_id": "1284",
-        "bsd_competition_id": "102",
-        "event_id": "606826",
-        "home": "Altamura S.S.",
-        "home_team_id": "3943",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AZ Picerno",
         "away_team_id": "6517",
         "bsd_competition_id": "102",
@@ -1136,6 +1125,17 @@
         "event_id": "606825",
         "home": "Scafatese Calcio 1922",
         "home_team_id": "4805",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Salernitana 1919",
+        "away_team_id": "1284",
+        "bsd_competition_id": "102",
+        "event_id": "606826",
+        "home": "Altamura S.S.",
+        "home_team_id": "3943",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1185,17 +1185,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Lorient",
         "away_team_id": "110",
         "bsd_competition_id": "44",
@@ -1207,23 +1196,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Nantes",
-        "away_team_id": "113",
+        "away": "Angers",
+        "away_team_id": "107",
         "bsd_competition_id": "44",
-        "event_id": "656591",
-        "home": "FC Versailles 78",
-        "home_team_id": "4089",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "RC Strasbourg",
-        "away_team_id": "112",
-        "bsd_competition_id": "44",
-        "event_id": "656608",
-        "home": "US Oberlauterbach Eberbach",
-        "home_team_id": "6778",
+        "event_id": "656593",
+        "home": "Aviron Bayonnais FC",
+        "home_team_id": "1765",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1251,12 +1229,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Nantes",
+        "away_team_id": "113",
+        "bsd_competition_id": "44",
+        "event_id": "656591",
+        "home": "FC Versailles 78",
+        "home_team_id": "4089",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Stevenage",
         "away_team_id": "1435",
         "bsd_competition_id": "86",
         "event_id": "224274",
         "home": "Cambridge United",
         "home_team_id": "1413",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "RC Strasbourg",
+        "away_team_id": "112",
+        "bsd_competition_id": "44",
+        "event_id": "656608",
+        "home": "US Oberlauterbach Eberbach",
+        "home_team_id": "6778",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1284,23 +1284,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Montpellier FC",
-        "away_team_id": "9556",
-        "bsd_competition_id": "117",
-        "event_id": "656095",
-        "home": "Olympique de Marseille",
-        "home_team_id": "9562",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Saint-Étienne",
         "away_team_id": "1300",
         "bsd_competition_id": "44",
         "event_id": "656588",
         "home": "CA Pontarlier",
         "home_team_id": "1786",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Montpellier FC",
+        "away_team_id": "9556",
+        "bsd_competition_id": "117",
+        "event_id": "656095",
+        "home": "Olympique de Marseille",
+        "home_team_id": "9562",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1832,7 +1832,7 @@
         "league_id": 5,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "1st_half",
+        "period": "halftime",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -3025,5 +3025,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T20:19:37.960560+00:00"
+  "updated_at": "2026-12-18T20:20:54.269622+00:00"
 }
