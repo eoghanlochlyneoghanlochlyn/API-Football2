@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -984,8 +984,8 @@
         "home": "CA Pontarlier",
         "home_team_id": "1786",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Difaâ Hassani El-Jadidi",
@@ -2777,5 +2777,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:55:41.656847+00:00"
+  "updated_at": "2026-12-18T21:56:30.146011+00:00"
 }
