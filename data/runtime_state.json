@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -963,7 +963,7 @@
         "status": "finished"
       }
     ],
-    "received": 15,
+    "received": 14,
     "rejected": [
       {
         "away": "AZ Picerno",
@@ -972,17 +972,6 @@
         "event_id": "606824",
         "home": "SS Monopoli 1966",
         "home_team_id": "6195",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "RC Strasbourg",
-        "away_team_id": "112",
-        "bsd_competition_id": "44",
-        "event_id": "656608",
-        "home": "US Oberlauterbach Eberbach",
-        "home_team_id": "6778",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1065,6 +1054,17 @@
         "status": "finished"
       },
       {
+        "away": "Saint-Étienne",
+        "away_team_id": "1300",
+        "bsd_competition_id": "44",
+        "event_id": "656588",
+        "home": "CA Pontarlier",
+        "home_team_id": "1786",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Difaâ Hassani El-Jadidi",
         "away_team_id": "2069",
         "bsd_competition_id": "53",
@@ -1093,17 +1093,6 @@
         "event_id": "214236",
         "home": "West Bromwich Albion",
         "home_team_id": "217",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Saint-Étienne",
-        "away_team_id": "1300",
-        "bsd_competition_id": "44",
-        "event_id": "656588",
-        "home": "CA Pontarlier",
-        "home_team_id": "1786",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2882,5 +2871,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:43:28.031990+00:00"
+  "updated_at": "2026-12-18T21:44:34.897893+00:00"
 }
