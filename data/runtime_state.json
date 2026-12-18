@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -944,8 +944,8 @@
     "since": "2026-12-18T19:58:31.483761Z"
   },
   "last_scan": {
-    "at": "2026-12-18T19:49:30.321397+00:00",
-    "eligible_added_or_refreshed": 5,
+    "at": "2026-12-18T20:01:55.294141+00:00",
+    "eligible_added_or_refreshed": 7,
     "fixtures_seen": 223,
     "window_from": "2026-12-18",
     "window_to": "2026-12-19"
@@ -987,45 +987,12 @@
         "status": "finished"
       },
       {
-        "away": "Jong Ajax",
-        "away_team_id": "8001",
-        "bsd_competition_id": "108",
-        "event_id": "649566",
-        "home": "RKC Waalwijk",
-        "home_team_id": "1323",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Emmen",
-        "away_team_id": "1320",
-        "bsd_competition_id": "108",
-        "event_id": "649562",
-        "home": "FC Volendam",
-        "home_team_id": "175",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Excelsior Virton",
-        "away_team_id": "4038",
-        "bsd_competition_id": "97",
-        "event_id": "603973",
-        "home": "Patro Eisden Maasmechelen",
-        "home_team_id": "1825",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Jong AZ Alkmaar",
-        "away_team_id": "3820",
-        "bsd_competition_id": "108",
-        "event_id": "649563",
-        "home": "Helmond Sport",
-        "home_team_id": "3737",
+        "away": "Willem II Tilburg",
+        "away_team_id": "2053",
+        "bsd_competition_id": "10",
+        "event_id": "210951",
+        "home": "SC Telstar",
+        "home_team_id": "179",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1042,56 +1009,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Willem II Tilburg",
-        "away_team_id": "2053",
-        "bsd_competition_id": "10",
-        "event_id": "210951",
-        "home": "SC Telstar",
-        "home_team_id": "179",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "RFC Seraing",
-        "away_team_id": "4662",
-        "bsd_competition_id": "97",
-        "event_id": "603974",
-        "home": "RSCA Futures U23",
-        "home_team_id": "3503",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Atlético Petróleos de Luanda",
-        "away_team_id": "597",
-        "bsd_competition_id": "29",
-        "event_id": "649341",
-        "home": "Espérance Sportive De Tunis",
-        "home_team_id": "591",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Heracles Almelo",
-        "away_team_id": "182",
+        "away": "FC Emmen",
+        "away_team_id": "1320",
         "bsd_competition_id": "108",
-        "event_id": "649560",
-        "home": "De Graafschap",
-        "home_team_id": "1321",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "TOP Oss",
-        "away_team_id": "3083",
-        "bsd_competition_id": "108",
-        "event_id": "649564",
-        "home": "MVV Maastricht",
-        "home_team_id": "4074",
+        "event_id": "649562",
+        "home": "FC Volendam",
+        "home_team_id": "175",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1108,12 +1031,111 @@
         "status": "inprogress"
       },
       {
+        "away": "Jong Ajax",
+        "away_team_id": "8001",
+        "bsd_competition_id": "108",
+        "event_id": "649566",
+        "home": "RKC Waalwijk",
+        "home_team_id": "1323",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Roda JC Kerkrade",
         "away_team_id": "2051",
         "bsd_competition_id": "108",
         "event_id": "649565",
         "home": "NAC Breda",
         "home_team_id": "173",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "TOP Oss",
+        "away_team_id": "3083",
+        "bsd_competition_id": "108",
+        "event_id": "649564",
+        "home": "MVV Maastricht",
+        "home_team_id": "4074",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Heracles Almelo",
+        "away_team_id": "182",
+        "bsd_competition_id": "108",
+        "event_id": "649560",
+        "home": "De Graafschap",
+        "home_team_id": "1321",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "RFC Seraing",
+        "away_team_id": "4662",
+        "bsd_competition_id": "97",
+        "event_id": "603974",
+        "home": "RSCA Futures U23",
+        "home_team_id": "3503",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Royal Excelsior Virton",
+        "away_team_id": "4038",
+        "bsd_competition_id": "97",
+        "event_id": "603973",
+        "home": "Patro Eisden Maasmechelen",
+        "home_team_id": "1825",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Atlético Petróleos de Luanda",
+        "away_team_id": "597",
+        "bsd_competition_id": "29",
+        "event_id": "649341",
+        "home": "Espérance Sportive De Tunis",
+        "home_team_id": "591",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Jong AZ Alkmaar",
+        "away_team_id": "3820",
+        "bsd_competition_id": "108",
+        "event_id": "649563",
+        "home": "Helmond Sport",
+        "home_team_id": "3737",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Salernitana 1919",
+        "away_team_id": "1284",
+        "bsd_competition_id": "102",
+        "event_id": "606826",
+        "home": "Altamura S.S.",
+        "home_team_id": "3943",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Cremonese",
+        "away_team_id": "64",
+        "bsd_competition_id": "100",
+        "event_id": "605775",
+        "home": "Hellas Verona",
+        "home_team_id": "76",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1141,17 +1163,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Cremonese",
-        "away_team_id": "64",
-        "bsd_competition_id": "100",
-        "event_id": "605775",
-        "home": "Hellas Verona",
-        "home_team_id": "76",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AZ Picerno",
         "away_team_id": "6517",
         "bsd_competition_id": "102",
@@ -1174,67 +1185,12 @@
         "status": "inprogress"
       },
       {
-        "away": "US Salernitana 1919",
-        "away_team_id": "1284",
-        "bsd_competition_id": "102",
-        "event_id": "606826",
-        "home": "Altamura S.S.",
-        "home_team_id": "3943",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Southend United",
         "away_team_id": "1885",
         "bsd_competition_id": "91",
         "event_id": "588364",
         "home": "AFC Fylde",
         "home_team_id": "4103",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Nantes",
-        "away_team_id": "113",
-        "bsd_competition_id": "44",
-        "event_id": "656591",
-        "home": "FC Versailles 78",
-        "home_team_id": "4089",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Lorient",
-        "away_team_id": "110",
-        "bsd_competition_id": "44",
-        "event_id": "656592",
-        "home": "Stade Bordelais",
-        "home_team_id": "5796",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "RC Strasbourg",
-        "away_team_id": "112",
-        "bsd_competition_id": "44",
-        "event_id": "656608",
-        "home": "US Oberlauterbach Eberbach",
-        "home_team_id": "6778",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1251,6 +1207,50 @@
         "status": "inprogress"
       },
       {
+        "away": "Red Star FC",
+        "away_team_id": "1686",
+        "bsd_competition_id": "44",
+        "event_id": "656594",
+        "home": "Clermont Foot",
+        "home_team_id": "1309",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Angers",
+        "away_team_id": "107",
+        "bsd_competition_id": "44",
+        "event_id": "656593",
+        "home": "Aviron Bayonnais FC",
+        "home_team_id": "1765",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lorient",
+        "away_team_id": "110",
+        "bsd_competition_id": "44",
+        "event_id": "656592",
+        "home": "Stade Bordelais",
+        "home_team_id": "5796",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Nantes",
+        "away_team_id": "113",
+        "bsd_competition_id": "44",
+        "event_id": "656591",
+        "home": "FC Versailles 78",
+        "home_team_id": "4089",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Oud-Heverlee Leuven",
         "away_team_id": "242",
         "bsd_competition_id": "14",
@@ -1262,12 +1262,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Red Star FC",
-        "away_team_id": "1686",
+        "away": "RC Strasbourg",
+        "away_team_id": "112",
         "bsd_competition_id": "44",
-        "event_id": "656594",
-        "home": "Clermont Foot",
-        "home_team_id": "1309",
+        "event_id": "656608",
+        "home": "US Oberlauterbach Eberbach",
+        "home_team_id": "6778",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1292,7 +1292,7 @@
         "home_team_id": "1786",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Difaâ Hassani El-Jadidi",
@@ -1303,7 +1303,7 @@
         "home_team_id": "2066",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Montpellier FC",
@@ -1844,7 +1844,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "c7d4d1168835d44a",
+      "last_commentary_id": "b87ee4d691c2bfad",
       "lineup_checked_at": "2026-12-18T19:27:41.784909+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2032,6 +2032,92 @@
       "sent_event_ids": [],
       "source": "auto",
       "status": "rejected"
+    },
+    "215684": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-18T20:02:02.909187+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "USA",
+          "defensive_line": "mid",
+          "id": 229,
+          "name": "Pellegrino Matarazzo",
+          "preferred_formation": "4-1-4-1",
+          "pressing_intensity": 0.58,
+          "short_name": "P. Matarazzo",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "away_coach_id": 229,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Real Sociedad",
+        "away_team_id": 48,
+        "current_minute": null,
+        "event_date": "2026-12-19T20:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "Germany",
+          "defensive_line": "high",
+          "id": 320,
+          "name": "Hans-Dieter Flick",
+          "preferred_formation": "4-3-3",
+          "pressing_intensity": 0.774,
+          "short_name": "H. Flick",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "home_coach_id": 320,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "FC Barcelona",
+        "home_team_id": 44,
+        "id": 215684,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 3,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": null,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 17",
+        "round_name": "",
+        "round_number": 17,
+        "season_id": 1307,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": 399,
+        "venue_id": 44,
+        "weather": {
+          "code": 2,
+          "description": "cloudy",
+          "temperature_c": 12,
+          "wind_speed": 5.4
+        },
+        "websocket_plus": true
+      },
+      "event_id": "215684",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
     },
     "649359": {
       "api_status": "finished",
@@ -2541,6 +2627,89 @@
       "source": "auto",
       "status": "rejected"
     },
+    "656596": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-18T20:02:02.908830+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Spain",
+          "defensive_line": "mid",
+          "id": 201,
+          "name": "Luis Enrique",
+          "preferred_formation": "4-3-3",
+          "pressing_intensity": 0.723,
+          "short_name": "L. Enrique",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "false_9"
+          ]
+        },
+        "away_coach_id": 201,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Paris Saint-Germain",
+        "away_team_id": 114,
+        "current_minute": null,
+        "event_date": "2026-12-19T20:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "France",
+          "defensive_line": "",
+          "id": 4658,
+          "name": "Alexis Capela Clara",
+          "preferred_formation": "",
+          "pressing_intensity": null,
+          "short_name": "A. C. Clara",
+          "tactical_profile": "attacking",
+          "top_styles": []
+        },
+        "home_coach_id": 4658,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Saint-Pierre Milizac",
+        "home_team_id": 5369,
+        "id": 656596,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 44,
+        "live_websocket": false,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": null,
+        "replaced_by": null,
+        "round_label": "Round of 64",
+        "round_name": "Round of 64",
+        "round_number": 32,
+        "season_id": 2240,
+        "stage": "round-of-64",
+        "stage_name": "Round of 64",
+        "status": "notstarted",
+        "travel_distance_km": null,
+        "venue_id": null,
+        "weather": {
+          "code": null,
+          "description": null,
+          "temperature_c": null,
+          "wind_speed": null
+        },
+        "websocket_plus": true
+      },
+      "event_id": "656596",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
+    },
     "656653": {
       "api_status": "finished",
       "discovered_at": "2026-12-15T20:47:36.240529+00:00",
@@ -2834,5 +3003,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T19:59:38.833781+00:00"
+  "updated_at": "2026-12-18T20:02:03.546777+00:00"
 }
