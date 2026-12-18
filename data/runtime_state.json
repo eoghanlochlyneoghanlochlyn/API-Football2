@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -977,23 +977,12 @@
         "status": "finished"
       },
       {
-        "away": "Southend United",
-        "away_team_id": "1885",
-        "bsd_competition_id": "91",
-        "event_id": "588364",
-        "home": "AFC Fylde",
-        "home_team_id": "4103",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Lorient",
-        "away_team_id": "110",
+        "away": "RC Strasbourg",
+        "away_team_id": "112",
         "bsd_competition_id": "44",
-        "event_id": "656592",
-        "home": "Stade Bordelais",
-        "home_team_id": "5796",
+        "event_id": "656608",
+        "home": "US Oberlauterbach Eberbach",
+        "home_team_id": "6778",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1008,17 +997,6 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Red Star FC",
@@ -1054,12 +1032,34 @@
         "status": "finished"
       },
       {
-        "away": "RC Strasbourg",
-        "away_team_id": "112",
+        "away": "Southend United",
+        "away_team_id": "1885",
+        "bsd_competition_id": "91",
+        "event_id": "588364",
+        "home": "AFC Fylde",
+        "home_team_id": "4103",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Lorient",
+        "away_team_id": "110",
         "bsd_competition_id": "44",
-        "event_id": "656608",
-        "home": "US Oberlauterbach Eberbach",
-        "home_team_id": "6778",
+        "event_id": "656592",
+        "home": "Stade Bordelais",
+        "home_team_id": "5796",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Angers",
+        "away_team_id": "107",
+        "bsd_competition_id": "44",
+        "event_id": "656593",
+        "home": "Aviron Bayonnais FC",
+        "home_team_id": "1765",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1071,6 +1071,17 @@
         "event_id": "656095",
         "home": "Olympique de Marseille",
         "home_team_id": "9562",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Difaâ Hassani El-Jadidi",
+        "away_team_id": "2069",
+        "bsd_competition_id": "53",
+        "event_id": "657390",
+        "home": "Fath Union Sport",
+        "home_team_id": "2066",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1093,17 +1104,6 @@
         "event_id": "656588",
         "home": "CA Pontarlier",
         "home_team_id": "1786",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Difaâ Hassani El-Jadidi",
-        "away_team_id": "2069",
-        "bsd_competition_id": "53",
-        "event_id": "657390",
-        "home": "Fath Union Sport",
-        "home_team_id": "2066",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2882,5 +2882,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:41:38.687645+00:00"
+  "updated_at": "2026-12-18T21:42:30.929531+00:00"
 }
