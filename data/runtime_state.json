@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -976,34 +976,12 @@
     "received": 33,
     "rejected": [
       {
-        "away": "FC Den Bosch",
-        "away_team_id": "2052",
+        "away": "TOP Oss",
+        "away_team_id": "3083",
         "bsd_competition_id": "108",
-        "event_id": "649561",
-        "home": "FC Dordrecht",
-        "home_team_id": "2730",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Emmen",
-        "away_team_id": "1320",
-        "bsd_competition_id": "108",
-        "event_id": "649562",
-        "home": "FC Volendam",
-        "home_team_id": "175",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Jong AZ Alkmaar",
-        "away_team_id": "3820",
-        "bsd_competition_id": "108",
-        "event_id": "649563",
-        "home": "Helmond Sport",
-        "home_team_id": "3737",
+        "event_id": "649564",
+        "home": "MVV Maastricht",
+        "home_team_id": "4074",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1020,23 +998,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Eindhoven",
-        "away_team_id": "3204",
+        "away": "Jong Ajax",
+        "away_team_id": "8001",
         "bsd_competition_id": "108",
-        "event_id": "649568",
-        "home": "Jong PSV Eindhoven",
-        "home_team_id": "7891",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "TOP Oss",
-        "away_team_id": "3083",
-        "bsd_competition_id": "108",
-        "event_id": "649564",
-        "home": "MVV Maastricht",
-        "home_team_id": "4074",
+        "event_id": "649566",
+        "home": "RKC Waalwijk",
+        "home_team_id": "1323",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1053,12 +1020,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Jong Ajax",
-        "away_team_id": "8001",
+        "away": "FC Eindhoven",
+        "away_team_id": "3204",
         "bsd_competition_id": "108",
-        "event_id": "649566",
-        "home": "RKC Waalwijk",
-        "home_team_id": "1323",
+        "event_id": "649568",
+        "home": "Jong PSV Eindhoven",
+        "home_team_id": "7891",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1108,34 +1075,34 @@
         "status": "inprogress"
       },
       {
-        "away": "US Salernitana 1919",
-        "away_team_id": "1284",
-        "bsd_competition_id": "102",
-        "event_id": "606826",
-        "home": "Altamura S.S.",
-        "home_team_id": "3943",
+        "away": "FC Den Bosch",
+        "away_team_id": "2052",
+        "bsd_competition_id": "108",
+        "event_id": "649561",
+        "home": "FC Dordrecht",
+        "home_team_id": "2730",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "Forlì FC",
-        "away_team_id": "4968",
-        "bsd_competition_id": "103",
-        "event_id": "607206",
-        "home": "US Grosseto 1912",
-        "home_team_id": "4836",
+        "away": "FC Emmen",
+        "away_team_id": "1320",
+        "bsd_competition_id": "108",
+        "event_id": "649562",
+        "home": "FC Volendam",
+        "home_team_id": "175",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "AS Ostiamare Lido Calcio",
-        "away_team_id": "4763",
-        "bsd_competition_id": "103",
-        "event_id": "607207",
-        "home": "US Sambenedettese",
-        "home_team_id": "4742",
+        "away": "Jong AZ Alkmaar",
+        "away_team_id": "3820",
+        "bsd_competition_id": "108",
+        "event_id": "649563",
+        "home": "Helmond Sport",
+        "home_team_id": "3737",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1174,34 +1141,34 @@
         "status": "inprogress"
       },
       {
-        "away": "Stevenage",
-        "away_team_id": "1435",
-        "bsd_competition_id": "86",
-        "event_id": "224274",
-        "home": "Cambridge United",
-        "home_team_id": "1413",
+        "away": "US Salernitana 1919",
+        "away_team_id": "1284",
+        "bsd_competition_id": "102",
+        "event_id": "606826",
+        "home": "Altamura S.S.",
+        "home_team_id": "3943",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "Nantes",
-        "away_team_id": "113",
-        "bsd_competition_id": "44",
-        "event_id": "656591",
-        "home": "FC Versailles 78",
-        "home_team_id": "4089",
+        "away": "Forlì FC",
+        "away_team_id": "4968",
+        "bsd_competition_id": "103",
+        "event_id": "607206",
+        "home": "US Grosseto 1912",
+        "home_team_id": "4836",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "Southend United",
-        "away_team_id": "1885",
-        "bsd_competition_id": "91",
-        "event_id": "588364",
-        "home": "AFC Fylde",
-        "home_team_id": "4103",
+        "away": "AS Ostiamare Lido Calcio",
+        "away_team_id": "4763",
+        "bsd_competition_id": "103",
+        "event_id": "607207",
+        "home": "US Sambenedettese",
+        "home_team_id": "4742",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1218,23 +1185,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Red Star FC",
         "away_team_id": "1686",
         "bsd_competition_id": "44",
         "event_id": "656594",
         "home": "Clermont Foot",
         "home_team_id": "1309",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Angers",
+        "away_team_id": "107",
+        "bsd_competition_id": "44",
+        "event_id": "656593",
+        "home": "Aviron Bayonnais FC",
+        "home_team_id": "1765",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1257,6 +1224,39 @@
         "event_id": "212848",
         "home": "Royal Antwerp FC",
         "home_team_id": "233",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Stevenage",
+        "away_team_id": "1435",
+        "bsd_competition_id": "86",
+        "event_id": "224274",
+        "home": "Cambridge United",
+        "home_team_id": "1413",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Southend United",
+        "away_team_id": "1885",
+        "bsd_competition_id": "91",
+        "event_id": "588364",
+        "home": "AFC Fylde",
+        "home_team_id": "4103",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Nantes",
+        "away_team_id": "113",
+        "bsd_competition_id": "44",
+        "event_id": "656591",
+        "home": "FC Versailles 78",
+        "home_team_id": "4089",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3034,5 +3034,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T20:36:39.775705+00:00"
+  "updated_at": "2026-12-18T20:37:32.737952+00:00"
 }
