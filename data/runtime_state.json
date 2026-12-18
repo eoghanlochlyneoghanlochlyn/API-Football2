@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1009,28 +1009,6 @@
         "status": "finished"
       },
       {
-        "away": "US Salernitana 1919",
-        "away_team_id": "1284",
-        "bsd_competition_id": "102",
-        "event_id": "606826",
-        "home": "Altamura S.S.",
-        "home_team_id": "3943",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AS Ostiamare Lido Calcio",
-        "away_team_id": "4763",
-        "bsd_competition_id": "103",
-        "event_id": "607207",
-        "home": "US Sambenedettese",
-        "home_team_id": "4742",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Cremonese",
         "away_team_id": "64",
         "bsd_competition_id": "100",
@@ -1053,6 +1031,17 @@
         "status": "inprogress"
       },
       {
+        "away": "US Savoia 1908",
+        "away_team_id": "7115",
+        "bsd_competition_id": "102",
+        "event_id": "606825",
+        "home": "Scafatese Calcio 1922",
+        "home_team_id": "4805",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Forlì FC",
         "away_team_id": "4968",
         "bsd_competition_id": "103",
@@ -1064,12 +1053,34 @@
         "status": "inprogress"
       },
       {
-        "away": "US Savoia 1908",
-        "away_team_id": "7115",
+        "away": "AS Ostiamare Lido Calcio",
+        "away_team_id": "4763",
+        "bsd_competition_id": "103",
+        "event_id": "607207",
+        "home": "US Sambenedettese",
+        "home_team_id": "4742",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Salernitana 1919",
+        "away_team_id": "1284",
         "bsd_competition_id": "102",
-        "event_id": "606825",
-        "home": "Scafatese Calcio 1922",
-        "home_team_id": "4805",
+        "event_id": "606826",
+        "home": "Altamura S.S.",
+        "home_team_id": "3943",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Lorient",
+        "away_team_id": "110",
+        "bsd_competition_id": "44",
+        "event_id": "656592",
+        "home": "Stade Bordelais",
+        "home_team_id": "5796",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1130,17 +1141,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Lorient",
-        "away_team_id": "110",
-        "bsd_competition_id": "44",
-        "event_id": "656592",
-        "home": "Stade Bordelais",
-        "home_team_id": "5796",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Red Star FC",
         "away_team_id": "1686",
         "bsd_competition_id": "44",
@@ -1163,17 +1163,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Sheffield United",
-        "away_team_id": "219",
-        "bsd_competition_id": "12",
-        "event_id": "214236",
-        "home": "West Bromwich Albion",
-        "home_team_id": "217",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Difaâ Hassani El-Jadidi",
         "away_team_id": "2069",
         "bsd_competition_id": "53",
@@ -1191,6 +1180,17 @@
         "event_id": "656588",
         "home": "CA Pontarlier",
         "home_team_id": "1786",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sheffield United",
+        "away_team_id": "219",
+        "bsd_competition_id": "12",
+        "event_id": "214236",
+        "home": "West Bromwich Albion",
+        "home_team_id": "217",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1682,7 +1682,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "4486bd1ac8173688",
+      "last_commentary_id": "65dd5d55179781c2",
       "lineup_checked_at": "2026-12-18T19:27:39.053484+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -1801,7 +1801,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "dfe359693c295e9f",
+      "last_commentary_id": "264732d9fc738354",
       "lineup_checked_at": "2026-12-18T19:27:41.784909+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2962,5 +2962,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:06:31.669083+00:00"
+  "updated_at": "2026-12-18T21:07:35.524567+00:00"
 }
