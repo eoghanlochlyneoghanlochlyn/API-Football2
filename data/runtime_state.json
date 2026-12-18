@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -952,19 +952,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 3,
+    "received": 2,
     "rejected": [
-      {
-        "away": "Saint-Étienne",
-        "away_team_id": "1300",
-        "bsd_competition_id": "44",
-        "event_id": "656588",
-        "home": "CA Pontarlier",
-        "home_team_id": "1786",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Difaâ Hassani El-Jadidi",
         "away_team_id": "2069",
@@ -2454,5 +2443,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T22:05:33.721690+00:00"
+  "updated_at": "2026-12-18T22:06:40.208208+00:00"
 }
