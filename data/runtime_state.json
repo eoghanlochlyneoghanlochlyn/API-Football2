@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -952,19 +952,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 6,
+    "received": 5,
     "rejected": [
-      {
-        "away": "Angers",
-        "away_team_id": "107",
-        "bsd_competition_id": "44",
-        "event_id": "656593",
-        "home": "Aviron Bayonnais FC",
-        "home_team_id": "1765",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Sheffield United",
         "away_team_id": "219",
@@ -2788,5 +2777,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-18T21:51:30.949175+00:00"
+  "updated_at": "2026-12-18T21:52:31.637804+00:00"
 }
