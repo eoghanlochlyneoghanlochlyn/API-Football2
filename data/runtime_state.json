@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1290,20 +1290,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 1,
-    "rejected": [
-      {
-        "away": "Casa Pia",
-        "away_team_id": "21",
-        "bsd_competition_id": "2",
-        "event_id": "215603",
-        "home": "FC Arouca",
-        "home_team_id": "25",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      }
-    ],
+    "received": 0,
+    "rejected": [],
     "selected": []
   },
   "matches": {
@@ -3223,5 +3211,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T22:39:30.468353+00:00"
+  "updated_at": "2026-12-19T22:40:41.993848+00:00"
 }
