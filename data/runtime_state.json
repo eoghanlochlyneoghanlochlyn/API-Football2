@@ -1314,23 +1314,23 @@
     "received": 6,
     "rejected": [
       {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "FC Fleury 91",
         "away_team_id": "9554",
         "bsd_competition_id": "117",
         "event_id": "656094",
         "home": "OL Lyonnes",
         "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3270,5 +3270,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T22:01:36.271375+00:00"
+  "updated_at": "2026-12-19T22:02:34.625494+00:00"
 }
