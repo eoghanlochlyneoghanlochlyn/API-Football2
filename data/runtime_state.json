@@ -1291,16 +1291,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Paris Saint-Germain",
         "away_team_id": "114",
         "bsd_competition_id": "44",
@@ -1309,6 +1299,16 @@
         "home_team_id": "5369",
         "mapped_source_competition_id": null,
         "status": "finished"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "3",
+        "event_id": "215684",
+        "home": "FC Barcelona",
+        "home_team_id": "44",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 6,
@@ -3412,5 +3412,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:53:34.816595+00:00"
+  "updated_at": "2026-12-19T21:54:32.011768+00:00"
 }
