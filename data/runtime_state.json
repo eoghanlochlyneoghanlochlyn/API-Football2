@@ -1314,17 +1314,6 @@
     "received": 6,
     "rejected": [
       {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "SC Heerenveen",
         "away_team_id": "174",
         "bsd_competition_id": "10",
@@ -1342,6 +1331,17 @@
         "event_id": "656094",
         "home": "OL Lyonnes",
         "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3412,5 +3412,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:56:31.194530+00:00"
+  "updated_at": "2026-12-19T21:57:29.569712+00:00"
 }
