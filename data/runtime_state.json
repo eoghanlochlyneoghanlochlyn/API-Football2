@@ -2819,7 +2819,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "a53ac7cb3f5aafd0",
+      "last_commentary_id": "bb38efeb08532779",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3240,7 +3240,7 @@
         "league_id": 44,
         "live_websocket": false,
         "penalty_shootout": null,
-        "period": "1st_half",
+        "period": "halftime",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -3281,7 +3281,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "4820c482c93b2137",
+      "last_commentary_id": "8f22f83fcdb42d35",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3447,5 +3447,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:47:30.906332+00:00"
+  "updated_at": "2026-12-19T20:48:32.116454+00:00"
 }
