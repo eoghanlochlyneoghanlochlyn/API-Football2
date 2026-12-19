@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1301,16 +1301,6 @@
         "status": "finished"
       },
       {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "114",
-        "bsd_competition_id": "44",
-        "event_id": "656596",
-        "home": "Saint-Pierre Milizac",
-        "home_team_id": "5369",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "3",
@@ -1319,21 +1309,20 @@
         "home_team_id": "44",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "114",
+        "bsd_competition_id": "44",
+        "event_id": "656596",
+        "home": "Saint-Pierre Milizac",
+        "home_team_id": "5369",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 10,
     "rejected": [
-      {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
@@ -1357,15 +1346,15 @@
         "status": "finished"
       },
       {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "SC Heerenveen",
@@ -1374,6 +1363,17 @@
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2787,7 +2787,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "e8f0809779e19bf4",
+      "last_commentary_id": "9ce859125ccbc3c8",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3178,7 +3178,7 @@
           ]
         },
         "away_coach_id": 201,
-        "away_score": 5,
+        "away_score": 6,
         "away_score_ht": 2,
         "away_team": "Paris Saint-Germain",
         "away_team_id": 114,
@@ -3250,6 +3250,13 @@
           "message_id": 1148,
           "side": "away"
         },
+        "2251|89|0": {
+          "caption": "⚽️ گل برای پاری سن ژرمن\n👤 S. Mayulu\n⏱ دقیقه 89\n📊 Saint-Pierre Milizac 0 - 6 پاری سن ژرمن",
+          "fingerprint": "goal|away|2251|89|0",
+          "kind": "goal",
+          "message_id": 1158,
+          "side": "away"
+        },
         "2254|54|0": {
           "caption": "⚽️ گل برای پاری سن ژرمن\n👤 Q. Ndjantou\n⏱ دقیقه 54\n📊 Saint-Pierre Milizac 0 - 3 پاری سن ژرمن",
           "fingerprint": "goal|away|2254|54|0",
@@ -3272,7 +3279,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "2a5a679ede11f6f7",
+      "last_commentary_id": "c2d0e1da0053fdde",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3281,6 +3288,7 @@
         "commentary:4e83b9a6e44ef303": "2026-12-19T21:41:07.905550+00:00",
         "commentary:6f06dc9bfda084d0": "2026-12-19T21:13:32.672209+00:00",
         "commentary:adb9639da164410d": "2026-12-19T20:37:37.037844+00:00",
+        "commentary:c2d0e1da0053fdde": "2026-12-19T21:48:34.994367+00:00",
         "kickoff": "2026-12-19T19:55:54.454968+00:00",
         "lineups": "2026-12-19T19:25:43.533098+00:00"
       },
@@ -3290,7 +3298,8 @@
         "goal|away|2229|36|0",
         "goal|away|2254|54|0",
         "goal|away|749|82|0",
-        "goal|away|93659|86|0"
+        "goal|away|93659|86|0",
+        "goal|away|2251|89|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3444,5 +3453,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:47:30.449518+00:00"
+  "updated_at": "2026-12-19T21:48:35.004782+00:00"
 }
