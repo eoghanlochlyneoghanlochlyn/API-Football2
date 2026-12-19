@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T19:28:32.109581Z"
   },
   "last_scan": {
-    "at": "2026-12-19T19:22:26.777952+00:00",
+    "at": "2026-12-19T19:32:30.113258+00:00",
     "eligible_added_or_refreshed": 5,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1311,26 +1311,15 @@
         "status": "finished"
       }
     ],
-    "received": 19,
+    "received": 18,
     "rejected": [
       {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "3",
-        "event_id": "215686",
-        "home": "Osasuna",
-        "home_team_id": "58",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Gateshead",
-        "away_team_id": "1881",
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
         "bsd_competition_id": "91",
-        "event_id": "588371",
-        "home": "Worthing FC",
-        "home_team_id": "5399",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1358,6 +1347,17 @@
         "status": "finished"
       },
       {
+        "away": "Boreham Wood",
+        "away_team_id": "1868",
+        "bsd_competition_id": "91",
+        "event_id": "588369",
+        "home": "Altrincham FC",
+        "home_team_id": "1896",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Girona FC",
         "away_team_id": "39",
         "bsd_competition_id": "38",
@@ -1369,23 +1369,12 @@
         "status": "finished"
       },
       {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
-        "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Boreham Wood",
-        "away_team_id": "1868",
-        "bsd_competition_id": "91",
-        "event_id": "588369",
-        "home": "Altrincham FC",
-        "home_team_id": "1896",
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "3",
+        "event_id": "215686",
+        "home": "Osasuna",
+        "home_team_id": "58",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1996,7 +1985,7 @@
         "event_date": "2026-12-19T19:45:00+00:00",
         "extra_time_score": null,
         "group_name": null,
-        "has_xg": false,
+        "has_xg": true,
         "highlights": [],
         "home_coach": {
           "country": "Italy",
@@ -2431,6 +2420,7 @@
         "websocket_plus": true
       },
       "event_id": "213791",
+      "final_stats_closed": true,
       "finished_at": "2026-12-19T19:26:35.262729+00:00",
       "goal_notifications": {
         "1996|10|0": {
@@ -2458,7 +2448,9 @@
         "commentary:b3ee7c962db87c1b": "2026-12-19T18:08:55.261216+00:00",
         "full_time": "2026-12-19T19:26:37.441449+00:00",
         "kickoff": "2026-12-19T17:25:36.802314+00:00",
-        "lineups": "2026-12-19T16:45:53.909385+00:00"
+        "lineups": "2026-12-19T16:45:53.909385+00:00",
+        "team_stats": "2026-12-19T19:32:35.368467+00:00",
+        "top_players": "2026-12-19T19:32:39.476076+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -2466,7 +2458,9 @@
         "goal|home|1996|81|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-19T19:32:33.128113+00:00",
+      "top_players_checked_at": "2026-12-19T19:32:33.128113+00:00"
     },
     "215334": {
       "api_status": "notstarted",
@@ -2670,7 +2664,7 @@
         "event_date": "2026-12-19T20:00:00+00:00",
         "extra_time_score": null,
         "group_name": null,
-        "has_xg": false,
+        "has_xg": true,
         "highlights": [],
         "home_coach": {
           "country": "Germany",
@@ -3317,5 +3311,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:31:35.061622+00:00"
+  "updated_at": "2026-12-19T19:32:39.483556+00:00"
 }
