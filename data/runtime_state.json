@@ -1324,23 +1324,23 @@
     "received": 38,
     "rejected": [
       {
-        "away": "Bodrum FK",
-        "away_team_id": "1353",
-        "bsd_competition_id": "107",
-        "event_id": "643292",
-        "home": "Fatih Karagümrük",
-        "home_team_id": "193",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Union Touarga Sport",
         "away_team_id": "2062",
         "bsd_competition_id": "53",
         "event_id": "657391",
         "home": "Ittihad Tanger",
         "home_team_id": "2059",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Bodrum FK",
+        "away_team_id": "1353",
+        "bsd_competition_id": "107",
+        "event_id": "643292",
+        "home": "Fatih Karagümrük",
+        "home_team_id": "193",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1599,12 +1599,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Córdoba",
+        "away_team_id": "1265",
+        "bsd_competition_id": "38",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Girona FC",
         "away_team_id": "39",
         "bsd_competition_id": "38",
         "event_id": "214967",
         "home": "Burgos Club de Fútbol",
         "home_team_id": "1401",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Gateshead",
+        "away_team_id": "1881",
+        "bsd_competition_id": "91",
+        "event_id": "588371",
+        "home": "Worthing FC",
+        "home_team_id": "5399",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1621,12 +1643,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Córdoba",
-        "away_team_id": "1265",
-        "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
+        "bsd_competition_id": "91",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1643,34 +1665,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
-        "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "PAOK",
         "away_team_id": "129",
         "bsd_competition_id": "24",
         "event_id": "219839",
         "home": "Asteras Aktor",
         "home_team_id": "325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Gateshead",
-        "away_team_id": "1881",
-        "bsd_competition_id": "91",
-        "event_id": "588371",
-        "home": "Worthing FC",
-        "home_team_id": "5399",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1878,7 +1878,7 @@
         "websocket_plus": true
       },
       "event_id": "209691",
-      "last_commentary_id": "6abe9b11585ed654",
+      "last_commentary_id": "980dc5c909b1f0ad",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3431,5 +3431,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:04:48.760812+00:00"
+  "updated_at": "2026-12-19T18:05:49.347047+00:00"
 }
