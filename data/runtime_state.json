@@ -1878,6 +1878,7 @@
         "websocket_plus": true
       },
       "event_id": "209691",
+      "last_commentary_id": "275ba4d537711c8f",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2550,6 +2551,7 @@
         "websocket_plus": true
       },
       "event_id": "213791",
+      "last_commentary_id": "275ba4d537711c8f",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3403,5 +3405,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T17:30:52.171744+00:00"
+  "updated_at": "2026-12-19T17:31:31.406156+00:00"
 }
