@@ -1346,23 +1346,23 @@
         "status": "inprogress"
       },
       {
-        "away": "KRC Genk",
-        "away_team_id": "146",
-        "bsd_competition_id": "14",
-        "event_id": "212847",
-        "home": "RC Sporting Charleroi",
-        "home_team_id": "243",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
         "bsd_competition_id": "14",
         "event_id": "212846",
         "home": "Lommel SK",
         "home_team_id": "1827",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "KRC Genk",
+        "away_team_id": "146",
+        "bsd_competition_id": "14",
+        "event_id": "212847",
+        "home": "RC Sporting Charleroi",
+        "home_team_id": "243",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1986,7 +1986,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "4719a06b29545be3",
+      "last_commentary_id": "c58d0d171bad22f9",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3423,5 +3423,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:14:33.708416+00:00"
+  "updated_at": "2026-12-19T21:15:48.265778+00:00"
 }
