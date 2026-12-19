@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1336,28 +1336,6 @@
         "status": "finished"
       },
       {
-        "away": "Boreham Wood",
-        "away_team_id": "1868",
-        "bsd_competition_id": "91",
-        "event_id": "588369",
-        "home": "Altrincham FC",
-        "home_team_id": "1896",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
-        "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Gateshead",
         "away_team_id": "1881",
         "bsd_competition_id": "91",
@@ -1408,6 +1386,28 @@
         "event_id": "219839",
         "home": "Asteras Aktor",
         "home_team_id": "325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Boreham Wood",
+        "away_team_id": "1868",
+        "bsd_competition_id": "91",
+        "event_id": "588369",
+        "home": "Altrincham FC",
+        "home_team_id": "1896",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
+        "bsd_competition_id": "91",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2389,7 +2389,7 @@
           ]
         },
         "home_coach_id": 263,
-        "home_score": 1,
+        "home_score": 2,
         "home_score_ht": 1,
         "home_team": "RB Leipzig",
         "home_team_id": 80,
@@ -2431,13 +2431,21 @@
           "kind": "goal",
           "message_id": 1070,
           "side": "home"
+        },
+        "1996|81|0": {
+          "caption": "⚽️ گل برای لایپزیگ\n👤 C. Nkunku\n⏱ دقیقه 81\n📊 لایپزیگ 2 - 0 بوروسیا دورتموند",
+          "fingerprint": "goal|home|1996|81|0",
+          "kind": "goal",
+          "message_id": 1102,
+          "side": "home"
         }
       },
-      "last_commentary_id": "fcde5970bd128ab3",
+      "last_commentary_id": "8944a05eb49fb89e",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:380ac21bc4e522c1": "2026-12-19T17:41:31.700458+00:00",
+        "commentary:8944a05eb49fb89e": "2026-12-19T19:13:33.849254+00:00",
         "commentary:ac2a2a7463152136": "2026-12-19T19:10:47.302044+00:00",
         "commentary:b3ee7c962db87c1b": "2026-12-19T18:08:55.261216+00:00",
         "kickoff": "2026-12-19T17:25:36.802314+00:00",
@@ -2445,7 +2453,8 @@
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|1996|10|0"
+        "goal|home|1996|10|0",
+        "goal|home|1996|81|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3297,5 +3306,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:12:37.459740+00:00"
+  "updated_at": "2026-12-19T19:13:33.859153+00:00"
 }
