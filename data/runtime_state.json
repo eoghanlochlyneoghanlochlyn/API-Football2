@@ -1321,19 +1321,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 13,
+    "received": 12,
     "rejected": [
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "1. FC Magdeburg",
         "away_team_id": "1838",
@@ -1357,23 +1346,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KRC Genk",
         "away_team_id": "146",
         "bsd_competition_id": "14",
         "event_id": "212847",
         "home": "RC Sporting Charleroi",
         "home_team_id": "243",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1997,7 +1986,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "a73b04ba9153a745",
+      "last_commentary_id": "a5360af64929f73d",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3425,5 +3414,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:08:40.002229+00:00"
+  "updated_at": "2026-12-19T21:09:33.518833+00:00"
 }
