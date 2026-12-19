@@ -1325,17 +1325,6 @@
         "status": "finished"
       },
       {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Gateshead",
         "away_team_id": "1881",
         "bsd_competition_id": "91",
@@ -1380,6 +1369,17 @@
         "status": "inprogress"
       },
       {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Boreham Wood",
         "away_team_id": "1868",
         "bsd_competition_id": "91",
@@ -1413,17 +1413,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Gil Vicente",
-        "away_team_id": "24",
-        "bsd_competition_id": "2",
-        "event_id": "215602",
-        "home": "FC Alverca",
-        "home_team_id": "30",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "APS Atromitos Athinon",
         "away_team_id": "330",
         "bsd_competition_id": "24",
@@ -1435,12 +1424,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Gil Vicente",
+        "away_team_id": "24",
+        "bsd_competition_id": "2",
+        "event_id": "215602",
+        "home": "FC Alverca",
+        "home_team_id": "30",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Modena",
         "away_team_id": "1597",
         "bsd_competition_id": "100",
         "event_id": "605770",
         "home": "Ascoli",
         "home_team_id": "3889",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1474,17 +1485,6 @@
         "event_id": "649344",
         "home": "Maghreb Fes",
         "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2429,7 +2429,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "a39fccb41d30b21b",
+      "last_commentary_id": "e3307a1669edafd6",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3295,5 +3295,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:19:54.595481+00:00"
+  "updated_at": "2026-12-19T19:20:49.151598+00:00"
 }
