@@ -1301,22 +1301,22 @@
         "status": "finished"
       },
       {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "114",
-        "bsd_competition_id": "44",
-        "event_id": "656596",
-        "home": "Saint-Pierre Milizac",
-        "home_team_id": "5369",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "3",
         "event_id": "215684",
         "home": "FC Barcelona",
         "home_team_id": "44",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "114",
+        "bsd_competition_id": "44",
+        "event_id": "656596",
+        "home": "Saint-Pierre Milizac",
+        "home_team_id": "5369",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1342,8 +1342,8 @@
         "home": "Lommel SK",
         "home_team_id": "1827",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "KRC Genk",
@@ -1948,6 +1948,7 @@
         "websocket_plus": true
       },
       "event_id": "210208",
+      "finished_at": "2026-12-19T21:40:59.226990+00:00",
       "goal_notifications": {
         "2183|79|0": {
           "caption": "⚽️ گل برای یوونتوس\n👤 F. Conceição\n⏱ دقیقه 79\n📊 آاس رم 0 - 3 یوونتوس",
@@ -1979,6 +1980,7 @@
         "commentary:69fa2e3e909f83ae": "2026-12-19T21:25:41.209168+00:00",
         "commentary:b7521b56600cdbdb": "2026-12-19T20:04:29.408136+00:00",
         "commentary:e6abab6449a1157d": "2026-12-19T20:28:36.185768+00:00",
+        "full_time": "2026-12-19T21:41:01.512793+00:00",
         "kickoff": "2026-12-19T19:40:45.058554+00:00",
         "lineups": "2026-12-19T19:05:51.563226+00:00"
       },
@@ -1989,7 +1991,7 @@
         "goal|away|2183|79|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "210213": {
       "api_status": "finished",
@@ -2780,7 +2782,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "04166d468c1b6d83",
+      "last_commentary_id": "ac38fc8695a1b71a",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3171,7 +3173,7 @@
           ]
         },
         "away_coach_id": 201,
-        "away_score": 3,
+        "away_score": 4,
         "away_score_ht": 2,
         "away_team": "Paris Saint-Germain",
         "away_team_id": 114,
@@ -3249,13 +3251,21 @@
           "kind": "goal",
           "message_id": 1150,
           "side": "away"
+        },
+        "749|82|0": {
+          "caption": "⚽️ گل برای پاری سن ژرمن\n👤 F. Torres\n⏱ دقیقه 82\n📊 Saint-Pierre Milizac 0 - 4 پاری سن ژرمن",
+          "fingerprint": "goal|away|749|82|0",
+          "kind": "goal",
+          "message_id": 1154,
+          "side": "away"
         }
       },
-      "last_commentary_id": "e9c688e4ac442c1d",
+      "last_commentary_id": "4e83b9a6e44ef303",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:0ef2ec635c2162df": "2026-12-19T20:16:41.780236+00:00",
+        "commentary:4e83b9a6e44ef303": "2026-12-19T21:41:07.905550+00:00",
         "commentary:6f06dc9bfda084d0": "2026-12-19T21:13:32.672209+00:00",
         "commentary:adb9639da164410d": "2026-12-19T20:37:37.037844+00:00",
         "kickoff": "2026-12-19T19:55:54.454968+00:00",
@@ -3265,7 +3275,8 @@
       "sent_goal_fingerprints": [
         "goal|away|2229|15|0",
         "goal|away|2229|36|0",
-        "goal|away|2254|54|0"
+        "goal|away|2254|54|0",
+        "goal|away|749|82|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3419,5 +3430,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:39:33.666154+00:00"
+  "updated_at": "2026-12-19T21:41:07.914297+00:00"
 }
