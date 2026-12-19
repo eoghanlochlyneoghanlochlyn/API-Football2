@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1102,7 +1102,7 @@
     "since": "2026-12-19T04:16:30.764630Z"
   },
   "last_scan": {
-    "at": "2026-12-19T04:08:32.314607+00:00",
+    "at": "2026-12-19T04:19:50.144972+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1120,8 +1120,8 @@
         "home": "Vancouver Whitecaps",
         "home_team_id": "278",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Cerezo Osaka",
@@ -2623,5 +2623,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T04:18:31.401862+00:00"
+  "updated_at": "2026-12-19T04:19:53.698418+00:00"
 }
