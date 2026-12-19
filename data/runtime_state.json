@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1311,19 +1311,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 20,
+    "received": 19,
     "rejected": [
-      {
-        "away": "Nasarawa United",
-        "away_team_id": "582",
-        "bsd_competition_id": "28",
-        "event_id": "604663",
-        "home": "Ikorodu City",
-        "home_team_id": "576",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "AJ Auxerre",
         "away_team_id": "109",
@@ -1343,8 +1332,8 @@
         "home": "Cercle Brugge",
         "home_team_id": "235",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Boreham Wood",
@@ -1704,7 +1693,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "ad29faddd5f7ff0c",
+      "last_commentary_id": "d35e3dda1f9e552e",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3308,5 +3297,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:11:35.171041+00:00"
+  "updated_at": "2026-12-19T19:12:37.459740+00:00"
 }
