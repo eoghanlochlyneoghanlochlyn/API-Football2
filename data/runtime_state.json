@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1301,7 +1301,7 @@
         "status": "finished"
       }
     ],
-    "received": 5,
+    "received": 4,
     "rejected": [
       {
         "away": "FC Fleury 91",
@@ -1321,17 +1321,6 @@
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3262,5 +3251,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T22:04:34.009200+00:00"
+  "updated_at": "2026-12-19T22:05:37.465529+00:00"
 }
