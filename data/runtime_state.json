@@ -1332,8 +1332,8 @@
         "home": "Almería",
         "home_team_id": "1264",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "FC Fleury 91",
@@ -3412,5 +3412,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:54:32.011768+00:00"
+  "updated_at": "2026-12-19T21:55:35.043140+00:00"
 }
