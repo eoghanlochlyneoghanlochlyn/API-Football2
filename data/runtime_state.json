@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1114,19 +1114,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "New England Revolution",
-        "away_team_id": "285",
-        "bsd_competition_id": "18",
-        "event_id": "657222",
-        "home": "Vancouver Whitecaps",
-        "home_team_id": "278",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Cerezo Osaka",
         "away_team_id": "1938",
@@ -2627,5 +2616,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T04:28:47.671150+00:00"
+  "updated_at": "2026-12-19T04:29:28.220472+00:00"
 }
