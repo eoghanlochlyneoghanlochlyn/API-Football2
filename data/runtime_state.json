@@ -1311,30 +1311,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 22,
+    "received": 20,
     "rejected": [
-      {
-        "away": "AJ Auxerre",
-        "away_team_id": "109",
-        "bsd_competition_id": "44",
-        "event_id": "656587",
-        "home": "US Cosne",
-        "home_team_id": "5793",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Saint Malo",
-        "away_team_id": "9559",
-        "bsd_competition_id": "117",
-        "event_id": "656093",
-        "home": "Nantes",
-        "home_team_id": "9565",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Nasarawa United",
         "away_team_id": "582",
@@ -1347,12 +1325,12 @@
         "status": "finished"
       },
       {
-        "away": "Paris FC",
-        "away_team_id": "9564",
-        "bsd_competition_id": "117",
-        "event_id": "656096",
-        "home": "RC Lens",
-        "home_team_id": "9560",
+        "away": "AJ Auxerre",
+        "away_team_id": "109",
+        "bsd_competition_id": "44",
+        "event_id": "656587",
+        "home": "US Cosne",
+        "home_team_id": "5793",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1364,50 +1342,6 @@
         "event_id": "212844",
         "home": "Cercle Brugge",
         "home_team_id": "235",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Córdoba",
-        "away_team_id": "1265",
-        "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Girona FC",
-        "away_team_id": "39",
-        "bsd_competition_id": "38",
-        "event_id": "214967",
-        "home": "Burgos Club de Fútbol",
-        "home_team_id": "1401",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "3",
-        "event_id": "215686",
-        "home": "Osasuna",
-        "home_team_id": "58",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1441,6 +1375,50 @@
         "event_id": "588371",
         "home": "Worthing FC",
         "home_team_id": "5399",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Girona FC",
+        "away_team_id": "39",
+        "bsd_competition_id": "38",
+        "event_id": "214967",
+        "home": "Burgos Club de Fútbol",
+        "home_team_id": "1401",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Córdoba",
+        "away_team_id": "1265",
+        "bsd_competition_id": "38",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "3",
+        "event_id": "215686",
+        "home": "Osasuna",
+        "home_team_id": "58",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1668,7 +1646,7 @@
           ]
         },
         "home_coach_id": 547,
-        "home_score": 1,
+        "home_score": 2,
         "home_score_ht": 1,
         "home_team": "Liverpool FC",
         "home_team_id": 1,
@@ -1717,13 +1695,21 @@
           "kind": "goal",
           "message_id": 1078,
           "side": "home"
+        },
+        "331|83|0": {
+          "caption": "⚽️ گل برای لیورپول\n👤 C. Gakpo\n⏱ دقیقه 83\n📊 لیورپول 2 - 1 تاتنهام",
+          "fingerprint": "goal|home|331|83|0",
+          "kind": "goal",
+          "message_id": 1098,
+          "side": "home"
         }
       },
-      "last_commentary_id": "edabd001787f320e",
+      "last_commentary_id": "ad29faddd5f7ff0c",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:223fda2c4720d857": "2026-12-19T18:44:13.672357+00:00",
+        "commentary:ad29faddd5f7ff0c": "2026-12-19T19:10:45.609557+00:00",
         "commentary:e1debfdd6b2d0ba5": "2026-12-19T18:08:53.188638+00:00",
         "kickoff": "2026-12-19T17:25:35.146212+00:00",
         "lineups": "2026-12-19T16:27:31.612585+00:00"
@@ -1731,7 +1717,8 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|home|331|37|0",
-        "goal|away|30733|55|0"
+        "goal|away|30733|55|0",
+        "goal|home|331|83|0"
       ],
       "source": "auto",
       "status": "live"
@@ -2352,6 +2339,14 @@
     },
     "213791": {
       "announced_red_cards": {
+        "ac2a2a7463152136": {
+          "commentary_id": "ac2a2a7463152136",
+          "correction_sent": false,
+          "minute": 79,
+          "player": "J. Ryerson",
+          "player_id": 2159,
+          "side": "away"
+        },
         "b3ee7c962db87c1b": {
           "commentary_id": "b3ee7c962db87c1b",
           "correction_sent": false,
@@ -2449,11 +2444,12 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "a1f9311aec5efceb",
+      "last_commentary_id": "ac2a2a7463152136",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:380ac21bc4e522c1": "2026-12-19T17:41:31.700458+00:00",
+        "commentary:ac2a2a7463152136": "2026-12-19T19:10:47.302044+00:00",
         "commentary:b3ee7c962db87c1b": "2026-12-19T18:08:55.261216+00:00",
         "kickoff": "2026-12-19T17:25:36.802314+00:00",
         "lineups": "2026-12-19T16:45:53.909385+00:00"
@@ -3312,5 +3308,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:09:32.965152+00:00"
+  "updated_at": "2026-12-19T19:10:47.320120+00:00"
 }
