@@ -1324,23 +1324,12 @@
     "received": 15,
     "rejected": [
       {
-        "away": "Horoya",
-        "away_team_id": "611",
+        "away": "Simba SC",
+        "away_team_id": "596",
         "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
+        "event_id": "649755",
+        "home": "RS Berkane",
+        "home_team_id": "594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1357,12 +1346,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Simba SC",
-        "away_team_id": "596",
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Horoya",
+        "away_team_id": "611",
         "bsd_competition_id": "29",
-        "event_id": "649755",
-        "home": "RS Berkane",
-        "home_team_id": "594",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1390,23 +1390,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KRC Genk",
         "away_team_id": "146",
         "bsd_competition_id": "14",
         "event_id": "212847",
         "home": "RC Sporting Charleroi",
         "home_team_id": "243",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1423,23 +1423,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Valladolid",
         "away_team_id": "1263",
         "bsd_competition_id": "38",
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3270,7 +3270,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "adb9639da164410d",
+      "last_commentary_id": "0cbf18254962a7a0",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3436,5 +3436,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:41:30.212607+00:00"
+  "updated_at": "2026-12-19T20:42:36.943766+00:00"
 }
