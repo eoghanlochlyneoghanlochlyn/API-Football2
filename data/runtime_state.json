@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Paris Saint-Germain",
         "away_team_id": "114",
         "bsd_competition_id": "44",
         "event_id": "656596",
         "home": "Saint-Pierre Milizac",
         "home_team_id": "5369",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "3",
+        "event_id": "215684",
+        "home": "FC Barcelona",
+        "home_team_id": "44",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1368,6 +1368,17 @@
         "status": "inprogress"
       },
       {
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "SC Heerenveen",
         "away_team_id": "174",
         "bsd_competition_id": "10",
@@ -1385,17 +1396,6 @@
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1982,7 +1982,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "8c4c45f759f4a3f6",
+      "last_commentary_id": "7936181f6fa0c405",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2791,7 +2791,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "c0256fbf4cb805d3",
+      "last_commentary_id": "a81e6325719d6ed4",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3262,7 +3262,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "ffbfbc38b8b63308",
+      "last_commentary_id": "de0d2c2405fc2f43",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3430,5 +3430,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:32:32.000251+00:00"
+  "updated_at": "2026-12-19T21:33:37.366630+00:00"
 }
