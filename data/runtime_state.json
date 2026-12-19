@@ -1298,7 +1298,7 @@
         "home": "AS Roma",
         "home_team_id": "65",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "received": 14,
@@ -1359,17 +1359,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Vitesse",
         "away_team_id": "1322",
         "bsd_competition_id": "108",
@@ -1392,12 +1381,12 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Magdeburg",
-        "away_team_id": "1838",
-        "bsd_competition_id": "94",
-        "event_id": "602765",
-        "home": "VfL Bochum 1848",
-        "home_team_id": "1834",
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1409,6 +1398,17 @@
         "event_id": "602379",
         "home": "Basel",
         "home_team_id": "137",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "1. FC Magdeburg",
+        "away_team_id": "1838",
+        "bsd_competition_id": "94",
+        "event_id": "602765",
+        "home": "VfL Bochum 1848",
+        "home_team_id": "1834",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1433,7 +1433,7 @@
         "home_team_id": "243",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "RAAL La Louvière",
@@ -1444,7 +1444,7 @@
         "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -1915,7 +1915,7 @@
       "top_players_checked_at": "2026-12-19T19:06:34.789862+00:00"
     },
     "210208": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-18T19:49:39.735665+00:00",
       "event": {
         "attendance": null,
@@ -1934,8 +1934,8 @@
           ]
         },
         "away_coach_id": 471,
-        "away_score": null,
-        "away_score_ht": null,
+        "away_score": 0,
+        "away_score_ht": 0,
         "away_team": "Juventus",
         "away_team_id": 73,
         "current_minute": null,
@@ -1959,8 +1959,8 @@
           ]
         },
         "home_coach_id": 440,
-        "home_score": null,
-        "home_score_ht": null,
+        "home_score": 0,
+        "home_score_ht": 0,
         "home_team": "AS Roma",
         "home_team_id": 65,
         "id": 210208,
@@ -1969,7 +1969,7 @@
         "league_id": 4,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1982,7 +1982,7 @@
         "season_id": 1375,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": 526,
         "venue_id": 65,
         "weather": {
@@ -1994,6 +1994,7 @@
         "websocket_plus": true
       },
       "event_id": "210208",
+      "last_commentary_id": "275ba4d537711c8f",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3269,5 +3270,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:46:34.428768+00:00"
+  "updated_at": "2026-12-19T19:47:27.287979+00:00"
 }
