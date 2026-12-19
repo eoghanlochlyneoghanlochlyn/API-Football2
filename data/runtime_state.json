@@ -1324,15 +1324,15 @@
     "received": 15,
     "rejected": [
       {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Horoya",
@@ -1357,15 +1357,15 @@
         "status": "inprogress"
       },
       {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "1. FC Magdeburg",
@@ -1374,17 +1374,6 @@
         "event_id": "602765",
         "home": "VfL Bochum 1848",
         "home_team_id": "1834",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KRC Genk",
-        "away_team_id": "146",
-        "bsd_competition_id": "14",
-        "event_id": "212847",
-        "home": "RC Sporting Charleroi",
-        "home_team_id": "243",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,6 +1401,28 @@
         "status": "inprogress"
       },
       {
+        "away": "KRC Genk",
+        "away_team_id": "146",
+        "bsd_competition_id": "14",
+        "event_id": "212847",
+        "home": "RC Sporting Charleroi",
+        "home_team_id": "243",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Real Valladolid",
         "away_team_id": "1263",
         "bsd_competition_id": "38",
@@ -1429,17 +1440,6 @@
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3447,5 +3447,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:53:40.714904+00:00"
+  "updated_at": "2026-12-19T20:54:30.381421+00:00"
 }
