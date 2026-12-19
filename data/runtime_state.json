@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1379,6 +1379,28 @@
         "status": "inprogress"
       },
       {
+        "away": "Boreham Wood",
+        "away_team_id": "1868",
+        "bsd_competition_id": "91",
+        "event_id": "588369",
+        "home": "Altrincham FC",
+        "home_team_id": "1896",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
+        "bsd_competition_id": "91",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Gateshead",
         "away_team_id": "1881",
         "bsd_competition_id": "91",
@@ -1434,28 +1456,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Boreham Wood",
-        "away_team_id": "1868",
-        "bsd_competition_id": "91",
-        "event_id": "588369",
-        "home": "Altrincham FC",
-        "home_team_id": "1896",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
-        "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sparta Rotterdam",
         "away_team_id": "176",
         "bsd_competition_id": "10",
@@ -1500,6 +1500,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1528,17 +1539,6 @@
         "event_id": "649559",
         "home": "Almere City FC",
         "home_team_id": "1325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1729,7 +1729,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "f564f1ea5d12c056",
+      "last_commentary_id": "edabd001787f320e",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2459,7 +2459,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "314a791df30fd8f4",
+      "last_commentary_id": "e10633a385e60638",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3166,7 +3166,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
-      "lineup_checked_at": "2026-12-19T19:03:28.898595+00:00",
+      "lineup_checked_at": "2026-12-19T19:08:36.052043+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -3322,5 +3322,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:07:29.507240+00:00"
+  "updated_at": "2026-12-19T19:08:38.102598+00:00"
 }
