@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1016,17 +1016,6 @@
     "received": 2,
     "rejected": [
       {
-        "away": "Club América",
-        "away_team_id": "9583",
-        "bsd_competition_id": "118",
-        "event_id": "657411",
-        "home": "Monterrey",
-        "home_team_id": "9573",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "New England Revolution",
         "away_team_id": "285",
         "bsd_competition_id": "18",
@@ -1036,6 +1025,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "delayed"
+      },
+      {
+        "away": "Club América",
+        "away_team_id": "9583",
+        "bsd_competition_id": "118",
+        "event_id": "657411",
+        "home": "Monterrey",
+        "home_team_id": "9573",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -2504,5 +2504,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T02:16:27.713515+00:00"
+  "updated_at": "2026-12-19T02:17:30.286268+00:00"
 }
