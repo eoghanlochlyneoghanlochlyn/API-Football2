@@ -3199,8 +3199,8 @@
           ]
         },
         "away_coach_id": 201,
-        "away_score": 0,
-        "away_score_ht": 0,
+        "away_score": 1,
+        "away_score_ht": 1,
         "away_team": "Paris Saint-Germain",
         "away_team_id": 114,
         "current_minute": null,
@@ -3416,5 +3416,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:14:33.523650+00:00"
+  "updated_at": "2026-12-19T20:15:46.363858+00:00"
 }
