@@ -1777,7 +1777,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "3567ef6e058f0662",
+      "last_commentary_id": "86e4d04452a6aec6",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2496,7 +2496,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "e0911b6b908ed8ca",
+      "last_commentary_id": "9880e31014ee512f",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3355,5 +3355,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:40:51.716413+00:00"
+  "updated_at": "2026-12-19T18:41:33.848817+00:00"
 }
