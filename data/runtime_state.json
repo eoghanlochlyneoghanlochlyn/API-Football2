@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "114",
-        "bsd_competition_id": "44",
-        "event_id": "656596",
-        "home": "Saint-Pierre Milizac",
-        "home_team_id": "5369",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "3",
         "event_id": "215684",
         "home": "FC Barcelona",
         "home_team_id": "44",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "114",
+        "bsd_competition_id": "44",
+        "event_id": "656596",
+        "home": "Saint-Pierre Milizac",
+        "home_team_id": "5369",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -3441,5 +3441,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:28:46.897109+00:00"
+  "updated_at": "2026-12-19T21:29:29.345343+00:00"
 }
