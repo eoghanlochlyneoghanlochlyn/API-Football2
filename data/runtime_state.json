@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1094,7 +1094,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 2,
+    "received": 4,
     "rejected": [
       {
         "away": "Club América",
@@ -1117,6 +1117,28 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Auckland FC",
+        "away_team_id": "2388",
+        "bsd_competition_id": "104",
+        "event_id": "607447",
+        "home": "Wellington Phoenix",
+        "home_team_id": "2387",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "Cerezo Osaka",
+        "away_team_id": "1938",
+        "bsd_competition_id": "49",
+        "event_id": "212376",
+        "home": "JEF United Chiba",
+        "home_team_id": "1934",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2585,5 +2607,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T03:54:31.538887+00:00"
+  "updated_at": "2026-12-19T03:55:37.739872+00:00"
 }
