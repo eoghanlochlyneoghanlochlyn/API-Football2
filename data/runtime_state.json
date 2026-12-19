@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1132,7 +1132,7 @@
         "home_team_id": "2387",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Cerezo Osaka",
@@ -2612,5 +2612,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T04:01:28.020696+00:00"
+  "updated_at": "2026-12-19T04:02:38.506125+00:00"
 }
