@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1335,6 +1335,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
         "bsd_competition_id": "14",
@@ -1357,12 +1368,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1385,17 +1396,6 @@
         "event_id": "656094",
         "home": "OL Lyonnes",
         "home_team_id": "9555",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1993,7 +1993,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "805fa89573fe73dd",
+      "last_commentary_id": "9c57f389c027bd9c",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2802,7 +2802,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "37368f9e4bd9a82a",
+      "last_commentary_id": "f45a3ce547aaa20a",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3273,7 +3273,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "335a11d74d4fd30d",
+      "last_commentary_id": "faf90d42a1c455a6",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3441,5 +3441,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:25:41.825436+00:00"
+  "updated_at": "2026-12-19T21:26:33.047620+00:00"
 }
