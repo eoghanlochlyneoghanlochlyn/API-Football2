@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -3260,7 +3260,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "38bf7c3b8d58e8ee",
+      "last_commentary_id": "2f390503db830777",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3430,5 +3430,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:42:33.642479+00:00"
+  "updated_at": "2026-12-19T21:43:31.409380+00:00"
 }
