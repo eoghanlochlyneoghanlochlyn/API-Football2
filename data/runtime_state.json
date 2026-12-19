@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Paris Saint-Germain",
         "away_team_id": "114",
         "bsd_competition_id": "44",
         "event_id": "656596",
         "home": "Saint-Pierre Milizac",
         "home_team_id": "5369",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "3",
+        "event_id": "215684",
+        "home": "FC Barcelona",
+        "home_team_id": "44",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1357,17 +1357,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Horoya",
         "away_team_id": "611",
         "bsd_competition_id": "29",
@@ -1385,6 +1374,17 @@
         "event_id": "649559",
         "home": "Almere City FC",
         "home_team_id": "1325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,23 +1412,23 @@
         "status": "inprogress"
       },
       {
-        "away": "RAAL La Louvière",
-        "away_team_id": "238",
-        "bsd_competition_id": "14",
-        "event_id": "212846",
-        "home": "Lommel SK",
-        "home_team_id": "1827",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KRC Genk",
         "away_team_id": "146",
         "bsd_competition_id": "14",
         "event_id": "212847",
         "home": "RC Sporting Charleroi",
         "home_team_id": "243",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "RAAL La Louvière",
+        "away_team_id": "238",
+        "bsd_competition_id": "14",
+        "event_id": "212846",
+        "home": "Lommel SK",
+        "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1445,12 +1445,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1467,12 +1467,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2813,19 +2813,28 @@
           "kind": "goal",
           "message_id": 1136,
           "side": "home"
+        },
+        "747|5|0": {
+          "caption": "⚽️ گل برای بارسلونا\n👤 Raphinha\n⏱ دقیقه 5\n📊 بارسلونا 2 - 0 رئال سوسیداد",
+          "fingerprint": "goal|home|747|5|0",
+          "kind": "goal",
+          "message_id": 1138,
+          "side": "home"
         }
       },
-      "last_commentary_id": "34e6d1d7b932e7b4",
+      "last_commentary_id": "549772e25720849f",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:549772e25720849f": "2026-12-19T20:10:48.817969+00:00",
         "commentary:f86c2f283be01991": "2026-12-19T20:06:36.414057+00:00",
         "kickoff": "2026-12-19T19:55:52.903594+00:00",
         "lineups": "2026-12-19T18:57:34.345110+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|747|1|0"
+        "goal|home|747|1|0",
+        "goal|home|747|5|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3258,7 +3267,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
-      "last_commentary_id": "7b1bac63106df5d4",
+      "last_commentary_id": "2759aef0f74f47bd",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3418,5 +3427,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:09:37.029979+00:00"
+  "updated_at": "2026-12-19T20:10:49.108951+00:00"
 }
