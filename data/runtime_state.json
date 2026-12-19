@@ -1291,16 +1291,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Borussia Dortmund",
-        "away_team_id": "92",
-        "bsd_competition_id": "5",
-        "event_id": "213791",
-        "home": "RB Leipzig",
-        "home_team_id": "80",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      },
-      {
         "away": "Tottenham Hotspur",
         "away_team_id": "9",
         "bsd_competition_id": "1",
@@ -1309,64 +1299,30 @@
         "home_team_id": "1",
         "mapped_source_competition_id": null,
         "status": "finished"
+      },
+      {
+        "away": "Borussia Dortmund",
+        "away_team_id": "92",
+        "bsd_competition_id": "5",
+        "event_id": "213791",
+        "home": "RB Leipzig",
+        "home_team_id": "80",
+        "mapped_source_competition_id": null,
+        "status": "finished"
       }
     ],
     "received": 19,
     "rejected": [
       {
-        "away": "Gateshead",
-        "away_team_id": "1881",
-        "bsd_competition_id": "91",
-        "event_id": "588371",
-        "home": "Worthing FC",
-        "home_team_id": "5399",
+        "away": "Girona FC",
+        "away_team_id": "39",
+        "bsd_competition_id": "38",
+        "event_id": "214967",
+        "home": "Burgos Club de Fútbol",
+        "home_team_id": "1401",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Córdoba",
-        "away_team_id": "1265",
-        "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "3",
-        "event_id": "215686",
-        "home": "Osasuna",
-        "home_team_id": "58",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Boreham Wood",
-        "away_team_id": "1868",
-        "bsd_competition_id": "91",
-        "event_id": "588369",
-        "home": "Altrincham FC",
-        "home_team_id": "1896",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Scunthorpe United",
@@ -1380,12 +1336,56 @@
         "status": "inprogress"
       },
       {
-        "away": "Girona FC",
-        "away_team_id": "39",
+        "away": "Gateshead",
+        "away_team_id": "1881",
+        "bsd_competition_id": "91",
+        "event_id": "588371",
+        "home": "Worthing FC",
+        "home_team_id": "5399",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "3",
+        "event_id": "215686",
+        "home": "Osasuna",
+        "home_team_id": "58",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Boreham Wood",
+        "away_team_id": "1868",
+        "bsd_competition_id": "91",
+        "event_id": "588369",
+        "home": "Altrincham FC",
+        "home_team_id": "1896",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Córdoba",
+        "away_team_id": "1265",
         "bsd_competition_id": "38",
-        "event_id": "214967",
-        "home": "Burgos Club de Fútbol",
-        "home_team_id": "1401",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1457,23 +1457,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Simba SC",
-        "away_team_id": "596",
-        "bsd_competition_id": "29",
-        "event_id": "649755",
-        "home": "RS Berkane",
-        "home_team_id": "594",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Royal Francs Borains",
         "away_team_id": "3389",
         "bsd_competition_id": "97",
         "event_id": "603977",
         "home": "Club NXT U23",
         "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Simba SC",
+        "away_team_id": "596",
+        "bsd_competition_id": "29",
+        "event_id": "649755",
+        "home": "RS Berkane",
+        "home_team_id": "594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2426,6 +2426,7 @@
         "websocket_plus": true
       },
       "event_id": "213791",
+      "finished_at": "2026-12-19T19:26:35.262729+00:00",
       "goal_notifications": {
         "1996|10|0": {
           "caption": "⚽️ گل برای لایپزیگ\n👤 C. Nkunku\n⏱ دقیقه 10\n📊 لایپزیگ 1 - 0 بوروسیا دورتموند",
@@ -2450,6 +2451,7 @@
         "commentary:8944a05eb49fb89e": "2026-12-19T19:13:33.849254+00:00",
         "commentary:ac2a2a7463152136": "2026-12-19T19:10:47.302044+00:00",
         "commentary:b3ee7c962db87c1b": "2026-12-19T18:08:55.261216+00:00",
+        "full_time": "2026-12-19T19:26:37.441449+00:00",
         "kickoff": "2026-12-19T17:25:36.802314+00:00",
         "lineups": "2026-12-19T16:45:53.909385+00:00"
       },
@@ -2459,7 +2461,7 @@
         "goal|home|1996|81|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "215334": {
       "api_status": "notstarted",
@@ -3310,5 +3312,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:25:43.537704+00:00"
+  "updated_at": "2026-12-19T19:26:37.445527+00:00"
 }
