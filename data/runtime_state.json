@@ -1357,23 +1357,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Vitesse",
         "away_team_id": "1322",
         "bsd_competition_id": "108",
         "event_id": "649559",
         "home": "Almere City FC",
         "home_team_id": "1325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Simba SC",
-        "away_team_id": "596",
-        "bsd_competition_id": "29",
-        "event_id": "649755",
-        "home": "RS Berkane",
-        "home_team_id": "594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1390,23 +1390,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Horoya",
-        "away_team_id": "611",
+        "away": "Simba SC",
+        "away_team_id": "596",
         "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Zürich",
-        "away_team_id": "246",
-        "bsd_competition_id": "15",
-        "event_id": "602379",
-        "home": "Basel",
-        "home_team_id": "137",
+        "event_id": "649755",
+        "home": "RS Berkane",
+        "home_team_id": "594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1423,6 +1412,17 @@
         "status": "inprogress"
       },
       {
+        "away": "FC Zürich",
+        "away_team_id": "246",
+        "bsd_competition_id": "15",
+        "event_id": "602379",
+        "home": "Basel",
+        "home_team_id": "137",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "KRC Genk",
         "away_team_id": "146",
         "bsd_competition_id": "14",
@@ -1434,23 +1434,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
         "bsd_competition_id": "14",
         "event_id": "212846",
         "home": "Lommel SK",
         "home_team_id": "1827",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3314,5 +3314,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:57:33.479969+00:00"
+  "updated_at": "2026-12-19T19:58:38.165086+00:00"
 }
