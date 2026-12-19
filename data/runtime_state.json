@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Tottenham Hotspur",
-        "away_team_id": "9",
-        "bsd_competition_id": "1",
-        "event_id": "209691",
-        "home": "Liverpool FC",
-        "home_team_id": "1",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Borussia Dortmund",
         "away_team_id": "92",
         "bsd_competition_id": "5",
         "event_id": "213791",
         "home": "RB Leipzig",
         "home_team_id": "80",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Tottenham Hotspur",
+        "away_team_id": "9",
+        "bsd_competition_id": "1",
+        "event_id": "209691",
+        "home": "Liverpool FC",
+        "home_team_id": "1",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1335,12 +1335,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Le Havre",
-        "away_team_id": "102",
+        "away": "Stade Brestois",
+        "away_team_id": "105",
         "bsd_competition_id": "44",
-        "event_id": "656607",
-        "home": "Racing Club de France",
-        "home_team_id": "1747",
+        "event_id": "656583",
+        "home": "Chateaubriant",
+        "home_team_id": "5816",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1352,6 +1352,17 @@
         "event_id": "656586",
         "home": "FC St Paul en Jarez",
         "home_team_id": "9247",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Le Mans",
+        "away_team_id": "1619",
+        "bsd_competition_id": "44",
+        "event_id": "656589",
+        "home": "Lannion",
+        "home_team_id": "5771",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1434,17 +1445,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Stade Brestois",
-        "away_team_id": "105",
-        "bsd_competition_id": "44",
-        "event_id": "656583",
-        "home": "Chateaubriant",
-        "home_team_id": "5816",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AJ Auxerre",
         "away_team_id": "109",
         "bsd_competition_id": "44",
@@ -1456,15 +1456,15 @@
         "status": "inprogress"
       },
       {
-        "away": "Le Mans",
-        "away_team_id": "1619",
+        "away": "Le Havre",
+        "away_team_id": "102",
         "bsd_competition_id": "44",
-        "event_id": "656589",
-        "home": "Lannion",
-        "home_team_id": "5771",
+        "event_id": "656607",
+        "home": "Racing Club de France",
+        "home_team_id": "1747",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "SV Zulte Waregem",
@@ -1473,6 +1473,28 @@
         "event_id": "212844",
         "home": "Cercle Brugge",
         "home_team_id": "235",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Córdoba",
+        "away_team_id": "1265",
+        "bsd_competition_id": "38",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
+        "bsd_competition_id": "91",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1500,12 +1522,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Córdoba",
-        "away_team_id": "1265",
+        "away": "Girona FC",
+        "away_team_id": "39",
         "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
+        "event_id": "214967",
+        "home": "Burgos Club de Fútbol",
+        "home_team_id": "1401",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1528,28 +1550,6 @@
         "event_id": "219839",
         "home": "Asteras Aktor",
         "home_team_id": "325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
-        "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Girona FC",
-        "away_team_id": "39",
-        "bsd_competition_id": "38",
-        "event_id": "214967",
-        "home": "Burgos Club de Fútbol",
-        "home_team_id": "1401",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1784,7 +1784,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "cab39b2f58c2d990",
+      "last_commentary_id": "19133751c5c17804",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2026,7 +2026,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "273392b7afd1ad45",
+      "last_commentary_id": "569ea2e09011971a",
       "lineup_checked_at": "2026-12-19T16:17:34.371345+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3366,5 +3366,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:51:37.670953+00:00"
+  "updated_at": "2026-12-19T18:52:56.933206+00:00"
 }
