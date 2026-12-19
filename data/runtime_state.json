@@ -1308,7 +1308,7 @@
         "home": "Saint-Pierre Milizac",
         "home_team_id": "5369",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Real Sociedad",
@@ -1357,17 +1357,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1401,6 +1390,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Zürich",
         "away_team_id": "246",
         "bsd_competition_id": "15",
@@ -1423,6 +1423,17 @@
         "status": "inprogress"
       },
       {
+        "away": "RAAL La Louvière",
+        "away_team_id": "238",
+        "bsd_competition_id": "14",
+        "event_id": "212846",
+        "home": "Lommel SK",
+        "home_team_id": "1827",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "KRC Genk",
         "away_team_id": "146",
         "bsd_competition_id": "14",
@@ -1440,17 +1451,6 @@
         "event_id": "588372",
         "home": "Tamworth",
         "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "RAAL La Louvière",
-        "away_team_id": "238",
-        "bsd_competition_id": "14",
-        "event_id": "212846",
-        "home": "Lommel SK",
-        "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2036,7 +2036,7 @@
         "websocket_plus": true
       },
       "event_id": "210208",
-      "last_commentary_id": "fa194600f3fa82d7",
+      "last_commentary_id": "63214ca20952aae8",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3079,7 +3079,7 @@
       "status": "rejected"
     },
     "656596": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-18T20:02:02.908830+00:00",
       "event": {
         "attendance": null,
@@ -3098,8 +3098,8 @@
           ]
         },
         "away_coach_id": 201,
-        "away_score": null,
-        "away_score_ht": null,
+        "away_score": 0,
+        "away_score_ht": 0,
         "away_team": "Paris Saint-Germain",
         "away_team_id": 114,
         "current_minute": null,
@@ -3120,8 +3120,8 @@
           "top_styles": []
         },
         "home_coach_id": 4658,
-        "home_score": null,
-        "home_score_ht": null,
+        "home_score": 0,
+        "home_score_ht": 0,
         "home_team": "Saint-Pierre Milizac",
         "home_team_id": 5369,
         "id": 656596,
@@ -3130,7 +3130,7 @@
         "league_id": 44,
         "live_websocket": false,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -3143,7 +3143,7 @@
         "season_id": 2240,
         "stage": "round-of-64",
         "stage_name": "Round of 64",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": null,
         "venue_id": null,
         "weather": {
@@ -3155,6 +3155,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
+      "last_commentary_id": "275ba4d537711c8f",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3314,5 +3315,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:59:28.990571+00:00"
+  "updated_at": "2026-12-19T20:01:07.248121+00:00"
 }
