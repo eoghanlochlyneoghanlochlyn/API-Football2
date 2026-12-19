@@ -1357,12 +1357,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Latina Calcio 1932",
-        "away_team_id": "6752",
-        "bsd_competition_id": "103",
-        "event_id": "607211",
-        "home": "Delfino Pescara 1936",
-        "home_team_id": "1280",
+        "away": "SSC Bari",
+        "away_team_id": "1594",
+        "bsd_competition_id": "102",
+        "event_id": "606829",
+        "home": "Audace Cerignola",
+        "home_team_id": "1595",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1379,23 +1379,23 @@
         "status": "inprogress"
       },
       {
-        "away": "SSC Bari",
-        "away_team_id": "1594",
-        "bsd_competition_id": "102",
-        "event_id": "606829",
-        "home": "Audace Cerignola",
-        "home_team_id": "1595",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Pineto Calcio",
         "away_team_id": "6204",
         "bsd_competition_id": "103",
         "event_id": "607213",
         "home": "FC Vado",
         "home_team_id": "5052",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Latina Calcio 1932",
+        "away_team_id": "6752",
+        "bsd_competition_id": "103",
+        "event_id": "607211",
+        "home": "Delfino Pescara 1936",
+        "home_team_id": "1280",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,23 +1412,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Stade Brestois",
-        "away_team_id": "105",
+        "away": "Troyes",
+        "away_team_id": "1303",
         "bsd_competition_id": "44",
-        "event_id": "656583",
-        "home": "Chateaubriant",
-        "home_team_id": "5816",
+        "event_id": "656586",
+        "home": "FC St Paul en Jarez",
+        "home_team_id": "9247",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "Le Havre",
-        "away_team_id": "102",
-        "bsd_competition_id": "44",
-        "event_id": "656607",
-        "home": "Racing Club de France",
-        "home_team_id": "1747",
+        "away": "Nasarawa United",
+        "away_team_id": "582",
+        "bsd_competition_id": "28",
+        "event_id": "604663",
+        "home": "Ikorodu City",
+        "home_team_id": "576",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1456,23 +1456,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Nasarawa United",
-        "away_team_id": "582",
-        "bsd_competition_id": "28",
-        "event_id": "604663",
-        "home": "Ikorodu City",
-        "home_team_id": "576",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Troyes",
-        "away_team_id": "1303",
+        "away": "Le Havre",
+        "away_team_id": "102",
         "bsd_competition_id": "44",
-        "event_id": "656586",
-        "home": "FC St Paul en Jarez",
-        "home_team_id": "9247",
+        "event_id": "656607",
+        "home": "Racing Club de France",
+        "home_team_id": "1747",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1550,6 +1539,17 @@
         "event_id": "656097",
         "home": "Strasbourg",
         "home_team_id": "9558",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Stade Brestois",
+        "away_team_id": "105",
+        "bsd_competition_id": "44",
+        "event_id": "656583",
+        "home": "Chateaubriant",
+        "home_team_id": "5816",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3422,5 +3422,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:10:59.929060+00:00"
+  "updated_at": "2026-12-19T18:11:35.277804+00:00"
 }
