@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T21:47:28.102642Z"
   },
   "last_scan": {
-    "at": "2026-12-19T21:39:27.658449+00:00",
+    "at": "2026-12-19T21:49:28.716305+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1290,16 +1290,6 @@
   },
   "live_discovery": {
     "already_queued": [
-      {
-        "away": "Juventus",
-        "away_team_id": "73",
-        "bsd_competition_id": "4",
-        "event_id": "210208",
-        "home": "AS Roma",
-        "home_team_id": "65",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      },
       {
         "away": "Real Sociedad",
         "away_team_id": "48",
@@ -1321,8 +1311,19 @@
         "status": "inprogress"
       }
     ],
-    "received": 10,
+    "received": 9,
     "rejected": [
+      {
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
       {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
@@ -1346,15 +1347,15 @@
         "status": "finished"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "SC Heerenveen",
@@ -1363,17 +1364,6 @@
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2787,7 +2777,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "9ce859125ccbc3c8",
+      "last_commentary_id": "b48ec110fc38187b",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3279,7 +3269,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "c2d0e1da0053fdde",
+      "last_commentary_id": "d48cecdd027b4953",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3453,5 +3443,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:48:35.004782+00:00"
+  "updated_at": "2026-12-19T21:49:32.878440+00:00"
 }
