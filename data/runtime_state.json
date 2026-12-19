@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T21:24:48.089045Z"
   },
   "last_scan": {
-    "at": "2026-12-19T21:18:35.020141+00:00",
+    "at": "2026-12-19T21:28:42.719125+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -3273,7 +3273,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "faf90d42a1c455a6",
+      "last_commentary_id": "ffbfbc38b8b63308",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3441,5 +3441,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:27:36.689122+00:00"
+  "updated_at": "2026-12-19T21:28:46.897109+00:00"
 }
