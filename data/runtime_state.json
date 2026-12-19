@@ -1335,6 +1335,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
         "bsd_competition_id": "14",
@@ -1352,17 +1363,6 @@
         "event_id": "212847",
         "home": "RC Sporting Charleroi",
         "home_team_id": "243",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2735,7 +2735,7 @@
           ]
         },
         "home_coach_id": 320,
-        "home_score": 2,
+        "home_score": 3,
         "home_score_ht": 2,
         "home_team": "FC Barcelona",
         "home_team_id": 44,
@@ -3423,5 +3423,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:18:44.589096+00:00"
+  "updated_at": "2026-12-19T21:19:29.831429+00:00"
 }
