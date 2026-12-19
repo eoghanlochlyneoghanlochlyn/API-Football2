@@ -1335,28 +1335,6 @@
         "status": "finished"
       },
       {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1374,6 +1352,28 @@
         "event_id": "603977",
         "home": "Club NXT U23",
         "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3208,7 +3208,7 @@
           ]
         },
         "away_coach_id": 201,
-        "away_score": 1,
+        "away_score": 2,
         "away_score_ht": 1,
         "away_team": "Paris Saint-Germain",
         "away_team_id": 114,
@@ -3272,19 +3272,28 @@
           "kind": "goal",
           "message_id": 1141,
           "side": "away"
+        },
+        "2229|36|0": {
+          "caption": "⚽️ گل برای پاری سن ژرمن\n👤 M. Akliouche\n⏱ دقیقه 36\n📊 Saint-Pierre Milizac 0 - 2 پاری سن ژرمن",
+          "fingerprint": "goal|away|2229|36|0",
+          "kind": "goal",
+          "message_id": 1148,
+          "side": "away"
         }
       },
-      "last_commentary_id": "96a450207fc53f88",
+      "last_commentary_id": "adb9639da164410d",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:0ef2ec635c2162df": "2026-12-19T20:16:41.780236+00:00",
+        "commentary:adb9639da164410d": "2026-12-19T20:37:37.037844+00:00",
         "kickoff": "2026-12-19T19:55:54.454968+00:00",
         "lineups": "2026-12-19T19:25:43.533098+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|away|2229|15|0"
+        "goal|away|2229|15|0",
+        "goal|away|2229|36|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3438,5 +3447,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:36:29.618119+00:00"
+  "updated_at": "2026-12-19T20:37:37.050718+00:00"
 }
