@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1311,7 +1311,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 9,
+    "received": 8,
     "rejected": [
       {
         "away": "Hartlepool United",
@@ -1320,17 +1320,6 @@
         "event_id": "588372",
         "home": "Tamworth",
         "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "RAAL La Louvière",
-        "away_team_id": "238",
-        "bsd_competition_id": "14",
-        "event_id": "212846",
-        "home": "Lommel SK",
-        "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1345,6 +1334,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "FC Fleury 91",
@@ -1364,17 +1364,6 @@
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2777,7 +2766,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "b48ec110fc38187b",
+      "last_commentary_id": "b787876f0a888ea3",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3443,5 +3432,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:49:32.878440+00:00"
+  "updated_at": "2026-12-19T21:50:43.179946+00:00"
 }
