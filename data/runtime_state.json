@@ -1331,8 +1331,8 @@
         "home": "VfL Bochum 1848",
         "home_team_id": "1834",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Hartlepool United",
@@ -1993,7 +1993,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "9c57f389c027bd9c",
+      "last_commentary_id": "69527f12dab39578",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3441,5 +3441,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:26:33.047620+00:00"
+  "updated_at": "2026-12-19T21:27:36.689122+00:00"
 }
