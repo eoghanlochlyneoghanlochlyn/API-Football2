@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1056,7 +1056,7 @@
     "since": "2026-12-19T03:02:32.133914Z"
   },
   "last_scan": {
-    "at": "2026-12-19T02:54:30.310887+00:00",
+    "at": "2026-12-19T03:05:37.549715+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 322,
     "window_from": "2026-12-19",
@@ -2555,5 +2555,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T03:04:30.668519+00:00"
+  "updated_at": "2026-12-19T03:05:39.453107+00:00"
 }
