@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T21:58:30.087797Z"
   },
   "last_scan": {
-    "at": "2026-12-19T21:49:28.716305+00:00",
+    "at": "2026-12-19T21:59:29.765972+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1314,6 +1314,17 @@
     "received": 6,
     "rejected": [
       {
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "FC Fleury 91",
         "away_team_id": "9554",
         "bsd_competition_id": "117",
@@ -1331,17 +1342,6 @@
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3192,6 +3192,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
+      "final_stats_closed": true,
       "finished_at": "2026-12-19T21:53:32.503782+00:00",
       "goal_notifications": {
         "2229|15|0": {
@@ -3249,7 +3250,9 @@
         "commentary:c2d0e1da0053fdde": "2026-12-19T21:48:34.994367+00:00",
         "full_time": "2026-12-19T21:53:34.812465+00:00",
         "kickoff": "2026-12-19T19:55:54.454968+00:00",
-        "lineups": "2026-12-19T19:25:43.533098+00:00"
+        "lineups": "2026-12-19T19:25:43.533098+00:00",
+        "team_stats": "2026-12-19T21:59:43.355101+00:00",
+        "top_players": "2026-12-19T21:59:46.700496+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -3261,156 +3264,11 @@
         "goal|away|2251|89|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
-    },
-    "656659": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-16T20:02:25.079632+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Portugal",
-          "defensive_line": "high",
-          "id": 17,
-          "name": "José Mourinho",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.555,
-          "short_name": "J. Mourinho",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "ball_dominant",
-            "positional"
-          ]
-        },
-        "away_coach_id": 17,
-        "away_score": 3,
-        "away_score_ht": 1,
-        "away_team": "Real Madrid",
-        "away_team_id": 57,
-        "current_minute": null,
-        "event_date": "2026-12-17T20:00:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": false,
-        "highlights": [],
-        "home_coach": {
-          "country": "Spain",
-          "defensive_line": "",
-          "id": 956,
-          "name": "Manel Menéndez",
-          "preferred_formation": "4-4-2",
-          "pressing_intensity": null,
-          "short_name": "M. Menéndez",
-          "tactical_profile": "defensive",
-          "top_styles": [
-            "chaos_ball",
-            "chaos_football"
-          ]
-        },
-        "home_coach_id": 956,
-        "home_score": 1,
-        "home_score_ht": 0,
-        "home_team": "Real Ávila CF",
-        "home_team_id": 1468,
-        "id": 656659,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 41,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 1816,
-        "replaced_by": null,
-        "round_label": "Round of 32",
-        "round_name": "Round of 32",
-        "round_number": 6,
-        "season_id": 2052,
-        "stage": "round-of-32",
-        "stage_name": "Round of 32",
-        "status": "finished",
-        "travel_distance_km": null,
-        "venue_id": 918,
-        "weather": {
-          "code": 2,
-          "description": "cloudy",
-          "temperature_c": 3,
-          "wind_speed": 5.9
-        },
-        "websocket_plus": true
-      },
-      "event_id": "656659",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-17T21:53:23.763209+00:00",
-      "goal_notifications": {
-        "35537|90|1": {
-          "caption": "⚽️ گل برای Real Ávila CF\n👤 D. Fustos\n⏱ دقیقه 90+1\n📊 Real Ávila CF 1 - 3 رئال مادرید",
-          "fingerprint": "penalty_goal|home|35537|90|1",
-          "kind": "penalty_goal",
-          "message_id": 588,
-          "side": "home"
-        },
-        "3981|5|0": {
-          "caption": "⚽️ گل برای رئال مادرید\n👤 D. Dumfries\n⏱ دقیقه 5\n📊 Real Ávila CF 0 - 1 رئال مادرید",
-          "fingerprint": "goal|away|3981|5|0",
-          "kind": "goal",
-          "message_id": 569,
-          "side": "away"
-        },
-        "4280|63|0": {
-          "caption": "⚽️ گل برای رئال مادرید\n👤 C. Espí\n⏱ دقیقه 63\n📊 Real Ávila CF 0 - 2 رئال مادرید",
-          "fingerprint": "goal|away|4280|63|0",
-          "kind": "goal",
-          "message_id": 583,
-          "side": "away"
-        },
-        "595|74|0": {
-          "caption": "⚽️ گل برای رئال مادرید\n👤 Vinícius Jr.\n⏱ دقیقه 74\n📊 Real Ávila CF 0 - 3 رئال مادرید",
-          "fingerprint": "goal|away|595|74|0",
-          "kind": "goal",
-          "message_id": 586,
-          "side": "away"
-        },
-        "601|90|1": {
-          "caption": "⚽️ گل برای Real Ávila CF\n👤 A. Lunin\n⏱ دقیقه 90+1\n📊 Real Ávila CF 1 - 3 رئال مادرید",
-          "fingerprint": "own_goal|home|601|90|1",
-          "kind": "own_goal",
-          "message_id": 589,
-          "side": "home"
-        }
-      },
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-17T19:18:30.221881+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:0c144c5f08e116df": "2026-12-17T21:50:50.293583+00:00",
-        "commentary:479787e9cf04ce19": "2026-12-17T21:22:30.841584+00:00",
-        "commentary:b5ef1e236a0e89ac": "2026-12-17T20:07:30.667453+00:00",
-        "commentary:dccf0a3f04fe08c8": "2026-12-17T21:49:55.448137+00:00",
-        "commentary:ff142e6551de0fa2": "2026-12-17T21:34:39.861809+00:00",
-        "full_time": "2026-12-17T21:53:25.532129+00:00",
-        "kickoff": "2026-12-17T19:55:38.876525+00:00",
-        "lineups": "2026-12-17T19:18:37.222377+00:00",
-        "team_stats": "2026-12-17T21:58:34.931911+00:00",
-        "top_players": "2026-12-17T21:58:41.763598+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|away|3981|5|0",
-        "goal|away|4280|63|0",
-        "goal|away|595|74|0",
-        "penalty_goal|home|35537|90|1",
-        "own_goal|home|601|90|1"
-      ],
-      "source": "auto",
       "status": "finished",
-      "team_stats_checked_at": "2026-12-17T21:58:32.511832+00:00",
-      "top_players_checked_at": "2026-12-17T21:58:32.511832+00:00"
+      "team_stats_checked_at": "2026-12-19T21:59:41.187890+00:00",
+      "top_players_checked_at": "2026-12-19T21:59:41.187890+00:00"
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:58:30.917360+00:00"
+  "updated_at": "2026-12-19T21:59:46.714566+00:00"
 }
