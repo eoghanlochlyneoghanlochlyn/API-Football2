@@ -1357,17 +1357,6 @@
         "status": "finished"
       },
       {
-        "away": "Young Africans SC",
-        "away_team_id": "585",
-        "bsd_competition_id": "29",
-        "event_id": "649754",
-        "home": "Zamalek SC",
-        "home_team_id": "2357",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Bodrum FK",
         "away_team_id": "1353",
         "bsd_competition_id": "107",
@@ -1379,12 +1368,34 @@
         "status": "finished"
       },
       {
+        "away": "Young Africans SC",
+        "away_team_id": "585",
+        "bsd_competition_id": "29",
+        "event_id": "649754",
+        "home": "Zamalek SC",
+        "home_team_id": "2357",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Sampdoria",
         "away_team_id": "1271",
         "bsd_competition_id": "100",
         "event_id": "605774",
         "home": "Empoli",
         "home_team_id": "1276",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AC Reggiana 1919",
+        "away_team_id": "1604",
+        "bsd_competition_id": "103",
+        "event_id": "607210",
+        "home": "Campobasso FC",
+        "home_team_id": "8150",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,17 +1423,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Crotone",
-        "away_team_id": "1279",
-        "bsd_competition_id": "102",
-        "event_id": "606830",
-        "home": "Casertana FC",
-        "home_team_id": "3067",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AS Gubbio 1910",
         "away_team_id": "3786",
         "bsd_competition_id": "103",
@@ -1445,12 +1445,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Reggiana 1919",
-        "away_team_id": "1604",
-        "bsd_competition_id": "103",
-        "event_id": "607210",
-        "home": "Campobasso FC",
-        "home_team_id": "8150",
+        "away": "FC Crotone",
+        "away_team_id": "1279",
+        "bsd_competition_id": "102",
+        "event_id": "606830",
+        "home": "Casertana FC",
+        "home_team_id": "3067",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1706,7 +1706,7 @@
         "home_team_id": "324",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Gil Vicente",
@@ -1889,7 +1889,7 @@
         "websocket_plus": true
       },
       "event_id": "209691",
-      "last_commentary_id": "0761ba2bec4912f9",
+      "last_commentary_id": "707d1b75b4f94ee5",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3442,5 +3442,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:02:40.123310+00:00"
+  "updated_at": "2026-12-19T18:03:35.265354+00:00"
 }
