@@ -1324,17 +1324,6 @@
     "received": 18,
     "rejected": [
       {
-        "away": "Gil Vicente",
-        "away_team_id": "24",
-        "bsd_competition_id": "2",
-        "event_id": "215602",
-        "home": "FC Alverca",
-        "home_team_id": "30",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "APS Atromitos Athinon",
         "away_team_id": "330",
         "bsd_competition_id": "24",
@@ -1346,12 +1335,45 @@
         "status": "finished"
       },
       {
+        "away": "Gil Vicente",
+        "away_team_id": "24",
+        "bsd_competition_id": "2",
+        "event_id": "215602",
+        "home": "FC Alverca",
+        "home_team_id": "30",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Modena",
         "away_team_id": "1597",
         "bsd_competition_id": "100",
         "event_id": "605770",
         "home": "Ascoli",
         "home_team_id": "3889",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Simba SC",
+        "away_team_id": "596",
+        "bsd_competition_id": "29",
+        "event_id": "649755",
+        "home": "RS Berkane",
+        "home_team_id": "594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1379,23 +1401,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Simba SC",
-        "away_team_id": "596",
-        "bsd_competition_id": "29",
-        "event_id": "649755",
-        "home": "RS Berkane",
-        "home_team_id": "594",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
+        "away": "1. FC Magdeburg",
+        "away_team_id": "1838",
+        "bsd_competition_id": "94",
+        "event_id": "602765",
+        "home": "VfL Bochum 1848",
+        "home_team_id": "1834",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,12 +1423,12 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Magdeburg",
-        "away_team_id": "1838",
-        "bsd_competition_id": "94",
-        "event_id": "602765",
-        "home": "VfL Bochum 1848",
-        "home_team_id": "1834",
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1440,17 +1451,6 @@
         "event_id": "212847",
         "home": "RC Sporting Charleroi",
         "home_team_id": "243",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1976,7 +1976,7 @@
           ]
         },
         "away_coach_id": 471,
-        "away_score": 0,
+        "away_score": 1,
         "away_score_ht": 0,
         "away_team": "Juventus",
         "away_team_id": 73,
@@ -2045,11 +2045,12 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "6621dd96ee873f70",
+      "last_commentary_id": "b7521b56600cdbdb",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:6621dd96ee873f70": "2026-12-19T20:03:57.456293+00:00",
+        "commentary:b7521b56600cdbdb": "2026-12-19T20:04:29.408136+00:00",
         "kickoff": "2026-12-19T19:40:45.058554+00:00",
         "lineups": "2026-12-19T19:05:51.563226+00:00"
       },
@@ -3414,5 +3415,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:03:58.296994+00:00"
+  "updated_at": "2026-12-19T20:04:29.770481+00:00"
 }
