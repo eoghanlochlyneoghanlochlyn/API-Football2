@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1203,7 +1203,7 @@
         "home_team_id": "1942",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -2672,5 +2672,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T05:03:27.863115+00:00"
+  "updated_at": "2026-12-19T05:04:28.875967+00:00"
 }
