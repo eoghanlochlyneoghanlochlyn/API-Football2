@@ -1335,23 +1335,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Paris FC",
-        "away_team_id": "9564",
-        "bsd_competition_id": "117",
-        "event_id": "656096",
-        "home": "RC Lens",
-        "home_team_id": "9560",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Le Havre",
         "away_team_id": "102",
         "bsd_competition_id": "44",
         "event_id": "656607",
         "home": "Racing Club de France",
         "home_team_id": "1747",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AJ Auxerre",
+        "away_team_id": "109",
+        "bsd_competition_id": "44",
+        "event_id": "656587",
+        "home": "US Cosne",
+        "home_team_id": "5793",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,6 +1412,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Paris FC",
+        "away_team_id": "9564",
+        "bsd_competition_id": "117",
+        "event_id": "656096",
+        "home": "RC Lens",
+        "home_team_id": "9560",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Paris Saint-Germain",
         "away_team_id": "9561",
         "bsd_competition_id": "117",
@@ -1440,17 +1451,6 @@
         "event_id": "656586",
         "home": "FC St Paul en Jarez",
         "home_team_id": "9247",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AJ Auxerre",
-        "away_team_id": "109",
-        "bsd_competition_id": "44",
-        "event_id": "656587",
-        "home": "US Cosne",
-        "home_team_id": "5793",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1769,6 +1769,13 @@
       },
       "event_id": "209691",
       "goal_notifications": {
+        "30733|55|0": {
+          "caption": "⚽️ گل برای تاتنهام\n👤 J. Maddison\n⏱ دقیقه 55\n📊 لیورپول 1 - 1 تاتنهام",
+          "fingerprint": "goal|away|30733|55|0",
+          "kind": "goal",
+          "message_id": 1087,
+          "side": "away"
+        },
         "331|37|0": {
           "caption": "⚽️ گل برای لیورپول\n👤 C. Gakpo\n⏱ دقیقه 37\n📊 لیورپول 1 - 0 تاتنهام",
           "fingerprint": "goal|home|331|37|0",
@@ -1777,17 +1784,19 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "86e4d04452a6aec6",
+      "last_commentary_id": "fd0b4a786f36d588",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:223fda2c4720d857": "2026-12-19T18:44:13.672357+00:00",
         "commentary:e1debfdd6b2d0ba5": "2026-12-19T18:08:53.188638+00:00",
         "kickoff": "2026-12-19T17:25:35.146212+00:00",
         "lineups": "2026-12-19T16:27:31.612585+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|331|37|0"
+        "goal|home|331|37|0",
+        "goal|away|30733|55|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3355,5 +3364,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:43:44.504186+00:00"
+  "updated_at": "2026-12-19T18:44:14.465894+00:00"
 }
