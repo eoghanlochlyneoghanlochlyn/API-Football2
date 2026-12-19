@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Paris Saint-Germain",
         "away_team_id": "114",
         "bsd_competition_id": "44",
         "event_id": "656596",
         "home": "Saint-Pierre Milizac",
         "home_team_id": "5369",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "3",
+        "event_id": "215684",
+        "home": "FC Barcelona",
+        "home_team_id": "44",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1434,12 +1434,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1456,12 +1456,12 @@
         "status": "inprogress"
       },
       {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3416,5 +3416,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:11:31.001938+00:00"
+  "updated_at": "2026-12-19T20:12:33.593527+00:00"
 }
