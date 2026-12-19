@@ -1301,16 +1301,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Tottenham Hotspur",
-        "away_team_id": "9",
-        "bsd_competition_id": "1",
-        "event_id": "209691",
-        "home": "Liverpool FC",
-        "home_team_id": "1",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Borussia Dortmund",
         "away_team_id": "92",
         "bsd_competition_id": "5",
@@ -1319,9 +1309,19 @@
         "home_team_id": "80",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Tottenham Hotspur",
+        "away_team_id": "9",
+        "bsd_competition_id": "1",
+        "event_id": "209691",
+        "home": "Liverpool FC",
+        "home_team_id": "1",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
-    "received": 34,
+    "received": 35,
     "rejected": [
       {
         "away": "MC Alger",
@@ -1335,15 +1335,15 @@
         "status": "finished"
       },
       {
-        "away": "Pineto Calcio",
-        "away_team_id": "6204",
+        "away": "Latina Calcio 1932",
+        "away_team_id": "6752",
         "bsd_competition_id": "103",
-        "event_id": "607213",
-        "home": "FC Vado",
-        "home_team_id": "5052",
+        "event_id": "607211",
+        "home": "Delfino Pescara 1936",
+        "home_team_id": "1280",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "SSC Bari",
@@ -1357,12 +1357,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Latina Calcio 1932",
-        "away_team_id": "6752",
+        "away": "AS Gubbio 1910",
+        "away_team_id": "3786",
         "bsd_competition_id": "103",
-        "event_id": "607211",
-        "home": "Delfino Pescara 1936",
-        "home_team_id": "1280",
+        "event_id": "607212",
+        "home": "US Livorno 1915",
+        "home_team_id": "1272",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1386,27 +1386,16 @@
         "home": "Casertana FC",
         "home_team_id": "3067",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
-        "away": "AS Gubbio 1910",
-        "away_team_id": "3786",
+        "away": "Pineto Calcio",
+        "away_team_id": "6204",
         "bsd_competition_id": "103",
-        "event_id": "607212",
-        "home": "US Livorno 1915",
-        "home_team_id": "1272",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Nasarawa United",
-        "away_team_id": "582",
-        "bsd_competition_id": "28",
-        "event_id": "604663",
-        "home": "Ikorodu City",
-        "home_team_id": "576",
+        "event_id": "607213",
+        "home": "FC Vado",
+        "home_team_id": "5052",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1418,6 +1407,17 @@
         "event_id": "214679",
         "home": "FC Botoșani",
         "home_team_id": "365",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Stade Brestois",
+        "away_team_id": "105",
+        "bsd_competition_id": "44",
+        "event_id": "656583",
+        "home": "Chateaubriant",
+        "home_team_id": "5816",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1489,17 +1489,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Stade Brestois",
-        "away_team_id": "105",
-        "bsd_competition_id": "44",
-        "event_id": "656583",
-        "home": "Chateaubriant",
-        "home_team_id": "5816",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Troyes",
         "away_team_id": "1303",
         "bsd_competition_id": "44",
@@ -1544,12 +1533,56 @@
         "status": "inprogress"
       },
       {
+        "away": "Nasarawa United",
+        "away_team_id": "582",
+        "bsd_competition_id": "28",
+        "event_id": "604663",
+        "home": "Ikorodu City",
+        "home_team_id": "576",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "SV Zulte Waregem",
         "away_team_id": "236",
         "bsd_competition_id": "14",
         "event_id": "212844",
         "home": "Cercle Brugge",
         "home_team_id": "235",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Córdoba",
+        "away_team_id": "1265",
+        "bsd_competition_id": "38",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "3",
+        "event_id": "215686",
+        "home": "Osasuna",
+        "home_team_id": "58",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1588,45 +1621,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "3",
-        "event_id": "215686",
-        "home": "Osasuna",
-        "home_team_id": "58",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Córdoba",
-        "away_team_id": "1265",
-        "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Girona FC",
         "away_team_id": "39",
         "bsd_competition_id": "38",
         "event_id": "214967",
         "home": "Burgos Club de Fútbol",
         "home_team_id": "1401",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1643,6 +1643,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Gil Vicente",
+        "away_team_id": "24",
+        "bsd_competition_id": "2",
+        "event_id": "215602",
+        "home": "FC Alverca",
+        "home_team_id": "30",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "APS Atromitos Athinon",
         "away_team_id": "330",
         "bsd_competition_id": "24",
@@ -1654,15 +1665,15 @@
         "status": "inprogress"
       },
       {
-        "away": "Gil Vicente",
-        "away_team_id": "24",
-        "bsd_competition_id": "2",
-        "event_id": "215602",
-        "home": "FC Alverca",
-        "home_team_id": "30",
+        "away": "Modena",
+        "away_team_id": "1597",
+        "bsd_competition_id": "100",
+        "event_id": "605770",
+        "home": "Ascoli",
+        "home_team_id": "3889",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2007,7 +2018,7 @@
           ]
         },
         "away_coach_id": 449,
-        "away_score": 0,
+        "away_score": 1,
         "away_score_ht": 0,
         "away_team": "Como",
         "away_team_id": 69,
@@ -2068,6 +2079,13 @@
       },
       "event_id": "210207",
       "goal_notifications": {
+        "2829|62|0": {
+          "caption": "⚽️ گل برای کومو\n👤 N. Paz\n⏱ دقیقه 62\n📊 میلان 1 - 1 کومو",
+          "fingerprint": "goal|away|2829|62|0",
+          "kind": "goal",
+          "message_id": 1084,
+          "side": "away"
+        },
         "3820|40|0": {
           "caption": "⚽️ گل برای میلان\n👤 C. Pulišić\n⏱ دقیقه 40\n📊 میلان 1 - 0 کومو",
           "fingerprint": "goal|home|3820|40|0",
@@ -2076,17 +2094,19 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "9dce444c84fd23fe",
+      "last_commentary_id": "a8413255933d4d6d",
       "lineup_checked_at": "2026-12-19T16:17:34.371345+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:26115a1a283223b4": "2026-12-19T17:42:32.043266+00:00",
+        "commentary:a8413255933d4d6d": "2026-12-19T18:25:41.090726+00:00",
         "kickoff": "2026-12-19T16:55:42.202908+00:00",
         "lineups": "2026-12-19T16:17:37.148399+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|home|3820|40|0"
+        "goal|home|3820|40|0",
+        "goal|away|2829|62|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3411,5 +3431,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:24:37.778036+00:00"
+  "updated_at": "2026-12-19T18:25:41.661417+00:00"
 }
