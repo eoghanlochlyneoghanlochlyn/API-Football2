@@ -1315,23 +1315,23 @@
         "status": "finished"
       },
       {
-        "away": "Gil Vicente",
-        "away_team_id": "24",
-        "bsd_competition_id": "2",
-        "event_id": "215602",
-        "home": "FC Alverca",
-        "home_team_id": "30",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "APS Atromitos Athinon",
         "away_team_id": "330",
         "bsd_competition_id": "24",
         "event_id": "219837",
         "home": "AE Kifisia",
         "home_team_id": "324",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Gil Vicente",
+        "away_team_id": "24",
+        "bsd_competition_id": "2",
+        "event_id": "215602",
+        "home": "FC Alverca",
+        "home_team_id": "30",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1359,12 +1359,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1381,23 +1381,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Zürich",
-        "away_team_id": "246",
-        "bsd_competition_id": "15",
-        "event_id": "602379",
-        "home": "Basel",
-        "home_team_id": "137",
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1414,6 +1403,17 @@
         "status": "inprogress"
       },
       {
+        "away": "FC Zürich",
+        "away_team_id": "246",
+        "bsd_competition_id": "15",
+        "event_id": "602379",
+        "home": "Basel",
+        "home_team_id": "137",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Hartlepool United",
         "away_team_id": "2778",
         "bsd_competition_id": "91",
@@ -1422,7 +1422,7 @@
         "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "KRC Genk",
@@ -3270,5 +3270,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:47:27.287979+00:00"
+  "updated_at": "2026-12-19T19:48:28.294762+00:00"
 }
