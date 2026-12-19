@@ -1331,8 +1331,8 @@
         "home": "AE Kifisia",
         "home_team_id": "324",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Gil Vicente",
@@ -1357,34 +1357,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Vitesse",
         "away_team_id": "1322",
         "bsd_competition_id": "108",
         "event_id": "649559",
         "home": "Almere City FC",
         "home_team_id": "1325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1401,12 +1379,23 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Magdeburg",
-        "away_team_id": "1838",
-        "bsd_competition_id": "94",
-        "event_id": "602765",
-        "home": "VfL Bochum 1848",
-        "home_team_id": "1834",
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1423,6 +1412,17 @@
         "status": "inprogress"
       },
       {
+        "away": "1. FC Magdeburg",
+        "away_team_id": "1838",
+        "bsd_competition_id": "94",
+        "event_id": "602765",
+        "home": "VfL Bochum 1848",
+        "home_team_id": "1834",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "KRC Genk",
         "away_team_id": "146",
         "bsd_competition_id": "14",
@@ -1434,23 +1434,23 @@
         "status": "inprogress"
       },
       {
-        "away": "RAAL La Louvière",
-        "away_team_id": "238",
-        "bsd_competition_id": "14",
-        "event_id": "212846",
-        "home": "Lommel SK",
-        "home_team_id": "1827",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Hartlepool United",
         "away_team_id": "2778",
         "bsd_competition_id": "91",
         "event_id": "588372",
         "home": "Tamworth",
         "home_team_id": "1875",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "RAAL La Louvière",
+        "away_team_id": "238",
+        "bsd_competition_id": "14",
+        "event_id": "212846",
+        "home": "Lommel SK",
+        "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3314,5 +3314,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:58:38.165086+00:00"
+  "updated_at": "2026-12-19T19:59:28.990571+00:00"
 }
