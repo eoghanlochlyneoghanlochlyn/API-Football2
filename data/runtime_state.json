@@ -1301,29 +1301,18 @@
         "status": "inprogress"
       }
     ],
-    "received": 63,
+    "received": 62,
     "rejected": [
       {
-        "away": "Pisa",
-        "away_team_id": "72",
+        "away": "Mantova",
+        "away_team_id": "1607",
         "bsd_competition_id": "100",
-        "event_id": "605771",
-        "home": "Benevento",
-        "home_team_id": "1281",
+        "event_id": "605776",
+        "home": "Juve Stabia",
+        "home_team_id": "1606",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Recreativo da Caala",
-        "away_team_id": "8760",
-        "bsd_competition_id": "98",
-        "event_id": "604280",
-        "home": "FC Cabinda",
-        "home_team_id": "8754",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "US Avellino 1912",
@@ -1348,15 +1337,15 @@
         "status": "finished"
       },
       {
-        "away": "Mantova",
-        "away_team_id": "1607",
-        "bsd_competition_id": "100",
-        "event_id": "605776",
-        "home": "Juve Stabia",
-        "home_team_id": "1606",
+        "away": "Recreativo da Caala",
+        "away_team_id": "8760",
+        "bsd_competition_id": "98",
+        "event_id": "604280",
+        "home": "FC Cabinda",
+        "home_team_id": "8754",
         "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "La Tamponnaise",
@@ -1370,12 +1359,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Annecy FC",
-        "away_team_id": "1690",
-        "bsd_competition_id": "44",
-        "event_id": "656577",
-        "home": "Limonest FC",
-        "home_team_id": "3392",
+        "away": "Eintracht Frankfurt",
+        "away_team_id": "87",
+        "bsd_competition_id": "5",
+        "event_id": "213787",
+        "home": "Bayer 04 Leverkusen",
+        "home_team_id": "85",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1392,23 +1381,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Hamburger SV",
-        "away_team_id": "96",
-        "bsd_competition_id": "5",
-        "event_id": "213793",
-        "home": "SV 07 Elversberg",
-        "home_team_id": "1833",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "SAS Épinal",
         "away_team_id": "3390",
         "bsd_competition_id": "44",
         "event_id": "656597",
         "home": "FC Chambly Oise",
         "home_team_id": "1748",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Annecy FC",
+        "away_team_id": "1690",
+        "bsd_competition_id": "44",
+        "event_id": "656577",
+        "home": "Limonest FC",
+        "home_team_id": "3392",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1425,12 +1414,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Quevilly - Rouen Métropole",
-        "away_team_id": "1762",
-        "bsd_competition_id": "44",
-        "event_id": "656599",
-        "home": "ES Thaon",
-        "home_team_id": "5275",
+        "away": "Hamburger SV",
+        "away_team_id": "96",
+        "bsd_competition_id": "5",
+        "event_id": "213793",
+        "home": "SV 07 Elversberg",
+        "home_team_id": "1833",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1447,12 +1436,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Eintracht Frankfurt",
-        "away_team_id": "87",
-        "bsd_competition_id": "5",
-        "event_id": "213787",
-        "home": "Bayer 04 Leverkusen",
-        "home_team_id": "85",
+        "away": "Quevilly - Rouen Métropole",
+        "away_team_id": "1762",
+        "bsd_competition_id": "44",
+        "event_id": "656599",
+        "home": "ES Thaon",
+        "home_team_id": "5275",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1552,6 +1541,28 @@
         "event_id": "211218",
         "home": "St. Mirren",
         "home_team_id": "230",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Dundee FC",
+        "away_team_id": "228",
+        "bsd_competition_id": "13",
+        "event_id": "211216",
+        "home": "Motherwell",
+        "home_team_id": "225",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Stoke City",
+        "away_team_id": "215",
+        "bsd_competition_id": "12",
+        "event_id": "214228",
+        "home": "Burnley",
+        "home_team_id": "10",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1700,34 +1711,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Dundee FC",
-        "away_team_id": "228",
-        "bsd_competition_id": "13",
-        "event_id": "211216",
-        "home": "Motherwell",
-        "home_team_id": "225",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KV Mechelen",
         "away_team_id": "237",
         "bsd_competition_id": "14",
         "event_id": "212850",
         "home": "SK Beveren",
         "home_team_id": "2414",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Stoke City",
-        "away_team_id": "215",
-        "bsd_competition_id": "12",
-        "event_id": "214228",
-        "home": "Burnley",
-        "home_team_id": "10",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1887,23 +1876,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Espanyol",
-        "away_team_id": "53",
-        "bsd_competition_id": "3",
-        "event_id": "215689",
-        "home": "Valencia",
-        "home_team_id": "47",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Eibar",
         "away_team_id": "1397",
         "bsd_competition_id": "38",
         "event_id": "214964",
         "home": "AD Ceuta",
         "home_team_id": "1458",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Espanyol",
+        "away_team_id": "53",
+        "bsd_competition_id": "3",
+        "event_id": "215689",
+        "home": "Valencia",
+        "home_team_id": "47",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1931,23 +1920,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Alanyaspor",
+        "away_team_id": "188",
+        "bsd_competition_id": "11",
+        "event_id": "216085",
+        "home": "Galatasaray",
+        "home_team_id": "125",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Bodrum FK",
         "away_team_id": "1353",
         "bsd_competition_id": "107",
         "event_id": "643292",
         "home": "Fatih Karagümrük",
         "home_team_id": "193",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Young Africans SC",
-        "away_team_id": "585",
-        "bsd_competition_id": "29",
-        "event_id": "649754",
-        "home": "Zamalek SC",
-        "home_team_id": "2357",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1975,12 +1964,12 @@
         "status": "notstarted"
       },
       {
-        "away": "Alanyaspor",
-        "away_team_id": "188",
-        "bsd_competition_id": "11",
-        "event_id": "216085",
-        "home": "Galatasaray",
-        "home_team_id": "125",
+        "away": "Young Africans SC",
+        "away_team_id": "585",
+        "bsd_competition_id": "29",
+        "event_id": "649754",
+        "home": "Zamalek SC",
+        "home_team_id": "2357",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2164,7 +2153,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "8f22f83fcdb42d35",
+      "last_commentary_id": "01af493f924ed2c0",
       "lineup_checked_at": "2026-12-19T14:34:16.702298+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3557,5 +3546,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T16:07:31.579312+00:00"
+  "updated_at": "2026-12-19T16:08:39.066076+00:00"
 }
