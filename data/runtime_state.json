@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1321,7 +1321,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 30,
+    "received": 29,
     "rejected": [
       {
         "away": "Saint Malo",
@@ -1330,6 +1330,17 @@
         "event_id": "656093",
         "home": "Nantes",
         "home_team_id": "9565",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC St. Gallen 1879",
+        "away_team_id": "248",
+        "bsd_competition_id": "15",
+        "event_id": "602378",
+        "home": "FC Lausanne-Sport",
+        "home_team_id": "252",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1346,45 +1357,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC St. Gallen 1879",
-        "away_team_id": "248",
-        "bsd_competition_id": "15",
-        "event_id": "602378",
-        "home": "FC Lausanne-Sport",
-        "home_team_id": "252",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "FC Toulouse",
-        "away_team_id": "9557",
-        "bsd_competition_id": "117",
-        "event_id": "656092",
-        "home": "Le Havre AC",
-        "home_team_id": "9563",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "FCSB",
         "away_team_id": "140",
         "bsd_competition_id": "23",
         "event_id": "214679",
         "home": "FC Botoșani",
         "home_team_id": "365",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "9561",
-        "bsd_competition_id": "117",
-        "event_id": "656097",
-        "home": "Strasbourg",
-        "home_team_id": "9558",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1434,6 +1412,17 @@
         "status": "finished"
       },
       {
+        "away": "FC Toulouse",
+        "away_team_id": "9557",
+        "bsd_competition_id": "117",
+        "event_id": "656092",
+        "home": "Le Havre AC",
+        "home_team_id": "9563",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Paris FC",
         "away_team_id": "9564",
         "bsd_competition_id": "117",
@@ -1456,23 +1445,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Boreham Wood",
-        "away_team_id": "1868",
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
         "bsd_competition_id": "91",
-        "event_id": "588369",
-        "home": "Altrincham FC",
-        "home_team_id": "1896",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Córdoba",
-        "away_team_id": "1265",
-        "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1500,12 +1478,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
+        "away": "Boreham Wood",
+        "away_team_id": "1868",
         "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
+        "event_id": "588369",
+        "home": "Altrincham FC",
+        "home_team_id": "1896",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1533,23 +1511,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Córdoba",
+        "away_team_id": "1265",
+        "bsd_competition_id": "38",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Sparta Rotterdam",
         "away_team_id": "176",
         "bsd_competition_id": "10",
         "event_id": "210946",
         "home": "Fortuna Sittard",
         "home_team_id": "170",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Gil Vicente",
-        "away_team_id": "24",
-        "bsd_competition_id": "2",
-        "event_id": "215602",
-        "home": "FC Alverca",
-        "home_team_id": "30",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1566,12 +1544,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Gil Vicente",
+        "away_team_id": "24",
+        "bsd_competition_id": "2",
+        "event_id": "215602",
+        "home": "FC Alverca",
+        "home_team_id": "30",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Modena",
         "away_team_id": "1597",
         "bsd_competition_id": "100",
         "event_id": "605770",
         "home": "Ascoli",
         "home_team_id": "3889",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1597,17 +1597,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
       },
       {
         "away": "Horoya",
@@ -1806,7 +1795,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "ba2e1ea797d4348d",
+      "last_commentary_id": "dc719ca4ef2c0e65",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3392,5 +3381,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:03:31.162298+00:00"
+  "updated_at": "2026-12-19T19:04:32.460582+00:00"
 }
