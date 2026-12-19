@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1291,6 +1291,16 @@
   "live_discovery": {
     "already_queued": [
       {
+        "away": "Borussia Dortmund",
+        "away_team_id": "92",
+        "bsd_competition_id": "5",
+        "event_id": "213791",
+        "home": "RB Leipzig",
+        "home_team_id": "80",
+        "mapped_source_competition_id": null,
+        "status": "finished"
+      },
+      {
         "away": "Tottenham Hotspur",
         "away_team_id": "9",
         "bsd_competition_id": "1",
@@ -1299,31 +1309,10 @@
         "home_team_id": "1",
         "mapped_source_competition_id": null,
         "status": "finished"
-      },
-      {
-        "away": "Borussia Dortmund",
-        "away_team_id": "92",
-        "bsd_competition_id": "5",
-        "event_id": "213791",
-        "home": "RB Leipzig",
-        "home_team_id": "80",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
       }
     ],
-    "received": 17,
+    "received": 19,
     "rejected": [
-      {
-        "away": "Scunthorpe United",
-        "away_team_id": "1252",
-        "bsd_competition_id": "91",
-        "event_id": "588370",
-        "home": "Forest Green Rovers",
-        "home_team_id": "1893",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
       {
         "away": "Gateshead",
         "away_team_id": "1881",
@@ -1347,12 +1336,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Girona FC",
-        "away_team_id": "39",
-        "bsd_competition_id": "38",
-        "event_id": "214967",
-        "home": "Burgos Club de Fútbol",
-        "home_team_id": "1401",
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "3",
+        "event_id": "215686",
+        "home": "Osasuna",
+        "home_team_id": "58",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1380,15 +1369,26 @@
         "status": "inprogress"
       },
       {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "3",
-        "event_id": "215686",
-        "home": "Osasuna",
-        "home_team_id": "58",
+        "away": "Scunthorpe United",
+        "away_team_id": "1252",
+        "bsd_competition_id": "91",
+        "event_id": "588370",
+        "home": "Forest Green Rovers",
+        "home_team_id": "1893",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Girona FC",
+        "away_team_id": "39",
+        "bsd_competition_id": "38",
+        "event_id": "214967",
+        "home": "Burgos Club de Fútbol",
+        "home_team_id": "1401",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Sparta Rotterdam",
@@ -1435,6 +1435,28 @@
         "status": "inprogress"
       },
       {
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1457,26 +1479,26 @@
         "status": "inprogress"
       },
       {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
+        "away": "FC Zürich",
+        "away_team_id": "246",
+        "bsd_competition_id": "15",
+        "event_id": "602379",
+        "home": "Basel",
+        "home_team_id": "137",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
       },
       {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
+        "away": "1. FC Magdeburg",
+        "away_team_id": "1838",
+        "bsd_competition_id": "94",
+        "event_id": "602765",
+        "home": "VfL Bochum 1848",
+        "home_team_id": "1834",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -1648,6 +1670,7 @@
         "websocket_plus": true
       },
       "event_id": "209691",
+      "finished_at": "2026-12-19T19:25:37.554734+00:00",
       "goal_notifications": {
         "30733|55|0": {
           "caption": "⚽️ گل برای تاتنهام\n👤 J. Maddison\n⏱ دقیقه 55\n📊 لیورپول 1 - 1 تاتنهام",
@@ -1678,6 +1701,7 @@
         "commentary:223fda2c4720d857": "2026-12-19T18:44:13.672357+00:00",
         "commentary:ad29faddd5f7ff0c": "2026-12-19T19:10:45.609557+00:00",
         "commentary:e1debfdd6b2d0ba5": "2026-12-19T18:08:53.188638+00:00",
+        "full_time": "2026-12-19T19:25:40.790016+00:00",
         "kickoff": "2026-12-19T17:25:35.146212+00:00",
         "lineups": "2026-12-19T16:27:31.612585+00:00"
       },
@@ -1688,7 +1712,7 @@
         "goal|home|331|83|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "209692": {
       "api_status": "finished",
@@ -2323,7 +2347,7 @@
           "side": "away"
         }
       },
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-18T19:27:37.659872+00:00",
       "event": {
         "attendance": null,
@@ -2377,7 +2401,7 @@
         "league_id": 5,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2390,7 +2414,7 @@
         "season_id": 1091,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": 341,
         "venue_id": 78,
         "weather": {
@@ -3128,9 +3152,11 @@
         "websocket_plus": true
       },
       "event_id": "656596",
-      "lineup_checked_at": "2026-12-19T19:19:53.791520+00:00",
+      "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
-      "sent": {},
+      "sent": {
+        "lineups": "2026-12-19T19:25:43.533098+00:00"
+      },
       "sent_event_ids": [],
       "source": "auto",
       "status": "scheduled"
@@ -3284,5 +3310,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:24:30.928872+00:00"
+  "updated_at": "2026-12-19T19:25:43.537704+00:00"
 }
