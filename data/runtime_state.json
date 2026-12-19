@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -944,11 +944,11 @@
     "since": "2026-12-19T00:02:33.710391Z"
   },
   "last_scan": {
-    "at": "2026-12-18T23:54:32.874949+00:00",
+    "at": "2026-12-19T00:04:33.150420+00:00",
     "eligible_added_or_refreshed": 7,
-    "fixtures_seen": 223,
-    "window_from": "2026-12-18",
-    "window_to": "2026-12-19"
+    "fixtures_seen": 322,
+    "window_from": "2026-12-19",
+    "window_to": "2026-12-20"
   },
   "live_discovery": {
     "already_queued": [],
@@ -2420,5 +2420,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T00:03:30.429485+00:00"
+  "updated_at": "2026-12-19T00:04:37.897159+00:00"
 }
