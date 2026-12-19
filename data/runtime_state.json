@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T18:04:34.558603Z"
   },
   "last_scan": {
-    "at": "2026-12-19T17:58:31.238953+00:00",
+    "at": "2026-12-19T18:08:44.739556+00:00",
     "eligible_added_or_refreshed": 5,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1321,19 +1321,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 37,
+    "received": 36,
     "rejected": [
-      {
-        "away": "Union Touarga Sport",
-        "away_team_id": "2062",
-        "bsd_competition_id": "53",
-        "event_id": "657391",
-        "home": "Ittihad Tanger",
-        "home_team_id": "2059",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Young Africans SC",
         "away_team_id": "585",
@@ -1368,12 +1357,45 @@
         "status": "inprogress"
       },
       {
+        "away": "Pineto Calcio",
+        "away_team_id": "6204",
+        "bsd_competition_id": "103",
+        "event_id": "607213",
+        "home": "FC Vado",
+        "home_team_id": "5052",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "AC Reggiana 1919",
         "away_team_id": "1604",
         "bsd_competition_id": "103",
         "event_id": "607210",
         "home": "Campobasso FC",
         "home_team_id": "8150",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Crotone",
+        "away_team_id": "1279",
+        "bsd_competition_id": "102",
+        "event_id": "606830",
+        "home": "Casertana FC",
+        "home_team_id": "3067",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "SSC Bari",
+        "away_team_id": "1594",
+        "bsd_competition_id": "102",
+        "event_id": "606829",
+        "home": "Audace Cerignola",
+        "home_team_id": "1595",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1401,155 +1423,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Pineto Calcio",
-        "away_team_id": "6204",
-        "bsd_competition_id": "103",
-        "event_id": "607213",
-        "home": "FC Vado",
-        "home_team_id": "5052",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SSC Bari",
-        "away_team_id": "1594",
-        "bsd_competition_id": "102",
-        "event_id": "606829",
-        "home": "Audace Cerignola",
-        "home_team_id": "1595",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Crotone",
-        "away_team_id": "1279",
-        "bsd_competition_id": "102",
-        "event_id": "606830",
-        "home": "Casertana FC",
-        "home_team_id": "3067",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Toulouse",
-        "away_team_id": "9557",
-        "bsd_competition_id": "117",
-        "event_id": "656092",
-        "home": "Le Havre AC",
-        "home_team_id": "9563",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AJ Auxerre",
-        "away_team_id": "109",
-        "bsd_competition_id": "44",
-        "event_id": "656587",
-        "home": "US Cosne",
-        "home_team_id": "5793",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Nasarawa United",
-        "away_team_id": "582",
-        "bsd_competition_id": "28",
-        "event_id": "604663",
-        "home": "Ikorodu City",
-        "home_team_id": "576",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FCSB",
-        "away_team_id": "140",
-        "bsd_competition_id": "23",
-        "event_id": "214679",
-        "home": "FC Botoșani",
-        "home_team_id": "365",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Luzern",
-        "away_team_id": "250",
-        "bsd_competition_id": "15",
-        "event_id": "215890",
-        "home": "Grasshopper Club Zürich",
-        "home_team_id": "249",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC St. Gallen 1879",
-        "away_team_id": "248",
-        "bsd_competition_id": "15",
-        "event_id": "602378",
-        "home": "FC Lausanne-Sport",
-        "home_team_id": "252",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Saint Malo",
         "away_team_id": "9559",
         "bsd_competition_id": "117",
         "event_id": "656093",
         "home": "Nantes",
         "home_team_id": "9565",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Paris FC",
-        "away_team_id": "9564",
-        "bsd_competition_id": "117",
-        "event_id": "656096",
-        "home": "RC Lens",
-        "home_team_id": "9560",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "9561",
-        "bsd_competition_id": "117",
-        "event_id": "656097",
-        "home": "Strasbourg",
-        "home_team_id": "9558",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Stade Brestois",
-        "away_team_id": "105",
-        "bsd_competition_id": "44",
-        "event_id": "656583",
-        "home": "Chateaubriant",
-        "home_team_id": "5816",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Troyes",
-        "away_team_id": "1303",
-        "bsd_competition_id": "44",
-        "event_id": "656586",
-        "home": "FC St Paul en Jarez",
-        "home_team_id": "9247",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1566,12 +1445,122 @@
         "status": "inprogress"
       },
       {
+        "away": "Stade Brestois",
+        "away_team_id": "105",
+        "bsd_competition_id": "44",
+        "event_id": "656583",
+        "home": "Chateaubriant",
+        "home_team_id": "5816",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AJ Auxerre",
+        "away_team_id": "109",
+        "bsd_competition_id": "44",
+        "event_id": "656587",
+        "home": "US Cosne",
+        "home_team_id": "5793",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Le Mans",
         "away_team_id": "1619",
         "bsd_competition_id": "44",
         "event_id": "656589",
         "home": "Lannion",
         "home_team_id": "5771",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Nasarawa United",
+        "away_team_id": "582",
+        "bsd_competition_id": "28",
+        "event_id": "604663",
+        "home": "Ikorodu City",
+        "home_team_id": "576",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Toulouse",
+        "away_team_id": "9557",
+        "bsd_competition_id": "117",
+        "event_id": "656092",
+        "home": "Le Havre AC",
+        "home_team_id": "9563",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Troyes",
+        "away_team_id": "1303",
+        "bsd_competition_id": "44",
+        "event_id": "656586",
+        "home": "FC St Paul en Jarez",
+        "home_team_id": "9247",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FCSB",
+        "away_team_id": "140",
+        "bsd_competition_id": "23",
+        "event_id": "214679",
+        "home": "FC Botoșani",
+        "home_team_id": "365",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC St. Gallen 1879",
+        "away_team_id": "248",
+        "bsd_competition_id": "15",
+        "event_id": "602378",
+        "home": "FC Lausanne-Sport",
+        "home_team_id": "252",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Luzern",
+        "away_team_id": "250",
+        "bsd_competition_id": "15",
+        "event_id": "215890",
+        "home": "Grasshopper Club Zürich",
+        "home_team_id": "249",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "9561",
+        "bsd_competition_id": "117",
+        "event_id": "656097",
+        "home": "Strasbourg",
+        "home_team_id": "9558",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Paris FC",
+        "away_team_id": "9564",
+        "bsd_competition_id": "117",
+        "event_id": "656096",
+        "home": "RC Lens",
+        "home_team_id": "9560",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1621,23 +1610,23 @@
         "status": "inprogress"
       },
       {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Boreham Wood",
         "away_team_id": "1868",
         "bsd_competition_id": "91",
         "event_id": "588369",
         "home": "Altrincham FC",
         "home_team_id": "1896",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1832,7 +1821,7 @@
           ]
         },
         "home_coach_id": 547,
-        "home_score": 0,
+        "home_score": 1,
         "home_score_ht": 0,
         "home_team": "Liverpool FC",
         "home_team_id": 1,
@@ -1867,14 +1856,27 @@
         "websocket_plus": true
       },
       "event_id": "209691",
-      "last_commentary_id": "55531cbeefd6ad28",
+      "goal_notifications": {
+        "331|37|0": {
+          "caption": "⚽️ گل برای لیورپول\n👤 C. Gakpo\n⏱ دقیقه 37\n📊 لیورپول 1 - 0 تاتنهام",
+          "fingerprint": "goal|home|331|37|0",
+          "kind": "goal",
+          "message_id": 1078,
+          "side": "home"
+        }
+      },
+      "last_commentary_id": "e1debfdd6b2d0ba5",
       "lineup_checked_at": "2026-12-19T16:27:26.983307+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:e1debfdd6b2d0ba5": "2026-12-19T18:08:53.188638+00:00",
         "kickoff": "2026-12-19T17:25:35.146212+00:00",
         "lineups": "2026-12-19T16:27:31.612585+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|home|331|37|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -2474,6 +2476,16 @@
       "top_players_checked_at": "2026-12-18T21:30:52.959593+00:00"
     },
     "213791": {
+      "announced_red_cards": {
+        "b3ee7c962db87c1b": {
+          "commentary_id": "b3ee7c962db87c1b",
+          "correction_sent": false,
+          "minute": 36,
+          "player": "W. Anton",
+          "player_id": 2157,
+          "side": "away"
+        }
+      },
       "api_status": "inprogress",
       "discovered_at": "2026-12-18T19:27:37.659872+00:00",
       "event": {
@@ -2562,11 +2574,12 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "93b3faf4ff8bc206",
+      "last_commentary_id": "b3ee7c962db87c1b",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:380ac21bc4e522c1": "2026-12-19T17:41:31.700458+00:00",
+        "commentary:b3ee7c962db87c1b": "2026-12-19T18:08:55.261216+00:00",
         "kickoff": "2026-12-19T17:25:36.802314+00:00",
         "lineups": "2026-12-19T16:45:53.909385+00:00"
       },
@@ -3420,5 +3433,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T18:07:30.150973+00:00"
+  "updated_at": "2026-12-19T18:08:55.274237+00:00"
 }
