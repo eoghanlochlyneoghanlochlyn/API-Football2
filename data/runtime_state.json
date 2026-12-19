@@ -1331,16 +1331,16 @@
         "home": "Ascoli",
         "home_team_id": "3889",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
-        "away": "Simba SC",
-        "away_team_id": "596",
-        "bsd_competition_id": "29",
-        "event_id": "649755",
-        "home": "RS Berkane",
-        "home_team_id": "594",
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1357,23 +1357,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Simba SC",
+        "away_team_id": "596",
+        "bsd_competition_id": "29",
+        "event_id": "649755",
+        "home": "RS Berkane",
+        "home_team_id": "594",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Horoya",
         "away_team_id": "611",
         "bsd_competition_id": "29",
         "event_id": "649344",
         "home": "Maghreb Fes",
         "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1423,6 +1423,17 @@
         "status": "inprogress"
       },
       {
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Fleury 91",
         "away_team_id": "9554",
         "bsd_competition_id": "117",
@@ -1440,17 +1451,6 @@
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2015,6 +2015,13 @@
       },
       "event_id": "210208",
       "goal_notifications": {
+        "707|42|0": {
+          "caption": "⚽️ گل برای یوونتوس\n👤 N. Woltemade\n⏱ دقیقه 42\n📊 آاس رم 0 - 2 یوونتوس",
+          "fingerprint": "penalty_goal|away|707|42|0",
+          "kind": "penalty_goal",
+          "message_id": 1147,
+          "side": "away"
+        },
         "728|18|0": {
           "caption": "⚽️ گل برای یوونتوس\n👤 R. Kolo Muani\n⏱ دقیقه 18\n📊 آاس رم 0 - 1 یوونتوس",
           "fingerprint": "goal|away|728|18|0",
@@ -2023,18 +2030,20 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "1b6b11261a284107",
+      "last_commentary_id": "e6abab6449a1157d",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:6621dd96ee873f70": "2026-12-19T20:03:57.456293+00:00",
         "commentary:b7521b56600cdbdb": "2026-12-19T20:04:29.408136+00:00",
+        "commentary:e6abab6449a1157d": "2026-12-19T20:28:36.185768+00:00",
         "kickoff": "2026-12-19T19:40:45.058554+00:00",
         "lineups": "2026-12-19T19:05:51.563226+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|away|728|18|0"
+        "goal|away|728|18|0",
+        "penalty_goal|away|707|42|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3429,5 +3438,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:27:28.368141+00:00"
+  "updated_at": "2026-12-19T20:28:36.834281+00:00"
 }
