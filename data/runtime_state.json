@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1457,17 +1457,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Wolverhampton",
-        "away_team_id": "11",
-        "bsd_competition_id": "12",
-        "event_id": "214232",
-        "home": "Norwich City",
-        "home_team_id": "209",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Bradford City",
         "away_team_id": "1416",
         "bsd_competition_id": "86",
@@ -1488,6 +1477,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Wolverhampton",
+        "away_team_id": "11",
+        "bsd_competition_id": "12",
+        "event_id": "214232",
+        "home": "Norwich City",
+        "home_team_id": "209",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Chesterfield",
@@ -1563,8 +1563,8 @@
         "home": "AD Marco 09",
         "home_team_id": "4825",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Falkirk FC",
@@ -2285,7 +2285,7 @@
           ]
         },
         "home_coach_id": 1916,
-        "home_score": 2,
+        "home_score": 3,
         "home_score_ht": 1,
         "home_team": "Manchester City",
         "home_team_id": 12,
@@ -3746,5 +3746,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T16:58:31.071417+00:00"
+  "updated_at": "2026-12-19T16:59:27.330821+00:00"
 }
