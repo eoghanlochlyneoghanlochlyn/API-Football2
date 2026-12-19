@@ -1301,19 +1301,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 14,
+    "received": 13,
     "rejected": [
-      {
-        "away": "Sparta Rotterdam",
-        "away_team_id": "176",
-        "bsd_competition_id": "10",
-        "event_id": "210946",
-        "home": "Fortuna Sittard",
-        "home_team_id": "170",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Gil Vicente",
         "away_team_id": "24",
@@ -3270,5 +3259,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:49:29.563324+00:00"
+  "updated_at": "2026-12-19T19:50:43.610835+00:00"
 }
