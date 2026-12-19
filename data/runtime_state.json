@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "114",
-        "bsd_competition_id": "44",
-        "event_id": "656596",
-        "home": "Saint-Pierre Milizac",
-        "home_team_id": "5369",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "3",
         "event_id": "215684",
         "home": "FC Barcelona",
         "home_team_id": "44",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "114",
+        "bsd_competition_id": "44",
+        "event_id": "656596",
+        "home": "Saint-Pierre Milizac",
+        "home_team_id": "5369",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1333,6 +1333,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "KRC Genk",
+        "away_team_id": "146",
+        "bsd_competition_id": "14",
+        "event_id": "212847",
+        "home": "RC Sporting Charleroi",
+        "home_team_id": "243",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Hartlepool United",
@@ -1352,17 +1363,6 @@
         "event_id": "212846",
         "home": "Lommel SK",
         "home_team_id": "1827",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KRC Genk",
-        "away_team_id": "146",
-        "bsd_competition_id": "14",
-        "event_id": "212847",
-        "home": "RC Sporting Charleroi",
-        "home_team_id": "243",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1982,7 +1982,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "7936181f6fa0c405",
+      "last_commentary_id": "f32cd8b099640795",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3262,7 +3262,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "de0d2c2405fc2f43",
+      "last_commentary_id": "044bd8a034b0e2d6",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3430,5 +3430,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:33:37.366630+00:00"
+  "updated_at": "2026-12-19T21:34:39.657765+00:00"
 }
