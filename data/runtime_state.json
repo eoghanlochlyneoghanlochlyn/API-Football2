@@ -1435,6 +1435,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Royal Francs Borains",
+        "away_team_id": "3389",
+        "bsd_competition_id": "97",
+        "event_id": "603977",
+        "home": "Club NXT U23",
+        "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1452,17 +1463,6 @@
         "event_id": "649344",
         "home": "Maghreb Fes",
         "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Royal Francs Borains",
-        "away_team_id": "3389",
-        "bsd_competition_id": "97",
-        "event_id": "603977",
-        "home": "Club NXT U23",
-        "home_team_id": "3826",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1670,6 +1670,7 @@
         "websocket_plus": true
       },
       "event_id": "209691",
+      "final_stats_closed": true,
       "finished_at": "2026-12-19T19:25:37.554734+00:00",
       "goal_notifications": {
         "30733|55|0": {
@@ -1703,7 +1704,9 @@
         "commentary:e1debfdd6b2d0ba5": "2026-12-19T18:08:53.188638+00:00",
         "full_time": "2026-12-19T19:25:40.790016+00:00",
         "kickoff": "2026-12-19T17:25:35.146212+00:00",
-        "lineups": "2026-12-19T16:27:31.612585+00:00"
+        "lineups": "2026-12-19T16:27:31.612585+00:00",
+        "team_stats": "2026-12-19T19:30:53.970254+00:00",
+        "top_players": "2026-12-19T19:30:57.981061+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -1712,7 +1715,9 @@
         "goal|home|331|83|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-19T19:30:51.838381+00:00",
+      "top_players_checked_at": "2026-12-19T19:30:51.838381+00:00"
     },
     "209692": {
       "api_status": "finished",
@@ -3312,5 +3317,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:29:33.696467+00:00"
+  "updated_at": "2026-12-19T19:30:57.990200+00:00"
 }
