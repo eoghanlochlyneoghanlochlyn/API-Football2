@@ -1392,23 +1392,23 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Magdeburg",
-        "away_team_id": "1838",
-        "bsd_competition_id": "94",
-        "event_id": "602765",
-        "home": "VfL Bochum 1848",
-        "home_team_id": "1834",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Zürich",
         "away_team_id": "246",
         "bsd_competition_id": "15",
         "event_id": "602379",
         "home": "Basel",
         "home_team_id": "137",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "1. FC Magdeburg",
+        "away_team_id": "1838",
+        "bsd_competition_id": "94",
+        "event_id": "602765",
+        "home": "VfL Bochum 1848",
+        "home_team_id": "1834",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3269,5 +3269,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:40:46.322066+00:00"
+  "updated_at": "2026-12-19T19:41:31.206483+00:00"
 }
