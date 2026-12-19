@@ -1314,17 +1314,6 @@
     "received": 6,
     "rejected": [
       {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Valladolid",
         "away_team_id": "1263",
         "bsd_competition_id": "38",
@@ -1336,6 +1325,17 @@
         "status": "finished"
       },
       {
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "FC Fleury 91",
         "away_team_id": "9554",
         "bsd_competition_id": "117",
@@ -1343,8 +1343,8 @@
         "home": "OL Lyonnes",
         "home_team_id": "9555",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Casa Pia",
@@ -2744,7 +2744,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "b787876f0a888ea3",
+      "last_commentary_id": "e3307a1669edafd6",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3412,5 +3412,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:55:35.043140+00:00"
+  "updated_at": "2026-12-19T21:56:31.194530+00:00"
 }
