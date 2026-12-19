@@ -1291,16 +1291,6 @@
   "live_discovery": {
     "already_queued": [
       {
-        "away": "Como",
-        "away_team_id": "69",
-        "bsd_competition_id": "4",
-        "event_id": "210207",
-        "home": "AC Milan",
-        "home_team_id": "63",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      },
-      {
         "away": "Tottenham Hotspur",
         "away_team_id": "9",
         "bsd_competition_id": "1",
@@ -1321,7 +1311,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 23,
+    "received": 22,
     "rejected": [
       {
         "away": "AJ Auxerre",
@@ -1330,17 +1320,6 @@
         "event_id": "656587",
         "home": "US Cosne",
         "home_team_id": "5793",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Paris FC",
-        "away_team_id": "9564",
-        "bsd_competition_id": "117",
-        "event_id": "656096",
-        "home": "RC Lens",
-        "home_team_id": "9560",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1368,12 +1347,67 @@
         "status": "finished"
       },
       {
+        "away": "Paris FC",
+        "away_team_id": "9564",
+        "bsd_competition_id": "117",
+        "event_id": "656096",
+        "home": "RC Lens",
+        "home_team_id": "9560",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "SV Zulte Waregem",
         "away_team_id": "236",
         "bsd_competition_id": "14",
         "event_id": "212844",
         "home": "Cercle Brugge",
         "home_team_id": "235",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Córdoba",
+        "away_team_id": "1265",
+        "bsd_competition_id": "38",
+        "event_id": "214973",
+        "home": "Real Sociedad B",
+        "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Girona FC",
+        "away_team_id": "39",
+        "bsd_competition_id": "38",
+        "event_id": "214967",
+        "home": "Burgos Club de Fútbol",
+        "home_team_id": "1401",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Villarreal",
+        "away_team_id": "41",
+        "bsd_competition_id": "3",
+        "event_id": "215686",
+        "home": "Osasuna",
+        "home_team_id": "58",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1407,50 +1441,6 @@
         "event_id": "588371",
         "home": "Worthing FC",
         "home_team_id": "5399",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Girona FC",
-        "away_team_id": "39",
-        "bsd_competition_id": "38",
-        "event_id": "214967",
-        "home": "Burgos Club de Fútbol",
-        "home_team_id": "1401",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Córdoba",
-        "away_team_id": "1265",
-        "bsd_competition_id": "38",
-        "event_id": "214973",
-        "home": "Real Sociedad B",
-        "home_team_id": "1829",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Villarreal",
-        "away_team_id": "41",
-        "bsd_competition_id": "3",
-        "event_id": "215686",
-        "home": "Osasuna",
-        "home_team_id": "58",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1511,6 +1501,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1528,17 +1529,6 @@
         "event_id": "649344",
         "home": "Maghreb Fes",
         "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2459,7 +2449,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "e10633a385e60638",
+      "last_commentary_id": "a1f9311aec5efceb",
       "lineup_checked_at": "2026-12-19T16:45:46.651166+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3322,5 +3312,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:08:38.102598+00:00"
+  "updated_at": "2026-12-19T19:09:32.965152+00:00"
 }
