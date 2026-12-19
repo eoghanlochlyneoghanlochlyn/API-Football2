@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1301,19 +1301,8 @@
         "status": "finished"
       }
     ],
-    "received": 3,
+    "received": 2,
     "rejected": [
-      {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Casa Pia",
         "away_team_id": "21",
@@ -3240,5 +3229,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T22:06:30.077600+00:00"
+  "updated_at": "2026-12-19T22:07:42.308974+00:00"
 }
