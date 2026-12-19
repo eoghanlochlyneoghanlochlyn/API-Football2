@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1184,17 +1184,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Tokyo",
-        "away_team_id": "1936",
-        "bsd_competition_id": "49",
-        "event_id": "212380",
-        "home": "Mito Hollyhock",
-        "home_team_id": "1947",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
         "away": "Sanfrecce Hiroshima",
         "away_team_id": "1933",
         "bsd_competition_id": "49",
@@ -1204,6 +1193,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "FC Tokyo",
+        "away_team_id": "1936",
+        "bsd_competition_id": "49",
+        "event_id": "212380",
+        "home": "Mito Hollyhock",
+        "home_team_id": "1947",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2672,5 +2672,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T05:04:28.875967+00:00"
+  "updated_at": "2026-12-19T05:05:37.713168+00:00"
 }
