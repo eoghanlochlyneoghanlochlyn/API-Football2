@@ -1301,16 +1301,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Paris Saint-Germain",
         "away_team_id": "114",
         "bsd_competition_id": "44",
@@ -1319,32 +1309,20 @@
         "home_team_id": "5369",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "3",
+        "event_id": "215684",
+        "home": "FC Barcelona",
+        "home_team_id": "44",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
-    "received": 11,
+    "received": 10,
     "rejected": [
-      {
-        "away": "1. FC Magdeburg",
-        "away_team_id": "1838",
-        "bsd_competition_id": "94",
-        "event_id": "602765",
-        "home": "VfL Bochum 1848",
-        "home_team_id": "1834",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "KRC Genk",
-        "away_team_id": "146",
-        "bsd_competition_id": "14",
-        "event_id": "212847",
-        "home": "RC Sporting Charleroi",
-        "home_team_id": "243",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
       {
         "away": "Hartlepool United",
         "away_team_id": "2778",
@@ -1363,6 +1341,17 @@
         "event_id": "212846",
         "home": "Lommel SK",
         "home_team_id": "1827",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "KRC Genk",
+        "away_team_id": "146",
+        "bsd_competition_id": "14",
+        "event_id": "212847",
+        "home": "RC Sporting Charleroi",
+        "home_team_id": "243",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1982,7 +1971,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "d1a7dbd49cd92496",
+      "last_commentary_id": "d9252b05708e7f93",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3430,5 +3419,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:36:39.464447+00:00"
+  "updated_at": "2026-12-19T21:37:33.670468+00:00"
 }
