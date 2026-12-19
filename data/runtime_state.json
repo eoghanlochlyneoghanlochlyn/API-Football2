@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1301,16 +1301,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "114",
-        "bsd_competition_id": "44",
-        "event_id": "656596",
-        "home": "Saint-Pierre Milizac",
-        "home_team_id": "5369",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "3",
@@ -1319,10 +1309,31 @@
         "home_team_id": "44",
         "mapped_source_competition_id": null,
         "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "114",
+        "bsd_competition_id": "44",
+        "event_id": "656596",
+        "home": "Saint-Pierre Milizac",
+        "home_team_id": "5369",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
       }
     ],
     "received": 15,
     "rejected": [
+      {
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
       {
         "away": "Horoya",
         "away_team_id": "611",
@@ -1341,17 +1352,6 @@
         "event_id": "603977",
         "home": "Club NXT U23",
         "home_team_id": "3826",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1379,12 +1379,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
+        "away": "RAAL La Louvière",
+        "away_team_id": "238",
+        "bsd_competition_id": "14",
+        "event_id": "212846",
+        "home": "Lommel SK",
+        "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1401,23 +1401,12 @@
         "status": "inprogress"
       },
       {
-        "away": "RAAL La Louvière",
-        "away_team_id": "238",
-        "bsd_competition_id": "14",
-        "event_id": "212846",
-        "home": "Lommel SK",
-        "home_team_id": "1827",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1440,6 +1429,17 @@
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2714,6 +2714,16 @@
       "status": "scheduled"
     },
     "215684": {
+      "announced_red_cards": {
+        "e7b27c111b6c0d35": {
+          "commentary_id": "e7b27c111b6c0d35",
+          "correction_sent": false,
+          "minute": 38,
+          "player": "G. Martín",
+          "player_id": 741,
+          "side": "home"
+        }
+      },
       "api_status": "inprogress",
       "discovered_at": "2026-12-18T20:02:02.909187+00:00",
       "event": {
@@ -2809,11 +2819,12 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "a102c835046be7f5",
+      "last_commentary_id": "e7b27c111b6c0d35",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:549772e25720849f": "2026-12-19T20:10:48.817969+00:00",
+        "commentary:e7b27c111b6c0d35": "2026-12-19T20:44:36.074258+00:00",
         "commentary:f86c2f283be01991": "2026-12-19T20:06:36.414057+00:00",
         "kickoff": "2026-12-19T19:55:52.903594+00:00",
         "lineups": "2026-12-19T18:57:34.345110+00:00"
@@ -3270,7 +3281,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "0cbf18254962a7a0",
+      "last_commentary_id": "14e94cc1c004b3cd",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3436,5 +3447,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:43:31.469981+00:00"
+  "updated_at": "2026-12-19T20:44:36.479952+00:00"
 }
