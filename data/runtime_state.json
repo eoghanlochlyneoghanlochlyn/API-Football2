@@ -1348,12 +1348,12 @@
         "status": "inprogress"
       },
       {
-        "away": "MC Alger",
-        "away_team_id": "584",
-        "bsd_competition_id": "29",
-        "event_id": "649753",
-        "home": "Club Africain",
-        "home_team_id": "1899",
+        "away": "Union Touarga Sport",
+        "away_team_id": "2062",
+        "bsd_competition_id": "53",
+        "event_id": "657391",
+        "home": "Ittihad Tanger",
+        "home_team_id": "2059",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1370,28 +1370,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Bodrum FK",
-        "away_team_id": "1353",
-        "bsd_competition_id": "107",
-        "event_id": "643292",
-        "home": "Fatih Karagümrük",
-        "home_team_id": "193",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Union Touarga Sport",
-        "away_team_id": "2062",
-        "bsd_competition_id": "53",
-        "event_id": "657391",
-        "home": "Ittihad Tanger",
-        "home_team_id": "2059",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Young Africans SC",
         "away_team_id": "585",
         "bsd_competition_id": "29",
@@ -1403,12 +1381,45 @@
         "status": "inprogress"
       },
       {
+        "away": "MC Alger",
+        "away_team_id": "584",
+        "bsd_competition_id": "29",
+        "event_id": "649753",
+        "home": "Club Africain",
+        "home_team_id": "1899",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Bodrum FK",
+        "away_team_id": "1353",
+        "bsd_competition_id": "107",
+        "event_id": "643292",
+        "home": "Fatih Karagümrük",
+        "home_team_id": "193",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Sampdoria",
         "away_team_id": "1271",
         "bsd_competition_id": "100",
         "event_id": "605774",
         "home": "Empoli",
         "home_team_id": "1276",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Crotone",
+        "away_team_id": "1279",
+        "bsd_competition_id": "102",
+        "event_id": "606830",
+        "home": "Casertana FC",
+        "home_team_id": "3067",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1447,17 +1458,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Crotone",
-        "away_team_id": "1279",
-        "bsd_competition_id": "102",
-        "event_id": "606830",
-        "home": "Casertana FC",
-        "home_team_id": "3067",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Pineto Calcio",
         "away_team_id": "6204",
         "bsd_competition_id": "103",
@@ -1480,17 +1480,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Luzern",
-        "away_team_id": "250",
-        "bsd_competition_id": "15",
-        "event_id": "215890",
-        "home": "Grasshopper Club Zürich",
-        "home_team_id": "249",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Toulouse",
         "away_team_id": "9557",
         "bsd_competition_id": "117",
@@ -1502,12 +1491,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Saint Malo",
-        "away_team_id": "9559",
-        "bsd_competition_id": "117",
-        "event_id": "656093",
-        "home": "Nantes",
-        "home_team_id": "9565",
+        "away": "FC Luzern",
+        "away_team_id": "250",
+        "bsd_competition_id": "15",
+        "event_id": "215890",
+        "home": "Grasshopper Club Zürich",
+        "home_team_id": "249",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1524,12 +1513,34 @@
         "status": "inprogress"
       },
       {
+        "away": "AJ Auxerre",
+        "away_team_id": "109",
+        "bsd_competition_id": "44",
+        "event_id": "656587",
+        "home": "US Cosne",
+        "home_team_id": "5793",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Le Mans",
         "away_team_id": "1619",
         "bsd_competition_id": "44",
         "event_id": "656589",
         "home": "Lannion",
         "home_team_id": "5771",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC St. Gallen 1879",
+        "away_team_id": "248",
+        "bsd_competition_id": "15",
+        "event_id": "602378",
+        "home": "FC Lausanne-Sport",
+        "home_team_id": "252",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1590,12 +1601,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC St. Gallen 1879",
-        "away_team_id": "248",
-        "bsd_competition_id": "15",
-        "event_id": "602378",
-        "home": "FC Lausanne-Sport",
-        "home_team_id": "252",
+        "away": "Saint Malo",
+        "away_team_id": "9559",
+        "bsd_competition_id": "117",
+        "event_id": "656093",
+        "home": "Nantes",
+        "home_team_id": "9565",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1607,17 +1618,6 @@
         "event_id": "656583",
         "home": "Chateaubriant",
         "home_team_id": "5816",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AJ Auxerre",
-        "away_team_id": "109",
-        "bsd_competition_id": "44",
-        "event_id": "656587",
-        "home": "US Cosne",
-        "home_team_id": "5793",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3326,5 +3326,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T17:18:36.351065+00:00"
+  "updated_at": "2026-12-19T17:19:44.811685+00:00"
 }
