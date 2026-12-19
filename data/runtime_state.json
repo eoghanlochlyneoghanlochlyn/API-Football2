@@ -1335,6 +1335,17 @@
         "status": "finished"
       },
       {
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Simba SC",
         "away_team_id": "596",
         "bsd_competition_id": "29",
@@ -1352,17 +1363,6 @@
         "event_id": "649559",
         "home": "Almere City FC",
         "home_team_id": "1325",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1423,6 +1423,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "SC Heerenveen",
         "away_team_id": "174",
         "bsd_competition_id": "10",
@@ -1440,17 +1451,6 @@
         "event_id": "656094",
         "home": "OL Lyonnes",
         "home_team_id": "9555",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2030,7 +2030,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "ffddcfd30f870d8a",
+      "last_commentary_id": "6d74f8f8fc4a5f76",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3438,5 +3438,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:31:32.552868+00:00"
+  "updated_at": "2026-12-19T20:33:02.380390+00:00"
 }
