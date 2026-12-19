@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Paris Saint-Germain",
-        "away_team_id": "114",
-        "bsd_competition_id": "44",
-        "event_id": "656596",
-        "home": "Saint-Pierre Milizac",
-        "home_team_id": "5369",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Real Sociedad",
         "away_team_id": "48",
         "bsd_competition_id": "3",
         "event_id": "215684",
         "home": "FC Barcelona",
         "home_team_id": "44",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Paris Saint-Germain",
+        "away_team_id": "114",
+        "bsd_competition_id": "44",
+        "event_id": "656596",
+        "home": "Saint-Pierre Milizac",
+        "home_team_id": "5369",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1346,6 +1346,17 @@
         "status": "inprogress"
       },
       {
+        "away": "KRC Genk",
+        "away_team_id": "146",
+        "bsd_competition_id": "14",
+        "event_id": "212847",
+        "home": "RC Sporting Charleroi",
+        "home_team_id": "243",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "RAAL La Louvière",
         "away_team_id": "238",
         "bsd_competition_id": "14",
@@ -1357,12 +1368,12 @@
         "status": "inprogress"
       },
       {
-        "away": "KRC Genk",
-        "away_team_id": "146",
-        "bsd_competition_id": "14",
-        "event_id": "212847",
-        "home": "RC Sporting Charleroi",
-        "home_team_id": "243",
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1385,17 +1396,6 @@
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2786,7 +2786,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "8f22f83fcdb42d35",
+      "last_commentary_id": "ce6848410ac8fb1c",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3175,7 +3175,7 @@
           ]
         },
         "away_coach_id": 201,
-        "away_score": 2,
+        "away_score": 3,
         "away_score_ht": 2,
         "away_team": "Paris Saint-Germain",
         "away_team_id": 114,
@@ -3414,5 +3414,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:11:37.817131+00:00"
+  "updated_at": "2026-12-19T21:12:35.606398+00:00"
 }
