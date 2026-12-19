@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1148,7 +1148,7 @@
     "since": "2026-12-19T05:12:30.241873Z"
   },
   "last_scan": {
-    "at": "2026-12-19T05:02:33.358564+00:00",
+    "at": "2026-12-19T05:13:51.933874+00:00",
     "eligible_added_or_refreshed": 7,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1192,23 +1192,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Sanfrecce Hiroshima",
-        "away_team_id": "1933",
-        "bsd_competition_id": "49",
-        "event_id": "212381",
-        "home": "Nagoya Grampus",
-        "home_team_id": "1942",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Tokyo",
         "away_team_id": "1936",
         "bsd_competition_id": "49",
         "event_id": "212380",
         "home": "Mito Hollyhock",
         "home_team_id": "1947",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sanfrecce Hiroshima",
+        "away_team_id": "1933",
+        "bsd_competition_id": "49",
+        "event_id": "212381",
+        "home": "Nagoya Grampus",
+        "home_team_id": "1942",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2680,5 +2680,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T05:12:30.538176+00:00"
+  "updated_at": "2026-12-19T05:13:57.724843+00:00"
 }
