@@ -1311,7 +1311,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 63,
+    "received": 62,
     "rejected": [
       {
         "away": "Doncaster Rovers",
@@ -1540,17 +1540,6 @@
         "event_id": "209686",
         "home": "Bournemouth",
         "home_team_id": "2",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "RFC Liège",
-        "away_team_id": "1828",
-        "bsd_competition_id": "97",
-        "event_id": "603976",
-        "home": "KAA Gent Reserve U23",
-        "home_team_id": "3972",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3672,5 +3661,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T17:02:48.983266+00:00"
+  "updated_at": "2026-12-19T17:03:32.208642+00:00"
 }
