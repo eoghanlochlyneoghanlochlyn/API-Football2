@@ -1434,23 +1434,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "SC Heerenveen",
         "away_team_id": "174",
         "bsd_competition_id": "10",
         "event_id": "210944",
         "home": "FC Utrecht",
         "home_team_id": "142",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2023,7 +2023,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "4eeba1edbc32b24e",
+      "last_commentary_id": "9db16c7391e5481c",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2811,7 +2811,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "f5164b5b10a082f5",
+      "last_commentary_id": "6532e91126720690",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3429,5 +3429,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:16:41.792731+00:00"
+  "updated_at": "2026-12-19T20:17:33.381692+00:00"
 }
