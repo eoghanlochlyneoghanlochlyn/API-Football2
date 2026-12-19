@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T20:13:34.188286Z"
   },
   "last_scan": {
-    "at": "2026-12-19T20:03:47.524371+00:00",
+    "at": "2026-12-19T20:14:28.945163+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1301,22 +1301,22 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "inprogress"
-      },
-      {
         "away": "Paris Saint-Germain",
         "away_team_id": "114",
         "bsd_competition_id": "44",
         "event_id": "656596",
         "home": "Saint-Pierre Milizac",
         "home_team_id": "5369",
+        "mapped_source_competition_id": null,
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Sociedad",
+        "away_team_id": "48",
+        "bsd_competition_id": "3",
+        "event_id": "215684",
+        "home": "FC Barcelona",
+        "home_team_id": "44",
         "mapped_source_competition_id": null,
         "status": "inprogress"
       }
@@ -1357,6 +1357,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Vitesse",
+        "away_team_id": "1322",
+        "bsd_competition_id": "108",
+        "event_id": "649559",
+        "home": "Almere City FC",
+        "home_team_id": "1325",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Horoya",
         "away_team_id": "611",
         "bsd_competition_id": "29",
@@ -1368,12 +1379,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Vitesse",
-        "away_team_id": "1322",
-        "bsd_competition_id": "108",
-        "event_id": "649559",
-        "home": "Almere City FC",
-        "home_team_id": "1325",
+        "away": "1. FC Magdeburg",
+        "away_team_id": "1838",
+        "bsd_competition_id": "94",
+        "event_id": "602765",
+        "home": "VfL Bochum 1848",
+        "home_team_id": "1834",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1390,12 +1401,12 @@
         "status": "inprogress"
       },
       {
-        "away": "1. FC Magdeburg",
-        "away_team_id": "1838",
-        "bsd_competition_id": "94",
-        "event_id": "602765",
-        "home": "VfL Bochum 1848",
-        "home_team_id": "1834",
+        "away": "Hartlepool United",
+        "away_team_id": "2778",
+        "bsd_competition_id": "91",
+        "event_id": "588372",
+        "home": "Tamworth",
+        "home_team_id": "1875",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1423,17 +1434,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Hartlepool United",
-        "away_team_id": "2778",
-        "bsd_competition_id": "91",
-        "event_id": "588372",
-        "home": "Tamworth",
-        "home_team_id": "1875",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "SC Heerenveen",
         "away_team_id": "174",
         "bsd_competition_id": "10",
@@ -1445,23 +1445,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Real Valladolid",
-        "away_team_id": "1263",
-        "bsd_competition_id": "38",
-        "event_id": "214966",
-        "home": "Almería",
-        "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Fleury 91",
         "away_team_id": "9554",
         "bsd_competition_id": "117",
         "event_id": "656094",
         "home": "OL Lyonnes",
         "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Real Valladolid",
+        "away_team_id": "1263",
+        "bsd_competition_id": "38",
+        "event_id": "214966",
+        "home": "Almería",
+        "home_team_id": "1264",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2811,7 +2811,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "2a377af83a39e38f",
+      "last_commentary_id": "f5164b5b10a082f5",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3256,7 +3256,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
-      "last_commentary_id": "2759aef0f74f47bd",
+      "last_commentary_id": "7f68aca17f422c45",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3416,5 +3416,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:13:37.327353+00:00"
+  "updated_at": "2026-12-19T20:14:33.523650+00:00"
 }
