@@ -1282,8 +1282,8 @@
     "since": "2026-12-19T20:02:32.750706Z"
   },
   "last_scan": {
-    "at": "2026-12-19T19:52:35.407797+00:00",
-    "eligible_added_or_refreshed": 4,
+    "at": "2026-12-19T20:03:47.524371+00:00",
+    "eligible_added_or_refreshed": 3,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
     "window_to": "2026-12-20"
@@ -1357,6 +1357,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Horoya",
+        "away_team_id": "611",
+        "bsd_competition_id": "29",
+        "event_id": "649344",
+        "home": "Maghreb Fes",
+        "home_team_id": "2071",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Vitesse",
         "away_team_id": "1322",
         "bsd_competition_id": "108",
@@ -1379,23 +1390,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Horoya",
-        "away_team_id": "611",
-        "bsd_competition_id": "29",
-        "event_id": "649344",
-        "home": "Maghreb Fes",
-        "home_team_id": "2071",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Royal Francs Borains",
         "away_team_id": "3389",
         "bsd_competition_id": "97",
         "event_id": "603977",
         "home": "Club NXT U23",
         "home_team_id": "3826",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Zürich",
+        "away_team_id": "246",
+        "bsd_competition_id": "15",
+        "event_id": "602379",
+        "home": "Basel",
+        "home_team_id": "137",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1412,12 +1423,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Zürich",
-        "away_team_id": "246",
-        "bsd_competition_id": "15",
-        "event_id": "602379",
-        "home": "Basel",
-        "home_team_id": "137",
+        "away": "RAAL La Louvière",
+        "away_team_id": "238",
+        "bsd_competition_id": "14",
+        "event_id": "212846",
+        "home": "Lommel SK",
+        "home_team_id": "1827",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1445,12 +1456,12 @@
         "status": "inprogress"
       },
       {
-        "away": "RAAL La Louvière",
-        "away_team_id": "238",
-        "bsd_competition_id": "14",
-        "event_id": "212846",
-        "home": "Lommel SK",
-        "home_team_id": "1827",
+        "away": "FC Fleury 91",
+        "away_team_id": "9554",
+        "bsd_competition_id": "117",
+        "event_id": "656094",
+        "home": "OL Lyonnes",
+        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1473,17 +1484,6 @@
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "FC Fleury 91",
-        "away_team_id": "9554",
-        "bsd_competition_id": "117",
-        "event_id": "656094",
-        "home": "OL Lyonnes",
-        "home_team_id": "9555",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2036,14 +2036,27 @@
         "websocket_plus": true
       },
       "event_id": "210208",
-      "last_commentary_id": "feefa4af4400b18b",
+      "goal_notifications": {
+        "728|18|0": {
+          "caption": "⚽️ گل برای یوونتوس\n👤 R. Kolo Muani\n⏱ دقیقه 18\n📊 آاس رم 0 - 1 یوونتوس",
+          "fingerprint": "goal|away|728|18|0",
+          "kind": "goal",
+          "message_id": 1130,
+          "side": "away"
+        }
+      },
+      "last_commentary_id": "6621dd96ee873f70",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:6621dd96ee873f70": "2026-12-19T20:03:57.456293+00:00",
         "kickoff": "2026-12-19T19:40:45.058554+00:00",
         "lineups": "2026-12-19T19:05:51.563226+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|away|728|18|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -2637,6 +2650,92 @@
       "source": "auto",
       "status": "scheduled"
     },
+    "215683": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-19T20:03:49.871540+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Portugal",
+          "defensive_line": "high",
+          "id": 17,
+          "name": "José Mourinho",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.555,
+          "short_name": "J. Mourinho",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "ball_dominant",
+            "positional"
+          ]
+        },
+        "away_coach_id": 17,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Real Madrid",
+        "away_team_id": 57,
+        "current_minute": null,
+        "event_date": "2026-12-20T20:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "Spain",
+          "defensive_line": "mid",
+          "id": 821,
+          "name": "Antonio Hidalgo",
+          "preferred_formation": "4-4-2",
+          "pressing_intensity": 0.521,
+          "short_name": "A. Hidalgo",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "home_coach_id": 821,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Deportivo de A Coruña",
+        "home_team_id": 1260,
+        "id": 215683,
+        "is_local_derby": false,
+        "is_neutral_ground": false,
+        "league_id": 3,
+        "live_websocket": false,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": null,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 17",
+        "round_name": "",
+        "round_number": 17,
+        "season_id": 1307,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": null,
+        "venue_id": 727,
+        "weather": {
+          "code": 3,
+          "description": "rain",
+          "temperature_c": 9,
+          "wind_speed": 6.8
+        },
+        "websocket_plus": true
+      },
+      "event_id": "215683",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
+    },
     "215684": {
       "api_status": "notstarted",
       "discovered_at": "2026-12-18T20:02:02.909187+00:00",
@@ -3155,7 +3254,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
-      "last_commentary_id": "275ba4d537711c8f",
+      "last_commentary_id": "b02d6776d9db49c0",
       "lineup_checked_at": "2026-12-19T19:25:41.032583+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3315,5 +3414,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:02:35.341294+00:00"
+  "updated_at": "2026-12-19T20:03:58.296994+00:00"
 }
