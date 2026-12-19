@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1325,23 +1325,23 @@
         "status": "finished"
       },
       {
-        "away": "PAOK",
-        "away_team_id": "129",
-        "bsd_competition_id": "24",
-        "event_id": "219839",
-        "home": "Asteras Aktor",
-        "home_team_id": "325",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Córdoba",
         "away_team_id": "1265",
         "bsd_competition_id": "38",
         "event_id": "214973",
         "home": "Real Sociedad B",
         "home_team_id": "1829",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "PAOK",
+        "away_team_id": "129",
+        "bsd_competition_id": "24",
+        "event_id": "219839",
+        "home": "Asteras Aktor",
+        "home_team_id": "325",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1435,23 +1435,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Simba SC",
-        "away_team_id": "596",
-        "bsd_competition_id": "29",
-        "event_id": "649755",
-        "home": "RS Berkane",
-        "home_team_id": "594",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Horoya",
         "away_team_id": "611",
         "bsd_competition_id": "29",
         "event_id": "649344",
         "home": "Maghreb Fes",
         "home_team_id": "2071",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Simba SC",
+        "away_team_id": "596",
+        "bsd_competition_id": "29",
+        "event_id": "649755",
+        "home": "RS Berkane",
+        "home_team_id": "594",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1468,17 +1468,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Zürich",
-        "away_team_id": "246",
-        "bsd_competition_id": "15",
-        "event_id": "602379",
-        "home": "Basel",
-        "home_team_id": "137",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
         "away": "1. FC Magdeburg",
         "away_team_id": "1838",
         "bsd_competition_id": "94",
@@ -1488,6 +1477,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "FC Zürich",
+        "away_team_id": "246",
+        "bsd_competition_id": "15",
+        "event_id": "602379",
+        "home": "Basel",
+        "home_team_id": "137",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -3311,5 +3311,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T19:32:39.483556+00:00"
+  "updated_at": "2026-12-19T19:33:32.301753+00:00"
 }
