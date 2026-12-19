@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1289,19 +1289,8 @@
     "window_to": "2026-12-20"
   },
   "live_discovery": {
-    "already_queued": [
-      {
-        "away": "Real Sociedad",
-        "away_team_id": "48",
-        "bsd_competition_id": "3",
-        "event_id": "215684",
-        "home": "FC Barcelona",
-        "home_team_id": "44",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      }
-    ],
-    "received": 2,
+    "already_queued": [],
+    "received": 1,
     "rejected": [
       {
         "away": "Casa Pia",
@@ -3234,5 +3223,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T22:12:32.142633+00:00"
+  "updated_at": "2026-12-19T22:13:28.910825+00:00"
 }
