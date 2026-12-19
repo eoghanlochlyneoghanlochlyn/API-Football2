@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -3192,6 +3192,7 @@
         "websocket_plus": true
       },
       "event_id": "656596",
+      "finished_at": "2026-12-19T21:53:32.503782+00:00",
       "goal_notifications": {
         "2229|15|0": {
           "caption": "⚽️ گل برای پاری سن ژرمن\n👤 M. Akliouche\n⏱ دقیقه 15\n📊 Saint-Pierre Milizac 0 - 1 پاری سن ژرمن",
@@ -3246,6 +3247,7 @@
         "commentary:6f06dc9bfda084d0": "2026-12-19T21:13:32.672209+00:00",
         "commentary:adb9639da164410d": "2026-12-19T20:37:37.037844+00:00",
         "commentary:c2d0e1da0053fdde": "2026-12-19T21:48:34.994367+00:00",
+        "full_time": "2026-12-19T21:53:34.812465+00:00",
         "kickoff": "2026-12-19T19:55:54.454968+00:00",
         "lineups": "2026-12-19T19:25:43.533098+00:00"
       },
@@ -3259,7 +3261,7 @@
         "goal|away|2251|89|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "656659": {
       "api_status": "finished",
@@ -3410,5 +3412,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:52:39.237132+00:00"
+  "updated_at": "2026-12-19T21:53:34.816595+00:00"
 }
