@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1331,8 +1331,8 @@
         "home": "Tamworth",
         "home_team_id": "1875",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "RAAL La Louvière",
@@ -1353,8 +1353,8 @@
         "home": "RC Sporting Charleroi",
         "home_team_id": "243",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "FC Fleury 91",
@@ -2782,7 +2782,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "ac38fc8695a1b71a",
+      "last_commentary_id": "709e47a93bf6aff1",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3430,5 +3430,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:41:07.914297+00:00"
+  "updated_at": "2026-12-19T21:41:37.498487+00:00"
 }
