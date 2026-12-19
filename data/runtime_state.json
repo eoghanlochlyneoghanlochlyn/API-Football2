@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1146,17 +1146,6 @@
     "received": 3,
     "rejected": [
       {
-        "away": "Cerezo Osaka",
-        "away_team_id": "1938",
-        "bsd_competition_id": "49",
-        "event_id": "212376",
-        "home": "JEF United Chiba",
-        "home_team_id": "1934",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Fagiano Okayama",
         "away_team_id": "1941",
         "bsd_competition_id": "49",
@@ -1174,6 +1163,17 @@
         "event_id": "607447",
         "home": "Wellington Phoenix",
         "home_team_id": "2387",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Cerezo Osaka",
+        "away_team_id": "1938",
+        "bsd_competition_id": "49",
+        "event_id": "212376",
+        "home": "JEF United Chiba",
+        "home_team_id": "1934",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2645,5 +2645,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T04:47:25.486488+00:00"
+  "updated_at": "2026-12-19T04:48:28.928534+00:00"
 }
