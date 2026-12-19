@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1157,23 +1157,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Auckland FC",
-        "away_team_id": "2388",
-        "bsd_competition_id": "104",
-        "event_id": "607447",
-        "home": "Wellington Phoenix",
-        "home_team_id": "2387",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Fagiano Okayama",
         "away_team_id": "1941",
         "bsd_competition_id": "49",
         "event_id": "212379",
         "home": "Kyoto Sanga FC",
         "home_team_id": "1930",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Auckland FC",
+        "away_team_id": "2388",
+        "bsd_competition_id": "104",
+        "event_id": "607447",
+        "home": "Wellington Phoenix",
+        "home_team_id": "2387",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2645,5 +2645,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T04:46:32.326444+00:00"
+  "updated_at": "2026-12-19T04:47:25.486488+00:00"
 }
