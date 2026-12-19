@@ -1282,7 +1282,7 @@
     "since": "2026-12-19T21:36:37.460424Z"
   },
   "last_scan": {
-    "at": "2026-12-19T21:28:42.719125+00:00",
+    "at": "2026-12-19T21:39:27.658449+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 325,
     "window_from": "2026-12-19",
@@ -1298,7 +1298,7 @@
         "home": "AS Roma",
         "home_team_id": "65",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       },
       {
         "away": "Paris Saint-Germain",
@@ -1869,7 +1869,7 @@
       "top_players_checked_at": "2026-12-19T19:06:34.789862+00:00"
     },
     "210208": {
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-18T19:49:39.735665+00:00",
       "event": {
         "attendance": null,
@@ -1923,7 +1923,7 @@
         "league_id": 4,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1936,7 +1936,7 @@
         "season_id": 1375,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": 526,
         "venue_id": 65,
         "weather": {
@@ -2780,7 +2780,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "da728cc92c29fcab",
+      "last_commentary_id": "04166d468c1b6d83",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3419,5 +3419,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:38:30.523991+00:00"
+  "updated_at": "2026-12-19T21:39:33.666154+00:00"
 }
