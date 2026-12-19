@@ -1364,8 +1364,8 @@
         "home": "Almere City FC",
         "home_team_id": "1325",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "1. FC Magdeburg",
@@ -3447,5 +3447,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T20:51:32.187396+00:00"
+  "updated_at": "2026-12-19T20:52:38.864476+00:00"
 }
