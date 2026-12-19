@@ -1379,23 +1379,23 @@
         "status": "inprogress"
       },
       {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Valladolid",
         "away_team_id": "1263",
         "bsd_competition_id": "38",
         "event_id": "214966",
         "home": "Almería",
         "home_team_id": "1264",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1982,7 +1982,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "f32cd8b099640795",
+      "last_commentary_id": "d48cecdd027b4953",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2791,7 +2791,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "a81e6325719d6ed4",
+      "last_commentary_id": "883ed9b52eafc842",
       "lineup_checked_at": "2026-12-19T18:57:31.033467+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3430,5 +3430,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:34:39.657765+00:00"
+  "updated_at": "2026-12-19T21:35:32.943755+00:00"
 }
