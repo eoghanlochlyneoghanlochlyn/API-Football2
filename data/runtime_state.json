@@ -1368,17 +1368,6 @@
         "status": "inprogress"
       },
       {
-        "away": "SC Heerenveen",
-        "away_team_id": "174",
-        "bsd_competition_id": "10",
-        "event_id": "210944",
-        "home": "FC Utrecht",
-        "home_team_id": "142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Valladolid",
         "away_team_id": "1263",
         "bsd_competition_id": "38",
@@ -1396,6 +1385,17 @@
         "event_id": "656094",
         "home": "OL Lyonnes",
         "home_team_id": "9555",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "SC Heerenveen",
+        "away_team_id": "174",
+        "bsd_competition_id": "10",
+        "event_id": "210944",
+        "home": "FC Utrecht",
+        "home_team_id": "142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1971,6 +1971,13 @@
       },
       "event_id": "210208",
       "goal_notifications": {
+        "2183|79|0": {
+          "caption": "⚽️ گل برای یوونتوس\n👤 F. Conceição\n⏱ دقیقه 79\n📊 آاس رم 0 - 3 یوونتوس",
+          "fingerprint": "goal|away|2183|79|0",
+          "kind": "goal",
+          "message_id": 1152,
+          "side": "away"
+        },
         "707|42|0": {
           "caption": "⚽️ گل برای یوونتوس\n👤 N. Woltemade\n⏱ دقیقه 42\n📊 آاس رم 0 - 2 یوونتوس",
           "fingerprint": "penalty_goal|away|707|42|0",
@@ -1986,11 +1993,12 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "20c5b9a367d7016d",
+      "last_commentary_id": "805fa89573fe73dd",
       "lineup_checked_at": "2026-12-19T19:05:47.170170+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:6621dd96ee873f70": "2026-12-19T20:03:57.456293+00:00",
+        "commentary:69fa2e3e909f83ae": "2026-12-19T21:25:41.209168+00:00",
         "commentary:b7521b56600cdbdb": "2026-12-19T20:04:29.408136+00:00",
         "commentary:e6abab6449a1157d": "2026-12-19T20:28:36.185768+00:00",
         "kickoff": "2026-12-19T19:40:45.058554+00:00",
@@ -1999,7 +2007,8 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|away|728|18|0",
-        "penalty_goal|away|707|42|0"
+        "penalty_goal|away|707|42|0",
+        "goal|away|2183|79|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3432,5 +3441,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-19T21:24:54.812691+00:00"
+  "updated_at": "2026-12-19T21:25:41.825436+00:00"
 }
