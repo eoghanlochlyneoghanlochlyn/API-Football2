@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1491,23 +1491,23 @@
     "received": 15,
     "rejected": [
       {
-        "away": "Cádiz",
-        "away_team_id": "1270",
-        "bsd_competition_id": "38",
-        "event_id": "214972",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AEK Athens",
         "away_team_id": "329",
         "bsd_competition_id": "24",
         "event_id": "219838",
         "home": "Aris Thessaloniki",
         "home_team_id": "327",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Bayer Leverkusen",
+        "away_team_id": "9549",
+        "bsd_competition_id": "116",
+        "event_id": "655932",
+        "home": "1. FSV Mainz 05",
+        "home_team_id": "9552",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1535,6 +1535,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Cádiz",
+        "away_team_id": "1270",
+        "bsd_competition_id": "38",
+        "event_id": "214972",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Elche",
         "away_team_id": "55",
         "bsd_competition_id": "3",
@@ -1557,23 +1568,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Bayer Leverkusen",
-        "away_team_id": "9549",
-        "bsd_competition_id": "116",
-        "event_id": "655932",
-        "home": "1. FSV Mainz 05",
-        "home_team_id": "9552",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Feirense",
-        "away_team_id": "1312",
-        "bsd_competition_id": "88",
-        "event_id": "375438",
-        "home": "Torreense",
-        "home_team_id": "2213",
+        "away": "FC Rapid București",
+        "away_team_id": "357",
+        "bsd_competition_id": "23",
+        "event_id": "214680",
+        "home": "FC Dinamo București",
+        "home_team_id": "368",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1601,12 +1601,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Rapid București",
-        "away_team_id": "357",
-        "bsd_competition_id": "23",
-        "event_id": "214680",
-        "home": "FC Dinamo București",
-        "home_team_id": "368",
+        "away": "Feirense",
+        "away_team_id": "1312",
+        "bsd_competition_id": "88",
+        "event_id": "375438",
+        "home": "Torreense",
+        "home_team_id": "2213",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3683,5 +3683,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:16:25.558632+00:00"
+  "updated_at": "2026-12-20T19:17:23.342667+00:00"
 }
