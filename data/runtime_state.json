@@ -1520,8 +1520,8 @@
         "home": "FC Schalke 04",
         "home_team_id": "1290",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "PEC Zwolle",
@@ -3612,5 +3612,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:22:31.315164+00:00"
+  "updated_at": "2026-12-20T20:23:30.623899+00:00"
 }
