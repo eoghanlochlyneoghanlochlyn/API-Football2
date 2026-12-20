@@ -1535,23 +1535,23 @@
         "status": "finished"
       },
       {
-        "away": "Moreirense",
-        "away_team_id": "29",
-        "bsd_competition_id": "2",
-        "event_id": "215600",
-        "home": "CD Nacional",
-        "home_team_id": "23",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "POT Iraklis",
         "away_team_id": "3781",
         "bsd_competition_id": "24",
         "event_id": "219843",
         "home": "Panathinaikos FC",
         "home_team_id": "149",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Moreirense",
+        "away_team_id": "29",
+        "bsd_competition_id": "2",
+        "event_id": "215600",
+        "home": "CD Nacional",
+        "home_team_id": "23",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1612,23 +1612,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Nouadhibou",
-        "away_team_id": "612",
-        "bsd_competition_id": "29",
-        "event_id": "649342",
-        "home": "Wiliete SC",
-        "home_team_id": "619",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Aldershot Town",
         "away_team_id": "1883",
         "bsd_competition_id": "91",
         "event_id": "588375",
         "home": "Carlisle United",
         "home_team_id": "1882",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Nouadhibou",
+        "away_team_id": "612",
+        "bsd_competition_id": "29",
+        "event_id": "649342",
+        "home": "Wiliete SC",
+        "home_team_id": "619",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1667,28 +1667,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Racing Besançon",
-        "away_team_id": "1691",
-        "bsd_competition_id": "44",
-        "event_id": "656604",
-        "home": "US Pays de Saint-Omer",
-        "home_team_id": "9459",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "PS Kalamata",
-        "away_team_id": "3427",
-        "bsd_competition_id": "24",
-        "event_id": "219841",
-        "home": "OFI Crete",
-        "home_team_id": "332",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AS Monaco",
         "away_team_id": "101",
         "bsd_competition_id": "44",
@@ -1700,23 +1678,12 @@
         "status": "inprogress"
       },
       {
-        "away": "US Concarneau",
-        "away_team_id": "1639",
+        "away": "Racing Besançon",
+        "away_team_id": "1691",
         "bsd_competition_id": "44",
-        "event_id": "656603",
-        "home": "FC Fleury",
-        "home_team_id": "1756",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AC Renate",
-        "away_team_id": "6194",
-        "bsd_competition_id": "101",
-        "event_id": "606450",
-        "home": "Calcio Lecco 1912",
-        "home_team_id": "4991",
+        "event_id": "656604",
+        "home": "US Pays de Saint-Omer",
+        "home_team_id": "9459",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1733,23 +1700,23 @@
         "status": "inprogress"
       },
       {
+        "away": "AC Renate",
+        "away_team_id": "6194",
+        "bsd_competition_id": "101",
+        "event_id": "606450",
+        "home": "Calcio Lecco 1912",
+        "home_team_id": "4991",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "AC Carpi",
         "away_team_id": "1278",
         "bsd_competition_id": "101",
         "event_id": "606451",
         "home": "Treviso FBC 1993",
         "home_team_id": "7276",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Cavese 1919",
-        "away_team_id": "4809",
-        "bsd_competition_id": "102",
-        "event_id": "606833",
-        "home": "Giugliano Calcio 1928",
-        "home_team_id": "5045",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1788,12 +1755,34 @@
         "status": "inprogress"
       },
       {
-        "away": "Udinese",
-        "away_team_id": "75",
-        "bsd_competition_id": "4",
-        "event_id": "210212",
-        "home": "Genoa",
-        "home_team_id": "59",
+        "away": "US Concarneau",
+        "away_team_id": "1639",
+        "bsd_competition_id": "44",
+        "event_id": "656603",
+        "home": "FC Fleury",
+        "home_team_id": "1756",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Cavese 1919",
+        "away_team_id": "4809",
+        "bsd_competition_id": "102",
+        "event_id": "606833",
+        "home": "Giugliano Calcio 1928",
+        "home_team_id": "5045",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "PS Kalamata",
+        "away_team_id": "3427",
+        "bsd_competition_id": "24",
+        "event_id": "219841",
+        "home": "OFI Crete",
+        "home_team_id": "332",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1805,6 +1794,17 @@
         "event_id": "604666",
         "home": "Sporting Lagos FC",
         "home_team_id": "5649",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Udinese",
+        "away_team_id": "75",
+        "bsd_competition_id": "4",
+        "event_id": "210212",
+        "home": "Genoa",
+        "home_team_id": "59",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1833,8 +1833,8 @@
           ]
         },
         "away_coach_id": 122,
-        "away_score": 0,
-        "away_score_ht": 0,
+        "away_score": 1,
+        "away_score_ht": 1,
         "away_team": "Manchester United",
         "away_team_id": 17,
         "current_minute": null,
@@ -1868,7 +1868,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "1st_half",
+        "period": "halftime",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -1894,6 +1894,13 @@
       },
       "event_id": "209685",
       "goal_notifications": {
+        "1794|45|4": {
+          "caption": "⚽️ گل برای منچستریونایتد\n👤 B. Fernandes\n⏱ دقیقه 45+4\n📊 آرسنال 2 - 1 منچستریونایتد",
+          "fingerprint": "penalty_goal|away|1794|45|4",
+          "kind": "penalty_goal",
+          "message_id": 1343,
+          "side": "away"
+        },
         "3543|7|0": {
           "caption": "⚽️ گل برای آرسنال\n👤 C. Tzolis\n⏱ دقیقه 7\n📊 آرسنال 1 - 0 منچستریونایتد",
           "fingerprint": "goal|home|3543|7|0",
@@ -1909,10 +1916,11 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "e653884e3b8a7b34",
+      "last_commentary_id": "8f22f83fcdb42d35",
       "lineup_checked_at": "2026-12-20T15:21:29.167127+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:2fc65722c75ccf99": "2026-12-20T17:20:40.053445+00:00",
         "commentary:3a830fdc91a4c818": "2026-12-20T16:37:43.616697+00:00",
         "commentary:844c7945e00d5555": "2026-12-20T17:03:49.758857+00:00",
         "commentary:da272b1a7c46417b": "2026-12-20T16:38:28.406895+00:00",
@@ -1922,7 +1930,8 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|home|3543|7|0",
-        "goal|home|445|32|0"
+        "goal|home|445|32|0",
+        "penalty_goal|away|1794|45|4"
       ],
       "source": "auto",
       "status": "live"
@@ -3791,5 +3800,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T17:19:25.454301+00:00"
+  "updated_at": "2026-12-20T17:20:40.061388+00:00"
 }
