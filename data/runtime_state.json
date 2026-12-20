@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T18:59:48.337636Z"
   },
   "last_scan": {
-    "at": "2026-12-20T18:51:28.097001+00:00",
+    "at": "2026-12-20T19:02:30.938534+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -1488,7 +1488,7 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 17,
+    "received": 16,
     "rejected": [
       {
         "away": "Shooting Stars",
@@ -1498,30 +1498,8 @@
         "home": "Sporting Lagos FC",
         "home_team_id": "5649",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Udinese",
-        "away_team_id": "75",
-        "bsd_competition_id": "4",
-        "event_id": "210212",
-        "home": "Genoa",
-        "home_team_id": "59",
-        "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Bayer Leverkusen",
-        "away_team_id": "9549",
-        "bsd_competition_id": "116",
-        "event_id": "655932",
-        "home": "1. FSV Mainz 05",
-        "home_team_id": "9552",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Levante UD",
@@ -1546,12 +1524,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Cádiz",
-        "away_team_id": "1270",
-        "bsd_competition_id": "38",
-        "event_id": "214972",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
+        "away": "Bayer Leverkusen",
+        "away_team_id": "9549",
+        "bsd_competition_id": "116",
+        "event_id": "655932",
+        "home": "1. FSV Mainz 05",
+        "home_team_id": "9552",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1568,6 +1546,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Club Brugge KV",
+        "away_team_id": "123",
+        "bsd_competition_id": "14",
+        "event_id": "212849",
+        "home": "Royale Union Saint-Gilloise",
+        "home_team_id": "116",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Leganés",
         "away_team_id": "1268",
         "bsd_competition_id": "38",
@@ -1579,12 +1568,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Club Brugge KV",
-        "away_team_id": "123",
-        "bsd_competition_id": "14",
-        "event_id": "212849",
-        "home": "Royale Union Saint-Gilloise",
-        "home_team_id": "116",
+        "away": "Cádiz",
+        "away_team_id": "1270",
+        "bsd_competition_id": "38",
+        "event_id": "214972",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Kawkab Athletic Club Marrakech",
+        "away_team_id": "2065",
+        "bsd_competition_id": "53",
+        "event_id": "657393",
+        "home": "Renaissance Zemamra",
+        "home_team_id": "2072",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1623,12 +1623,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Kawkab Athletic Club Marrakech",
-        "away_team_id": "2065",
-        "bsd_competition_id": "53",
-        "event_id": "657393",
-        "home": "Renaissance Zemamra",
-        "home_team_id": "2072",
+        "away": "KAA Gent",
+        "away_team_id": "245",
+        "bsd_competition_id": "14",
+        "event_id": "212845",
+        "home": "KVC Westerlo",
+        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1640,17 +1640,6 @@
         "event_id": "603979",
         "home": "Koninklijke Lierse Sportkring",
         "home_team_id": "3735",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KAA Gent",
-        "away_team_id": "245",
-        "bsd_competition_id": "14",
-        "event_id": "212845",
-        "home": "KVC Westerlo",
-        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3705,5 +3694,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:00:58.002467+00:00"
+  "updated_at": "2026-12-20T19:02:32.476088+00:00"
 }
