@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1487,19 +1487,8 @@
     "window_to": "2026-12-21"
   },
   "live_discovery": {
-    "already_queued": [
-      {
-        "away": "Real Madrid",
-        "away_team_id": "57",
-        "bsd_competition_id": "3",
-        "event_id": "215683",
-        "home": "Deportivo de A Coruña",
-        "home_team_id": "1260",
-        "mapped_source_competition_id": null,
-        "status": "finished"
-      }
-    ],
-    "received": 3,
+    "already_queued": [],
+    "received": 2,
     "rejected": [
       {
         "away": "Granada",
@@ -3317,5 +3306,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T22:01:50.995238+00:00"
+  "updated_at": "2026-12-20T22:02:30.828957+00:00"
 }
