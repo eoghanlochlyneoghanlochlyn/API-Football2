@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T21:28:29.368725Z"
   },
   "last_scan": {
-    "at": "2026-12-20T21:20:40.910627+00:00",
+    "at": "2026-12-20T21:30:48.279375+00:00",
     "eligible_added_or_refreshed": 0,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -2369,126 +2369,6 @@
       "status": "finished",
       "team_stats_checked_at": "2026-12-18T21:47:28.291834+00:00",
       "top_players_checked_at": "2026-12-18T21:47:28.291834+00:00"
-    },
-    "213789": {
-      "api_status": "finished",
-      "discovered_at": "2026-12-17T19:32:26.857171+00:00",
-      "event": {
-        "attendance": null,
-        "away_coach": {
-          "country": "Germany",
-          "defensive_line": "high",
-          "id": 241,
-          "name": "Daniel Thioune",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.474,
-          "short_name": "D. Thioune",
-          "tactical_profile": "balanced",
-          "top_styles": [
-            "chaos_ball",
-            "ball_dominant"
-          ]
-        },
-        "away_coach_id": 241,
-        "away_score": 0,
-        "away_score_ht": 0,
-        "away_team": "SV Werder Bremen",
-        "away_team_id": 88,
-        "current_minute": null,
-        "event_date": "2026-12-18T19:30:00+00:00",
-        "extra_time_score": null,
-        "group_name": null,
-        "has_xg": false,
-        "highlights": [],
-        "home_coach": {
-          "country": "Belgium",
-          "defensive_line": "mid",
-          "id": 246,
-          "name": "Vincent Kompany",
-          "preferred_formation": "4-2-3-1",
-          "pressing_intensity": 0.603,
-          "short_name": "V. Kompany",
-          "tactical_profile": "attacking",
-          "top_styles": [
-            "tiki_taka",
-            "positional"
-          ]
-        },
-        "home_coach_id": 246,
-        "home_score": 2,
-        "home_score_ht": 1,
-        "home_team": "FC Bayern München",
-        "home_team_id": 79,
-        "id": 213789,
-        "is_local_derby": false,
-        "is_neutral_ground": false,
-        "league_id": 5,
-        "live_websocket": true,
-        "penalty_shootout": null,
-        "period": "FT",
-        "period_started_at": null,
-        "pitch_condition": null,
-        "previous_leg_event_id": null,
-        "realtime_odds": true,
-        "referee_id": 2310,
-        "replaced_by": null,
-        "round_label": "Regular season · Matchday 14",
-        "round_name": "",
-        "round_number": 14,
-        "season_id": 1091,
-        "stage": "regular-season",
-        "stage_name": "Regular season",
-        "status": "finished",
-        "travel_distance_km": 586,
-        "venue_id": 77,
-        "weather": {
-          "code": 2,
-          "description": "cloudy",
-          "temperature_c": 1,
-          "wind_speed": 8.0
-        },
-        "websocket_plus": true
-      },
-      "event_id": "213789",
-      "final_stats_closed": true,
-      "finished_at": "2026-12-18T21:24:36.180909+00:00",
-      "goal_notifications": {
-        "2465|13|0": {
-          "caption": "⚽️ گل برای بایرن مونیخ\n👤 L. Díaz\n⏱ دقیقه 13\n📊 بایرن مونیخ 1 - 0 وردربرمن",
-          "fingerprint": "goal|home|2465|13|0",
-          "kind": "goal",
-          "message_id": 847,
-          "side": "home"
-        },
-        "3463|66|0": {
-          "caption": "⚽️ گل برای بایرن مونیخ\n👤 D. Upamecano\n⏱ دقیقه 66\n📊 بایرن مونیخ 2 - 0 وردربرمن",
-          "fingerprint": "goal|home|3463|66|0",
-          "kind": "goal",
-          "message_id": 858,
-          "side": "home"
-        }
-      },
-      "last_commentary_id": "ca4c3daa465d6603",
-      "lineup_checked_at": "2026-12-18T19:27:41.784909+00:00",
-      "selection_reason": "selected_club",
-      "sent": {
-        "commentary:242d37fdb43fdb9c": "2026-12-18T19:44:59.675543+00:00",
-        "commentary:59345a849e9b219d": "2026-12-18T20:58:43.548783+00:00",
-        "full_time": "2026-12-18T21:24:38.293366+00:00",
-        "kickoff": "2026-12-18T19:27:48.279639+00:00",
-        "lineups": "2026-12-18T19:27:47.186168+00:00",
-        "team_stats": "2026-12-18T21:30:55.497640+00:00",
-        "top_players": "2026-12-18T21:30:59.001912+00:00"
-      },
-      "sent_event_ids": [],
-      "sent_goal_fingerprints": [
-        "goal|home|2465|13|0",
-        "goal|home|3463|66|0"
-      ],
-      "source": "auto",
-      "status": "finished",
-      "team_stats_checked_at": "2026-12-18T21:30:52.959593+00:00",
-      "top_players_checked_at": "2026-12-18T21:30:52.959593+00:00"
     },
     "213791": {
       "announced_red_cards": {
@@ -3599,5 +3479,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:30:28.030423+00:00"
+  "updated_at": "2026-12-20T21:30:54.433764+00:00"
 }
