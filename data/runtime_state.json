@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T18:15:59.135178Z"
   },
   "last_scan": {
-    "at": "2026-12-20T18:08:39.291854+00:00",
+    "at": "2026-12-20T18:19:26.817684+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -1499,70 +1499,15 @@
         "status": "inprogress"
       }
     ],
-    "received": 28,
+    "received": 27,
     "rejected": [
       {
-        "away": "Virtus Entella",
-        "away_team_id": "1598",
-        "bsd_competition_id": "100",
-        "event_id": "605779",
-        "home": "Palermo",
-        "home_team_id": "1393",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "US Concarneau",
-        "away_team_id": "1639",
-        "bsd_competition_id": "44",
-        "event_id": "656603",
-        "home": "FC Fleury",
-        "home_team_id": "1756",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "TSG Hoffenheim",
-        "away_team_id": "86",
-        "bsd_competition_id": "5",
-        "event_id": "213785",
-        "home": "1. FC Union Berlin",
-        "home_team_id": "83",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Racing Besançon",
-        "away_team_id": "1691",
-        "bsd_competition_id": "44",
-        "event_id": "656604",
-        "home": "US Pays de Saint-Omer",
-        "home_team_id": "9459",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AS Monaco",
-        "away_team_id": "101",
-        "bsd_competition_id": "44",
-        "event_id": "656580",
-        "home": "Riviera FC",
-        "home_team_id": "9272",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Bourg-en-Bresse",
-        "away_team_id": "1641",
-        "bsd_competition_id": "44",
-        "event_id": "656584",
-        "home": "US Marseille Endoume Catalans",
-        "home_team_id": "6387",
+        "away": "AC Renate",
+        "away_team_id": "6194",
+        "bsd_competition_id": "101",
+        "event_id": "606450",
+        "home": "Calcio Lecco 1912",
+        "home_team_id": "4991",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1590,12 +1535,45 @@
         "status": "inprogress"
       },
       {
-        "away": "Genêts Anglet",
-        "away_team_id": "6226",
+        "away": "US Concarneau",
+        "away_team_id": "1639",
         "bsd_competition_id": "44",
-        "event_id": "656590",
-        "home": "FC Bressuire",
-        "home_team_id": "5303",
+        "event_id": "656603",
+        "home": "FC Fleury",
+        "home_team_id": "1756",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AS Monaco",
+        "away_team_id": "101",
+        "bsd_competition_id": "44",
+        "event_id": "656580",
+        "home": "Riviera FC",
+        "home_team_id": "9272",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Racing Besançon",
+        "away_team_id": "1691",
+        "bsd_competition_id": "44",
+        "event_id": "656604",
+        "home": "US Pays de Saint-Omer",
+        "home_team_id": "9459",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Bourg-en-Bresse",
+        "away_team_id": "1641",
+        "bsd_competition_id": "44",
+        "event_id": "656584",
+        "home": "US Marseille Endoume Catalans",
+        "home_team_id": "6387",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1612,23 +1590,34 @@
         "status": "inprogress"
       },
       {
-        "away": "AC Renate",
-        "away_team_id": "6194",
-        "bsd_competition_id": "101",
-        "event_id": "606450",
-        "home": "Calcio Lecco 1912",
-        "home_team_id": "4991",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AC Carpi",
         "away_team_id": "1278",
         "bsd_competition_id": "101",
         "event_id": "606451",
         "home": "Treviso FBC 1993",
         "home_team_id": "7276",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Genêts Anglet",
+        "away_team_id": "6226",
+        "bsd_competition_id": "44",
+        "event_id": "656590",
+        "home": "FC Bressuire",
+        "home_team_id": "5303",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "TSG Hoffenheim",
+        "away_team_id": "86",
+        "bsd_competition_id": "5",
+        "event_id": "213785",
+        "home": "1. FC Union Berlin",
+        "home_team_id": "83",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1667,12 +1656,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Leganés",
-        "away_team_id": "1268",
-        "bsd_competition_id": "38",
-        "event_id": "214974",
-        "home": "Sporting Gijón",
-        "home_team_id": "1267",
+        "away": "Club Brugge KV",
+        "away_team_id": "123",
+        "bsd_competition_id": "14",
+        "event_id": "212849",
+        "home": "Royale Union Saint-Gilloise",
+        "home_team_id": "116",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1684,6 +1673,17 @@
         "event_id": "214972",
         "home": "FC Andorra",
         "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Leganés",
+        "away_team_id": "1268",
+        "bsd_competition_id": "38",
+        "event_id": "214974",
+        "home": "Sporting Gijón",
+        "home_team_id": "1267",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1722,12 +1722,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Club Brugge KV",
-        "away_team_id": "123",
-        "bsd_competition_id": "14",
-        "event_id": "212849",
-        "home": "Royale Union Saint-Gilloise",
-        "home_team_id": "116",
+        "away": "CS Marítimo",
+        "away_team_id": "1311",
+        "bsd_competition_id": "2",
+        "event_id": "215601",
+        "home": "CF Estrela Amadora",
+        "home_team_id": "34",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1766,12 +1766,12 @@
         "status": "inprogress"
       },
       {
-        "away": "CS Marítimo",
-        "away_team_id": "1311",
-        "bsd_competition_id": "2",
-        "event_id": "215601",
-        "home": "CF Estrela Amadora",
-        "home_team_id": "34",
+        "away": "KAA Gent",
+        "away_team_id": "245",
+        "bsd_competition_id": "14",
+        "event_id": "212845",
+        "home": "KVC Westerlo",
+        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1786,17 +1786,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
-      },
-      {
-        "away": "KAA Gent",
-        "away_team_id": "245",
-        "bsd_competition_id": "14",
-        "event_id": "212845",
-        "home": "KVC Westerlo",
-        "home_team_id": "241",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       }
     ],
     "selected": []
@@ -1926,7 +1915,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "34b6e5fa8b0bd252",
+      "last_commentary_id": "f8375617a3b37b12",
       "lineup_checked_at": "2026-12-20T15:21:29.167127+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3816,5 +3805,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T18:18:28.112849+00:00"
+  "updated_at": "2026-12-20T18:19:30.336022+00:00"
 }
