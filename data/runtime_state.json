@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1499,19 +1499,8 @@
         "status": "finished"
       }
     ],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "US Reipertswiller",
-        "away_team_id": "9494",
-        "bsd_competition_id": "44",
-        "event_id": "657417",
-        "home": "RC Lens",
-        "home_team_id": "99",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Granada",
         "away_team_id": "1261",
@@ -3323,5 +3312,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:56:30.847749+00:00"
+  "updated_at": "2026-12-20T21:57:24.902242+00:00"
 }
