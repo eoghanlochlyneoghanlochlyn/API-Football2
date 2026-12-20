@@ -1531,8 +1531,8 @@
         "home": "RC Lens",
         "home_team_id": "99",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Vitória SC",
@@ -2665,7 +2665,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "ffc4618c3974620c",
+      "last_commentary_id": "cc51ee612fd0a9dd",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3332,5 +3332,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:46:26.724554+00:00"
+  "updated_at": "2026-12-20T21:47:28.097424+00:00"
 }
