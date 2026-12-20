@@ -1520,8 +1520,8 @@
         "home": "KVC Westerlo",
         "home_team_id": "241",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Borussia M'gladbach",
@@ -3608,5 +3608,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:09:33.677474+00:00"
+  "updated_at": "2026-12-20T20:10:47.059462+00:00"
 }
