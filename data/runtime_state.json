@@ -1499,7 +1499,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 31,
+    "received": 30,
     "rejected": [
       {
         "away": "JD Lajense",
@@ -1513,78 +1513,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Moreirense",
-        "away_team_id": "29",
-        "bsd_competition_id": "2",
-        "event_id": "215600",
-        "home": "CD Nacional",
-        "home_team_id": "23",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "AFC Ajax",
         "away_team_id": "122",
         "bsd_competition_id": "10",
         "event_id": "210947",
         "home": "Go Ahead Eagles",
         "home_team_id": "139",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "CODM Meknès",
-        "away_team_id": "2070",
-        "bsd_competition_id": "53",
-        "event_id": "657392",
-        "home": "Hassania d'Agadir",
-        "home_team_id": "2060",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Nouadhibou",
-        "away_team_id": "612",
-        "bsd_competition_id": "29",
-        "event_id": "649342",
-        "home": "Wiliete SC",
-        "home_team_id": "619",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Orlando Pirates",
-        "away_team_id": "608",
-        "bsd_competition_id": "29",
-        "event_id": "649343",
-        "home": "Colombe FC",
-        "home_team_id": "599",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Çaykur Rizespor",
-        "away_team_id": "189",
-        "bsd_competition_id": "11",
-        "event_id": "216084",
-        "home": "Beşiktaş JK",
-        "home_team_id": "196",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Aldershot Town",
-        "away_team_id": "1883",
-        "bsd_competition_id": "91",
-        "event_id": "588375",
-        "home": "Carlisle United",
-        "home_team_id": "1882",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1601,12 +1535,78 @@
         "status": "inprogress"
       },
       {
+        "away": "FC Nouadhibou",
+        "away_team_id": "612",
+        "bsd_competition_id": "29",
+        "event_id": "649342",
+        "home": "Wiliete SC",
+        "home_team_id": "619",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Çaykur Rizespor",
+        "away_team_id": "189",
+        "bsd_competition_id": "11",
+        "event_id": "216084",
+        "home": "Beşiktaş JK",
+        "home_team_id": "196",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "CODM Meknès",
+        "away_team_id": "2070",
+        "bsd_competition_id": "53",
+        "event_id": "657392",
+        "home": "Hassania d'Agadir",
+        "home_team_id": "2060",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Aldershot Town",
+        "away_team_id": "1883",
+        "bsd_competition_id": "91",
+        "event_id": "588375",
+        "home": "Carlisle United",
+        "home_team_id": "1882",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Orlando Pirates",
+        "away_team_id": "608",
+        "bsd_competition_id": "29",
+        "event_id": "649343",
+        "home": "Colombe FC",
+        "home_team_id": "599",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Virtus Entella",
         "away_team_id": "1598",
         "bsd_competition_id": "100",
         "event_id": "605779",
         "home": "Palermo",
         "home_team_id": "1393",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Racing Besançon",
+        "away_team_id": "1691",
+        "bsd_competition_id": "44",
+        "event_id": "656604",
+        "home": "US Pays de Saint-Omer",
+        "home_team_id": "9459",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1722,17 +1722,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Racing Besançon",
-        "away_team_id": "1691",
-        "bsd_competition_id": "44",
-        "event_id": "656604",
-        "home": "US Pays de Saint-Omer",
-        "home_team_id": "9459",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Shooting Stars",
         "away_team_id": "577",
         "bsd_competition_id": "28",
@@ -1755,12 +1744,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Elche",
-        "away_team_id": "55",
-        "bsd_competition_id": "3",
-        "event_id": "215682",
-        "home": "Deportivo Alavés",
-        "home_team_id": "45",
+        "away": "Club Brugge KV",
+        "away_team_id": "123",
+        "bsd_competition_id": "14",
+        "event_id": "212849",
+        "home": "Royale Union Saint-Gilloise",
+        "home_team_id": "116",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1777,34 +1766,34 @@
         "status": "inprogress"
       },
       {
-        "away": "Levante UD",
-        "away_team_id": "46",
-        "bsd_competition_id": "3",
-        "event_id": "215685",
-        "home": "Getafe",
-        "home_team_id": "50",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Leganés",
-        "away_team_id": "1268",
-        "bsd_competition_id": "38",
-        "event_id": "214974",
-        "home": "Sporting Gijón",
-        "home_team_id": "1267",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AEK Athens",
         "away_team_id": "329",
         "bsd_competition_id": "24",
         "event_id": "219838",
         "home": "Aris Thessaloniki",
         "home_team_id": "327",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Elche",
+        "away_team_id": "55",
+        "bsd_competition_id": "3",
+        "event_id": "215682",
+        "home": "Deportivo Alavés",
+        "home_team_id": "45",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Levante UD",
+        "away_team_id": "46",
+        "bsd_competition_id": "3",
+        "event_id": "215685",
+        "home": "Getafe",
+        "home_team_id": "50",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1821,12 +1810,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Club Brugge KV",
-        "away_team_id": "123",
-        "bsd_competition_id": "14",
-        "event_id": "212849",
-        "home": "Royale Union Saint-Gilloise",
-        "home_team_id": "116",
+        "away": "Leganés",
+        "away_team_id": "1268",
+        "bsd_competition_id": "38",
+        "event_id": "214974",
+        "home": "Sporting Gijón",
+        "home_team_id": "1267",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1936,15 +1925,23 @@
           "kind": "goal",
           "message_id": 1339,
           "side": "home"
+        },
+        "4941|49|0": {
+          "caption": "⚽️ گل برای آرسنال\n👤 K. Havertz\n⏱ دقیقه 49\n📊 آرسنال 3 - 1 منچستریونایتد",
+          "fingerprint": "goal|home|4941|49|0",
+          "kind": "goal",
+          "message_id": 1346,
+          "side": "home"
         }
       },
-      "last_commentary_id": "208731f30b79e0a8",
+      "last_commentary_id": "a3f5f87cf69bc8c5",
       "lineup_checked_at": "2026-12-20T15:21:29.167127+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:2fc65722c75ccf99": "2026-12-20T17:20:40.053445+00:00",
         "commentary:3a830fdc91a4c818": "2026-12-20T16:37:43.616697+00:00",
         "commentary:844c7945e00d5555": "2026-12-20T17:03:49.758857+00:00",
+        "commentary:a3f5f87cf69bc8c5": "2026-12-20T17:39:33.905233+00:00",
         "commentary:da272b1a7c46417b": "2026-12-20T16:38:28.406895+00:00",
         "kickoff": "2026-12-20T16:26:28.912963+00:00",
         "lineups": "2026-12-20T15:21:37.279016+00:00"
@@ -1953,7 +1950,8 @@
       "sent_goal_fingerprints": [
         "goal|home|3543|7|0",
         "goal|home|445|32|0",
-        "penalty_goal|away|1794|45|4"
+        "penalty_goal|away|1794|45|4",
+        "goal|home|4941|49|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3822,5 +3820,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T17:37:30.690064+00:00"
+  "updated_at": "2026-12-20T17:39:33.916195+00:00"
 }
