@@ -2665,7 +2665,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "8794941683426005",
+      "last_commentary_id": "a3e46150da0e419e",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3332,5 +3332,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:41:33.339217+00:00"
+  "updated_at": "2026-12-20T21:42:34.179538+00:00"
 }
