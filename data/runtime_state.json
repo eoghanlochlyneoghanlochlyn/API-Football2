@@ -1502,23 +1502,23 @@
     "received": 8,
     "rejected": [
       {
-        "away": "Jong KRC Genk U23",
-        "away_team_id": "3729",
-        "bsd_competition_id": "97",
-        "event_id": "603979",
-        "home": "Koninklijke Lierse Sportkring",
-        "home_team_id": "3735",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KAA Gent",
         "away_team_id": "245",
         "bsd_competition_id": "14",
         "event_id": "212845",
         "home": "KVC Westerlo",
         "home_team_id": "241",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Jong KRC Genk U23",
+        "away_team_id": "3729",
+        "bsd_competition_id": "97",
+        "event_id": "603979",
+        "home": "Koninklijke Lierse Sportkring",
+        "home_team_id": "3735",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1557,23 +1557,23 @@
         "status": "inprogress"
       },
       {
-        "away": "US Reipertswiller",
-        "away_team_id": "9494",
-        "bsd_competition_id": "44",
-        "event_id": "657417",
-        "home": "RC Lens",
-        "home_team_id": "99",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Granada",
         "away_team_id": "1261",
         "bsd_competition_id": "38",
         "event_id": "214968",
         "home": "CD Castellón",
         "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Reipertswiller",
+        "away_team_id": "9494",
+        "bsd_competition_id": "44",
+        "event_id": "657417",
+        "home": "RC Lens",
+        "home_team_id": "99",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2951,7 +2951,7 @@
         "websocket_plus": true
       },
       "event_id": "215683",
-      "last_commentary_id": "fbe7cd9ec226e13d",
+      "last_commentary_id": "fe7dfd39af64b416",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3608,5 +3608,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:17:28.925330+00:00"
+  "updated_at": "2026-12-20T20:19:25.236461+00:00"
 }
