@@ -1499,7 +1499,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 7,
+    "received": 8,
     "rejected": [
       {
         "away": "Jong KRC Genk U23",
@@ -1546,6 +1546,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Granada",
+        "away_team_id": "1261",
+        "bsd_competition_id": "38",
+        "event_id": "214968",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "US Reipertswiller",
         "away_team_id": "9494",
         "bsd_competition_id": "44",
@@ -1557,15 +1568,15 @@
         "status": "inprogress"
       },
       {
-        "away": "Granada",
-        "away_team_id": "1261",
-        "bsd_competition_id": "38",
-        "event_id": "214968",
-        "home": "CD Castellón",
-        "home_team_id": "1398",
+        "away": "Vitória SC",
+        "away_team_id": "36",
+        "bsd_competition_id": "2",
+        "event_id": "215606",
+        "home": "Santa Clara",
+        "home_team_id": "28",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -3612,5 +3623,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:24:41.792452+00:00"
+  "updated_at": "2026-12-20T20:25:33.012345+00:00"
 }
