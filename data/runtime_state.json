@@ -1509,8 +1509,8 @@
         "home": "PSV Eindhoven",
         "home_team_id": "115",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "SSC Napoli",
@@ -3601,5 +3601,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:53:27.417949+00:00"
+  "updated_at": "2026-12-20T20:54:26.401045+00:00"
 }
