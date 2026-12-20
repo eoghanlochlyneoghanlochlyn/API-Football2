@@ -1513,23 +1513,23 @@
         "status": "inprogress"
       },
       {
-        "away": "US Reipertswiller",
-        "away_team_id": "9494",
-        "bsd_competition_id": "44",
-        "event_id": "657417",
-        "home": "RC Lens",
-        "home_team_id": "99",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Granada",
         "away_team_id": "1261",
         "bsd_competition_id": "38",
         "event_id": "214968",
         "home": "CD Castellón",
         "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Reipertswiller",
+        "away_team_id": "9494",
+        "bsd_competition_id": "44",
+        "event_id": "657417",
+        "home": "RC Lens",
+        "home_team_id": "99",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2934,7 +2934,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "a73f4184d7eb8726",
+      "last_commentary_id": "9371d890e56706ab",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3599,5 +3599,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:28:30.093001+00:00"
+  "updated_at": "2026-12-20T21:29:28.683003+00:00"
 }
