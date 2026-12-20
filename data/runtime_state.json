@@ -1499,19 +1499,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 61,
+    "received": 60,
     "rejected": [
-      {
-        "away": "Kabuscorp SCP",
-        "away_team_id": "6834",
-        "bsd_competition_id": "98",
-        "event_id": "604278",
-        "home": "CD São Salvador",
-        "home_team_id": "8757",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Tottenham FC",
         "away_team_id": "9537",
@@ -1557,6 +1546,17 @@
         "status": "inprogress"
       },
       {
+        "away": "CD Fátima",
+        "away_team_id": "3241",
+        "bsd_competition_id": "95",
+        "event_id": "603256",
+        "home": "AD Nogueirense",
+        "home_team_id": "8719",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Katsina United",
         "away_team_id": "573",
         "bsd_competition_id": "28",
@@ -1596,17 +1596,6 @@
         "event_id": "603269",
         "home": "Santa Clara Azores B",
         "home_team_id": "8718",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "CD Fátima",
-        "away_team_id": "3241",
-        "bsd_competition_id": "95",
-        "event_id": "603256",
-        "home": "AD Nogueirense",
-        "home_team_id": "8719",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -4102,5 +4091,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T16:16:32.677663+00:00"
+  "updated_at": "2026-12-20T16:17:43.432163+00:00"
 }
