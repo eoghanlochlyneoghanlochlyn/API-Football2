@@ -1499,19 +1499,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 8,
+    "received": 7,
     "rejected": [
-      {
-        "away": "Jong KRC Genk U23",
-        "away_team_id": "3729",
-        "bsd_competition_id": "97",
-        "event_id": "603979",
-        "home": "Koninklijke Lierse Sportkring",
-        "home_team_id": "3735",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Borussia M'gladbach",
         "away_team_id": "95",
@@ -3623,5 +3612,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:29:27.223728+00:00"
+  "updated_at": "2026-12-20T20:30:50.604130+00:00"
 }
