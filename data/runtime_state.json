@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T19:21:28.723923Z"
   },
   "last_scan": {
-    "at": "2026-12-20T19:13:25.246838+00:00",
+    "at": "2026-12-20T19:23:25.809117+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -1500,17 +1500,6 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Levante UD",
-        "away_team_id": "46",
-        "bsd_competition_id": "3",
-        "event_id": "215685",
-        "home": "Getafe",
-        "home_team_id": "50",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Bayer Leverkusen",
@@ -1535,12 +1524,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AEK Athens",
-        "away_team_id": "329",
-        "bsd_competition_id": "24",
-        "event_id": "219838",
-        "home": "Aris Thessaloniki",
-        "home_team_id": "327",
+        "away": "Elche",
+        "away_team_id": "55",
+        "bsd_competition_id": "3",
+        "event_id": "215682",
+        "home": "Deportivo Alavés",
+        "home_team_id": "45",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1557,12 +1546,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Elche",
-        "away_team_id": "55",
+        "away": "Levante UD",
+        "away_team_id": "46",
         "bsd_competition_id": "3",
-        "event_id": "215682",
-        "home": "Deportivo Alavés",
-        "home_team_id": "45",
+        "event_id": "215685",
+        "home": "Getafe",
+        "home_team_id": "50",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AEK Athens",
+        "away_team_id": "329",
+        "bsd_competition_id": "24",
+        "event_id": "219838",
+        "home": "Aris Thessaloniki",
+        "home_team_id": "327",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1579,12 +1579,12 @@
         "status": "inprogress"
       },
       {
-        "away": "CS Marítimo",
-        "away_team_id": "1311",
-        "bsd_competition_id": "2",
-        "event_id": "215601",
-        "home": "CF Estrela Amadora",
-        "home_team_id": "34",
+        "away": "Kawkab Athletic Club Marrakech",
+        "away_team_id": "2065",
+        "bsd_competition_id": "53",
+        "event_id": "657393",
+        "home": "Renaissance Zemamra",
+        "home_team_id": "2072",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1601,12 +1601,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Kawkab Athletic Club Marrakech",
-        "away_team_id": "2065",
-        "bsd_competition_id": "53",
-        "event_id": "657393",
-        "home": "Renaissance Zemamra",
-        "home_team_id": "2072",
+        "away": "CS Marítimo",
+        "away_team_id": "1311",
+        "bsd_competition_id": "2",
+        "event_id": "215601",
+        "home": "CF Estrela Amadora",
+        "home_team_id": "34",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2976,7 +2976,7 @@
         "event_date": "2026-12-20T20:00:00+00:00",
         "extra_time_score": null,
         "group_name": null,
-        "has_xg": false,
+        "has_xg": true,
         "highlights": [],
         "home_coach": {
           "country": "Spain",
@@ -3683,5 +3683,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:22:27.985014+00:00"
+  "updated_at": "2026-12-20T19:23:27.617193+00:00"
 }
