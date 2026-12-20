@@ -1513,12 +1513,12 @@
         "status": "finished"
       },
       {
-        "away": "VfB Stuttgart",
-        "away_team_id": "84",
-        "bsd_competition_id": "5",
-        "event_id": "213792",
-        "home": "SC Freiburg",
-        "home_team_id": "89",
+        "away": "Tottenham FC",
+        "away_team_id": "9537",
+        "bsd_competition_id": "115",
+        "event_id": "655750",
+        "home": "Manchester United",
+        "home_team_id": "8624",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1535,12 +1535,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Tottenham FC",
-        "away_team_id": "9537",
-        "bsd_competition_id": "115",
-        "event_id": "655750",
-        "home": "Manchester United",
-        "home_team_id": "8624",
+        "away": "VfB Stuttgart",
+        "away_team_id": "84",
+        "bsd_competition_id": "5",
+        "event_id": "213792",
+        "home": "SC Freiburg",
+        "home_team_id": "89",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2030,34 +2030,12 @@
         "status": "inprogress"
       },
       {
-        "away": "BSC Young Boys",
-        "away_team_id": "148",
-        "bsd_competition_id": "15",
-        "event_id": "602380",
-        "home": "Servette FC",
-        "home_team_id": "251",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "POT Iraklis",
         "away_team_id": "3781",
         "bsd_competition_id": "24",
         "event_id": "219843",
         "home": "Panathinaikos FC",
         "home_team_id": "149",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Moreirense",
-        "away_team_id": "29",
-        "bsd_competition_id": "2",
-        "event_id": "215600",
-        "home": "CD Nacional",
-        "home_team_id": "23",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2074,6 +2052,28 @@
         "status": "inprogress"
       },
       {
+        "away": "Moreirense",
+        "away_team_id": "29",
+        "bsd_competition_id": "2",
+        "event_id": "215600",
+        "home": "CD Nacional",
+        "home_team_id": "23",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "BSC Young Boys",
+        "away_team_id": "148",
+        "bsd_competition_id": "15",
+        "event_id": "602380",
+        "home": "Servette FC",
+        "home_team_id": "251",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "AFC Ajax",
         "away_team_id": "122",
         "bsd_competition_id": "10",
@@ -2085,23 +2085,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Çaykur Rizespor",
-        "away_team_id": "189",
-        "bsd_competition_id": "11",
-        "event_id": "216084",
-        "home": "Beşiktaş JK",
-        "home_team_id": "196",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Keçiörengücü",
-        "away_team_id": "3654",
-        "bsd_competition_id": "107",
-        "event_id": "643297",
-        "home": "Muğlaspor",
-        "home_team_id": "8142",
+        "away": "Aldershot Town",
+        "away_team_id": "1883",
+        "bsd_competition_id": "91",
+        "event_id": "588375",
+        "home": "Carlisle United",
+        "home_team_id": "1882",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2140,12 +2129,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Aldershot Town",
-        "away_team_id": "1883",
-        "bsd_competition_id": "91",
-        "event_id": "588375",
-        "home": "Carlisle United",
-        "home_team_id": "1882",
+        "away": "Çaykur Rizespor",
+        "away_team_id": "189",
+        "bsd_competition_id": "11",
+        "event_id": "216084",
+        "home": "Beşiktaş JK",
+        "home_team_id": "196",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Keçiörengücü",
+        "away_team_id": "3654",
+        "bsd_competition_id": "107",
+        "event_id": "643297",
+        "home": "Muğlaspor",
+        "home_team_id": "8142",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -4102,5 +4102,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T16:15:42.069318+00:00"
+  "updated_at": "2026-12-20T16:16:32.677663+00:00"
 }
