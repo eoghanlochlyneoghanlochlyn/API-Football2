@@ -1744,12 +1744,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Leganés",
-        "away_team_id": "1268",
+        "away": "Cádiz",
+        "away_team_id": "1270",
         "bsd_competition_id": "38",
-        "event_id": "214974",
-        "home": "Sporting Gijón",
-        "home_team_id": "1267",
+        "event_id": "214972",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1777,23 +1777,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Cádiz",
-        "away_team_id": "1270",
-        "bsd_competition_id": "38",
-        "event_id": "214972",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Club Brugge KV",
         "away_team_id": "123",
         "bsd_competition_id": "14",
         "event_id": "212849",
         "home": "Royale Union Saint-Gilloise",
         "home_team_id": "116",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Leganés",
+        "away_team_id": "1268",
+        "bsd_competition_id": "38",
+        "event_id": "214974",
+        "home": "Sporting Gijón",
+        "home_team_id": "1267",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1948,7 +1948,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "65a8195056f61d29",
+      "last_commentary_id": "63892934dabc1110",
       "lineup_checked_at": "2026-12-20T15:21:29.167127+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3838,5 +3838,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T17:48:28.541939+00:00"
+  "updated_at": "2026-12-20T17:49:23.593685+00:00"
 }
