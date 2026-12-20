@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1513,12 +1513,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Levante UD",
-        "away_team_id": "46",
+        "away": "Elche",
+        "away_team_id": "55",
         "bsd_competition_id": "3",
-        "event_id": "215685",
-        "home": "Getafe",
-        "home_team_id": "50",
+        "event_id": "215682",
+        "home": "Deportivo Alavés",
+        "home_team_id": "45",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1546,28 +1546,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Leganés",
-        "away_team_id": "1268",
-        "bsd_competition_id": "38",
-        "event_id": "214974",
-        "home": "Sporting Gijón",
-        "home_team_id": "1267",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Elche",
-        "away_team_id": "55",
-        "bsd_competition_id": "3",
-        "event_id": "215682",
-        "home": "Deportivo Alavés",
-        "home_team_id": "45",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Bayer Leverkusen",
         "away_team_id": "9549",
         "bsd_competition_id": "116",
@@ -1590,12 +1568,23 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Rapid București",
-        "away_team_id": "357",
-        "bsd_competition_id": "23",
-        "event_id": "214680",
-        "home": "FC Dinamo București",
-        "home_team_id": "368",
+        "away": "Levante UD",
+        "away_team_id": "46",
+        "bsd_competition_id": "3",
+        "event_id": "215685",
+        "home": "Getafe",
+        "home_team_id": "50",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Leganés",
+        "away_team_id": "1268",
+        "bsd_competition_id": "38",
+        "event_id": "214974",
+        "home": "Sporting Gijón",
+        "home_team_id": "1267",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1612,12 +1601,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Feirense",
-        "away_team_id": "1312",
-        "bsd_competition_id": "88",
-        "event_id": "375438",
-        "home": "Torreense",
-        "home_team_id": "2213",
+        "away": "FC Rapid București",
+        "away_team_id": "357",
+        "bsd_competition_id": "23",
+        "event_id": "214680",
+        "home": "FC Dinamo București",
+        "home_team_id": "368",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1634,12 +1623,12 @@
         "status": "inprogress"
       },
       {
-        "away": "KAA Gent",
-        "away_team_id": "245",
-        "bsd_competition_id": "14",
-        "event_id": "212845",
-        "home": "KVC Westerlo",
-        "home_team_id": "241",
+        "away": "Feirense",
+        "away_team_id": "1312",
+        "bsd_competition_id": "88",
+        "event_id": "375438",
+        "home": "Torreense",
+        "home_team_id": "2213",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1651,6 +1640,17 @@
         "event_id": "603979",
         "home": "Koninklijke Lierse Sportkring",
         "home_team_id": "3735",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "KAA Gent",
+        "away_team_id": "245",
+        "bsd_competition_id": "14",
+        "event_id": "212845",
+        "home": "KVC Westerlo",
+        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3705,5 +3705,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T18:57:27.217400+00:00"
+  "updated_at": "2026-12-20T18:58:30.499724+00:00"
 }
