@@ -1496,22 +1496,11 @@
         "home": "Deportivo de A Coruña",
         "home_team_id": "1260",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "received": 12,
     "rejected": [
-      {
-        "away": "FC Rapid București",
-        "away_team_id": "357",
-        "bsd_competition_id": "23",
-        "event_id": "214680",
-        "home": "FC Dinamo București",
-        "home_team_id": "368",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "CS Marítimo",
         "away_team_id": "1311",
@@ -1519,6 +1508,17 @@
         "event_id": "215601",
         "home": "CF Estrela Amadora",
         "home_team_id": "34",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "FC Rapid București",
+        "away_team_id": "357",
+        "bsd_competition_id": "23",
+        "event_id": "214680",
+        "home": "FC Dinamo București",
+        "home_team_id": "368",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2916,7 +2916,7 @@
       "top_players_checked_at": "2026-12-20T17:15:43.237640+00:00"
     },
     "215683": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-19T20:03:49.871540+00:00",
       "event": {
         "attendance": null,
@@ -2936,7 +2936,7 @@
         },
         "away_coach_id": 17,
         "away_score": 0,
-        "away_score_ht": null,
+        "away_score_ht": 0,
         "away_team": "Real Madrid",
         "away_team_id": 57,
         "current_minute": null,
@@ -2961,7 +2961,7 @@
         },
         "home_coach_id": 821,
         "home_score": 0,
-        "home_score_ht": null,
+        "home_score_ht": 0,
         "home_team": "Deportivo de A Coruña",
         "home_team_id": 1260,
         "id": 215683,
@@ -2970,7 +2970,7 @@
         "league_id": 3,
         "live_websocket": false,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2983,7 +2983,7 @@
         "season_id": 1307,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": null,
         "venue_id": 727,
         "weather": {
@@ -2995,6 +2995,7 @@
         "websocket_plus": true
       },
       "event_id": "215683",
+      "last_commentary_id": "5fb47744b41d295b",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3651,5 +3652,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:01:12.486572+00:00"
+  "updated_at": "2026-12-20T20:02:29.014636+00:00"
 }
