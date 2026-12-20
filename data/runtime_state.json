@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1502,6 +1502,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Kawkab Athletic Club Marrakech",
+        "away_team_id": "2065",
+        "bsd_competition_id": "53",
+        "event_id": "657393",
+        "home": "Renaissance Zemamra",
+        "home_team_id": "2072",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "CS Marítimo",
         "away_team_id": "1311",
         "bsd_competition_id": "2",
@@ -1524,12 +1535,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Kawkab Athletic Club Marrakech",
-        "away_team_id": "2065",
-        "bsd_competition_id": "53",
-        "event_id": "657393",
-        "home": "Renaissance Zemamra",
-        "home_team_id": "2072",
+        "away": "KAA Gent",
+        "away_team_id": "245",
+        "bsd_competition_id": "14",
+        "event_id": "212845",
+        "home": "KVC Westerlo",
+        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1541,17 +1552,6 @@
         "event_id": "603979",
         "home": "Koninklijke Lierse Sportkring",
         "home_team_id": "3735",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "KAA Gent",
-        "away_team_id": "245",
-        "bsd_competition_id": "14",
-        "event_id": "212845",
-        "home": "KVC Westerlo",
-        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3617,5 +3617,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:50:28.426690+00:00"
+  "updated_at": "2026-12-20T19:50:49.031047+00:00"
 }
