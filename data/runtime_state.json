@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1488,19 +1488,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 11,
+    "received": 10,
     "rejected": [
-      {
-        "away": "Club Brugge KV",
-        "away_team_id": "123",
-        "bsd_competition_id": "14",
-        "event_id": "212849",
-        "home": "Royale Union Saint-Gilloise",
-        "home_team_id": "116",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Levante UD",
         "away_team_id": "46",
@@ -1524,28 +1513,6 @@
         "status": "finished"
       },
       {
-        "away": "Kawkab Athletic Club Marrakech",
-        "away_team_id": "2065",
-        "bsd_competition_id": "53",
-        "event_id": "657393",
-        "home": "Renaissance Zemamra",
-        "home_team_id": "2072",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Rapid București",
-        "away_team_id": "357",
-        "bsd_competition_id": "23",
-        "event_id": "214680",
-        "home": "FC Dinamo București",
-        "home_team_id": "368",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "CS Marítimo",
         "away_team_id": "1311",
         "bsd_competition_id": "2",
@@ -1563,6 +1530,28 @@
         "event_id": "375438",
         "home": "Torreense",
         "home_team_id": "2213",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Kawkab Athletic Club Marrakech",
+        "away_team_id": "2065",
+        "bsd_competition_id": "53",
+        "event_id": "657393",
+        "home": "Renaissance Zemamra",
+        "home_team_id": "2072",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Rapid București",
+        "away_team_id": "357",
+        "bsd_competition_id": "23",
+        "event_id": "214680",
+        "home": "FC Dinamo București",
+        "home_team_id": "368",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3639,5 +3628,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:34:30.551076+00:00"
+  "updated_at": "2026-12-20T19:37:29.983899+00:00"
 }
