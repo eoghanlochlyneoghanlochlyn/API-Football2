@@ -1513,23 +1513,23 @@
         "status": "inprogress"
       },
       {
-        "away": "US Reipertswiller",
-        "away_team_id": "9494",
-        "bsd_competition_id": "44",
-        "event_id": "657417",
-        "home": "RC Lens",
-        "home_team_id": "99",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Granada",
         "away_team_id": "1261",
         "bsd_competition_id": "38",
         "event_id": "214968",
         "home": "CD Castellón",
         "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Reipertswiller",
+        "away_team_id": "9494",
+        "bsd_competition_id": "44",
+        "event_id": "657417",
+        "home": "RC Lens",
+        "home_team_id": "99",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2925,12 +2925,20 @@
           "kind": "penalty_goal",
           "message_id": 1369,
           "side": "away"
+        },
+        "594|65|0": {
+          "caption": "⚽️ گل برای رئال مادرید\n👤 K. Mbappé\n⏱ دقیقه 65\n📊 دپورتیوو لاکرونیا 0 - 2 رئال مادرید",
+          "fingerprint": "goal|away|594|65|0",
+          "kind": "goal",
+          "message_id": 1377,
+          "side": "away"
         }
       },
-      "last_commentary_id": "6fb31833e9900980",
+      "last_commentary_id": "491159980e77e0db",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:491159980e77e0db": "2026-12-20T21:24:30.771440+00:00",
         "commentary:6b020aefe2ead1d2": "2026-12-20T20:20:46.413311+00:00",
         "commentary:c91a998483fc7e48": "2026-12-20T20:22:31.304020+00:00",
         "kickoff": "2026-12-20T19:55:35.965808+00:00",
@@ -2939,7 +2947,8 @@
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|away|594|20|0",
-        "penalty_goal|away|594|20|0"
+        "penalty_goal|away|594|20|0",
+        "goal|away|594|65|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3590,5 +3599,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:23:28.241157+00:00"
+  "updated_at": "2026-12-20T21:24:30.779441+00:00"
 }
