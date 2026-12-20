@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T20:44:27.656454Z"
   },
   "last_scan": {
-    "at": "2026-12-20T20:37:23.787767+00:00",
+    "at": "2026-12-20T20:47:44.559008+00:00",
     "eligible_added_or_refreshed": 0,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -1524,23 +1524,23 @@
         "status": "inprogress"
       },
       {
-        "away": "US Reipertswiller",
-        "away_team_id": "9494",
-        "bsd_competition_id": "44",
-        "event_id": "657417",
-        "home": "RC Lens",
-        "home_team_id": "99",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Granada",
         "away_team_id": "1261",
         "bsd_competition_id": "38",
         "event_id": "214968",
         "home": "CD Castellón",
         "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Reipertswiller",
+        "away_team_id": "9494",
+        "bsd_competition_id": "44",
+        "event_id": "657417",
+        "home": "RC Lens",
+        "home_team_id": "99",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2904,7 +2904,7 @@
         "league_id": 3,
         "live_websocket": false,
         "penalty_shootout": null,
-        "period": "1st_half",
+        "period": "halftime",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2938,7 +2938,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "ffddcfd30f870d8a",
+      "last_commentary_id": "8f22f83fcdb42d35",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3601,5 +3601,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:46:29.260766+00:00"
+  "updated_at": "2026-12-20T20:47:47.039061+00:00"
 }
