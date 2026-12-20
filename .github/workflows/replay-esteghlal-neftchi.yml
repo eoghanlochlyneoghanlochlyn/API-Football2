@@ -46,11 +46,11 @@ jobs:
       MATCH_AWAY_ALIASES: "Neftchi,PFC Neftchi,Neftchi Fergana,Neftchi Fargona"
       REPORT_PATH: "reports/esteghlal-neftchi-telegram-test.json"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
           ref: main
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5
         with:
           python-version: "3.12"
       - name: Install image rendering dependencies
@@ -78,7 +78,7 @@ jobs:
         run: python tests/replay_esteghlal_neftchi.py
       - name: Upload replay report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: esteghlal-neftchi-telegram-replay
           path: reports/esteghlal-neftchi-telegram-test.json
