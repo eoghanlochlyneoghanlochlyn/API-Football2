@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1488,20 +1488,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 1,
-    "rejected": [
-      {
-        "away": "Vitória SC",
-        "away_team_id": "36",
-        "bsd_competition_id": "2",
-        "event_id": "215606",
-        "home": "Santa Clara",
-        "home_team_id": "28",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      }
-    ],
+    "received": 0,
+    "rejected": [],
     "selected": []
   },
   "matches": {
@@ -3295,5 +3283,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T22:36:25.789365+00:00"
+  "updated_at": "2026-12-20T22:37:24.365868+00:00"
 }
