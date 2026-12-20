@@ -2881,7 +2881,7 @@
         },
         "away_coach_id": 17,
         "away_score": 1,
-        "away_score_ht": 0,
+        "away_score_ht": 1,
         "away_team": "Real Madrid",
         "away_team_id": 57,
         "current_minute": null,
@@ -3610,5 +3610,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:20:46.426343+00:00"
+  "updated_at": "2026-12-20T20:21:25.971627+00:00"
 }
