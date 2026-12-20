@@ -37,8 +37,8 @@ jobs:
       BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
       BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5
         with:
           python-version: "3.12"
       - name: Validate API key presence
@@ -46,7 +46,7 @@ jobs:
       - name: Inspect match API response structures (read-only)
         run: python tests/inspect_match_api.py
       - name: Upload inspection report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: arsenal-real-madrid-api-inspection
           path: reports/match-api-inspection.json

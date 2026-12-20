@@ -45,10 +45,10 @@ jobs:
       MAX_MATCH_DETAILS: "25"
       MAX_PLAYER_DETAILS: "80"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5
         with:
           python-version: "3.12"
       - name: Validate diagnostic script
@@ -64,7 +64,7 @@ jobs:
         run: python tests/diagnose_esteghlal_bsd.py
       - name: Upload complete raw data report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: esteghlal-bsd-data-audit
           path: reports/esteghlal-bsd-audit.json

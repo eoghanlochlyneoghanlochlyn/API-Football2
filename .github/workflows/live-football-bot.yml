@@ -30,11 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      # Preferred: any number of tokens, one per line.
       BZZOIRO_API_KEYS: ${{ secrets.BZZOIRO_API_KEYS }}
-      # Optional parallel list of account labels. Same label = same BSD account/quota.
       BZZOIRO_API_KEY_GROUPS: ${{ vars.BZZOIRO_API_KEY_GROUPS }}
-      # Legacy single-key and numbered secrets remain compatible.
       BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
       BZZOIRO_API_KEY2: ${{ secrets.BZZOIRO_API_KEY2 }}
       BZZOIRO_API_KEY3: ${{ secrets.BZZOIRO_API_KEY3 }}
@@ -55,7 +52,6 @@ jobs:
       BZZOIRO_API_KEY18: ${{ secrets.BZZOIRO_API_KEY18 }}
       BZZOIRO_API_KEY19: ${{ secrets.BZZOIRO_API_KEY19 }}
       BZZOIRO_API_KEY20: ${{ secrets.BZZOIRO_API_KEY20 }}
-      # These two configured tokens belong to separate BSD accounts and have independent daily quotas.
       BZZOIRO_API_ACCOUNT: bzzoiro-account-1
       BZZOIRO_API_ACCOUNT2: bzzoiro-account-2
       BZZOIRO_API_ACCOUNT3: ${{ vars.BZZOIRO_API_ACCOUNT3 }}
@@ -78,18 +74,19 @@ jobs:
       BZZOIRO_API_ACCOUNT20: ${{ vars.BZZOIRO_API_ACCOUNT20 }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      DRY_RUN: ${{ github.event_name == 'push' || github.ref != 'refs/heads/main' }}
+      # Scheduled production runs remain live; push and manual runs are dry by default.
+      DRY_RUN: ${{ github.event_name != 'schedule' }}
       TZ: Asia/Tehran
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -114,10 +111,10 @@ jobs:
         run: |
           api_key_count=0
           if [[ -n "$BZZOIRO_API_KEYS" ]]; then
-            mapfile -t api_keys < <(printf '%s\n' "$BZZOIRO_API_KEYS" | sed '/^[[:space:]]*$/d')
+            mapfile -t api_keys < <(printf '%s\\n' "$BZZOIRO_API_KEYS" | sed '/^[[:space:]]*$/d')
             api_key_count=${#api_keys[@]}
             if [[ -n "$BZZOIRO_API_KEY_GROUPS" ]]; then
-              mapfile -t account_groups < <(printf '%s\n' "$BZZOIRO_API_KEY_GROUPS" | sed '/^[[:space:]]*$/d')
+              mapfile -t account_groups < <(printf '%s\\n' "$BZZOIRO_API_KEY_GROUPS" | sed '/^[[:space:]]*$/d')
               test "${#account_groups[@]}" -eq "$api_key_count" || {
                 echo "::error::BZZOIRO_API_KEY_GROUPS must have one line per BZZOIRO_API_KEYS token"
                 exit 1
@@ -147,7 +144,7 @@ jobs:
 
       - name: Upload safe run report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: hooshball-live-bot-report
           path: reports/live-bot-run.json
