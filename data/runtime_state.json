@@ -1513,17 +1513,6 @@
         "status": "finished"
       },
       {
-        "away": "Birmingham City W.F.C.",
-        "away_team_id": "9541",
-        "bsd_competition_id": "115",
-        "event_id": "655749",
-        "home": "West Ham",
-        "home_team_id": "8628",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Arezzo",
         "away_team_id": "3887",
         "bsd_competition_id": "100",
@@ -1533,6 +1522,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "Birmingham City W.F.C.",
+        "away_team_id": "9541",
+        "bsd_competition_id": "115",
+        "event_id": "655749",
+        "home": "West Ham",
+        "home_team_id": "8628",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Barrow AFC",
@@ -4133,5 +4133,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T15:53:25.214161+00:00"
+  "updated_at": "2026-12-20T15:54:28.526165+00:00"
 }
