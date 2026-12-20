@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T19:50:27.225858Z"
   },
   "last_scan": {
-    "at": "2026-12-20T19:43:27.081045+00:00",
+    "at": "2026-12-20T19:54:30.486071+00:00",
     "eligible_added_or_refreshed": 1,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -1490,6 +1490,17 @@
     "already_queued": [],
     "received": 9,
     "rejected": [
+      {
+        "away": "CS Marítimo",
+        "away_team_id": "1311",
+        "bsd_competition_id": "2",
+        "event_id": "215601",
+        "home": "CF Estrela Amadora",
+        "home_team_id": "34",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
       {
         "away": "Feirense",
         "away_team_id": "1312",
@@ -1519,17 +1530,6 @@
         "event_id": "214680",
         "home": "FC Dinamo București",
         "home_team_id": "368",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "CS Marítimo",
-        "away_team_id": "1311",
-        "bsd_competition_id": "2",
-        "event_id": "215601",
-        "home": "CF Estrela Amadora",
-        "home_team_id": "34",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3617,5 +3617,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:52:35.584508+00:00"
+  "updated_at": "2026-12-20T19:54:32.265577+00:00"
 }
