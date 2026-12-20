@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1480,8 +1480,8 @@
     "since": "2026-12-20T15:13:43.847579Z"
   },
   "last_scan": {
-    "at": "2026-12-20T15:07:31.627787+00:00",
-    "eligible_added_or_refreshed": 3,
+    "at": "2026-12-20T15:18:27.521986+00:00",
+    "eligible_added_or_refreshed": 2,
     "fixtures_seen": 166,
     "window_from": "2026-12-20",
     "window_to": "2026-12-21"
@@ -1511,6 +1511,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "FC Twente",
+        "away_team_id": "178",
+        "bsd_competition_id": "10",
+        "event_id": "210945",
+        "home": "Feyenoord",
+        "home_team_id": "138",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "FC Groningen",
@@ -1546,12 +1557,12 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Twente",
-        "away_team_id": "178",
-        "bsd_competition_id": "10",
-        "event_id": "210945",
-        "home": "Feyenoord",
-        "home_team_id": "138",
+        "away": "UC AlbinoLeffe",
+        "away_team_id": "4807",
+        "bsd_competition_id": "101",
+        "event_id": "606448",
+        "home": "FC Pro Vercelli 1892",
+        "home_team_id": "4679",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1585,17 +1596,6 @@
         "event_id": "607214",
         "home": "AC Perugia Calcio",
         "home_team_id": "5765",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "UC AlbinoLeffe",
-        "away_team_id": "4807",
-        "bsd_competition_id": "101",
-        "event_id": "606448",
-        "home": "FC Pro Vercelli 1892",
-        "home_team_id": "4679",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1733,17 +1733,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Arezzo",
-        "away_team_id": "3887",
-        "bsd_competition_id": "100",
-        "event_id": "605773",
-        "home": "Catanzaro",
-        "home_team_id": "1605",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Crystal Palace",
         "away_team_id": "9539",
         "bsd_competition_id": "115",
@@ -1766,17 +1755,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Kabuscorp SCP",
-        "away_team_id": "6834",
-        "bsd_competition_id": "98",
-        "event_id": "604278",
-        "home": "CD São Salvador",
-        "home_team_id": "8757",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "SC Farense",
         "away_team_id": "1316",
         "bsd_competition_id": "88",
@@ -1788,12 +1766,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Heart of Midlothian",
-        "away_team_id": "231",
-        "bsd_competition_id": "13",
-        "event_id": "211217",
-        "home": "Rangers",
-        "home_team_id": "145",
+        "away": "Arezzo",
+        "away_team_id": "3887",
+        "bsd_competition_id": "100",
+        "event_id": "605773",
+        "home": "Catanzaro",
+        "home_team_id": "1605",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Kabuscorp SCP",
+        "away_team_id": "6834",
+        "bsd_competition_id": "98",
+        "event_id": "604278",
+        "home": "CD São Salvador",
+        "home_team_id": "8757",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1805,6 +1794,17 @@
         "event_id": "213792",
         "home": "SC Freiburg",
         "home_team_id": "89",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Heart of Midlothian",
+        "away_team_id": "231",
+        "bsd_competition_id": "13",
+        "event_id": "211217",
+        "home": "Rangers",
+        "home_team_id": "145",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1865,12 +1865,12 @@
         "status": "inprogress"
       },
       {
-        "away": "KSC Lokeren",
-        "away_team_id": "2554",
-        "bsd_competition_id": "97",
-        "event_id": "603978",
-        "home": "Koninklijke Sporting Hasselt",
-        "home_team_id": "4123",
+        "away": "Doma United FC",
+        "away_team_id": "5648",
+        "bsd_competition_id": "28",
+        "event_id": "604671",
+        "home": "Niger Tornadoes",
+        "home_team_id": "581",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1953,12 +1953,12 @@
         "status": "notstarted"
       },
       {
-        "away": "Katsina United",
-        "away_team_id": "573",
-        "bsd_competition_id": "28",
-        "event_id": "604668",
-        "home": "Barau FC",
-        "home_team_id": "567",
+        "away": "KSC Lokeren",
+        "away_team_id": "2554",
+        "bsd_competition_id": "97",
+        "event_id": "603978",
+        "home": "Koninklijke Sporting Hasselt",
+        "home_team_id": "4123",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2294,12 +2294,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Doma United FC",
-        "away_team_id": "5648",
+        "away": "Katsina United",
+        "away_team_id": "573",
         "bsd_competition_id": "28",
-        "event_id": "604671",
-        "home": "Niger Tornadoes",
-        "home_team_id": "581",
+        "event_id": "604668",
+        "home": "Barau FC",
+        "home_team_id": "567",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2313,7 +2313,7 @@
         "home_team_id": "1388",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -4241,5 +4241,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T15:17:34.730447+00:00"
+  "updated_at": "2026-12-20T15:18:28.616065+00:00"
 }
