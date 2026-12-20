@@ -1513,26 +1513,15 @@
         "status": "finished"
       },
       {
-        "away": "Atalanta U23",
-        "away_team_id": "3959",
-        "bsd_competition_id": "103",
-        "event_id": "607214",
-        "home": "AC Perugia Calcio",
-        "home_team_id": "5765",
+        "away": "FC Groningen",
+        "away_team_id": "181",
+        "bsd_competition_id": "10",
+        "event_id": "210950",
+        "home": "SC Cambuur",
+        "home_team_id": "1324",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "FC Lumezzane",
-        "away_team_id": "4988",
-        "bsd_competition_id": "101",
-        "event_id": "606449",
-        "home": "Union Brescia",
-        "home_team_id": "3888",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "FC Twente",
@@ -1541,17 +1530,6 @@
         "event_id": "210945",
         "home": "Feyenoord",
         "home_team_id": "138",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "UC AlbinoLeffe",
-        "away_team_id": "4807",
-        "bsd_competition_id": "101",
-        "event_id": "606448",
-        "home": "FC Pro Vercelli 1892",
-        "home_team_id": "4679",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1568,12 +1546,23 @@
         "status": "finished"
       },
       {
-        "away": "FC Groningen",
-        "away_team_id": "181",
-        "bsd_competition_id": "10",
-        "event_id": "210950",
-        "home": "SC Cambuur",
-        "home_team_id": "1324",
+        "away": "FC Lumezzane",
+        "away_team_id": "4988",
+        "bsd_competition_id": "101",
+        "event_id": "606449",
+        "home": "Union Brescia",
+        "home_team_id": "3888",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "UC AlbinoLeffe",
+        "away_team_id": "4807",
+        "bsd_competition_id": "101",
+        "event_id": "606448",
+        "home": "FC Pro Vercelli 1892",
+        "home_team_id": "4679",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1590,34 +1579,23 @@
         "status": "finished"
       },
       {
+        "away": "Atalanta U23",
+        "away_team_id": "3959",
+        "bsd_competition_id": "103",
+        "event_id": "607214",
+        "home": "AC Perugia Calcio",
+        "home_team_id": "5765",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "LOSC Lille",
         "away_team_id": "106",
         "bsd_competition_id": "44",
         "event_id": "656606",
         "home": "Valenciennes",
         "home_team_id": "3583",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Stade Rennais",
-        "away_team_id": "97",
-        "bsd_competition_id": "44",
-        "event_id": "656595",
-        "home": "Sable Sur Sarthe",
-        "home_team_id": "1754",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Sochaux",
-        "away_team_id": "1618",
-        "bsd_competition_id": "44",
-        "event_id": "656602",
-        "home": "Paris FC",
-        "home_team_id": "108",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1634,12 +1612,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Stade Rennais",
+        "away_team_id": "97",
+        "bsd_competition_id": "44",
+        "event_id": "656595",
+        "home": "Sable Sur Sarthe",
+        "home_team_id": "1754",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Nancy",
         "away_team_id": "1620",
         "bsd_competition_id": "44",
         "event_id": "656601",
         "home": "Olympique Lyonnais",
         "home_team_id": "100",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Sochaux",
+        "away_team_id": "1618",
+        "bsd_competition_id": "44",
+        "event_id": "656602",
+        "home": "Paris FC",
+        "home_team_id": "108",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1656,12 +1656,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Crystal Palace",
-        "away_team_id": "14",
+        "away": "SC Farense",
+        "away_team_id": "1316",
+        "bsd_competition_id": "88",
+        "event_id": "375435",
+        "home": "Leixões SC",
+        "home_team_id": "3334",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Ipswich Town",
+        "away_team_id": "200",
         "bsd_competition_id": "1",
-        "event_id": "209694",
-        "home": "Sunderland",
-        "home_team_id": "7",
+        "event_id": "209688",
+        "home": "Brighton & Hove Albion",
+        "home_team_id": "5",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1673,6 +1684,17 @@
         "event_id": "209693",
         "home": "Nottingham Forest",
         "home_team_id": "15",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Crystal Palace",
+        "away_team_id": "14",
+        "bsd_competition_id": "1",
+        "event_id": "209694",
+        "home": "Sunderland",
+        "home_team_id": "7",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1744,56 +1766,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Ipswich Town",
-        "away_team_id": "200",
-        "bsd_competition_id": "1",
-        "event_id": "209688",
-        "home": "Brighton & Hove Albion",
-        "home_team_id": "5",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Recreativo do Libolo",
         "away_team_id": "6729",
         "bsd_competition_id": "98",
         "event_id": "604277",
         "home": "CD Lunda Sul",
         "home_team_id": "8753",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SC Farense",
-        "away_team_id": "1316",
-        "bsd_competition_id": "88",
-        "event_id": "375435",
-        "home": "Leixões SC",
-        "home_team_id": "3334",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Heart of Midlothian",
-        "away_team_id": "231",
-        "bsd_competition_id": "13",
-        "event_id": "211217",
-        "home": "Rangers",
-        "home_team_id": "145",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Tottenham FC",
-        "away_team_id": "9537",
-        "bsd_competition_id": "115",
-        "event_id": "655750",
-        "home": "Manchester United",
-        "home_team_id": "8624",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1821,34 +1799,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Gd Nazarenos",
-        "away_team_id": "8312",
-        "bsd_competition_id": "95",
-        "event_id": "603259",
-        "home": "FC Alverca B",
-        "home_team_id": "8720",
+        "away": "Heart of Midlothian",
+        "away_team_id": "231",
+        "bsd_competition_id": "13",
+        "event_id": "211217",
+        "home": "Rangers",
+        "home_team_id": "145",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "CF Marialvas",
-        "away_team_id": "5022",
-        "bsd_competition_id": "95",
-        "event_id": "603260",
-        "home": "Mortágua",
-        "home_team_id": "8287",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Amora FC",
-        "away_team_id": "4820",
-        "bsd_competition_id": "95",
-        "event_id": "603263",
-        "home": "FC Serpa",
-        "home_team_id": "8307",
+        "away": "Tottenham FC",
+        "away_team_id": "9537",
+        "bsd_competition_id": "115",
+        "event_id": "655750",
+        "home": "Manchester United",
+        "home_team_id": "8624",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1876,23 +1843,34 @@
         "status": "inprogress"
       },
       {
+        "away": "Vitória de Setúbal",
+        "away_team_id": "5867",
+        "bsd_competition_id": "95",
+        "event_id": "603266",
+        "home": "Imortal Deportivo Clube",
+        "home_team_id": "8290",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "SU Sintrense",
+        "away_team_id": "3899",
+        "bsd_competition_id": "95",
+        "event_id": "603267",
+        "home": "Juventude SC",
+        "home_team_id": "8390",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Real SC",
         "away_team_id": "3248",
         "bsd_competition_id": "95",
         "event_id": "603268",
         "home": "SC Mineiro Aljustrelense",
         "home_team_id": "8392",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "União Desportiva da Serra",
-        "away_team_id": "8334",
-        "bsd_competition_id": "95",
-        "event_id": "603262",
-        "home": "Oliveira Hospital",
-        "home_team_id": "3246",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1909,12 +1887,34 @@
         "status": "inprogress"
       },
       {
-        "away": "SU Sintrense",
-        "away_team_id": "3899",
-        "bsd_competition_id": "95",
-        "event_id": "603267",
-        "home": "Juventude SC",
-        "home_team_id": "8390",
+        "away": "Enyimba",
+        "away_team_id": "568",
+        "bsd_competition_id": "28",
+        "event_id": "604664",
+        "home": "Rivers United",
+        "home_team_id": "564",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Warri Wolves FC",
+        "away_team_id": "574",
+        "bsd_competition_id": "28",
+        "event_id": "604670",
+        "home": "Abia Warriors",
+        "home_team_id": "565",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Bayern München",
+        "away_team_id": "9543",
+        "bsd_competition_id": "116",
+        "event_id": "655931",
+        "home": "Hamburger SV",
+        "home_team_id": "9550",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1953,50 +1953,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Maia Lidador",
-        "away_team_id": "8652",
-        "bsd_competition_id": "95",
-        "event_id": "603246",
-        "home": "CD Celoricense",
-        "home_team_id": "8297",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "CD Fátima",
-        "away_team_id": "3241",
-        "bsd_competition_id": "95",
-        "event_id": "603256",
-        "home": "AD Nogueirense",
-        "home_team_id": "8719",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Vitória de Setúbal",
-        "away_team_id": "5867",
-        "bsd_competition_id": "95",
-        "event_id": "603266",
-        "home": "Imortal Deportivo Clube",
-        "home_team_id": "8290",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Enyimba",
-        "away_team_id": "568",
-        "bsd_competition_id": "28",
-        "event_id": "604664",
-        "home": "Rivers United",
-        "home_team_id": "564",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Inter Lagos FC",
         "away_team_id": "8255",
         "bsd_competition_id": "28",
@@ -2008,34 +1964,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Warri Wolves FC",
-        "away_team_id": "574",
-        "bsd_competition_id": "28",
-        "event_id": "604670",
-        "home": "Abia Warriors",
-        "home_team_id": "565",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "FC Bayern München",
-        "away_team_id": "9543",
-        "bsd_competition_id": "116",
-        "event_id": "655931",
-        "home": "Hamburger SV",
-        "home_team_id": "9550",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "KV Kortrijk",
         "away_team_id": "2763",
         "bsd_competition_id": "14",
         "event_id": "212851",
         "home": "Sint-Truidense VV",
         "home_team_id": "244",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Universitatea Cluj",
+        "away_team_id": "355",
+        "bsd_competition_id": "23",
+        "event_id": "214684",
+        "home": "UTA Arad",
+        "home_team_id": "358",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2074,17 +2019,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Universitatea Cluj",
-        "away_team_id": "355",
-        "bsd_competition_id": "23",
-        "event_id": "214684",
-        "home": "UTA Arad",
-        "home_team_id": "358",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Varzim SC",
         "away_team_id": "3648",
         "bsd_competition_id": "82",
@@ -2107,12 +2041,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Chaves B",
-        "away_team_id": "3653",
-        "bsd_competition_id": "95",
-        "event_id": "603244",
-        "home": "AD Ponte da Barca",
-        "home_team_id": "8651",
+        "away": "Atletico CP",
+        "away_team_id": "4124",
+        "bsd_competition_id": "82",
+        "event_id": "220946",
+        "home": "UD Oliveirense",
+        "home_team_id": "4832",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2129,6 +2063,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Chaves B",
+        "away_team_id": "3653",
+        "bsd_competition_id": "95",
+        "event_id": "603244",
+        "home": "AD Ponte da Barca",
+        "home_team_id": "8651",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "SC Braga B",
         "away_team_id": "2845",
         "bsd_competition_id": "95",
@@ -2140,23 +2085,23 @@
         "status": "inprogress"
       },
       {
+        "away": "FC Maia Lidador",
+        "away_team_id": "8652",
+        "bsd_competition_id": "95",
+        "event_id": "603246",
+        "home": "CD Celoricense",
+        "home_team_id": "8297",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Grupo Desportivo de Bragança",
         "away_team_id": "8296",
         "bsd_competition_id": "95",
         "event_id": "603247",
         "home": "FC Vinhais",
         "home_team_id": "8340",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Atletico CP",
-        "away_team_id": "4124",
-        "bsd_competition_id": "82",
-        "event_id": "220946",
-        "home": "UD Oliveirense",
-        "home_team_id": "4832",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2228,12 +2173,12 @@
         "status": "inprogress"
       },
       {
-        "away": "AD Fazendense",
-        "away_team_id": "8721",
+        "away": "CD Fátima",
+        "away_team_id": "3241",
         "bsd_competition_id": "95",
-        "event_id": "603258",
-        "home": "Benfica Castelo Branco",
-        "home_team_id": "8299",
+        "event_id": "603256",
+        "home": "AD Nogueirense",
+        "home_team_id": "8719",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2245,6 +2190,61 @@
         "event_id": "603257",
         "home": "Associação Naval 1893",
         "home_team_id": "4026",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "AD Fazendense",
+        "away_team_id": "8721",
+        "bsd_competition_id": "95",
+        "event_id": "603258",
+        "home": "Benfica Castelo Branco",
+        "home_team_id": "8299",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Gd Nazarenos",
+        "away_team_id": "8312",
+        "bsd_competition_id": "95",
+        "event_id": "603259",
+        "home": "FC Alverca B",
+        "home_team_id": "8720",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "CF Marialvas",
+        "away_team_id": "5022",
+        "bsd_competition_id": "95",
+        "event_id": "603260",
+        "home": "Mortágua",
+        "home_team_id": "8287",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "União Desportiva da Serra",
+        "away_team_id": "8334",
+        "bsd_competition_id": "95",
+        "event_id": "603262",
+        "home": "Oliveira Hospital",
+        "home_team_id": "3246",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Amora FC",
+        "away_team_id": "4820",
+        "bsd_competition_id": "95",
+        "event_id": "603263",
+        "home": "FC Serpa",
+        "home_team_id": "8307",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2324,7 +2324,7 @@
         "home_team_id": "255",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -3511,7 +3511,7 @@
         "websocket_plus": true
       },
       "event_id": "215681",
-      "last_commentary_id": "3b78b01f33fc3a90",
+      "last_commentary_id": "f16734e8f8ae18cd",
       "lineup_checked_at": "2026-12-20T15:07:32.758686+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -4254,5 +4254,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T15:30:49.893363+00:00"
+  "updated_at": "2026-12-20T15:31:36.970769+00:00"
 }
