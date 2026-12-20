@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -1488,19 +1488,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 10,
+    "received": 9,
     "rejected": [
-      {
-        "away": "Levante UD",
-        "away_team_id": "46",
-        "bsd_competition_id": "3",
-        "event_id": "215685",
-        "home": "Getafe",
-        "home_team_id": "50",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Kawkab Athletic Club Marrakech",
         "away_team_id": "2065",
@@ -1546,23 +1535,23 @@
         "status": "inprogress"
       },
       {
-        "away": "KAA Gent",
-        "away_team_id": "245",
-        "bsd_competition_id": "14",
-        "event_id": "212845",
-        "home": "KVC Westerlo",
-        "home_team_id": "241",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Jong KRC Genk U23",
         "away_team_id": "3729",
         "bsd_competition_id": "97",
         "event_id": "603979",
         "home": "Koninklijke Lierse Sportkring",
         "home_team_id": "3735",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "KAA Gent",
+        "away_team_id": "245",
+        "bsd_competition_id": "14",
+        "event_id": "212845",
+        "home": "KVC Westerlo",
+        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3628,5 +3617,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:40:38.660587+00:00"
+  "updated_at": "2026-12-20T19:41:31.190012+00:00"
 }
