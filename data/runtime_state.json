@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1502,23 +1502,34 @@
         "status": "finished"
       },
       {
-        "away": "Leganés",
-        "away_team_id": "1268",
-        "bsd_competition_id": "38",
-        "event_id": "214974",
-        "home": "Sporting Gijón",
-        "home_team_id": "1267",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Bayer Leverkusen",
         "away_team_id": "9549",
         "bsd_competition_id": "116",
         "event_id": "655932",
         "home": "1. FSV Mainz 05",
         "home_team_id": "9552",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Cádiz",
+        "away_team_id": "1270",
+        "bsd_competition_id": "38",
+        "event_id": "214972",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Leganés",
+        "away_team_id": "1268",
+        "bsd_competition_id": "38",
+        "event_id": "214974",
+        "home": "Sporting Gijón",
+        "home_team_id": "1267",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1552,17 +1563,6 @@
         "event_id": "219838",
         "home": "Aris Thessaloniki",
         "home_team_id": "327",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Cádiz",
-        "away_team_id": "1270",
-        "bsd_competition_id": "38",
-        "event_id": "214972",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3694,5 +3694,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:07:24.505579+00:00"
+  "updated_at": "2026-12-20T19:08:25.324521+00:00"
 }
