@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1480,7 +1480,7 @@
     "since": "2026-12-20T21:51:03.482622Z"
   },
   "last_scan": {
-    "at": "2026-12-20T21:41:31.580418+00:00",
+    "at": "2026-12-20T21:52:51.470952+00:00",
     "eligible_added_or_refreshed": 0,
     "fixtures_seen": 165,
     "window_from": "2026-12-20",
@@ -1496,7 +1496,7 @@
         "home": "Deportivo de A Coruña",
         "home_team_id": "1260",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       }
     ],
     "received": 4,
@@ -2552,7 +2552,7 @@
       "top_players_checked_at": "2026-12-20T17:15:43.237640+00:00"
     },
     "215683": {
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-19T20:03:49.871540+00:00",
       "event": {
         "attendance": null,
@@ -2606,7 +2606,7 @@
         "league_id": 3,
         "live_websocket": false,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2619,7 +2619,7 @@
         "season_id": 1307,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": null,
         "venue_id": 727,
         "weather": {
@@ -3321,5 +3321,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:51:30.662103+00:00"
+  "updated_at": "2026-12-20T21:52:53.632248+00:00"
 }
