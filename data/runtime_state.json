@@ -1502,17 +1502,6 @@
     "received": 12,
     "rejected": [
       {
-        "away": "CS Marítimo",
-        "away_team_id": "1311",
-        "bsd_competition_id": "2",
-        "event_id": "215601",
-        "home": "CF Estrela Amadora",
-        "home_team_id": "34",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Rapid București",
         "away_team_id": "357",
         "bsd_competition_id": "23",
@@ -1531,6 +1520,17 @@
         "home": "Renaissance Zemamra",
         "home_team_id": "2072",
         "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "CS Marítimo",
+        "away_team_id": "1311",
+        "bsd_competition_id": "2",
+        "event_id": "215601",
+        "home": "CF Estrela Amadora",
+        "home_team_id": "34",
+        "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
@@ -1546,23 +1546,23 @@
         "status": "inprogress"
       },
       {
-        "away": "KAA Gent",
-        "away_team_id": "245",
-        "bsd_competition_id": "14",
-        "event_id": "212845",
-        "home": "KVC Westerlo",
-        "home_team_id": "241",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Jong KRC Genk U23",
         "away_team_id": "3729",
         "bsd_competition_id": "97",
         "event_id": "603979",
         "home": "Koninklijke Lierse Sportkring",
         "home_team_id": "3735",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "KAA Gent",
+        "away_team_id": "245",
+        "bsd_competition_id": "14",
+        "event_id": "212845",
+        "home": "KVC Westerlo",
+        "home_team_id": "241",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1601,23 +1601,23 @@
         "status": "inprogress"
       },
       {
-        "away": "US Reipertswiller",
-        "away_team_id": "9494",
-        "bsd_competition_id": "44",
-        "event_id": "657417",
-        "home": "RC Lens",
-        "home_team_id": "99",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
         "away": "Granada",
         "away_team_id": "1261",
         "bsd_competition_id": "38",
         "event_id": "214968",
         "home": "CD Castellón",
         "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
+        "away": "US Reipertswiller",
+        "away_team_id": "9494",
+        "bsd_competition_id": "44",
+        "event_id": "657417",
+        "home": "RC Lens",
+        "home_team_id": "99",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -3651,5 +3651,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T19:55:37.186732+00:00"
+  "updated_at": "2026-12-20T19:56:28.811399+00:00"
 }
