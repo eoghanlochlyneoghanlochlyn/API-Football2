@@ -1520,8 +1520,8 @@
         "home": "CD Castellón",
         "home_team_id": "1398",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Vitória SC",
@@ -2631,6 +2631,7 @@
         "websocket_plus": true
       },
       "event_id": "215683",
+      "finished_at": "2026-12-20T21:53:24.505617+00:00",
       "goal_notifications": {
         "592|78|0": {
           "caption": "⚽️ گل برای رئال مادرید\n👤 J. Bellingham\n⏱ دقیقه 78\n📊 دپورتیوو لاکرونیا 0 - 3 رئال مادرید",
@@ -2662,6 +2663,7 @@
         "commentary:4a48b163f06ebb38": "2026-12-20T21:38:31.265034+00:00",
         "commentary:6b020aefe2ead1d2": "2026-12-20T20:20:46.413311+00:00",
         "commentary:c91a998483fc7e48": "2026-12-20T20:22:31.304020+00:00",
+        "full_time": "2026-12-20T21:53:27.382912+00:00",
         "kickoff": "2026-12-20T19:55:35.965808+00:00",
         "lineups": "2026-12-20T18:51:43.410178+00:00"
       },
@@ -2673,7 +2675,7 @@
         "goal|away|592|78|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "215684": {
       "announced_red_cards": {
@@ -3321,5 +3323,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:52:53.632248+00:00"
+  "updated_at": "2026-12-20T21:53:27.386652+00:00"
 }
