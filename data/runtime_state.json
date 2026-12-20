@@ -1499,19 +1499,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 6,
+    "received": 5,
     "rejected": [
-      {
-        "away": "PEC Zwolle",
-        "away_team_id": "177",
-        "bsd_competition_id": "10",
-        "event_id": "210949",
-        "home": "PSV Eindhoven",
-        "home_team_id": "115",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "SSC Napoli",
         "away_team_id": "62",
@@ -2904,7 +2893,7 @@
         "league_id": 3,
         "live_websocket": false,
         "penalty_shootout": null,
-        "period": "halftime",
+        "period": "2nd_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -3601,5 +3590,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:03:25.410920+00:00"
+  "updated_at": "2026-12-20T21:04:27.281808+00:00"
 }
