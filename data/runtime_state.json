@@ -1502,23 +1502,23 @@
     "received": 12,
     "rejected": [
       {
-        "away": "CS Marítimo",
-        "away_team_id": "1311",
-        "bsd_competition_id": "2",
-        "event_id": "215601",
-        "home": "CF Estrela Amadora",
-        "home_team_id": "34",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "FC Rapid București",
         "away_team_id": "357",
         "bsd_competition_id": "23",
         "event_id": "214680",
         "home": "FC Dinamo București",
         "home_team_id": "368",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "CS Marítimo",
+        "away_team_id": "1311",
+        "bsd_competition_id": "2",
+        "event_id": "215601",
+        "home": "CF Estrela Amadora",
+        "home_team_id": "34",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1601,6 +1601,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Granada",
+        "away_team_id": "1261",
+        "bsd_competition_id": "38",
+        "event_id": "214968",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "US Reipertswiller",
         "away_team_id": "9494",
         "bsd_competition_id": "44",
@@ -1610,17 +1621,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Granada",
-        "away_team_id": "1261",
-        "bsd_competition_id": "38",
-        "event_id": "214968",
-        "home": "CD Castellón",
-        "home_team_id": "1398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2995,7 +2995,7 @@
         "websocket_plus": true
       },
       "event_id": "215683",
-      "last_commentary_id": "5fb47744b41d295b",
+      "last_commentary_id": "c09d43e91fab7fcd",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3652,5 +3652,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T20:02:29.014636+00:00"
+  "updated_at": "2026-12-20T20:03:31.568254+00:00"
 }
