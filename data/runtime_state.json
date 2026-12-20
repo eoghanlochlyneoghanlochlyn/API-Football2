@@ -1601,6 +1601,17 @@
         "status": "inprogress"
       },
       {
+        "away": "CF Marialvas",
+        "away_team_id": "5022",
+        "bsd_competition_id": "95",
+        "event_id": "603260",
+        "home": "Mortágua",
+        "home_team_id": "8287",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "União Desportiva da Serra",
         "away_team_id": "8334",
         "bsd_competition_id": "95",
@@ -1700,17 +1711,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Inter Lagos FC",
-        "away_team_id": "8255",
-        "bsd_competition_id": "28",
-        "event_id": "604669",
-        "home": "Kwara United",
-        "home_team_id": "575",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Warri Wolves FC",
         "away_team_id": "574",
         "bsd_competition_id": "28",
@@ -1750,6 +1750,17 @@
         "event_id": "604667",
         "home": "Bendel Insurance FC",
         "home_team_id": "570",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Inter Lagos FC",
+        "away_team_id": "8255",
+        "bsd_competition_id": "28",
+        "event_id": "604669",
+        "home": "Kwara United",
+        "home_team_id": "575",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1997,17 +2008,6 @@
         "status": "inprogress"
       },
       {
-        "away": "CF Marialvas",
-        "away_team_id": "5022",
-        "bsd_competition_id": "95",
-        "event_id": "603260",
-        "home": "Mortágua",
-        "home_team_id": "8287",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Real Oviedo",
         "away_team_id": "42",
         "bsd_competition_id": "38",
@@ -2019,23 +2019,23 @@
         "status": "inprogress"
       },
       {
-        "away": "POT Iraklis",
-        "away_team_id": "3781",
-        "bsd_competition_id": "24",
-        "event_id": "219843",
-        "home": "Panathinaikos FC",
-        "home_team_id": "149",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Sion",
         "away_team_id": "247",
         "bsd_competition_id": "15",
         "event_id": "602377",
         "home": "FC Thun",
         "home_team_id": "255",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "POT Iraklis",
+        "away_team_id": "3781",
+        "bsd_competition_id": "24",
+        "event_id": "219843",
+        "home": "Panathinaikos FC",
+        "home_team_id": "149",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2074,12 +2074,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Aldershot Town",
-        "away_team_id": "1883",
-        "bsd_competition_id": "91",
-        "event_id": "588375",
-        "home": "Carlisle United",
-        "home_team_id": "1882",
+        "away": "CODM Meknès",
+        "away_team_id": "2070",
+        "bsd_competition_id": "53",
+        "event_id": "657392",
+        "home": "Hassania d'Agadir",
+        "home_team_id": "2060",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2107,23 +2107,23 @@
         "status": "inprogress"
       },
       {
-        "away": "CODM Meknès",
-        "away_team_id": "2070",
-        "bsd_competition_id": "53",
-        "event_id": "657392",
-        "home": "Hassania d'Agadir",
-        "home_team_id": "2060",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Çaykur Rizespor",
         "away_team_id": "189",
         "bsd_competition_id": "11",
         "event_id": "216084",
         "home": "Beşiktaş JK",
         "home_team_id": "196",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Aldershot Town",
+        "away_team_id": "1883",
+        "bsd_competition_id": "91",
+        "event_id": "588375",
+        "home": "Carlisle United",
+        "home_team_id": "1882",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -4091,5 +4091,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T16:17:43.432163+00:00"
+  "updated_at": "2026-12-20T16:18:32.993203+00:00"
 }
