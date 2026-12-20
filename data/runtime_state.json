@@ -1513,23 +1513,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Granada",
-        "away_team_id": "1261",
-        "bsd_competition_id": "38",
-        "event_id": "214968",
-        "home": "CD Castellón",
-        "home_team_id": "1398",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "US Reipertswiller",
         "away_team_id": "9494",
         "bsd_competition_id": "44",
         "event_id": "657417",
         "home": "RC Lens",
         "home_team_id": "99",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Granada",
+        "away_team_id": "1261",
+        "bsd_competition_id": "38",
+        "event_id": "214968",
+        "home": "CD Castellón",
+        "home_team_id": "1398",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2738,7 +2738,7 @@
           ]
         },
         "away_coach_id": 17,
-        "away_score": 2,
+        "away_score": 3,
         "away_score_ht": 1,
         "away_team": "Real Madrid",
         "away_team_id": 57,
@@ -2799,6 +2799,13 @@
       },
       "event_id": "215683",
       "goal_notifications": {
+        "592|78|0": {
+          "caption": "⚽️ گل برای رئال مادرید\n👤 J. Bellingham\n⏱ دقیقه 78\n📊 دپورتیوو لاکرونیا 0 - 3 رئال مادرید",
+          "fingerprint": "goal|away|592|78|0",
+          "kind": "goal",
+          "message_id": 1380,
+          "side": "away"
+        },
         "594|20|0": {
           "caption": "⚽️ گل برای رئال مادرید\n👤 K. Mbappé\n⏱ دقیقه 20\n📊 دپورتیوو لاکرونیا 0 - 1 رئال مادرید",
           "fingerprint": "penalty_goal|away|594|20|0",
@@ -2814,11 +2821,12 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "a6ccc70a41594ede",
+      "last_commentary_id": "4a48b163f06ebb38",
       "lineup_checked_at": "2026-12-20T18:51:40.484057+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:491159980e77e0db": "2026-12-20T21:24:30.771440+00:00",
+        "commentary:4a48b163f06ebb38": "2026-12-20T21:38:31.265034+00:00",
         "commentary:6b020aefe2ead1d2": "2026-12-20T20:20:46.413311+00:00",
         "commentary:c91a998483fc7e48": "2026-12-20T20:22:31.304020+00:00",
         "kickoff": "2026-12-20T19:55:35.965808+00:00",
@@ -2828,7 +2836,8 @@
       "sent_goal_fingerprints": [
         "goal|away|594|20|0",
         "penalty_goal|away|594|20|0",
-        "goal|away|594|65|0"
+        "goal|away|594|65|0",
+        "goal|away|592|78|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3479,5 +3488,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T21:37:25.873543+00:00"
+  "updated_at": "2026-12-20T21:38:31.278536+00:00"
 }
