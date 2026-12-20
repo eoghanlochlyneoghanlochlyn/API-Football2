@@ -1513,56 +1513,23 @@
         "status": "inprogress"
       },
       {
-        "away": "CODM Meknès",
-        "away_team_id": "2070",
-        "bsd_competition_id": "53",
-        "event_id": "657392",
-        "home": "Hassania d'Agadir",
-        "home_team_id": "2060",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Aldershot Town",
-        "away_team_id": "1883",
-        "bsd_competition_id": "91",
-        "event_id": "588375",
-        "home": "Carlisle United",
-        "home_team_id": "1882",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Orlando Pirates",
-        "away_team_id": "608",
-        "bsd_competition_id": "29",
-        "event_id": "649343",
-        "home": "Colombe FC",
-        "home_team_id": "599",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Keçiörengücü",
-        "away_team_id": "3654",
-        "bsd_competition_id": "107",
-        "event_id": "643297",
-        "home": "Muğlaspor",
-        "home_team_id": "8142",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "FC Nouadhibou",
         "away_team_id": "612",
         "bsd_competition_id": "29",
         "event_id": "649342",
         "home": "Wiliete SC",
         "home_team_id": "619",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "CODM Meknès",
+        "away_team_id": "2070",
+        "bsd_competition_id": "53",
+        "event_id": "657392",
+        "home": "Hassania d'Agadir",
+        "home_team_id": "2060",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -1579,6 +1546,39 @@
         "status": "finished"
       },
       {
+        "away": "Keçiörengücü",
+        "away_team_id": "3654",
+        "bsd_competition_id": "107",
+        "event_id": "643297",
+        "home": "Muğlaspor",
+        "home_team_id": "8142",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Orlando Pirates",
+        "away_team_id": "608",
+        "bsd_competition_id": "29",
+        "event_id": "649343",
+        "home": "Colombe FC",
+        "home_team_id": "599",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Aldershot Town",
+        "away_team_id": "1883",
+        "bsd_competition_id": "91",
+        "event_id": "588375",
+        "home": "Carlisle United",
+        "home_team_id": "1882",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Virtus Entella",
         "away_team_id": "1598",
         "bsd_competition_id": "100",
@@ -1590,23 +1590,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Ravenna FC",
-        "away_team_id": "3886",
-        "bsd_competition_id": "103",
-        "event_id": "607215",
-        "home": "Guidonia Montecelio 1937 FC",
-        "home_team_id": "6663",
+        "away": "AC Carpi",
+        "away_team_id": "1278",
+        "bsd_competition_id": "101",
+        "event_id": "606451",
+        "home": "Treviso FBC 1993",
+        "home_team_id": "7276",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
       {
-        "away": "Racing Besançon",
-        "away_team_id": "1691",
+        "away": "Genêts Anglet",
+        "away_team_id": "6226",
         "bsd_competition_id": "44",
-        "event_id": "656604",
-        "home": "US Pays de Saint-Omer",
-        "home_team_id": "9459",
+        "event_id": "656590",
+        "home": "FC Bressuire",
+        "home_team_id": "5303",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1634,61 +1634,6 @@
         "status": "inprogress"
       },
       {
-        "away": "PS Kalamata",
-        "away_team_id": "3427",
-        "bsd_competition_id": "24",
-        "event_id": "219841",
-        "home": "OFI Crete",
-        "home_team_id": "332",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "US Concarneau",
-        "away_team_id": "1639",
-        "bsd_competition_id": "44",
-        "event_id": "656603",
-        "home": "FC Fleury",
-        "home_team_id": "1756",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "AC Carpi",
-        "away_team_id": "1278",
-        "bsd_competition_id": "101",
-        "event_id": "606451",
-        "home": "Treviso FBC 1993",
-        "home_team_id": "7276",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Bourg-en-Bresse",
-        "away_team_id": "1641",
-        "bsd_competition_id": "44",
-        "event_id": "656584",
-        "home": "US Marseille Endoume Catalans",
-        "home_team_id": "6387",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Genêts Anglet",
-        "away_team_id": "6226",
-        "bsd_competition_id": "44",
-        "event_id": "656590",
-        "home": "FC Bressuire",
-        "home_team_id": "5303",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AS Monaco",
         "away_team_id": "101",
         "bsd_competition_id": "44",
@@ -1706,6 +1651,61 @@
         "event_id": "606450",
         "home": "Calcio Lecco 1912",
         "home_team_id": "4991",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Racing Besançon",
+        "away_team_id": "1691",
+        "bsd_competition_id": "44",
+        "event_id": "656604",
+        "home": "US Pays de Saint-Omer",
+        "home_team_id": "9459",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "PS Kalamata",
+        "away_team_id": "3427",
+        "bsd_competition_id": "24",
+        "event_id": "219841",
+        "home": "OFI Crete",
+        "home_team_id": "332",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Ravenna FC",
+        "away_team_id": "3886",
+        "bsd_competition_id": "103",
+        "event_id": "607215",
+        "home": "Guidonia Montecelio 1937 FC",
+        "home_team_id": "6663",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Bourg-en-Bresse",
+        "away_team_id": "1641",
+        "bsd_competition_id": "44",
+        "event_id": "656584",
+        "home": "US Marseille Endoume Catalans",
+        "home_team_id": "6387",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "US Concarneau",
+        "away_team_id": "1639",
+        "bsd_competition_id": "44",
+        "event_id": "656603",
+        "home": "FC Fleury",
+        "home_team_id": "1756",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1733,56 +1733,12 @@
         "status": "inprogress"
       },
       {
-        "away": "Cádiz",
-        "away_team_id": "1270",
-        "bsd_competition_id": "38",
-        "event_id": "214972",
-        "home": "FC Andorra",
-        "home_team_id": "1460",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Club Brugge KV",
-        "away_team_id": "123",
-        "bsd_competition_id": "14",
-        "event_id": "212849",
-        "home": "Royale Union Saint-Gilloise",
-        "home_team_id": "116",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "AEK Athens",
         "away_team_id": "329",
         "bsd_competition_id": "24",
         "event_id": "219838",
         "home": "Aris Thessaloniki",
         "home_team_id": "327",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Levante UD",
-        "away_team_id": "46",
-        "bsd_competition_id": "3",
-        "event_id": "215685",
-        "home": "Getafe",
-        "home_team_id": "50",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Leganés",
-        "away_team_id": "1268",
-        "bsd_competition_id": "38",
-        "event_id": "214974",
-        "home": "Sporting Gijón",
-        "home_team_id": "1267",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -1799,6 +1755,50 @@
         "status": "inprogress"
       },
       {
+        "away": "Club Brugge KV",
+        "away_team_id": "123",
+        "bsd_competition_id": "14",
+        "event_id": "212849",
+        "home": "Royale Union Saint-Gilloise",
+        "home_team_id": "116",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Leganés",
+        "away_team_id": "1268",
+        "bsd_competition_id": "38",
+        "event_id": "214974",
+        "home": "Sporting Gijón",
+        "home_team_id": "1267",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Cádiz",
+        "away_team_id": "1270",
+        "bsd_competition_id": "38",
+        "event_id": "214972",
+        "home": "FC Andorra",
+        "home_team_id": "1460",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Levante UD",
+        "away_team_id": "46",
+        "bsd_competition_id": "3",
+        "event_id": "215685",
+        "home": "Getafe",
+        "home_team_id": "50",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Bayer Leverkusen",
         "away_team_id": "9549",
         "bsd_competition_id": "116",
@@ -1810,23 +1810,23 @@
         "status": "inprogress"
       },
       {
+        "away": "CS Marítimo",
+        "away_team_id": "1311",
+        "bsd_competition_id": "2",
+        "event_id": "215601",
+        "home": "CF Estrela Amadora",
+        "home_team_id": "34",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      },
+      {
         "away": "Kawkab Athletic Club Marrakech",
         "away_team_id": "2065",
         "bsd_competition_id": "53",
         "event_id": "657393",
         "home": "Renaissance Zemamra",
         "home_team_id": "2072",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
-      },
-      {
-        "away": "Feirense",
-        "away_team_id": "1312",
-        "bsd_competition_id": "88",
-        "event_id": "375438",
-        "home": "Torreense",
-        "home_team_id": "2213",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -1843,12 +1843,12 @@
         "status": "notstarted"
       },
       {
-        "away": "CS Marítimo",
-        "away_team_id": "1311",
-        "bsd_competition_id": "2",
-        "event_id": "215601",
-        "home": "CF Estrela Amadora",
-        "home_team_id": "34",
+        "away": "Feirense",
+        "away_team_id": "1312",
+        "bsd_competition_id": "88",
+        "event_id": "375438",
+        "home": "Torreense",
+        "home_team_id": "2213",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "notstarted"
@@ -1981,7 +1981,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "ed4e0f5b545b298d",
+      "last_commentary_id": "d85eaffd20d27336",
       "lineup_checked_at": "2026-12-20T15:21:29.167127+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3871,5 +3871,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-20T17:56:30.264559+00:00"
+  "updated_at": "2026-12-20T17:57:42.149667+00:00"
 }
