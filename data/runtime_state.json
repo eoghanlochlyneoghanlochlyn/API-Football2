@@ -1480,11 +1480,11 @@
     "since": "2026-12-21T00:07:32.070128Z"
   },
   "last_scan": {
-    "at": "2026-12-20T23:59:22.308114+00:00",
+    "at": "2026-12-21T00:09:29.731578+00:00",
     "eligible_added_or_refreshed": 0,
-    "fixtures_seen": 165,
-    "window_from": "2026-12-20",
-    "window_to": "2026-12-21"
+    "fixtures_seen": 29,
+    "window_from": "2026-12-21",
+    "window_to": "2026-12-22"
   },
   "live_discovery": {
     "already_queued": [],
@@ -3283,5 +3283,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-21T00:08:31.077625+00:00"
+  "updated_at": "2026-12-21T00:09:35.518614+00:00"
 }
