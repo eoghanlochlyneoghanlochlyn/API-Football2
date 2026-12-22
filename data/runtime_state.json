@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -1499,8 +1499,8 @@
         "home": "Fenerbahçe",
         "home_team_id": "134",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Sporting CP B U21",
@@ -2238,5 +2238,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-22T19:22:46.797355+00:00"
+  "updated_at": "2026-12-22T19:23:27.825411+00:00"
 }
