@@ -2040,8 +2040,8 @@
         "home": "Union Touarga Sport",
         "home_team_id": "2062",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Juve Stabia",
@@ -2257,7 +2257,7 @@
         "websocket_plus": true
       },
       "event_id": "209700",
-      "last_commentary_id": "a0926d6fbbdaec96",
+      "last_commentary_id": "bfc053a4fdf2559b",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2993,5 +2993,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:56:32.487112+00:00"
+  "updated_at": "2026-12-26T17:57:27.351033+00:00"
 }
