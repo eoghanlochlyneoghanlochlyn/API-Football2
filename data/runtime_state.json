@@ -2529,6 +2529,13 @@
       },
       "event_id": "209703",
       "goal_notifications": {
+        "706|41|0": {
+          "caption": "⚽️ گل برای نیوکاسل یونایتد\n👤 J. Murphy\n⏱ دقیقه 41\n📊 نیوکاسل یونایتد 1 - 1 منچسترسیتی",
+          "fingerprint": "goal|home|706|41|0",
+          "kind": "goal",
+          "message_id": 1730,
+          "side": "home"
+        },
         "852|17|0": {
           "caption": "⚽️ گل برای منچسترسیتی\n👤 E. Haaland\n⏱ دقیقه 17\n📊 نیوکاسل یونایتد 0 - 1 منچسترسیتی",
           "fingerprint": "goal|away|852|17|0",
@@ -2537,17 +2544,19 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "b6279e6ead50f344",
+      "last_commentary_id": "93c6f7b1d75eb877",
       "lineup_checked_at": "2026-12-26T18:50:45.348892+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:0f651817684b6cad": "2026-12-26T20:18:35.965934+00:00",
+        "commentary:93c6f7b1d75eb877": "2026-12-26T20:42:30.831275+00:00",
         "kickoff": "2026-12-26T19:55:36.470689+00:00",
         "lineups": "2026-12-26T18:50:47.665505+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
-        "goal|away|852|17|0"
+        "goal|away|852|17|0",
+        "goal|home|706|41|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3105,5 +3114,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T20:41:35.364851+00:00"
+  "updated_at": "2026-12-26T20:42:30.945573+00:00"
 }
