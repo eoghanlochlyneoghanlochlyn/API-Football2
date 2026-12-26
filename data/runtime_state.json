@@ -2027,7 +2027,7 @@
         "home": "Hull City",
         "home_team_id": "204",
         "mapped_source_competition_id": null,
-        "status": "inprogress"
+        "status": "finished"
       }
     ],
     "received": 3,
@@ -2231,7 +2231,7 @@
       "status": "scheduled"
     },
     "209700": {
-      "api_status": "inprogress",
+      "api_status": "finished",
       "discovered_at": "2026-12-25T20:04:54.487716+00:00",
       "event": {
         "attendance": null,
@@ -2285,7 +2285,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "2nd_half",
+        "period": "FT",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2298,7 +2298,7 @@
         "season_id": 1058,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "inprogress",
+        "status": "finished",
         "travel_distance_km": 175,
         "venue_id": 199,
         "weather": {
@@ -2326,7 +2326,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "10a467f02fc7cc49",
+      "last_commentary_id": "eea94ce8e21a91a8",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3072,5 +3072,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:24:28.150134+00:00"
+  "updated_at": "2026-12-26T19:25:33.694447+00:00"
 }
