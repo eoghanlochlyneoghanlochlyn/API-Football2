@@ -2085,7 +2085,7 @@
         "home_team_id": "5186",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -2993,5 +2993,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:02:33.915394+00:00"
+  "updated_at": "2026-12-26T18:03:47.500716+00:00"
 }
