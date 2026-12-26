@@ -2468,8 +2468,8 @@
           ]
         },
         "away_coach_id": 1916,
-        "away_score": 0,
-        "away_score_ht": 0,
+        "away_score": 1,
+        "away_score_ht": 1,
         "away_team": "Manchester City",
         "away_team_id": 12,
         "current_minute": null,
@@ -2528,14 +2528,27 @@
         "websocket_plus": true
       },
       "event_id": "209703",
-      "last_commentary_id": "04706db2c3bdd38d",
+      "goal_notifications": {
+        "852|17|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 E. Haaland\n⏱ دقیقه 17\n📊 نیوکاسل یونایتد 0 - 1 منچسترسیتی",
+          "fingerprint": "goal|away|852|17|0",
+          "kind": "goal",
+          "message_id": 1728,
+          "side": "away"
+        }
+      },
+      "last_commentary_id": "0f651817684b6cad",
       "lineup_checked_at": "2026-12-26T18:50:45.348892+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:0f651817684b6cad": "2026-12-26T20:18:35.965934+00:00",
         "kickoff": "2026-12-26T19:55:36.470689+00:00",
         "lineups": "2026-12-26T18:50:47.665505+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|away|852|17|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -3092,5 +3105,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T20:17:33.004978+00:00"
+  "updated_at": "2026-12-26T20:18:35.973426+00:00"
 }
