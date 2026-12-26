@@ -2121,39 +2121,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Brighton & Hove Albion",
-        "away_team_id": "5",
-        "bsd_competition_id": "1",
-        "event_id": "209699",
-        "home": "Fulham",
-        "home_team_id": "6",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Brentford",
-        "away_team_id": "16",
-        "bsd_competition_id": "1",
-        "event_id": "209701",
-        "home": "Ipswich Town",
-        "home_team_id": "200",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Motherwell",
-        "away_team_id": "225",
-        "bsd_competition_id": "13",
-        "event_id": "211219",
-        "home": "Celtic",
-        "home_team_id": "132",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Dundee United",
         "away_team_id": "227",
         "bsd_competition_id": "13",
@@ -2622,6 +2589,39 @@
         "event_id": "657674",
         "home": "Partick Thistle",
         "home_team_id": "2088",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Brentford",
+        "away_team_id": "16",
+        "bsd_competition_id": "1",
+        "event_id": "209701",
+        "home": "Ipswich Town",
+        "home_team_id": "200",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Brighton & Hove Albion",
+        "away_team_id": "5",
+        "bsd_competition_id": "1",
+        "event_id": "209699",
+        "home": "Fulham",
+        "home_team_id": "6",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Motherwell",
+        "away_team_id": "225",
+        "bsd_competition_id": "13",
+        "event_id": "211219",
+        "home": "Celtic",
+        "home_team_id": "132",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3434,5 +3434,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T15:51:46.589012+00:00"
+  "updated_at": "2026-12-26T15:52:38.047546+00:00"
 }
