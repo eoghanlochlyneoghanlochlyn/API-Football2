@@ -2310,6 +2310,7 @@
         "websocket_plus": true
       },
       "event_id": "209700",
+      "final_stats_closed": true,
       "finished_at": "2026-12-26T19:26:29.816998+00:00",
       "goal_notifications": {
         "328|45|1": {
@@ -2336,7 +2337,9 @@
         "commentary:dbeef1ee4f5aa9e3": "2026-12-26T18:17:34.015948+00:00",
         "full_time": "2026-12-26T19:26:31.956953+00:00",
         "kickoff": "2026-12-26T17:25:36.480844+00:00",
-        "lineups": "2026-12-26T16:20:47.554701+00:00"
+        "lineups": "2026-12-26T16:20:47.554701+00:00",
+        "team_stats": "2026-12-26T19:32:48.985944+00:00",
+        "top_players": "2026-12-26T19:32:53.137225+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
@@ -2344,7 +2347,9 @@
         "goal|home|6184|60|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-26T19:32:46.852113+00:00",
+      "top_players_checked_at": "2026-12-26T19:32:46.852113+00:00"
     },
     "209702": {
       "api_status": "notstarted",
@@ -3074,5 +3079,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:31:26.337132+00:00"
+  "updated_at": "2026-12-26T19:32:53.143322+00:00"
 }
