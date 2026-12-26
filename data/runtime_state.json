@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2011,7 +2011,7 @@
     "since": "2026-12-26T19:18:28.090729Z"
   },
   "last_scan": {
-    "at": "2026-12-26T19:09:31.137107+00:00",
+    "at": "2026-12-26T19:20:50.223421+00:00",
     "eligible_added_or_refreshed": 4,
     "fixtures_seen": 110,
     "window_from": "2026-12-26",
@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "KVC Westerlo",
-        "away_team_id": "241",
-        "bsd_competition_id": "14",
-        "event_id": "212858",
-        "home": "Oud-Heverlee Leuven",
-        "home_team_id": "242",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Rangers",
         "away_team_id": "145",
@@ -2337,7 +2326,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "c94c602d04ccb153",
+      "last_commentary_id": "d48cecdd027b4953",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2469,7 +2458,7 @@
         "event_date": "2026-12-26T20:00:00+00:00",
         "extra_time_score": null,
         "group_name": null,
-        "has_xg": false,
+        "has_xg": true,
         "highlights": [],
         "home_coach": {
           "country": "Germany",
@@ -3083,5 +3072,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:19:27.649486+00:00"
+  "updated_at": "2026-12-26T19:20:51.695220+00:00"
 }
