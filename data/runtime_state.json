@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2011,8 +2011,8 @@
     "since": "2026-12-26T19:07:27.675507Z"
   },
   "last_scan": {
-    "at": "2026-12-26T18:58:28.957310+00:00",
-    "eligible_added_or_refreshed": 3,
+    "at": "2026-12-26T19:09:31.137107+00:00",
+    "eligible_added_or_refreshed": 4,
     "fixtures_seen": 110,
     "window_from": "2026-12-26",
     "window_to": "2026-12-27"
@@ -2040,8 +2040,8 @@
         "home": "Oud-Heverlee Leuven",
         "home_team_id": "242",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Rangers",
@@ -2149,6 +2149,92 @@
         "websocket_plus": true
       },
       "event_id": "209696",
+      "selection_reason": "selected_club",
+      "sent": {},
+      "sent_event_ids": [],
+      "source": "auto",
+      "status": "scheduled"
+    },
+    "209697": {
+      "api_status": "notstarted",
+      "discovered_at": "2026-12-26T19:09:34.278199+00:00",
+      "event": {
+        "attendance": null,
+        "away_coach": {
+          "country": "Spain",
+          "defensive_line": "mid",
+          "id": 488,
+          "name": "Mikel Arteta",
+          "preferred_formation": "4-2-3-1",
+          "pressing_intensity": 0.494,
+          "short_name": "M. Arteta",
+          "tactical_profile": "attacking",
+          "top_styles": [
+            "tiki_taka",
+            "ball_dominant"
+          ]
+        },
+        "away_coach_id": 488,
+        "away_score": null,
+        "away_score_ht": null,
+        "away_team": "Arsenal",
+        "away_team_id": 18,
+        "current_minute": null,
+        "event_date": "2026-12-27T19:00:00+00:00",
+        "extra_time_score": null,
+        "group_name": null,
+        "has_xg": false,
+        "highlights": [],
+        "home_coach": {
+          "country": "Denmark",
+          "defensive_line": "high",
+          "id": 5006,
+          "name": "Thomas Frank",
+          "preferred_formation": "3-4-2-1",
+          "pressing_intensity": 0.578,
+          "short_name": "T. Frank",
+          "tactical_profile": "balanced",
+          "top_styles": [
+            "chaos_ball",
+            "moments_fc"
+          ]
+        },
+        "home_coach_id": 5006,
+        "home_score": null,
+        "home_score_ht": null,
+        "home_team": "Crystal Palace",
+        "home_team_id": 14,
+        "id": 209697,
+        "is_local_derby": true,
+        "is_neutral_ground": false,
+        "league_id": 1,
+        "live_websocket": true,
+        "penalty_shootout": null,
+        "period": "",
+        "period_started_at": null,
+        "pitch_condition": null,
+        "previous_leg_event_id": null,
+        "realtime_odds": true,
+        "referee_id": 1907,
+        "replaced_by": null,
+        "round_label": "Regular season · Matchday 17",
+        "round_name": "",
+        "round_number": 17,
+        "season_id": 1058,
+        "stage": "regular-season",
+        "stage_name": "Regular season",
+        "status": "notstarted",
+        "travel_distance_km": 18,
+        "venue_id": 14,
+        "weather": {
+          "code": 51,
+          "description": null,
+          "temperature_c": 9,
+          "wind_speed": 19.0
+        },
+        "websocket_plus": true
+      },
+      "event_id": "209697",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2997,5 +3083,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:08:30.336416+00:00"
+  "updated_at": "2026-12-26T19:09:35.675657+00:00"
 }
