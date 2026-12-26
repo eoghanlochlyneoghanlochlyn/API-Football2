@@ -2231,17 +2231,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Wigan Athletic",
-        "away_team_id": "1245",
-        "bsd_competition_id": "86",
-        "event_id": "224288",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sunderland",
         "away_team_id": "7",
         "bsd_competition_id": "1",
@@ -2380,6 +2369,17 @@
         "event_id": "224287",
         "home": "Burton Albion",
         "home_team_id": "1420",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Wigan Athletic",
+        "away_team_id": "1245",
+        "bsd_competition_id": "86",
+        "event_id": "224288",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2999,7 +2999,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "dc1dfa1150f3e130",
+      "last_commentary_id": "dfdb73b9bb08d561",
       "lineup_checked_at": "2026-12-26T14:42:38.207630+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3456,5 +3456,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T16:13:30.478556+00:00"
+  "updated_at": "2026-12-26T16:14:33.800586+00:00"
 }
