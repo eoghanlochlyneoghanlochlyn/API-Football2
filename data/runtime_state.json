@@ -2030,7 +2030,7 @@
         "status": "inprogress"
       }
     ],
-    "received": 5,
+    "received": 6,
     "rejected": [
       {
         "away": "Renaissance Zemamra",
@@ -2075,6 +2075,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "AS FAR Rabat",
+        "away_team_id": "586",
+        "bsd_competition_id": "53",
+        "event_id": "657400",
+        "home": "Moghreb Atlético Tetuán",
+        "home_team_id": "5186",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2982,5 +2993,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:54:40.438170+00:00"
+  "updated_at": "2026-12-26T17:55:40.150785+00:00"
 }
