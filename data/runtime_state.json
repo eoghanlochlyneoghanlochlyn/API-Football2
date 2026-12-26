@@ -2044,17 +2044,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Tamworth",
-        "away_team_id": "1875",
-        "bsd_competition_id": "91",
-        "event_id": "588385",
-        "home": "Solihull Moors",
-        "home_team_id": "4744",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "St. Mirren",
         "away_team_id": "230",
         "bsd_competition_id": "13",
@@ -2083,17 +2072,6 @@
         "event_id": "224286",
         "home": "Bradford City",
         "home_team_id": "1416",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Raith Rovers",
-        "away_team_id": "4905",
-        "bsd_competition_id": "130",
-        "event_id": "657672",
-        "home": "Dunfermline Athletic",
-        "home_team_id": "2054",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2143,17 +2121,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Cambridge United",
-        "away_team_id": "1413",
-        "bsd_competition_id": "86",
-        "event_id": "224294",
-        "home": "Notts County",
-        "home_team_id": "1437",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Port Vale",
         "away_team_id": "1417",
         "bsd_competition_id": "87",
@@ -2187,23 +2154,23 @@
         "status": "inprogress"
       },
       {
-        "away": "Brighton & Hove Albion",
-        "away_team_id": "5",
-        "bsd_competition_id": "1",
-        "event_id": "209699",
-        "home": "Fulham",
-        "home_team_id": "6",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Motherwell",
         "away_team_id": "225",
         "bsd_competition_id": "13",
         "event_id": "211219",
         "home": "Celtic",
         "home_team_id": "132",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Brighton & Hove Albion",
+        "away_team_id": "5",
+        "bsd_competition_id": "1",
+        "event_id": "209699",
+        "home": "Fulham",
+        "home_team_id": "6",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2341,6 +2308,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Cambridge United",
+        "away_team_id": "1413",
+        "bsd_competition_id": "86",
+        "event_id": "224294",
+        "home": "Notts County",
+        "home_team_id": "1437",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Wycombe Wanderers",
         "away_team_id": "1257",
         "bsd_competition_id": "86",
@@ -2402,6 +2380,28 @@
         "event_id": "224796",
         "home": "Salford City",
         "home_team_id": "1436",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Tamworth",
+        "away_team_id": "1875",
+        "bsd_competition_id": "91",
+        "event_id": "588385",
+        "home": "Solihull Moors",
+        "home_team_id": "4744",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Raith Rovers",
+        "away_team_id": "4905",
+        "bsd_competition_id": "130",
+        "event_id": "657672",
+        "home": "Dunfermline Athletic",
+        "home_team_id": "2054",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3088,7 +3088,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "ce9c9f71d39ba5de",
+      "last_commentary_id": "940fcba622b3555c",
       "lineup_checked_at": "2026-12-26T14:42:38.207630+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3545,5 +3545,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T16:39:31.302366+00:00"
+  "updated_at": "2026-12-26T16:40:53.037842+00:00"
 }
