@@ -2027,7 +2027,7 @@
         "home": "Newcastle United",
         "home_team_id": "4",
         "mapped_source_competition_id": null,
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "received": 5,
@@ -2460,7 +2460,7 @@
       "status": "scheduled"
     },
     "209703": {
-      "api_status": "notstarted",
+      "api_status": "inprogress",
       "discovered_at": "2026-12-25T20:04:54.486913+00:00",
       "event": {
         "attendance": null,
@@ -2480,7 +2480,7 @@
         },
         "away_coach_id": 1916,
         "away_score": 0,
-        "away_score_ht": null,
+        "away_score_ht": 0,
         "away_team": "Manchester City",
         "away_team_id": 12,
         "current_minute": null,
@@ -2505,7 +2505,7 @@
         },
         "home_coach_id": 281,
         "home_score": 0,
-        "home_score_ht": null,
+        "home_score_ht": 0,
         "home_team": "Newcastle United",
         "home_team_id": 4,
         "id": 209703,
@@ -2514,7 +2514,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": null,
+        "period": "1st_half",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2527,7 +2527,7 @@
         "season_id": 1058,
         "stage": "regular-season",
         "stage_name": "Regular season",
-        "status": "notstarted",
+        "status": "inprogress",
         "travel_distance_km": 170,
         "venue_id": 4,
         "weather": {
@@ -3103,5 +3103,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T20:01:30.315828+00:00"
+  "updated_at": "2026-12-26T20:02:30.126617+00:00"
 }
