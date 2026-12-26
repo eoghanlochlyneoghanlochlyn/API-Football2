@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 5,
+    "received": 4,
     "rejected": [
-      {
-        "away": "Juve Stabia",
-        "away_team_id": "1606",
-        "bsd_competition_id": "100",
-        "event_id": "605788",
-        "home": "US Avellino 1912",
-        "home_team_id": "1602",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "KVC Westerlo",
         "away_team_id": "241",
@@ -2996,5 +2985,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:19:24.223504+00:00"
+  "updated_at": "2026-12-26T18:20:49.151611+00:00"
 }
