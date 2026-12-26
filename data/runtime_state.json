@@ -2197,7 +2197,7 @@
           ]
         },
         "away_coach_id": 547,
-        "away_score": null,
+        "away_score": 0,
         "away_score_ht": null,
         "away_team": "Liverpool FC",
         "away_team_id": 1,
@@ -2222,7 +2222,7 @@
           ]
         },
         "home_coach_id": 186,
-        "home_score": null,
+        "home_score": 0,
         "home_score_ht": null,
         "home_team": "Hull City",
         "home_team_id": 204,
@@ -2992,5 +2992,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:28:32.571449+00:00"
+  "updated_at": "2026-12-26T17:29:30.275756+00:00"
 }
