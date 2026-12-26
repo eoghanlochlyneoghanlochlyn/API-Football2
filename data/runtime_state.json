@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2011,7 +2011,7 @@
     "since": "2026-12-26T16:58:29.680711Z"
   },
   "last_scan": {
-    "at": "2026-12-26T16:50:40.578659+00:00",
+    "at": "2026-12-26T17:01:28.551178+00:00",
     "eligible_added_or_refreshed": 4,
     "fixtures_seen": 110,
     "window_from": "2026-12-26",
@@ -2030,18 +2030,18 @@
         "status": "finished"
       }
     ],
-    "received": 57,
+    "received": 56,
     "rejected": [
       {
-        "away": "Rochdale",
-        "away_team_id": "3702",
-        "bsd_competition_id": "87",
-        "event_id": "224795",
-        "home": "Rotherham United",
-        "home_team_id": "1425",
+        "away": "Leyton Orient",
+        "away_team_id": "1439",
+        "bsd_competition_id": "86",
+        "event_id": "224293",
+        "home": "Milton Keynes Dons",
+        "home_team_id": "1256",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Accrington Stanley",
@@ -2088,28 +2088,6 @@
         "status": "finished"
       },
       {
-        "away": "Wigan Athletic",
-        "away_team_id": "1245",
-        "bsd_competition_id": "86",
-        "event_id": "224288",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Crewe Alexandra",
-        "away_team_id": "1448",
-        "bsd_competition_id": "87",
-        "event_id": "224793",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Southampton",
         "away_team_id": "205",
         "bsd_competition_id": "12",
@@ -2121,34 +2099,23 @@
         "status": "finished"
       },
       {
+        "away": "Cercle Brugge",
+        "away_team_id": "235",
+        "bsd_competition_id": "14",
+        "event_id": "212856",
+        "home": "KV Kortrijk",
+        "home_team_id": "2763",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Bromley",
         "away_team_id": "1424",
         "bsd_competition_id": "86",
         "event_id": "224291",
         "home": "Luton Town",
         "home_team_id": "1251",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Leyton Orient",
-        "away_team_id": "1439",
-        "bsd_competition_id": "86",
-        "event_id": "224293",
-        "home": "Milton Keynes Dons",
-        "home_team_id": "1256",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Wycombe Wanderers",
-        "away_team_id": "1257",
-        "bsd_competition_id": "86",
-        "event_id": "224296",
-        "home": "Peterborough United",
-        "home_team_id": "1254",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2182,17 +2149,6 @@
         "event_id": "224289",
         "home": "Huddersfield Town",
         "home_team_id": "1250",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Cercle Brugge",
-        "away_team_id": "235",
-        "bsd_competition_id": "14",
-        "event_id": "212856",
-        "home": "KV Kortrijk",
-        "home_team_id": "2763",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2330,6 +2286,39 @@
         "status": "finished"
       },
       {
+        "away": "Rochdale",
+        "away_team_id": "3702",
+        "bsd_competition_id": "87",
+        "event_id": "224795",
+        "home": "Rotherham United",
+        "home_team_id": "1425",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Wycombe Wanderers",
+        "away_team_id": "1257",
+        "bsd_competition_id": "86",
+        "event_id": "224296",
+        "home": "Peterborough United",
+        "home_team_id": "1254",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Wigan Athletic",
+        "away_team_id": "1245",
+        "bsd_competition_id": "86",
+        "event_id": "224288",
+        "home": "Doncaster Rovers",
+        "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Stenhousemuir",
         "away_team_id": "10310",
         "bsd_competition_id": "130",
@@ -2361,6 +2350,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "Crewe Alexandra",
+        "away_team_id": "1448",
+        "bsd_competition_id": "87",
+        "event_id": "224793",
+        "home": "Fleetwood Town",
+        "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Sunderland",
@@ -2490,17 +2490,6 @@
         "event_id": "224789",
         "home": "Cheltenham Town",
         "home_team_id": "1426",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Queen's Park FC",
-        "away_team_id": "5877",
-        "bsd_competition_id": "130",
-        "event_id": "657674",
-        "home": "Partick Thistle",
-        "home_team_id": "2088",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3079,6 +3068,7 @@
         "websocket_plus": true
       },
       "event_id": "209704",
+      "final_stats_closed": true,
       "finished_at": "2026-12-26T16:56:27.381565+00:00",
       "goal_notifications": {
         "30733|12|0": {
@@ -3097,14 +3087,18 @@
         "commentary:6a5f0c13f5139513": "2026-12-26T15:15:38.627402+00:00",
         "full_time": "2026-12-26T16:56:29.078801+00:00",
         "kickoff": "2026-12-26T14:55:39.857213+00:00",
-        "lineups": "2026-12-26T14:42:41.119534+00:00"
+        "lineups": "2026-12-26T14:42:41.119534+00:00",
+        "team_stats": "2026-12-26T17:01:32.476428+00:00",
+        "top_players": "2026-12-26T17:01:39.369910+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|home|30733|12|0"
       ],
       "source": "auto",
-      "status": "finished_pending_stats"
+      "status": "finished",
+      "team_stats_checked_at": "2026-12-26T17:01:29.766979+00:00",
+      "top_players_checked_at": "2026-12-26T17:01:29.766979+00:00"
     },
     "215334": {
       "api_status": "notstarted",
@@ -3547,5 +3541,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T16:59:24.695887+00:00"
+  "updated_at": "2026-12-26T17:01:39.377011+00:00"
 }
