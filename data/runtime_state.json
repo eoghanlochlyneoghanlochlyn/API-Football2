@@ -2040,8 +2040,8 @@
         "home": "US Avellino 1912",
         "home_team_id": "1602",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "KVC Westerlo",
@@ -2982,5 +2982,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:08:29.588999+00:00"
+  "updated_at": "2026-12-26T18:09:31.352583+00:00"
 }
