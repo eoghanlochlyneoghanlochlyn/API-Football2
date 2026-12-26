@@ -2426,6 +2426,7 @@
         "websocket_plus": true
       },
       "event_id": "209703",
+      "lineup_checked_at": "2026-12-26T18:45:42.793233+00:00",
       "selection_reason": "selected_club",
       "sent": {},
       "sent_event_ids": [],
@@ -2985,5 +2986,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:44:32.244567+00:00"
+  "updated_at": "2026-12-26T18:45:43.255073+00:00"
 }
