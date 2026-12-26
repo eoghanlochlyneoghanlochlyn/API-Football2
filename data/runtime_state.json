@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2011,7 +2011,7 @@
     "since": "2026-12-26T15:11:41.232991Z"
   },
   "last_scan": {
-    "at": "2026-12-26T15:04:27.458375+00:00",
+    "at": "2026-12-26T15:14:28.748945+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 110,
     "window_from": "2026-12-26",
@@ -2040,8 +2040,8 @@
         "home": "US Ben Guerdane",
         "home_team_id": "1909",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Hornchurch",
@@ -2061,6 +2061,28 @@
         "event_id": "224289",
         "home": "Huddersfield Town",
         "home_team_id": "1250",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "FC Halifax Town",
+        "away_team_id": "1889",
+        "bsd_competition_id": "91",
+        "event_id": "588381",
+        "home": "Harrogate Town",
+        "home_team_id": "1431",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Tamworth",
+        "away_team_id": "1875",
+        "bsd_competition_id": "91",
+        "event_id": "588385",
+        "home": "Solihull Moors",
+        "home_team_id": "4744",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2517,17 +2539,6 @@
         "status": "inprogress"
       },
       {
-        "away": "FC Halifax Town",
-        "away_team_id": "1889",
-        "bsd_competition_id": "91",
-        "event_id": "588381",
-        "home": "Harrogate Town",
-        "home_team_id": "1431",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Boston United",
         "away_team_id": "3876",
         "bsd_competition_id": "91",
@@ -2556,17 +2567,6 @@
         "event_id": "588384",
         "home": "Scunthorpe United",
         "home_team_id": "1252",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Tamworth",
-        "away_team_id": "1875",
-        "bsd_competition_id": "91",
-        "event_id": "588385",
-        "home": "Solihull Moors",
-        "home_team_id": "4744",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2944,7 +2944,7 @@
           ]
         },
         "home_coach_id": 563,
-        "home_score": 0,
+        "home_score": 1,
         "home_score_ht": 0,
         "home_team": "Tottenham Hotspur",
         "home_team_id": 9,
@@ -2979,14 +2979,27 @@
         "websocket_plus": true
       },
       "event_id": "209704",
-      "last_commentary_id": "d4c2136ea869add7",
+      "goal_notifications": {
+        "30733|12|0": {
+          "caption": "⚽️ گل برای تاتنهام\n👤 J. Maddison\n⏱ دقیقه 12\n📊 تاتنهام 1 - 0 بورنموث",
+          "fingerprint": "goal|home|30733|12|0",
+          "kind": "goal",
+          "message_id": 1709,
+          "side": "home"
+        }
+      },
+      "last_commentary_id": "533b52e07ed784ca",
       "lineup_checked_at": "2026-12-26T14:42:38.207630+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:533b52e07ed784ca": "2026-12-26T15:14:35.285558+00:00",
         "kickoff": "2026-12-26T14:55:39.857213+00:00",
         "lineups": "2026-12-26T14:42:41.119534+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|home|30733|12|0"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -3431,5 +3444,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T15:13:29.651449+00:00"
+  "updated_at": "2026-12-26T15:14:35.293822+00:00"
 }
