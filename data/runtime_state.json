@@ -2018,8 +2018,19 @@
     "window_to": "2026-12-27"
   },
   "live_discovery": {
-    "already_queued": [],
-    "received": 3,
+    "already_queued": [
+      {
+        "away": "Manchester City",
+        "away_team_id": "12",
+        "bsd_competition_id": "1",
+        "event_id": "209703",
+        "home": "Newcastle United",
+        "home_team_id": "4",
+        "mapped_source_competition_id": null,
+        "status": "notstarted"
+      }
+    ],
+    "received": 5,
     "rejected": [
       {
         "away": "AS FAR Rabat",
@@ -2053,6 +2064,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Maghreb Fes",
+        "away_team_id": "2071",
+        "bsd_competition_id": "53",
+        "event_id": "657401",
+        "home": "CODM Meknès",
+        "home_team_id": "2070",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
       }
     ],
     "selected": []
@@ -2492,7 +2514,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "",
+        "period": null,
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2520,11 +2542,12 @@
       "lineup_checked_at": "2026-12-26T18:50:45.348892+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "kickoff": "2026-12-26T19:55:36.470689+00:00",
         "lineups": "2026-12-26T18:50:47.665505+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
-      "status": "scheduled"
+      "status": "live"
     },
     "209704": {
       "api_status": "finished",
@@ -3079,5 +3102,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:54:30.169198+00:00"
+  "updated_at": "2026-12-26T19:55:36.645769+00:00"
 }
