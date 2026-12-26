@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "Royale Union Saint-Gilloise",
-        "away_team_id": "116",
-        "bsd_competition_id": "14",
-        "event_id": "212861",
-        "home": "Standard Liège",
-        "home_team_id": "239",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "SK Beveren",
         "away_team_id": "2414",
@@ -2551,7 +2540,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "40d113930ad2ad4d",
+      "last_commentary_id": "1b941ca841092ebf",
       "lineup_checked_at": "2026-12-26T18:50:45.348892+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3123,5 +3112,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T21:44:28.527101+00:00"
+  "updated_at": "2026-12-26T21:46:13.059788+00:00"
 }
