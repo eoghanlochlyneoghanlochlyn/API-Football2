@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2019,19 +2019,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 4,
+    "received": 3,
     "rejected": [
-      {
-        "away": "Rangers",
-        "away_team_id": "145",
-        "bsd_competition_id": "13",
-        "event_id": "211223",
-        "home": "Kilmarnock",
-        "home_team_id": "223",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "AS FAR Rabat",
         "away_team_id": "586",
@@ -2052,7 +2041,7 @@
         "home_team_id": "238",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       },
       {
         "away": "Royale Union Saint-Gilloise",
@@ -2063,7 +2052,7 @@
         "home_team_id": "239",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
-        "status": "notstarted"
+        "status": "inprogress"
       }
     ],
     "selected": []
@@ -3090,5 +3079,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:46:28.832394+00:00"
+  "updated_at": "2026-12-26T19:47:44.565505+00:00"
 }
