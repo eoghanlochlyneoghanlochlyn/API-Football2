@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 5,
+    "received": 4,
     "rejected": [
-      {
-        "away": "AS FAR Rabat",
-        "away_team_id": "586",
-        "bsd_competition_id": "53",
-        "event_id": "657400",
-        "home": "Moghreb Atlético Tetuán",
-        "home_team_id": "5186",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "SK Beveren",
         "away_team_id": "2414",
@@ -3103,5 +3092,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T20:08:43.432394+00:00"
+  "updated_at": "2026-12-26T20:09:26.013615+00:00"
 }
