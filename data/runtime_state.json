@@ -2018,20 +2018,20 @@
     "window_to": "2026-12-27"
   },
   "live_discovery": {
-    "already_queued": [],
-    "received": 5,
-    "rejected": [
+    "already_queued": [
       {
-        "away": "Rochdale",
-        "away_team_id": "3702",
-        "bsd_competition_id": "87",
-        "event_id": "224795",
-        "home": "Rotherham United",
-        "home_team_id": "1425",
+        "away": "Liverpool FC",
+        "away_team_id": "1",
+        "bsd_competition_id": "1",
+        "event_id": "209700",
+        "home": "Hull City",
+        "home_team_id": "204",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
+        "status": "notstarted"
+      }
+    ],
+    "received": 6,
+    "rejected": [
       {
         "away": "Crewe Alexandra",
         "away_team_id": "1448",
@@ -2042,6 +2042,17 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
+      },
+      {
+        "away": "Rochdale",
+        "away_team_id": "3702",
+        "bsd_competition_id": "87",
+        "event_id": "224795",
+        "home": "Rotherham United",
+        "home_team_id": "1425",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
       },
       {
         "away": "Renaissance Zemamra",
@@ -2221,7 +2232,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "",
+        "period": null,
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2249,11 +2260,12 @@
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "kickoff": "2026-12-26T17:25:36.480844+00:00",
         "lineups": "2026-12-26T16:20:47.554701+00:00"
       },
       "sent_event_ids": [],
       "source": "auto",
-      "status": "scheduled"
+      "status": "live"
     },
     "209702": {
       "api_status": "notstarted",
@@ -2980,5 +2992,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:24:28.095949+00:00"
+  "updated_at": "2026-12-26T17:25:39.147558+00:00"
 }
