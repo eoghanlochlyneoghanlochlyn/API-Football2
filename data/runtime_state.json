@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 6,
+    "received": 5,
     "rejected": [
-      {
-        "away": "Renaissance Zemamra",
-        "away_team_id": "2072",
-        "bsd_competition_id": "53",
-        "event_id": "657399",
-        "home": "Union Touarga Sport",
-        "home_team_id": "2062",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Juve Stabia",
         "away_team_id": "1606",
@@ -2993,5 +2982,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:06:31.800490+00:00"
+  "updated_at": "2026-12-26T18:07:28.470401+00:00"
 }
