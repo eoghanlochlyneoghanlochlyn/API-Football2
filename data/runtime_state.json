@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2030,7 +2030,7 @@
         "status": "finished"
       }
     ],
-    "received": 54,
+    "received": 45,
     "rejected": [
       {
         "away": "Leyton Orient",
@@ -2044,12 +2044,45 @@
         "status": "finished"
       },
       {
-        "away": "Accrington Stanley",
-        "away_team_id": "1422",
+        "away": "Rochdale",
+        "away_team_id": "3702",
         "bsd_competition_id": "87",
-        "event_id": "224798",
-        "home": "Tranmere Rovers",
-        "home_team_id": "1419",
+        "event_id": "224795",
+        "home": "Rotherham United",
+        "home_team_id": "1425",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Aberdeen",
+        "away_team_id": "232",
+        "bsd_competition_id": "13",
+        "event_id": "211224",
+        "home": "St. Johnstone",
+        "home_team_id": "1362",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Crewe Alexandra",
+        "away_team_id": "1448",
+        "bsd_competition_id": "87",
+        "event_id": "224793",
+        "home": "Fleetwood Town",
+        "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Wycombe Wanderers",
+        "away_team_id": "1257",
+        "bsd_competition_id": "86",
+        "event_id": "224296",
+        "home": "Peterborough United",
+        "home_team_id": "1254",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2077,23 +2110,23 @@
         "status": "finished"
       },
       {
+        "away": "Plymouth Argyle",
+        "away_team_id": "1258",
+        "bsd_competition_id": "86",
+        "event_id": "224295",
+        "home": "Oxford United",
+        "home_team_id": "211",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Derby County",
         "away_team_id": "216",
         "bsd_competition_id": "12",
         "event_id": "214244",
         "home": "Preston North End",
         "home_team_id": "214",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Wrexham",
-        "away_team_id": "206",
-        "bsd_competition_id": "12",
-        "event_id": "214247",
-        "home": "Stoke City",
-        "home_team_id": "215",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2110,23 +2143,12 @@
         "status": "finished"
       },
       {
-        "away": "Stockport County",
-        "away_team_id": "1423",
-        "bsd_competition_id": "86",
-        "event_id": "224286",
-        "home": "Bradford City",
-        "home_team_id": "1416",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "AFC Wimbledon",
-        "away_team_id": "1421",
-        "bsd_competition_id": "86",
-        "event_id": "224290",
-        "home": "Leicester City",
-        "home_team_id": "221",
+        "away": "Grimsby Town",
+        "away_team_id": "1418",
+        "bsd_competition_id": "87",
+        "event_id": "224796",
+        "home": "Salford City",
+        "home_team_id": "1436",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2143,122 +2165,12 @@
         "status": "finished"
       },
       {
-        "away": "West Bromwich Albion",
-        "away_team_id": "217",
-        "bsd_competition_id": "12",
-        "event_id": "214242",
-        "home": "Lincoln City",
-        "home_team_id": "1415",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Motherwell",
-        "away_team_id": "225",
-        "bsd_competition_id": "13",
-        "event_id": "211219",
-        "home": "Celtic",
-        "home_team_id": "132",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Aberdeen",
-        "away_team_id": "232",
-        "bsd_competition_id": "13",
-        "event_id": "211224",
-        "home": "St. Johnstone",
-        "home_team_id": "1362",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Cambridge United",
-        "away_team_id": "1413",
-        "bsd_competition_id": "86",
-        "event_id": "224294",
-        "home": "Notts County",
-        "home_team_id": "1437",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Plymouth Argyle",
-        "away_team_id": "1258",
-        "bsd_competition_id": "86",
-        "event_id": "224295",
-        "home": "Oxford United",
-        "home_team_id": "211",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Grimsby Town",
-        "away_team_id": "1418",
-        "bsd_competition_id": "87",
-        "event_id": "224796",
-        "home": "Salford City",
-        "home_team_id": "1436",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Barnsley",
         "away_team_id": "1414",
         "bsd_competition_id": "86",
         "event_id": "224292",
         "home": "Mansfield Town",
         "home_team_id": "1427",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Rochdale",
-        "away_team_id": "3702",
-        "bsd_competition_id": "87",
-        "event_id": "224795",
-        "home": "Rotherham United",
-        "home_team_id": "1425",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Wycombe Wanderers",
-        "away_team_id": "1257",
-        "bsd_competition_id": "86",
-        "event_id": "224296",
-        "home": "Peterborough United",
-        "home_team_id": "1254",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Walsall",
-        "away_team_id": "1441",
-        "bsd_competition_id": "87",
-        "event_id": "224788",
-        "home": "Bristol Rovers",
-        "home_team_id": "1432",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Southampton",
-        "away_team_id": "205",
-        "bsd_competition_id": "12",
-        "event_id": "214241",
-        "home": "Charlton Athletic",
-        "home_team_id": "201",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2275,12 +2187,67 @@
         "status": "finished"
       },
       {
+        "away": "Walsall",
+        "away_team_id": "1441",
+        "bsd_competition_id": "87",
+        "event_id": "224788",
+        "home": "Bristol Rovers",
+        "home_team_id": "1432",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Wrexham",
+        "away_team_id": "206",
+        "bsd_competition_id": "12",
+        "event_id": "214247",
+        "home": "Stoke City",
+        "home_team_id": "215",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "West Bromwich Albion",
+        "away_team_id": "217",
+        "bsd_competition_id": "12",
+        "event_id": "214242",
+        "home": "Lincoln City",
+        "home_team_id": "1415",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
         "away": "Wigan Athletic",
         "away_team_id": "1245",
         "bsd_competition_id": "86",
         "event_id": "224288",
         "home": "Doncaster Rovers",
         "home_team_id": "1253",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Motherwell",
+        "away_team_id": "225",
+        "bsd_competition_id": "13",
+        "event_id": "211219",
+        "home": "Celtic",
+        "home_team_id": "132",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Southampton",
+        "away_team_id": "205",
+        "bsd_competition_id": "12",
+        "event_id": "214241",
+        "home": "Charlton Athletic",
+        "home_team_id": "201",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -2308,17 +2275,6 @@
         "status": "finished"
       },
       {
-        "away": "Bristol City",
-        "away_team_id": "220",
-        "bsd_competition_id": "12",
-        "event_id": "214245",
-        "home": "Queens Park Rangers",
-        "home_team_id": "213",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Newport County",
         "away_team_id": "1429",
         "bsd_competition_id": "87",
@@ -2328,17 +2284,6 @@
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
-      },
-      {
-        "away": "Crewe Alexandra",
-        "away_team_id": "1448",
-        "bsd_competition_id": "87",
-        "event_id": "224793",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
       },
       {
         "away": "Sunderland",
@@ -2462,17 +2407,6 @@
         "status": "finished"
       },
       {
-        "away": "Port Vale",
-        "away_team_id": "1417",
-        "bsd_competition_id": "87",
-        "event_id": "224789",
-        "home": "Cheltenham Town",
-        "home_team_id": "1426",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Raith Rovers",
         "away_team_id": "4905",
         "bsd_competition_id": "130",
@@ -2484,45 +2418,12 @@
         "status": "finished"
       },
       {
-        "away": "Forest Green Rovers",
-        "away_team_id": "1893",
-        "bsd_competition_id": "91",
-        "event_id": "588383",
-        "home": "Kidderminster Harriers",
-        "home_team_id": "5632",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "St. Mirren",
-        "away_team_id": "230",
-        "bsd_competition_id": "13",
-        "event_id": "211220",
-        "home": "Dundee FC",
-        "home_team_id": "228",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Birmingham City",
         "away_team_id": "199",
         "bsd_competition_id": "12",
         "event_id": "214238",
         "home": "Blackburn Rovers",
         "home_team_id": "218",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Swindon Town",
-        "away_team_id": "1440",
-        "bsd_competition_id": "87",
-        "event_id": "224797",
-        "home": "Shrewsbury Town",
-        "home_team_id": "1430",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3519,5 +3420,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:02:31.478746+00:00"
+  "updated_at": "2026-12-26T17:03:27.469893+00:00"
 }
