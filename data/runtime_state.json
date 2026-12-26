@@ -2040,6 +2040,17 @@
         "home": "Moghreb Atlético Tetuán",
         "home_team_id": "5186",
         "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "SK Beveren",
+        "away_team_id": "2414",
+        "bsd_competition_id": "14",
+        "event_id": "212859",
+        "home": "RAAL La Louvière",
+        "home_team_id": "238",
+        "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
       },
@@ -2050,17 +2061,6 @@
         "event_id": "212861",
         "home": "Standard Liège",
         "home_team_id": "239",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "SK Beveren",
-        "away_team_id": "2414",
-        "bsd_competition_id": "14",
-        "event_id": "212859",
-        "home": "RAAL La Louvière",
-        "home_team_id": "238",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3102,5 +3102,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:58:29.953632+00:00"
+  "updated_at": "2026-12-26T19:59:27.723750+00:00"
 }
