@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2011,7 +2011,7 @@
     "since": "2026-12-26T20:43:24.435562Z"
   },
   "last_scan": {
-    "at": "2026-12-26T20:35:33.749218+00:00",
+    "at": "2026-12-26T20:45:38.572526+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 110,
     "window_from": "2026-12-26",
@@ -2468,8 +2468,8 @@
           ]
         },
         "away_coach_id": 1916,
-        "away_score": 1,
-        "away_score_ht": 1,
+        "away_score": 2,
+        "away_score_ht": 2,
         "away_team": "Manchester City",
         "away_team_id": 12,
         "current_minute": null,
@@ -2542,21 +2542,30 @@
           "kind": "goal",
           "message_id": 1728,
           "side": "away"
+        },
+        "853|44|0": {
+          "caption": "⚽️ گل برای منچسترسیتی\n👤 J. Doku\n⏱ دقیقه 44\n📊 نیوکاسل یونایتد 1 - 2 منچسترسیتی",
+          "fingerprint": "goal|away|853|44|0",
+          "kind": "goal",
+          "message_id": 1731,
+          "side": "away"
         }
       },
-      "last_commentary_id": "93c6f7b1d75eb877",
+      "last_commentary_id": "968a335e9fe53166",
       "lineup_checked_at": "2026-12-26T18:50:45.348892+00:00",
       "selection_reason": "selected_club",
       "sent": {
         "commentary:0f651817684b6cad": "2026-12-26T20:18:35.965934+00:00",
         "commentary:93c6f7b1d75eb877": "2026-12-26T20:42:30.831275+00:00",
+        "commentary:968a335e9fe53166": "2026-12-26T20:45:48.440074+00:00",
         "kickoff": "2026-12-26T19:55:36.470689+00:00",
         "lineups": "2026-12-26T18:50:47.665505+00:00"
       },
       "sent_event_ids": [],
       "sent_goal_fingerprints": [
         "goal|away|852|17|0",
-        "goal|home|706|41|0"
+        "goal|home|706|41|0",
+        "goal|away|853|44|0"
       ],
       "source": "auto",
       "status": "live"
@@ -3114,5 +3123,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T20:44:29.639223+00:00"
+  "updated_at": "2026-12-26T20:45:48.445715+00:00"
 }
