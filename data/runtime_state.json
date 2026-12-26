@@ -2251,7 +2251,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "168aefe9a457ad02",
+      "last_commentary_id": "85683fa57246d9b6",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2997,5 +2997,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:52:27.516326+00:00"
+  "updated_at": "2026-12-26T18:53:45.651322+00:00"
 }
