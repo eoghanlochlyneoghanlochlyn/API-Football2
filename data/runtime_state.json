@@ -2255,10 +2255,11 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "dbeef1ee4f5aa9e3",
+      "last_commentary_id": "3eb29d80bdbcd251",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:3eb29d80bdbcd251": "2026-12-26T18:18:27.993823+00:00",
         "commentary:dbeef1ee4f5aa9e3": "2026-12-26T18:17:34.015948+00:00",
         "kickoff": "2026-12-26T17:25:36.480844+00:00",
         "lineups": "2026-12-26T16:20:47.554701+00:00"
@@ -2995,5 +2996,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:17:34.021774+00:00"
+  "updated_at": "2026-12-26T18:18:27.999965+00:00"
 }
