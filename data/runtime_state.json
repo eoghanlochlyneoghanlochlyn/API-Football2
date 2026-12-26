@@ -2044,17 +2044,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Norwich City",
-        "away_team_id": "209",
-        "bsd_competition_id": "12",
-        "event_id": "214248",
-        "home": "West Ham United",
-        "home_team_id": "8",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Sunderland",
         "away_team_id": "7",
         "bsd_competition_id": "1",
@@ -2215,6 +2204,17 @@
         "event_id": "214247",
         "home": "Stoke City",
         "home_team_id": "215",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Norwich City",
+        "away_team_id": "209",
+        "bsd_competition_id": "12",
+        "event_id": "214248",
+        "home": "West Ham United",
+        "home_team_id": "8",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3434,5 +3434,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T15:48:29.061635+00:00"
+  "updated_at": "2026-12-26T15:49:25.676549+00:00"
 }
