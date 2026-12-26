@@ -2033,17 +2033,6 @@
     "received": 6,
     "rejected": [
       {
-        "away": "Crewe Alexandra",
-        "away_team_id": "1448",
-        "bsd_competition_id": "87",
-        "event_id": "224793",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
         "away": "Rochdale",
         "away_team_id": "3702",
         "bsd_competition_id": "87",
@@ -2053,6 +2042,17 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
+      },
+      {
+        "away": "Crewe Alexandra",
+        "away_team_id": "1448",
+        "bsd_competition_id": "87",
+        "event_id": "224793",
+        "home": "Fleetwood Town",
+        "home_team_id": "1444",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Renaissance Zemamra",
@@ -2992,5 +2992,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:27:22.668487+00:00"
+  "updated_at": "2026-12-26T17:28:32.571449+00:00"
 }
