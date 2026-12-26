@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2011,7 +2011,7 @@
     "since": "2026-12-26T18:10:42.748972Z"
   },
   "last_scan": {
-    "at": "2026-12-26T18:05:36.585834+00:00",
+    "at": "2026-12-26T18:15:41.899456+00:00",
     "eligible_added_or_refreshed": 3,
     "fixtures_seen": 110,
     "window_from": "2026-12-26",
@@ -2246,7 +2246,7 @@
         "websocket_plus": true
       },
       "event_id": "209700",
-      "last_commentary_id": "f988afd5209f272a",
+      "last_commentary_id": "882690139c0bf507",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2982,5 +2982,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:14:33.856151+00:00"
+  "updated_at": "2026-12-26T18:15:43.175773+00:00"
 }
