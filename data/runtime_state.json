@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2019,19 +2019,8 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 7,
+    "received": 5,
     "rejected": [
-      {
-        "away": "Wigan Athletic",
-        "away_team_id": "1245",
-        "bsd_competition_id": "86",
-        "event_id": "224288",
-        "home": "Doncaster Rovers",
-        "home_team_id": "1253",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Crewe Alexandra",
         "away_team_id": "1448",
@@ -2053,17 +2042,6 @@
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
-      },
-      {
-        "away": "Leyton Orient",
-        "away_team_id": "1439",
-        "bsd_competition_id": "86",
-        "event_id": "224293",
-        "home": "Milton Keynes Dons",
-        "home_team_id": "1256",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
       },
       {
         "away": "Renaissance Zemamra",
@@ -3002,5 +2980,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:10:47.836798+00:00"
+  "updated_at": "2026-12-26T17:11:26.919576+00:00"
 }
