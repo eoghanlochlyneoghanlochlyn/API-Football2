@@ -2310,6 +2310,7 @@
         "websocket_plus": true
       },
       "event_id": "209700",
+      "finished_at": "2026-12-26T19:26:29.816998+00:00",
       "goal_notifications": {
         "328|45|1": {
           "caption": "⚽️ گل برای لیورپول\n👤 A. Mac Allister\n⏱ دقیقه 45+1\n📊 هال سیتی 0 - 1 لیورپول",
@@ -2333,6 +2334,7 @@
         "commentary:3eb29d80bdbcd251": "2026-12-26T18:18:27.993823+00:00",
         "commentary:7a0ea04816ef7352": "2026-12-26T18:50:45.320763+00:00",
         "commentary:dbeef1ee4f5aa9e3": "2026-12-26T18:17:34.015948+00:00",
+        "full_time": "2026-12-26T19:26:31.956953+00:00",
         "kickoff": "2026-12-26T17:25:36.480844+00:00",
         "lineups": "2026-12-26T16:20:47.554701+00:00"
       },
@@ -2342,7 +2344,7 @@
         "goal|home|6184|60|0"
       ],
       "source": "auto",
-      "status": "live"
+      "status": "finished_pending_stats"
     },
     "209702": {
       "api_status": "notstarted",
@@ -3072,5 +3074,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:25:33.694447+00:00"
+  "updated_at": "2026-12-26T19:26:31.961168+00:00"
 }
