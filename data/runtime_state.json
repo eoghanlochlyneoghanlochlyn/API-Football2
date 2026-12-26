@@ -2221,7 +2221,7 @@
         "league_id": 1,
         "live_websocket": true,
         "penalty_shootout": null,
-        "period": "1st_half",
+        "period": "halftime",
         "period_started_at": null,
         "pitch_condition": null,
         "previous_leg_event_id": null,
@@ -2255,7 +2255,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "3eb29d80bdbcd251",
+      "last_commentary_id": "8f22f83fcdb42d35",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2996,5 +2996,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:18:27.999965+00:00"
+  "updated_at": "2026-12-26T18:19:24.223504+00:00"
 }
