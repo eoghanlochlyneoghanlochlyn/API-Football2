@@ -2033,23 +2033,23 @@
     "received": 57,
     "rejected": [
       {
-        "away": "Espérance Sportive De Tunis",
-        "away_team_id": "591",
-        "bsd_competition_id": "47",
-        "event_id": "657163",
-        "home": "US Ben Guerdane",
-        "home_team_id": "1909",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Avenir Sportif De La Marsa",
         "away_team_id": "1900",
         "bsd_competition_id": "47",
         "event_id": "657165",
         "home": "ES Hammam-Sousse",
         "home_team_id": "4985",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "Espérance Sportive De Tunis",
+        "away_team_id": "591",
+        "bsd_competition_id": "47",
+        "event_id": "657163",
+        "home": "US Ben Guerdane",
+        "home_team_id": "1909",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -3441,5 +3441,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T14:56:26.196624+00:00"
+  "updated_at": "2026-12-26T14:57:33.795543+00:00"
 }
