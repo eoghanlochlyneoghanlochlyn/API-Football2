@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 6,
+    "received": 5,
     "rejected": [
-      {
-        "away": "Rochdale",
-        "away_team_id": "3702",
-        "bsd_competition_id": "87",
-        "event_id": "224795",
-        "home": "Rotherham United",
-        "home_team_id": "1425",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Renaissance Zemamra",
         "away_team_id": "2072",
@@ -2993,5 +2982,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:44:30.305583+00:00"
+  "updated_at": "2026-12-26T17:45:40.879980+00:00"
 }
