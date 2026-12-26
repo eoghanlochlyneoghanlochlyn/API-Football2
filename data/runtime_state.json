@@ -2033,23 +2033,23 @@
     "received": 4,
     "rejected": [
       {
-        "away": "SK Beveren",
-        "away_team_id": "2414",
-        "bsd_competition_id": "14",
-        "event_id": "212859",
-        "home": "RAAL La Louvière",
-        "home_team_id": "238",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Royale Union Saint-Gilloise",
         "away_team_id": "116",
         "bsd_competition_id": "14",
         "event_id": "212861",
         "home": "Standard Liège",
         "home_team_id": "239",
+        "mapped_source_competition_id": null,
+        "reason": "disrupted_or_finished",
+        "status": "finished"
+      },
+      {
+        "away": "SK Beveren",
+        "away_team_id": "2414",
+        "bsd_competition_id": "14",
+        "event_id": "212859",
+        "home": "RAAL La Louvière",
+        "home_team_id": "238",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2551,7 +2551,7 @@
           "side": "away"
         }
       },
-      "last_commentary_id": "1473e592d446a92d",
+      "last_commentary_id": "9416daf2f0038274",
       "lineup_checked_at": "2026-12-26T18:50:45.348892+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3123,5 +3123,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T21:34:38.379703+00:00"
+  "updated_at": "2026-12-26T21:35:48.784922+00:00"
 }
