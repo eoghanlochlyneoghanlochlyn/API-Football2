@@ -2033,17 +2033,6 @@
     "received": 55,
     "rejected": [
       {
-        "away": "Rochdale",
-        "away_team_id": "3702",
-        "bsd_competition_id": "87",
-        "event_id": "224795",
-        "home": "Rotherham United",
-        "home_team_id": "1425",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Millwall",
         "away_team_id": "210",
         "bsd_competition_id": "12",
@@ -2055,12 +2044,34 @@
         "status": "inprogress"
       },
       {
-        "away": "Leyton Orient",
-        "away_team_id": "1439",
+        "away": "Plymouth Argyle",
+        "away_team_id": "1258",
         "bsd_competition_id": "86",
-        "event_id": "224293",
-        "home": "Milton Keynes Dons",
-        "home_team_id": "1256",
+        "event_id": "224295",
+        "home": "Oxford United",
+        "home_team_id": "211",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Gillingham",
+        "away_team_id": "1433",
+        "bsd_competition_id": "87",
+        "event_id": "224791",
+        "home": "Crawley Town",
+        "home_team_id": "1447",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
+        "away": "Wealdstone",
+        "away_team_id": "1878",
+        "bsd_competition_id": "91",
+        "event_id": "588378",
+        "home": "Boreham Wood",
+        "home_team_id": "1868",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2330,23 +2341,23 @@
         "status": "inprogress"
       },
       {
+        "away": "Leyton Orient",
+        "away_team_id": "1439",
+        "bsd_competition_id": "86",
+        "event_id": "224293",
+        "home": "Milton Keynes Dons",
+        "home_team_id": "1256",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Cambridge United",
         "away_team_id": "1413",
         "bsd_competition_id": "86",
         "event_id": "224294",
         "home": "Notts County",
         "home_team_id": "1437",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Plymouth Argyle",
-        "away_team_id": "1258",
-        "bsd_competition_id": "86",
-        "event_id": "224295",
-        "home": "Oxford United",
-        "home_team_id": "211",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2418,17 +2429,6 @@
         "status": "inprogress"
       },
       {
-        "away": "Gillingham",
-        "away_team_id": "1433",
-        "bsd_competition_id": "87",
-        "event_id": "224791",
-        "home": "Crawley Town",
-        "home_team_id": "1447",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
         "away": "Newport County",
         "away_team_id": "1429",
         "bsd_competition_id": "87",
@@ -2462,6 +2462,17 @@
         "status": "inprogress"
       },
       {
+        "away": "Rochdale",
+        "away_team_id": "3702",
+        "bsd_competition_id": "87",
+        "event_id": "224795",
+        "home": "Rotherham United",
+        "home_team_id": "1425",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "inprogress"
+      },
+      {
         "away": "Grimsby Town",
         "away_team_id": "1418",
         "bsd_competition_id": "87",
@@ -2490,17 +2501,6 @@
         "event_id": "224798",
         "home": "Tranmere Rovers",
         "home_team_id": "1419",
-        "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
-      },
-      {
-        "away": "Wealdstone",
-        "away_team_id": "1878",
-        "bsd_competition_id": "91",
-        "event_id": "588378",
-        "home": "Boreham Wood",
-        "home_team_id": "1868",
         "mapped_source_competition_id": null,
         "reason": "not_selected_by_team_or_competition",
         "status": "inprogress"
@@ -2977,7 +2977,7 @@
           "side": "home"
         }
       },
-      "last_commentary_id": "e16c051099349b12",
+      "last_commentary_id": "ffddcfd30f870d8a",
       "lineup_checked_at": "2026-12-26T14:42:38.207630+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -3434,5 +3434,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T15:45:43.666598+00:00"
+  "updated_at": "2026-12-26T15:46:27.962926+00:00"
 }
