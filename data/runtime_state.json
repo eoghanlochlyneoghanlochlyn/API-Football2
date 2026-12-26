@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2030,7 +2030,7 @@
         "status": "finished"
       }
     ],
-    "received": 56,
+    "received": 54,
     "rejected": [
       {
         "away": "Leyton Orient",
@@ -2061,28 +2061,6 @@
         "event_id": "224287",
         "home": "Burton Albion",
         "home_team_id": "1420",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Northampton Town",
-        "away_team_id": "1442",
-        "bsd_competition_id": "87",
-        "event_id": "224790",
-        "home": "Chesterfield",
-        "home_team_id": "1434",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
-      {
-        "away": "Colchester United",
-        "away_team_id": "1438",
-        "bsd_competition_id": "87",
-        "event_id": "224787",
-        "home": "Barnet",
-        "home_team_id": "1445",
         "mapped_source_competition_id": null,
         "reason": "disrupted_or_finished",
         "status": "finished"
@@ -3541,5 +3519,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:02:01.215510+00:00"
+  "updated_at": "2026-12-26T17:02:31.478746+00:00"
 }
