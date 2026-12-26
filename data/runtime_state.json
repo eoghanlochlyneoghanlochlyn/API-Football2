@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 1
+      "next_group_index": 0
     }
   },
   "fixture_changes": {
@@ -2029,8 +2029,8 @@
         "home": "Kilmarnock",
         "home_team_id": "223",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "AS FAR Rabat",
@@ -3068,5 +3068,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T19:36:31.942992+00:00"
+  "updated_at": "2026-12-26T19:37:28.408392+00:00"
 }
