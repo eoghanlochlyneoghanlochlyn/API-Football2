@@ -2187,7 +2187,7 @@
         },
         "away_coach_id": 547,
         "away_score": 1,
-        "away_score_ht": 0,
+        "away_score_ht": 1,
         "away_team": "Liverpool FC",
         "away_team_id": 1,
         "current_minute": null,
@@ -2246,14 +2246,27 @@
         "websocket_plus": true
       },
       "event_id": "209700",
-      "last_commentary_id": "882690139c0bf507",
+      "goal_notifications": {
+        "328|45|1": {
+          "caption": "⚽️ گل برای لیورپول\n👤 A. Mac Allister\n⏱ دقیقه 45+1\n📊 هال سیتی 0 - 1 لیورپول",
+          "fingerprint": "goal|away|328|45|1",
+          "kind": "goal",
+          "message_id": 1718,
+          "side": "away"
+        }
+      },
+      "last_commentary_id": "dbeef1ee4f5aa9e3",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
+        "commentary:dbeef1ee4f5aa9e3": "2026-12-26T18:17:34.015948+00:00",
         "kickoff": "2026-12-26T17:25:36.480844+00:00",
         "lineups": "2026-12-26T16:20:47.554701+00:00"
       },
       "sent_event_ids": [],
+      "sent_goal_fingerprints": [
+        "goal|away|328|45|1"
+      ],
       "source": "auto",
       "status": "live"
     },
@@ -2982,5 +2995,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T18:16:28.735531+00:00"
+  "updated_at": "2026-12-26T18:17:34.021774+00:00"
 }
