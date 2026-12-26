@@ -2030,19 +2030,8 @@
         "status": "inprogress"
       }
     ],
-    "received": 6,
+    "received": 5,
     "rejected": [
-      {
-        "away": "Crewe Alexandra",
-        "away_team_id": "1448",
-        "bsd_competition_id": "87",
-        "event_id": "224793",
-        "home": "Fleetwood Town",
-        "home_team_id": "1444",
-        "mapped_source_competition_id": null,
-        "reason": "disrupted_or_finished",
-        "status": "finished"
-      },
       {
         "away": "Rochdale",
         "away_team_id": "3702",
@@ -2051,8 +2040,8 @@
         "home": "Rotherham United",
         "home_team_id": "1425",
         "mapped_source_competition_id": null,
-        "reason": "not_selected_by_team_or_competition",
-        "status": "inprogress"
+        "reason": "disrupted_or_finished",
+        "status": "finished"
       },
       {
         "away": "Renaissance Zemamra",
@@ -2257,7 +2246,7 @@
         "websocket_plus": true
       },
       "event_id": "209700",
-      "last_commentary_id": "275ba4d537711c8f",
+      "last_commentary_id": "e25fd6b3911c4b4f",
       "lineup_checked_at": "2026-12-26T16:20:44.804483+00:00",
       "selection_reason": "selected_club",
       "sent": {
@@ -2993,5 +2982,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-26T17:34:29.059421+00:00"
+  "updated_at": "2026-12-26T17:35:38.810034+00:00"
 }
