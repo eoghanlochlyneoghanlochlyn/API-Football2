@@ -1,7 +1,7 @@
 {
   "api_quota": {
     "_scheduler": {
-      "next_group_index": 0
+      "next_group_index": 1
     }
   },
   "fixture_changes": {
@@ -2019,8 +2019,20 @@
   },
   "live_discovery": {
     "already_queued": [],
-    "received": 0,
-    "rejected": [],
+    "received": 1,
+    "rejected": [
+      {
+        "away": "Gamba Osaka",
+        "away_team_id": "1939",
+        "bsd_competition_id": "51",
+        "event_id": "657566",
+        "home": "Kashiwa Reysol",
+        "home_team_id": "1945",
+        "mapped_source_competition_id": null,
+        "reason": "not_selected_by_team_or_competition",
+        "status": "notstarted"
+      }
+    ],
     "selected": []
   },
   "matches": {
@@ -3085,5 +3097,5 @@
     }
   },
   "schema_version": 2,
-  "updated_at": "2026-12-27T04:04:32.823738+00:00"
+  "updated_at": "2026-12-27T04:05:43.307343+00:00"
 }
